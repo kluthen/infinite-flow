@@ -94,6 +94,7 @@ state.
   Compressor or FeedbackDelay from the survey's list); A's PolySynth books 12 voices and
   `lookAhead` 0.25 s. Side finding filed on `main` as ISS-021 (808a2f3d): the production Docker
   image doesn't build since v3.4 (`.dockerignore` leaves out `docs/music/lexicon.md`).
+
 - 2026-11-24: chunk 2 merged 334f9968 (48010891): part shape, arranger, lead facts, four empty
   parts, the M4 harness (`npm run measure:arranger`; phone page `arranger-cost.html` on the
   workspace harness dev server). Corpus guard green (563 tests); parts corpus: 844 replay-key
@@ -177,3 +178,42 @@ state.
   `v4.0-w1` removed. Kept: `v4.0-c1-spike` and its worktree until SPK. Open for wave 2: SPK (the
   owner's HS listening and phone rows, then the decision closing O322), M4 on the reference phone,
   P2 preflight; chunk 7 applies `module_guide_playback_layers`' wording.
+
+## Wave 2
+
+- 2026-12-01: wave branch `v4.0-w2` cut from `main` 96a12872 in
+  `/home/bastien/work/infinite_flow-v4.0-w2`. ISS-021's file removed there (2d547a3d; resolved in
+  8c002cef).
+- 2026-12-01: **the owner waives the phone.** In their words: "phone is the loser here: i don't
+  really care if it works or not. it is too troublesome and small to be realistically used.
+  maybe i'll try a tablet someday." This removes M3's phone rows, M4's phone figure (and P2's
+  wait on it), and M5's phone figures. Sent to `spec-writer` to record and to revise the plan.
+- 2026-12-01: **hand check HS**, run by the owner on the laptop (Chrome, 48 kHz, output latency
+  40 ms) at 120 BPM in join-leave mode, each adapter for about 80 s, with the page's diagnostics
+  copied:
+
+  | Figure                       | A (Tone.js)        | B (Web Audio)                                |
+  | ---------------------------- | ------------------ | -------------------------------------------- |
+  | Audio nodes created / live   | 19,148 / 1,067     | 3,339 / 162                                  |
+  | JS heap                      | 17.3 MB            | 3.5 MB                                       |
+  | Start click to adapter ready | 125.4 ms           | 34.4 ms                                      |
+  | Underruns                    | 0                  | 0                                            |
+  | Playhead, worst              | 16 ms              | 242.8 ms, once                               |
+  | Long animation frames        | 1 (57 ms, on load) | 3 (168–330 ms, at 74–77 s, just before Stop) |
+
+  B's long frames come with no long task and no underrun, just before the owner stopped. They
+  read as the owner's own action, not B's; the 30-min laptop run gave B 0 frames over 50 ms.
+  **What the owner heard:** B plays every part. A, on the live page, plays only the melody
+  guide, the click and "the background": no accompaniment part. A still created 8,869 native
+  oscillators on the page's context, and its offline renders passed onset accuracy, so the
+  fault shows only in live play. The cause was not found by reading the code, and A will not be
+  fixed.
+
+- 2026-12-01: **the owner chose B** ("ok you may go B"), after weighing what leaving Tone.js
+  costs for the endgame. B's cost is authoring time: later effects that need a worklet (pitch
+  shift, a Karplus-Strong pluck, a comb-network reverb, a flanger). Tone.js's cost is a leak in a
+  game meant for long sessions. To revisit when the palette grows for the next step (musical
+  identity): re-check Tone.js 15.5.x or Faust behind `audio-ports.ts`. Input to that step: the
+  owner's earlier prototype `~/work/vue_beat/beat` (dead, "taken with a grain of salt"), surveyed
+  read-only. Sent to `spec-writer`: the decision closing O322, the survey rule's missing branch
+  (A failing a laptop row), chunk 6's standing scope (the fallback), the plan revision.
