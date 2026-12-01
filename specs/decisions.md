@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.154
+Status: draft v2.155
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -371,3 +371,29 @@ archive notice lists.
   moves from 8 to 7, which follows 6, under P2's capture. Rejected: 6, 7, 8, leaving the wave idle
   on SPK. Now in: [workflow deltas](versions/v4/build-plan.md#workflow-deltas),
   [waves](versions/v4/build-plan.md#waves), chunks 1, 6, 7 and 8.
+- **D607 (2026-12-01, the owner, during v4.0's wave 2): phones gate nothing in v4.0.** "phone is
+  the loser here: i don't really care if it works or not. it is too troublesome and small to be
+  realistically used. maybe i'll try a tablet someday." No figure is taken on a phone (M3's phone
+  rows, M4's and M5's phone figures); the laptop's figures still gate, and the tablet's hand check
+  HT stands. It applies D414 (phones a third-rate client) to v4.0's measures. Now in:
+  [master spec §13](versions/v4/master-spec.md#13-definition-of-done) item 7,
+  [§9.1](versions/v4/master-spec.md#91-the-library), [personas](personas.md#context-of-use),
+  [build plan](versions/v4/build-plan.md#measurements-and-hand-checks).
+- **D608 (2026-12-01, the owner, during v4.0's wave 2): the sound library is plain Web Audio with
+  a small AudioWorklet (B).** "ok you may go B". Closes O322. On the reference laptop, Tone.js (A)
+  leaks (M3's Lifecycle row, and through it the playhead and main thread over 30 minutes) and at
+  hand check HS plays no part live; B passes every row (figures in the wave log). The survey's
+  rule had no branch for A failing a laptop row: A then does not pass everything, and B is taken
+  if it passes every row and the owner accepts it. The owner weighed the endgame: B costs
+  authoring time for effects needing our own worklet (pitch shift, a Karplus-Strong pluck, a
+  comb-network reverb, a flanger); Tone.js, a leak in a game of long sessions. Revisit, not a
+  v4.0 task: when the palette grows for musical identity, check Tone.js 15.5.x or Faust again
+  behind `audio-ports.ts`. Now in:
+  [§9.1](versions/v4/master-spec.md#91-the-library),
+  [chunk 6](versions/v4/build-plan.md#chunk-6--the-sound-library-adopted).
+- **D609 (2026-12-01, `spec-writer` under the owner's design delegation): the library's setup at
+  Start.** The library is ready when its chunk has loaded; its setup on the audio context (the
+  worklet module, the reverb's impulse) runs as the session starts, and a setup unfinished at
+  phrase 1 is treated as a library still loading. Why: a worklet module needs the context the
+  click makes, so read literally §9.4 would leave the backing on oscillators in every session.
+  Now in: [§9.4](versions/v4/master-spec.md#94-loading).

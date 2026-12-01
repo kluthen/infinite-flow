@@ -1,6 +1,6 @@
 # Open Questions
 
-Status: draft v0.100
+Status: draft v0.101
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -43,12 +43,12 @@ notes) in
 [archive/v3/open-questions-history-v3.4.md](archive/v3/open-questions-history-v3.4.md); each
 archive's README says where each answer now lives.
 
-Open on 2026-11-24: O48 and O49 (later and governance), O100–O102 (v5 rhythm ratios and editor),
+Open on 2026-12-01: O48 and O49 (later and governance), O100–O102 (v5 rhythm ratios and editor),
 O115 and O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later),
 O183 (the warm worker lost when pre-generation is cancelled), O190 (a newer version's database
 whose read-only reopening fails), O313, O314 and O316 (the three-way split,
 this app's horizon and a lexicon backend,
-D551–D553, D561), O322 (v4.0's sound library: Tone.js or the fallback, by the spike), and O267,
+D551–D553, D561), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
 D579) and none of their questions is open; O230 (a stale replay-key wording, numbered O177 on
@@ -271,13 +271,8 @@ the structural review's analysis.
 
 Opened 2026-11-24 by `spec-writer` with v4.0's spec session (D553, D580, D581). The owner ruled
 O317–O321 the same day as proposed, O320 with the playing light (D585–D589); O322's integration
-answers are settled (D592). The [v4.0 master spec](versions/v4/master-spec.md) states them.
-
-- **O322 - Tone.js or the plain Web Audio fallback** _(D592; [master spec §9.1](versions/v4/master-spec.md#91-the-library))_:
-  settled by the sound-library spike's measurements (one audio context, onsets, in-graph delay,
-  the playhead, main and audio threads on the reference phone with every part and the reverb on)
-  and the owner's listening, by the survey's decision rule. Not the owner's to rule in advance;
-  needed at the build's first wave.
+answers were settled (D592), and O322 closed on 2026-12-01 for plain Web Audio with a small
+AudioWorklet (D608). The [v4.0 master spec](versions/v4/master-spec.md) states them. None is open.
 
 ## v3.2 build (O267+)
 

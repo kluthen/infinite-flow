@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.104
+Status: draft v0.105
 
 ## Status Snapshot
 
@@ -96,11 +96,13 @@ Status: draft v0.104
   proposed, with a playing light per part (D585–D589), locked instrument selection (D590) and
   left the timbres to us (D591). **[Master spec v1.0.1](versions/v4/master-spec.md)** (fixes after the intent ingestion, D597–D600) is
   consolidated (D595): the backing plus four parts, Thirds, Counter-melody, Fills and Drums, each
-  off by default with a switch, a volume and a playing light, on Tone.js synths. The owner
+  off by default with a switch, a volume and a playing light, on synthesized voices. The owner
   approved it (D596); the design set is merged (ux D499–D507), and
   [build plan v3](versions/v4/build-plan.md) (four waves, eleven chunks) is approved with part A's
   wordings and the design set (D601) and carries wave 1's preflight corrections (D602, D603); wave
-  1 is merged, and one chunk is open at a time, wave 2 running 8, 6, 7 (D606). Drafts: [accompaniment roles](versions/v4/accompaniment-roles.md),
+  1 is merged, and one chunk is open at a time, wave 2 running 8, 6, 7 (D606). During wave 2
+  phones stopped gating anything (D607), and the spike chose plain Web Audio with a small
+  AudioWorklet over Tone.js (D608, master spec v1.0.3 with D609; build plan v4). Drafts: [accompaniment roles](versions/v4/accompaniment-roles.md),
   [arranger](versions/v4/arranger.md), [sound library](versions/v4/sound-library.md).
   - **The owner's direction** (2026-11-22): the endgame's game is a separate app, with a
     three-way split (a library, this app, the game; D551); its form, folders with enforced
@@ -111,7 +113,7 @@ Status: draft v0.104
   - **v3.x:** learning from positive signals, with recognising played signals (D213, D214);
     likely to move or go. Rhythm ratios and the rhythm editor are v5 (D553); the chord-fit check,
     review tooling and the two controller-connection ideas are dropped (D211).
-- **Open:** 18 questions: O322 (v4.0: Tone.js or the fallback, by the spike), O48 and O49 (later
+- **Open:** 17 questions: O48 and O49 (later
   and governance), O100–O102 (v5 rhythm), O115 and
   O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later), O183
   (pre-generation's cancellation cost), O190 (a newer version's database whose read-only

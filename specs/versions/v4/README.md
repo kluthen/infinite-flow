@@ -17,15 +17,16 @@ direction; [O314](../../open-questions.md#after-v34-the-split-and-this-apps-hori
 - [Arranger](arranger.md): the multi-voice representation, the arranger, playing, exports,
   keeping, blast radius.
 - [Sound library](sound-library.md): the spike, Tone.js's integration, the sound ban's rewording.
-- **[Master spec v1.0.1](master-spec.md)** (2026-11-24, D595; v1.0.1 after the intent
-  ingestion, D597–D600, nothing approved changed): consolidated from the drafts below
-  after the owner's rulings (D585–D594); it wins where they differ. Approved by the owner
-  (D596); the build plan waits for `ux-writer`'s design set (§12).
-- **[Build plan v3](build-plan.md)** (2026-11-25): four waves, eleven chunks, from master spec
-  v1.0.1 and the design set (ux D499–D507); approved (D601). Wave 1 is merged; one chunk is open
-  at a time, and wave 2 runs 8, 6, 7 while the spike's decision (gate SPK) waits (D606).
-- Open questions: [O322](../../open-questions.md#v40-accompaniment-with-roles-o317), settled by
-  the sound-library spike; O317–O321 are ruled (D585–D589).
+- **[Master spec v1.0.3](master-spec.md)** (2026-11-24, D595; v1.0.1 after the intent
+  ingestion, D597–D600, nothing approved changed; v1.0.2 during wave 1, D604, D605; v1.0.3
+  during wave 2, D607–D609: phones gate nothing, the spike chose plain Web Audio with a small
+  AudioWorklet): consolidated from the drafts below after the owner's rulings (D585–D594); it
+  wins where they differ, the sound library draft's Tone.js integration included. Approved by
+  the owner (D596).
+- **[Build plan v4](build-plan.md)** (2026-12-01): four waves, eleven chunks, from the master
+  spec and the design set (ux D499–D507); approved (D601). Wave 1 is merged; one chunk is open
+  at a time, and wave 2 runs 8, 6, 7 (D606); chunk 6 builds plain Web Audio (D608).
+- Open questions: none; O322 closed with D608 and O317–O321 are ruled (D585–D589).
 - Foundations: [prerequisites](../prerequisites.md), revised for v4.0 (D583); K is the urgent one.
 
 ## Settled direction
