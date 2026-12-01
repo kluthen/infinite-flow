@@ -14,6 +14,7 @@ dependents:
   - [[module_kept_jam_session]]
   - [[module_kept_session_codec]]
   - [[module_kept_session_jam_upgrade_step]]
+  - [[module_session_end_parts]]
   - [[rule_kept_session_holds_no_acknowledgements]]
 layer: BUSINESS
 ---

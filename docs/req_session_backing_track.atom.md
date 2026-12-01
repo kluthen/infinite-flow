@@ -14,6 +14,7 @@ dependents:
   - [[module_guide_playback_layers]]
   - [[module_session_phrase_steps]]
   - [[module_session_transport_tempo_map]]
+  - [[module_sound_library_voices]]
 ---
 
 # Session Backing Track

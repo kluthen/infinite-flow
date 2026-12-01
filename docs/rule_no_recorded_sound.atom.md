@@ -6,7 +6,9 @@ priority: 1
 human_name: The App Plays No Recorded Sound
 parents:
   - [[req_rolling_practice_session]]
-dependents: []
+dependents:
+  - [[module_recorded_sound_boundary]]
+  - [[module_sound_library_voices]]
 layer: BUSINESS
 version: 0.1
 tags: [v4, release-v4.0, session, audio, sound, hard-constraint]

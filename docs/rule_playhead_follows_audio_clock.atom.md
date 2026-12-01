@@ -5,6 +5,7 @@ tags: [v2, release-v2.0, v2.4-check, session, audio, changes-in-v4.0]
 dependents:
   - [[module_session_rolling_display]]
   - [[module_session_staff_overlays]]
+  - [[module_sound_library_voices]]
   - [[service_session_controller]]
   - [[service_workspace_session_flow]]
 layer: BUSINESS

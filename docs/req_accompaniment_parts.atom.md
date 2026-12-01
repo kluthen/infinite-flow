@@ -11,6 +11,8 @@ parents:
 dependents:
   - [[entity_accompaniment_part]]
   - [[module_accompaniment_arranger]]
+  - [[module_accompaniment_part_playback]]
+  - [[module_sound_library_voices]]
   - [[req_contrasting_part]]
   - [[req_drum_part]]
   - [[req_highlighting_part]]

@@ -10,6 +10,7 @@ human_name: Stop Ends the Session
 parents:
   - [[req_rolling_practice_session]]
 dependents:
+  - [[module_sound_library_voices]]
   - [[rule_count_in_ending_returns_to_idle]]
   - [[rule_hidden_tab_ends_session]]
   - [[rule_session_ends_on_portrait_view]]

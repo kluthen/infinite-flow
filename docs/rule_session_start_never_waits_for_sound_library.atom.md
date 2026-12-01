@@ -6,7 +6,8 @@ human_name: Starting a Session Never Waits for the Sound Library
 tags: [v4, release-v4.0, session, audio, accompaniment]
 parents:
   - [[req_accompaniment_parts]]
-dependents: []
+dependents:
+  - [[module_sound_library_loading]]
 type: RULE
 layer: BUSINESS
 version: 0.1

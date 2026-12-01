@@ -8,7 +8,8 @@ tags: [v4, release-v4.0, session, audio, sound]
 parents:
   - [[req_accompaniment_parts]]
 layer: BUSINESS
-dependents: []
+dependents:
+  - [[module_sound_library_voices]]
 type: RULE
 ---
 

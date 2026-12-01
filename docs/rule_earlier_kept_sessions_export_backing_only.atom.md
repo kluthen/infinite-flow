@@ -10,7 +10,8 @@ priority: 1
 parents:
   - [[req_accompaniment_parts]]
   - [[req_session_export]]
-dependents: []
+dependents:
+  - [[module_session_end_parts]]
 ---
 
 # Sessions Kept Before the Parts Export the Backing Only

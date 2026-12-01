@@ -6,7 +6,9 @@ priority: 1
 human_name: The Parts Are Unavailable When the Sound Library Fails
 parents:
   - [[req_accompaniment_parts]]
-dependents: []
+dependents:
+  - [[module_session_end_parts]]
+  - [[module_sound_library_loading]]
 layer: BUSINESS
 version: 0.1
 tags: [v4, release-v4.0, session, audio, accompaniment]
