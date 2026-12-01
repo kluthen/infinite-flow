@@ -217,3 +217,41 @@ state.
   owner's earlier prototype `~/work/vue_beat/beat` (dead, "taken with a grain of salt"), surveyed
   read-only. Sent to `spec-writer`: the decision closing O322, the survey rule's missing branch
   (A failing a laptop row), chunk 6's standing scope (the fallback), the plan revision.
+- 2026-12-01: gate SPK done. `spec-writer` 18bad24b: spec D607 (phones gate nothing), D608 (O322
+  closed for B, with the survey rule's missing branch and the revisit note), D609 (its reading of
+  §9.4: the library's setup at Start; not yet told to the owner), D610 reserved and unused; master
+  spec v1.0.3; plan v4; the owner's earlier prototype survey in
+  `specs/versions/v5-plus/vue-beat-prototype-survey.md`. Driver 994ad55c: chunk 1's execution
+  state, the survey's outcome line. Spike worktree removed; branch `v4.0-c1-spike` kept until
+  chunk 6 merges.
+- 2026-12-01: **gate P2 done** (`documentalist` 9cefc883). Verdicts: chunk 8 proceed, sign-off
+  pending; chunk 6 proceed, sign-off pending; chunk 7 proceed with notes. Captures (DRAFT 0.1):
+  `module_sound_library_loading`, `module_sound_library_voices`, `module_recorded_sound_boundary`
+  (chunk 6), `module_accompaniment_part_playback` (chunk 7), `module_session_end_parts`
+  (chunk 8). Change set edited: part F for B, `rule_playhead_follows_audio_clock` without the
+  library's own clock, `module_guide_playback_layers`' wave-1 wording. A1 and A2 hold under B;
+  nothing signed at C1 needs signing again.
+  - **Plan corrections, for `spec-writer` before chunk 8's branch is cut** (not yet sent; the
+    owner stopped the session here):
+    1. Chunk 7 Revisions: `module_guide_playback_layers` (its seam, sounding and queueing for the
+       parts, deferring to `module_accompaniment_part_playback` and
+       `module_sound_library_voices`; first expectation "…apart from the mix gains each channel
+       sets at unlock").
+    2. Chunk 7 Files: add `src/components/workspace/workspace-session-phrase-one-entry.ts`, the
+       third place a phrase is queued (Jam's phrase 1).
+    3. Name the capture IDs in gate P2's row and the chunks' Architecture capture lines (P2's
+       status the driver already set).
+    4. Chunk 6 Atoms, kept true: `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
+       `req_session_audio_mix`.
+    5. Chunk 8 Atoms, kept true: `rule_jam_exports_open_with_doodle`, `module_kept_session_save`.
+  - **For the owner** (relay):
+    - D609 itself, with the rewording it brings to two DRAFT rules:
+      `rule_session_start_never_waits_for_sound_library` (setup ended before phrase 1) and
+      `rule_parts_unavailable_without_sound_library` (a failed setup; a part counts as off
+      while unavailable).
+    - `module_kept_session_save` is STABLE and on the CONTRACT. If chunk 8 changes
+      `saveEndedSession(...)`'s shape, the owner's OK is needed at the sync (riding 20.0.0).
+      Chunk 8's brief must say so.
+- 2026-12-01: session stopped by the owner after P2. **Next session:** send the five corrections
+  to `spec-writer` on `v4.0-w2`, relay D609 and the two rule rewordings to the owner, then cut
+  chunk 8's branch and brief it, with the `module_kept_session_save` note.
