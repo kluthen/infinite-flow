@@ -238,7 +238,9 @@ item 7). Wave 3's gate adds the lights against the playhead's tolerance (item 6)
 
 ### Chunk 1 — The sound-library spike
 
-Status: built (b79c5c93 on `v4.0-c1-spike`, never merged; waits on SPK)
+Status: built (b79c5c93 on `v4.0-c1-spike`, never merged; closed by gate SPK, spec D608)
+Record: b79c5c93, never merged (spike). M3 on the laptop and hand check HS in the wave log; O322
+closed for B (spec D608). Worktree removed 2026-12-01; branch kept until chunk 6 merges.
 Wave: 1
 Depends on: A0, P1, S1
 Architecture capture: none (nothing is merged)
