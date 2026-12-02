@@ -58,6 +58,7 @@ import type {
 import type { AudioTime, SessionOutput, SessionSettings } from '@/session/session-types'
 import type { AudioMix } from '@/audio/audio-mix'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import { createMidiController } from '@/midi/midi-controller'
 import type { MidiController } from '@/midi/midi-controller-state'
 import { notationInputFromOutcome } from '@/domain/notation/notation-input'
@@ -124,6 +125,8 @@ export interface ControllerRigOptions {
   readonly keptSessions?: Partial<KeptSessionsSeam>
   /** The saved mix the transport starts from; the stylesheet design's defaults by default. */
   readonly loadedMix?: () => AudioMix
+  /** The parts each session's bus says failed; none by default. */
+  readonly failedParts?: () => readonly PartVoice[]
 }
 
 /** A pre-generation builder under the disabled policy: no background attempt, ever. */
@@ -290,7 +293,11 @@ export function controllerRig(
   fixedParts: () => Promise<StaffFixedParts> = () => Promise.resolve(RIG_FIXED_PARTS),
   options: ControllerRigOptions = {},
 ): ControllerRig {
-  const { rig: audioRig, transport } = transportRig(0, options.loadedMix)
+  const { rig: audioRig, transport } = transportRig(
+    0,
+    options.loadedMix,
+    options.failedParts === undefined ? {} : { failedParts: options.failedParts },
+  )
   const browser = createFakeSessionBrowser()
   const settings = sessionSettings({ tempo: options.tempo ?? RIG_TEMPO })
   const phraseOne: WorkspaceSessionResult = {

@@ -2,15 +2,17 @@
 
 This document records how `src/audio/` keeps time and makes sound: the one audio context and how
 it is unlocked, the ports that keep it testable, the look-ahead scheduler and its Worker timer,
-the click and the count-in, the backing, the mix, the fade on stop, what happens when the browser
-interrupts the audio, the latency reading for the playhead, the clock anchor MIDI input maps its
-timestamps through, how it is tested, and what later chunks add.
+the click and the count-in, the backing, the guides and the accompaniment parts, the mix, the fade
+on stop, what happens when the browser interrupts the audio, the latency reading for the playhead
+and the parts' heard notes, the clock anchor MIDI input maps its timestamps through, how it is
+tested, and what later chunks add.
 
 ## What it is
 
 The audio transport is the audio clock and everything scheduled on it: the click, the count-in,
-the backing and the guide playback. The **audio clock** is the one master clock of a session: the click, the backing,
-the playhead and the session engine's events all read their time from it, as plain seconds.
+the backing, the guide playback and the four accompaniment parts (Thirds, Counter-melody, Fills
+and Drums). The **audio clock** is the one master clock of a session: the click, the backing, the
+parts, the playhead and the session engine's events all read their time from it, as plain seconds.
 
 - **One audio context.** The app has exactly one `AudioContext`, and only `src/audio/` may create
   it. Both boundary checks enforce this: `eslint.config.js` and `scripts/verify-boundaries.mjs`
@@ -29,12 +31,13 @@ the playhead and the session engine's events all read their time from it, as pla
 | `audio-ports.ts`             | The contract: the ports, the mix channels, the sound roles and their voices, the note types.       |
 | `audio-mix.ts`               | The mix controls by channel, their design tokens, the sliders' step, range checks and gain values. |
 | `click-track.ts`             | The click and count-in as pure arithmetic on audio time, and `beatAt`, the beat grid.              |
-| `backing-track.ts`           | A phrase's rendered backing placed on the beat grid, as pure arithmetic on audio time.             |
-| `guide-track.ts`             | A phrase's guide notes placed at any rational position through the tempo map, pure arithmetic.     |
+| `backing-track.ts`           | A phrase's rendered parts placed at any rational position through the tempo map, pure arithmetic.  |
 | `look-ahead-scheduler.ts`    | The scheduler that plans sound a fixed window ahead of the clock.                                  |
-| `audio-transport.ts`         | `createAudioTransport(deps)`: unlock, start, the backing queue, stop, the mix and interruptions.   |
+| `transport-session.ts`       | The running session: its tempo map, phrase 1's start, the parts' queue and each window's plan.     |
+| `audio-transport.ts`         | `createAudioTransport(deps)`: unlock, start, the phrase queue, stop, the mix and interruptions.    |
 | `web-audio-output.ts`        | The output on Web Audio: the one context, the mix graph, `openWebAudioOutput()`.                   |
 | `web-audio-session-bus.ts`   | One session's fade gains and the synthesized click and the notes of every sound role.              |
+| `web-audio-part-sound.ts`    | The accompaniment parts' notes on one session's bus, sounded on the sound library alone.           |
 | `wake-timer-protocol.ts`     | The wake-up Worker's messages and its pure handler.                                                |
 | `wake-timer.worker.ts`       | The wake-up Worker's entry point.                                                                  |
 | `worker-wake-timer.ts`       | The main-thread wake timer backed by that Worker.                                                  |
@@ -44,9 +47,10 @@ the playhead and the session engine's events all read their time from it, as pla
 `readAudioMixDesign(getComputedStyle(document.documentElement))`. The workspace session exposes it
 as `WorkspaceSession.audio`.
 
-The backing's notes are decided outside `src/audio/`, by the pure renderer
-`src/domain/backing/backing-renderer.ts` (see [The backing](#the-backing)). It lives in the domain
-so the MIDI export can reuse it.
+The notes of every part are decided outside `src/audio/`, by the pure accompaniment arranger
+`src/domain/backing/accompaniment-arranger.ts`, which renders a phrase's eight parts: the backing's
+bass and chords (from `backing-renderer.ts`, see [The backing](#the-backing)), the two guides and
+the four accompaniment parts. It lives in the domain so the MIDI export can reuse it.
 
 ## The ports
 
@@ -57,7 +61,8 @@ The transport talks to the browser only through four ports, declared in `audio-p
 - **Output** (`AudioOutput`): the clock, plus `setGain`, `openSessionBus` and `onInterrupted`. It
   has no suspend or pause operation on purpose.
 - **Session bus** (`SessionBus`): `scheduleClick`, `scheduleBackingNote`, `scheduleGuideNote`,
-  `forceClickUntil` and `fadeOut` for one session's sound.
+  `schedulePartNote` (which returns whether the note sounded), `failedParts`, `forceClickUntil`
+  and `fadeOut` for one session's sound.
 - **Wake timer** (`WakeTimer`): `start(onWake)` and `stop()`.
 
 Why ports: a fake of each makes every test deterministic. A test advances the fake clock by hand,
@@ -158,9 +163,9 @@ result is frozen.
   seventh chord's top note lies between C#4 and E4 and its lowest note at or above D3 (MIDI 50):
   Cmaj7 is played G3, B3, C4, E4; G7 is played F3, G3, B3, D4. The bass reads the triad only, so
   it is the same under a seventh chord as under its triad (v3.3 chunk 9, spec §D7.3). The session
-  and the MIDI export take these notes as they are: `scheduleBacking` puts every chord note on the
-  `chord` voice at the same loudness, and `accompanimentForExport` writes them, through the
-  accompaniment arranger's bass and chords parts, to the backing track.
+  and the MIDI export take these notes as they are, through the accompaniment arranger's bass and
+  chords parts: the transport sends every note of the chords part on the `chord` voice at the same
+  loudness, and `accompanimentForExport` writes them to the backing track.
 - **The register.** `BACKING_REGISTER` holds the proposed default
   [register](music/lexicon.md#register) (how high or low the notes sit) of the master spec's open
   question O57: the bass from MIDI 36 to 47, the chords' top note at most MIDI 64. It is a
@@ -175,36 +180,39 @@ result is frozen.
 
 ### Timing on the click's grid
 
-`backing-track.ts` places a phrase's rendered notes on the session's beat grid. It is pure
+`backing-track.ts` places a phrase's rendered parts on the session's beat grid. It is pure
 arithmetic on audio time and reads no clock.
 
-- **The click's own grid.** A backing note's start and end are computed by the click track's own
-  `beatAt`, the same multiplication from the session's start. A backing note on beat `k`
-  therefore falls at exactly the time of the click on beat `k`, not merely close to it.
+- **The click's own grid.** `scheduleParts` places each note's start and end, a rational position
+  in the phrase (an offbeat eighth, a triplet), at `beatAt(plan, firstBeat + position in beats)`:
+  the click track's own multiplication through the tempo map. A note on beat `k` therefore falls
+  at exactly the time of the click on beat `k`, not merely close to it. Each placed note keeps its
+  part, its sound and velocity, and its phrase's start (`phraseAt`); a tempo change inside the
+  phrase throws.
 - **Phrases back to back.** Phrase 1 starts on its first beat, and each next phrase four measures
   (16 beats) later: `phraseStartsAt` gives that time. Phrase 1's first beat is the count-in's end
-  by default; `phraseFirstBeat`, `phraseStartsAt` and `scheduleBacking` take another one as an
+  by default; `phraseFirstBeat`, `phraseStartsAt` and `scheduleParts` take another one as an
   optional trailing `phraseOneBeat`, which must be a barline at or after the count-in's end (a
-  whole beat, a multiple of four, at least the count-in's four beats), or they throw. A note that doesn't start and end
-  on a whole beat throws rather than falling between two clicks; the renderer never makes one.
-- **One window at a time.** `backingNotesBetween(queue, from, to)` hands the scheduler the queued
-  notes with `from <= at < to`. The window is half-open like the click's, so no note is planned
-  twice and none is skipped. Each wake-up plans the window's clicks and backing notes together, on
-  the session's bus.
+  whole beat, a multiple of four, at least the count-in's four beats), or they throw.
+- **One window at a time.** `planWindow` (`transport-session.ts`) plans the window's clicks, then
+  sends the queued notes with `from <= at < to` and forgets them. The window is half-open like the
+  click's, so no note is planned twice and none is skipped. Each wake-up plans the window's clicks
+  and notes together, on the session's bus.
 
 ### The transport API
 
-- **`queueBacking(phraseNumber, harmony, timeline, tempo)`** renders a phrase's backing from its
-  harmony events and its guide notes from its concert timeline and harmony (see
-  [The guide playback](#the-guide-playback)), queues both, and puts the phrase at `tempo` on the
-  tempo map: from its first beat on, the clicks, the backing and the guides run at that tempo until
-  a later phrase changes it. It throws, too, on a timeline the guide renderer refuses. Phrases must come in
-  order, 1, 2, 3 …, and each before planning has reached its start; phrase 1 must be at the
-  starting tempo. It throws, leaving the queue and the map as they were, when no session is
-  running, when the phrase is not the next one due, when phrase 1 is at another tempo, and when
-  planning has already passed the phrase's start (queued too late).
+- **`queuePhrase(phraseNumber, phrase, tempo)`** has the accompaniment arranger render the
+  phrase's eight parts once, at queue time, from `phrase` (an `ArrangerPhrase`: the phrase's
+  timeline, harmony, register window, scale and seed, which `arrangerPhraseOf` reads from a
+  session's phrase), queues every part's notes whatever the switches say, and puts the phrase at
+  `tempo` on the tempo map: from its first beat on, the clicks and every part run at that tempo
+  until a later phrase changes it. The arranger's failures on a phrase it cannot render pass
+  through. Phrases must come in order, 1, 2, 3 …, and each before planning has reached its start;
+  phrase 1 must be at the starting tempo. It throws, leaving the queue and the map as they were,
+  when no session is running, when the phrase is not the next one due, when phrase 1 is at another
+  tempo, and when planning has already passed the phrase's start (queued too late).
 - **A phrase never queued stays silent.** The transport can't tell a phrase is missing until the
-  next `queueBacking` call, which then throws: out of order, or too late.
+  next `queuePhrase` call, which then throws: out of order, or too late.
 - **`phraseStartsAt(phraseNumber)`** gives when the running session's phrase starts sounding:
   phrase 1's start (the count-in's end, or the barline handed over) plus the phrases before it,
   each at its own tempo, so it is known up to the phrase after the last queued. It throws when no
@@ -223,10 +231,10 @@ follows it:
 - **`start({ tempo, clickForced, phraseOneStart })`.** `phraseOneStart` is `'count-in-end'` (the
   default: phrase 1 starts when the count-in ends, as before) or `'handed-over'`: phrase 1's start
   is unknown until `startPhraseOneAt` sets it. Until then `phraseStartsAt` throws for every phrase
-  and `queueBacking` throws too, rather than give the count-in's end.
+  and `queuePhrase` throws too, rather than give the count-in's end.
 - **`startPhraseOneAt(soundsAt)`** sets phrase 1's first beat on the click plan at `soundsAt`. From
   then on `phraseStartsAt(1)` is `soundsAt`, each later phrase starts whole phrases after it at the
-  tempo map's tempos, `queueBacking(1, …)` starts phrase 1's backing at `soundsAt`, and a later
+  tempo map's tempos, `queuePhrase(1, …)` starts phrase 1's parts at `soundsAt`, and a later
   phrase's tempo change falls on its own, shifted, first beat. The beats up to phrase 1 stay at
   the starting tempo, as phrase 1 must be.
 - **What it refuses.** It throws, leaving the session as it was, with no session running, in a
@@ -243,14 +251,13 @@ follows it:
   the handle and never reaches the runner.
 
 **How the session controller wires it.** Right after `start`, the session controller (see
-[`docs/session-engine.md`](session-engine.md#the-session-controller)) queues phrase 1 with the idle
-phrase's harmony at the starting tempo. Then, on each `phrase-tempo` output of the session engine
-(see [`docs/session-engine.md`](session-engine.md)), it queues that phrase's number with the
-harmony and the concert timeline of the phrase its `phrase-ready` gave,
-`phrase.outcome.provenance.harmony.events` and `phrase.outcome.result.timeline` (a repeat
-included), at the tempo the engine fixed for it. A fresh Jam's phrase 1 is queued the same way at
-the hand-over (`workspace-session-phrase-one-entry.ts`). The three calls are direct, with no
-helper between. Phrase 1 gets neither output, which is why
+[`docs/session-engine.md`](session-engine.md#the-session-controller)) queues phrase 1, the idle
+phrase as `arrangerPhraseOf` reads it, at the starting tempo. Then, on each `phrase-tempo` output
+of the session engine (see [`docs/session-engine.md`](session-engine.md)), it queues that phrase's
+number with the phrase its `phrase-ready` gave (a repeat included), read the same way, at the
+tempo the engine fixed for it. A fresh Jam's phrase 1 is queued the same way at the hand-over
+(`workspace-session-phrase-one-entry.ts`). The three calls are direct, with no helper between.
+Phrase 1 gets neither output, which is why
 it is queued at start. The engine fixes each later phrase's tempo at its deadline, the start of the
 last measure of the phrase before, so it is queued a measure before it starts, well ahead of the
 200 ms window.
@@ -285,7 +292,9 @@ count-in route:                      click-volume -> destination
 backing route:       backing-enable -> backing-volume -> destination
 melody-guide route:  melody-guide-enable -> melody-guide-volume -> destination
 rhythm-guide route:  rhythm-guide-enable -> rhythm-guide-volume -> destination
+<part> route:        <part>-enable -> <part>-volume -> destination   (thirds, counter-melody, fills, drums)
 backing reverb send: backing-wet-enable -> backing-wet-volume -> reverb input
+(counter-melody and fills have the same wet twins into the reverb input)
 reverb:              reverb input -> (the library's convolver) -> reverb return -> destination
 ```
 
@@ -296,13 +305,14 @@ so a channel's switch and volume govern its reverb too; the output's API is unch
 input goes nowhere until a session's first backing note finds the library set up and routes it
 through the library's convolver into the reverb return.
 
-The mix has four **channels**, `click`, `backing`, `melody-guide` and `rhythm-guide`
-(`MIX_CHANNELS`), each with an on/off gain `<channel>-enable` and a volume gain
-`<channel>-volume` (`MixGain`). The graph, `mixGains` and the unlock's gain order are built channel
-by channel, and `audio-mix.ts` names each channel's fields in one table, so a channel added later
-joins without reshaping the mix. Each session's sound enters these routes through its own session
-bus (see [Stop](#stop)): the clicks into the click route or the count-in route, the backing voices
-into the backing route, each guide into its own route.
+The mix has eight **channels**, `click`, `backing`, `melody-guide`, `rhythm-guide` and the four
+parts, `thirds`, `counter-melody`, `fills` and `drums` (`MIX_CHANNELS`), each with an on/off gain
+`<channel>-enable` and a volume gain `<channel>-volume` (`MixGain`). The graph, `mixGains` and the
+unlock's gain order are built channel by channel, and `audio-mix.ts` names each channel's fields in
+one table, so a channel added later joins without reshaping the mix. Each session's sound enters
+these routes through its own session bus (see [Stop](#stop)): the clicks into the click route or
+the count-in route, the backing voices into the backing route, each guide and each part into its
+own route.
 
 - **On/off** is an enable gain of 1 or 0. **Volume** is a linear gain equal to the slider level: a
   placeholder mapping until listening tests settle a loudness curve.
@@ -342,10 +352,10 @@ sound library replaces only the last:
    lengthens it (across a barline too), a rest starts none. The rhythm guide takes the same starts
    and lengths, each on the root of the harmony event holding its start, in MIDI 60 to 71. A start
    no harmony event holds, or a malformed tie, throws a `GuideRenderError`.
-2. **The placement**, `guide-track.ts`: `scheduleGuide` places each start and end at
-   `beatAt(plan, firstBeat + position in beats)`, so any rational position (an offbeat eighth, a
-   triplet) falls exactly through the tempo map and a note on a beat falls on that beat's click.
-   The backing's placement and its whole-beat check are unchanged.
+2. **The placement**, `backing-track.ts`: the arranger turns the two guides into parts, and
+   `scheduleParts` places each start and end at `beatAt(plan, firstBeat + position in beats)`, so
+   any rational position (an offbeat eighth, a triplet) falls exactly through the tempo map and a
+   note on a beat falls on that beat's click, as every part's does.
 3. **The seam**, `audio-ports.ts`: the sound roles `bass`, `chord`, `melody-guide` and
    `rhythm-guide` (`BackingVoice` is the backing's two), each role's voice a data entry of
    `SOUND_ROLE_VOICES` (waveform, peak, attack, release, where the release sits, its mix channel).
@@ -362,7 +372,7 @@ sound library replaces only the last:
 
 How the transport plays them:
 
-- **From the same call as the backing.** `queueBacking` renders and places both guides' notes for
+- **From the same call as the backing.** `queuePhrase` renders and places both guides' notes for
   every phrase, whatever the switches say, from phrase 1's first beat; nothing sounds before
   phrase 1 or outside a running session.
 - **Sent only while switched on.** Each look-ahead window sends the bus only the notes of a guide
@@ -384,8 +394,9 @@ How the transport plays them:
 
 The v4 accompaniment sounds on a **sound library** of our own code: plain Web Audio, the pitched
 voices from native nodes, the drums in one AudioWorklet, one shared convolution reverb, no
-dependency and no recorded sound (master spec §9). So far the session bus sounds only the backing
-on it; the parts' voices and the drums are built and wait for the parts' sounding.
+dependency and no recorded sound (master spec §9). The session bus sounds the backing on it when
+the library was set up by phrase 1, and the four accompaniment parts on it alone (see
+[The accompaniment parts](#the-accompaniment-parts)).
 
 - **Loading.** The library is a lazy chunk, `src/audio/sound-library.ts`, reached only through the
   loader's dynamic `import()` (`sound-library-loader.ts`), started once the page is idle after its
@@ -430,16 +441,51 @@ on it; the parts' voices and the drums are built and wait for the parts' soundin
 - **The reverb** is one convolver per context, its impulse 1.5 s of seeded white noise falling by
   60 dB, fed by the chords, the counter-melody and the fills through their send levels.
 
+## The accompaniment parts
+
+The four **accompaniment parts**, Thirds, Counter-melody, Fills and Drums, play beside the backing
+and the guides. Each is a mix channel of its own, with its switch and volume.
+
+- **Queued with the phrase.** `queuePhrase` has the arranger render all eight parts of the phrase
+  once, at queue time, and queues every one, on or off, so a part switched on mid-session needs no
+  new render. None is queued before phrase 1, in a session started with phrase 1 or without it.
+- **Sent only while switched on.** Each look-ahead window sends the bus the backing's notes always
+  (its on/off gain mutes them) and a guide's or a part's notes only while its switch is on.
+  `setPartOn(part, on)` and `setPartVolume(part, level)` set the part's gain at once, as a guide's
+  do: switched off, its on/off gain goes to 0 at once, a ringing note included, and it is sent no
+  further note; switched on, it is sent from the next window's notes, never a note already
+  started. `mix()` holds them as `thirdsOn`, `thirdsVolume` and so on.
+- **On the sound library alone.** The bus (`web-audio-part-sound.ts`) sounds a part's note on the
+  library's voice for that part (the drums on the one drum kit it opens), through the part's own
+  fade into its channel, and the counter-melody's and the fills' reverb sends through their wet
+  fades. A part has no oscillator fallback: the bus asks the session's view of the library
+  (`forParts()`) at every note, and sounds the note only once the library's setup on the
+  session's context has ended at or before the note's phrase start (`since`). While the library
+  loads, while its setup runs, and once it has failed, the note is dropped. A library ready
+  mid-session therefore lets the parts join at the first phrase start after its setup, while the
+  backing, latched at phrase 1, stays on its oscillators for the session.
+- **Failed parts.** A part whose note throws on the library is reported (`reportFailure`) and sent
+  nothing more in the session. The bus's `failedParts()` gives those parts, or all four while the
+  library has failed; the transport's `failedParts()` reads it from the last session started,
+  running or ended. At every end, the session controller records the parts on as the mix's
+  switches less those failed parts (`accompanimentAtEnd` in
+  `src/components/workspace/session-end-parts.ts`), so a part that could not sound is kept off; the
+  player's switch, and their saved mix, are left as they were.
+- **The notes as heard.** `schedulePartNote` returns whether the note sounded, and the running
+  session keeps the notes that did. `heardPartNotes()` gives them to the interface, the source of
+  the parts' playing lights (see [The playhead](#the-playhead)).
+
 ## Stop
 
-Every session opens a fresh **session bus**: five fade gains, one per click route, one for the
-backing and one per guide, and a wet fade for the backing's reverb send. On stop the bus fades
-them all, and the reverb's return, to silence over `STOP_FADE_SECONDS` (0.1 s, the rule's "about
-100 ms") and the scheduler halts, so the fade cuts every library voice and the reverb's tail with
-the rest. Sound already planned past the fade goes through the faded bus and stays silent, guide
-notes still ringing included, and the next session gets a fresh bus that the fade never touched;
-opening it sets the reverb return back to full level at that moment. `stop` returns `fadeEndsAt`,
-when the fade reaches silence.
+Every session opens a fresh **session bus**: nine fade gains, one per click route, one for the
+backing, one per guide and one per part, and a wet fade for each reverb send (the backing's, the
+counter-melody's and the fills'). On stop the bus fades them all, and the reverb's return, to
+silence over `STOP_FADE_SECONDS` (0.1 s, the rule's "about 100 ms"), ends the parts' drum kit at
+the fade's end, and the scheduler halts, so the fade cuts every library voice and the reverb's
+tail with the rest. Sound already planned past the fade goes through the faded bus and stays
+silent, guide notes still ringing included, and the next session gets a fresh bus that the fade
+never touched; opening it sets the reverb return back to full level at that moment. `stop`
+returns `fadeEndsAt`, when the fade reaches silence.
 
 A hidden tab ends the session exactly like Stop. The session controller detects it through its
 page-visibility port (see [Ends](session-engine.md#ends)).
@@ -471,7 +517,28 @@ on the new measure.
 The band (`rect.playhead-band`) moves only when the measure changes, in one step with no
 transition, so it lags the heard barline by at most one frame (about 17 ms at 60 frames per
 second) plus the time to draw it. The scheduler and the engine's deadlines keep reading `now()`
-itself; only the display subtracts the latency.
+itself; only the display and the parts' heard notes subtract the latency.
+
+### The parts' heard notes
+
+The parts' playing lights read the same heard time. `heardPartNotes()` returns
+`{ heardAt, notes }`: `heardAt` is `now() - outputLatency()`, read as the playhead reads it, and
+`notes` are the running session's part notes the bus sounded and not over at `heardAt` (their
+`until` not before it), in time order, each with its part and its start and end on the audio clock
+(`at`, `until`). A note planned but not started yet is included, so a reader can tell what comes
+next. A part is lit while one of its notes has `at <= heardAt <= until`.
+
+- **Only what sounded.** A note the bus dropped (the library not set up for its phrase, failed, or
+  its part failed) never shows, so a light never claims a sound the player did not hear.
+- **A switch-off empties at once.** The notes of a part switched off are left out from the switch
+  on, notes still ringing included, so its light goes dark at once; switched on again, its notes
+  still to be heard show again, as its gain lets them sound again.
+- **Nothing outside a session.** No note shows before phrase 1, nor with no session running: before
+  any, after Stop or after an interruption.
+- **The notes over are forgotten** at each reading, so the list stays short.
+
+The hold that keeps a light from flickering between notes close together belongs to the lights,
+not to the transport: it reads the notes, never a single on/off answer.
 
 How close the band lands in practice is measured in real Chromium, on the real `AudioContext`
 through the workspace harness: the moment the band moves at each barline is compared with that
@@ -507,8 +574,11 @@ on hand-built harmony and on real planner harmony in every collection, one- and 
 measures included, with every pitch class checked against the harmony event it plays under. On
 the fake clock, eight bars of backing at 60, 120 and 240 BPM land exactly on the clicks, muting
 changes no scheduled time, and the backing plays only from the count-in's end until stop. The
-workspace harness injects the fake clock and output through its `audio` seams, and real-Chromium
-tests play a count-in and a short backing on the real `AudioContext`. See
+parts are tested on the same fake: every part's notes at their audio times through the tempo map,
+the switches, no note before phrase 1, the heard notes against heard time, and the failed parts;
+the bus's part sound against a recording fake library. The workspace harness injects the fake
+clock and output through its `audio` seams, and real-Chromium tests play a count-in, a short
+backing and the parts on the real `AudioContext` and the real library. See
 [`docs/testing.md`](testing.md) for how to drive them.
 
 ## What later chunks add
@@ -516,7 +586,7 @@ tests play a count-in and a short backing on the real `AudioContext`. See
 - **Chunk 15 (built):** the `Start session` click's call to `unlock()`, the session runner's `now`
   reading `WorkspaceSession.audio.now`, the count-in display, the mix controls in the score toolbar
   (see [The audio mix](phrase-workspace.md#the-audio-mix)), hidden-tab detection, the end on an
-  interruption, and the `queueBacking` calls (see
+  interruption, and the phrase queue calls, now `queuePhrase` (see
   [How the session controller wires it](#the-transport-api)).
 - **Chunk 13 (built):** the `controller-status` click's call to `unlock()` (the
   `Connect controller` button or a badge other than the connected one).
@@ -530,6 +600,12 @@ tests play a count-in and a short backing on the real `AudioContext`. See
 - **Chunk 20 (built):** the MIDI export's backing track, from `renderBacking` for each recorded
   phrase's harmony, so the file and the audio play the same notes (see
   [The file](export.md#the-file)).
+- **v4.0 chunk 7 (built):** the accompaniment parts played (see
+  [The accompaniment parts](#the-accompaniment-parts)): every part queued from the arranger, sent
+  by its switch, sounded on the sound library, its failures kept off at the end, and its heard
+  notes for the playing lights (see [The parts' heard notes](#the-parts-heard-notes)).
+- **v4.0 chunk 9:** the parts' playing lights, drawn from `heardPartNotes()`, with their hold
+  against flicker.
 
 ## Choices made while building it
 

@@ -67,6 +67,7 @@ function planBacking(queue: readonly ScheduledPartNote[], from: number, to: numb
     plan: createClickPlan(5.1, 120),
     phraseOneBeat: 4,
     pending: queue,
+    heard: [],
     nextPhrase: 3,
     plannedUntil: from,
   }

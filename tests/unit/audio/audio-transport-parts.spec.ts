@@ -41,7 +41,7 @@ function corpusPhrase(label: string): ArrangerPhrase {
 const PHRASES = [1, 2].map((p) => corpusPhrase(`c-keyboard-levels1-chain-p${p}`))
 
 /** A part note as compared: its part, sound, velocity and audio times. */
-type PlacedPartNote = Omit<FakePartEvent, 'kind' | 'bus' | 'scheduledAt'>
+type PlacedPartNote = Omit<FakePartEvent, 'kind' | 'bus' | 'sounded' | 'scheduledAt'>
 
 /** A whole-note position as quarter-note beats. */
 function beatsOf(time: Rational): number {

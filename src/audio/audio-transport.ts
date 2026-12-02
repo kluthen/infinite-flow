@@ -34,14 +34,16 @@ import {
 import { GUIDE_ROLES, MIX_CHANNELS, type GuideRole, type MixChannel } from './sound-roles'
 import {
   handOverPhraseOne,
+  heardPartNotes,
   planWindow,
   queuePhrase,
   sessionPhraseStartsAt,
+  type HeardPartNotes,
   type PhraseOneStart,
   type RunningSession,
 } from './transport-session'
 
-export type { PhraseOneStart } from './transport-session'
+export type { HeardPartNotes, PhraseOneStart } from './transport-session'
 
 /** How far after `start` the count-in's first click falls, so it too is planned ahead. */
 // @spec-link [[rule_playhead_follows_audio_clock]]
@@ -162,6 +164,22 @@ export interface AudioTransport {
   readonly setPartOn: (part: PartVoice, on: boolean) => void
   /** Set one accompaniment part's volume; throws on a level outside its range. */
   readonly setPartVolume: (part: PartVoice, level: number) => void
+  /**
+   * The accompaniment parts' notes as heard: read at heard time `heardAt`, the audio clock's time
+   * less the output latency (as the playhead reads it), every note of the running session the bus
+   * sounded (a note it dropped never shows) and not over at `heardAt` (its `until` not before it),
+   * from phrase 1 on, in time order, each with its part and its start and end on the audio clock;
+   * a note that has not started yet included. A part switched off shows none of its notes from
+   * the switch on, notes still ringing included; switched on again, it shows those still to be
+   * heard. No note shows with no session running (before any, after Stop or an interruption).
+   * Notes over are forgotten at each reading. Throws before unlock.
+   */
+  readonly heardPartNotes: () => HeardPartNotes
+  /**
+   * The accompaniment parts whose sound failed in the last session started (running or ended), in
+   * `PART_VOICES` order, all four while the sound library has failed; none before any session.
+   */
+  readonly failedParts: () => readonly PartVoice[]
   /** Register a listener called when the browser interrupts a running session's audio. */
   readonly onInterrupted: (listener: () => void) => void
 }
@@ -199,6 +217,8 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
   let current: AudioMix | null = null
   let scheduler: LookAheadScheduler | null = null
   let session: RunningSession | null = null
+  /** The last session started, running or ended. */
+  let last: RunningSession | null = null
   const interruptListeners: (() => void)[] = []
 
   /** The mix design, read once on first use. */
@@ -313,12 +333,13 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
       plan,
       phraseOneBeat: phraseOneStart === 'count-in-end' ? plan.countInBeats : null,
       pending: [],
+      heard: [],
       nextPhrase: 1,
       plannedUntil: out.now(),
     }
     if (clickForced) fresh.bus.forceClickUntil(Number.POSITIVE_INFINITY)
     scheduler.run((from, to) => planWindow(fresh, from, to, isOn))
-    session = fresh
+    session = last = fresh
     return { startAt: plan.startAt, countInEndsAt: countInEndsAt(plan) }
   }
 
@@ -331,14 +352,10 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
 
   /** Fade the running session's bus out from now and stop planning its sound. */
   function stop(): TransportStop {
-    const out = unlockedOutput()
-    if (session === null || scheduler === null) {
-      throw new Error('audio transport: no session is running')
-    }
-    const at = out.now()
-    session.bus.fadeOut(at, STOP_FADE_SECONDS)
+    const at = unlockedOutput().now()
+    runningSession().bus.fadeOut(at, STOP_FADE_SECONDS)
     session = null
-    scheduler.halt()
+    scheduler?.halt()
     return { fadeEndsAt: at + STOP_FADE_SECONDS }
   }
 
@@ -371,6 +388,8 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
     setGuideVolume: setSwitchedVolume,
     setPartOn: setSwitchedOn,
     setPartVolume: setSwitchedVolume,
+    heardPartNotes: () => heardPartNotes(session, unlockedOutput(), isOn),
+    failedParts: () => last?.bus.failedParts() ?? [],
     onInterrupted: (listener) => {
       interruptListeners.push(listener)
     },

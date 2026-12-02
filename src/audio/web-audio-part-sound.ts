@@ -21,13 +21,15 @@ export interface SessionPartSound extends Pick<SessionBus, 'schedulePartNote' | 
  * fade when it has one), only when that instance's setup ended at or before the note's phrase
  * start; it is dropped otherwise, and while the library loads or has failed. `routed` hands the
  * instance back once the reverb input is routed through it. A part whose note throws is reported
- * through the view's `reportFailure` and sent nothing more in the session. `failedParts()` gives
- * those parts, or all four once the library failed.
+ * through the view's `reportFailure` and sent nothing more in the session. `schedulePartNote`
+ * returns whether the note sounded: true only once the library took it without throwing.
+ * `failedParts()` gives the parts whose note threw, or all four once the library failed.
  */
 // @spec-link [[module_accompaniment_part_playback]]
 // @spec-link [[rule_parts_play_from_phrase_one]]
 // @spec-link [[rule_parts_unavailable_without_sound_library]]
 // @spec-link [[rule_stop_ends_session]]
+// @spec-link [[rule_playing_light_follows_heard_sound]]
 export function createSessionPartSound(
   soundLibrary: SessionSoundLibrary,
   dry: Readonly<Record<PartVoice, WebAudioNodePort>>,
@@ -41,16 +43,18 @@ export function createSessionPartSound(
   return {
     schedulePartNote: (note) => {
       const { voice } = note
-      if (failed.has(voice)) return
-      const found = soundLibrary.forParts()
-      if (!found || found === 'failed' || found.since > note.phraseAt) return
-      try {
-        used = routed(found.instance)
-        used.playPart(note, dry[voice], wet[voice])
-      } catch (error) {
-        failed.add(voice)
-        soundLibrary.reportFailure(error)
+      const found = !failed.has(voice) && soundLibrary.forParts()
+      if (found && found !== 'failed' && found.since <= note.phraseAt) {
+        try {
+          used = routed(found.instance)
+          used.playPart(note, dry[voice], wet[voice])
+          return true
+        } catch (error) {
+          failed.add(voice)
+          soundLibrary.reportFailure(error)
+        }
       }
+      return false
     },
     failedParts: () =>
       soundLibrary.forParts() === 'failed' ? PART_VOICES : PART_VOICES.filter((p) => failed.has(p)),

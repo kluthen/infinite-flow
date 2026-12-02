@@ -7,8 +7,10 @@
  * through the harness's sound-library loader (sound-library-seams.ts). Both modes record what the
  * transport schedules
  * with the same recorder, as the same `FakeAudioEvent` shape, and read audible clicks, backing
- * notes and guide notes the same way. The backing a spec queues is the harmony of the phrase the workspace shows,
- * read by the harness page from its own session (no production hook).
+ * notes and guide notes the same way. The phrase a spec queues is the phrase the workspace shows,
+ * read by the harness page from its own session (no production hook); the API also switches the
+ * accompaniment parts, reads their notes sent, heard and failed, and gives the shown phrase's
+ * parts as the arranger renders them.
  */
 import {
   readAudioMixDesign,
@@ -27,7 +29,16 @@ import {
   createBrowserWakeTimerWorker,
   createWorkerWakeTimer,
 } from '../../../src/audio/worker-wake-timer'
-import type { ArrangerPhrase } from '../../../src/domain/backing/accompaniment-part'
+import {
+  arrangeAccompaniment,
+  ARRANGER_VERSION,
+} from '../../../src/domain/backing/accompaniment-arranger'
+import {
+  PART_VOICES,
+  type AccompanimentVoice,
+  type ArrangerPhrase,
+  type PartVoice,
+} from '../../../src/domain/backing/accompaniment-part'
 import type { HarmonyEvent } from '../../../src/domain/harmony/harmony-types'
 import {
   audibleBackingOf,
@@ -38,8 +49,14 @@ import {
   type FakeAudioEvent,
   type FakeBackingEvent,
   type FakeGuideEvent,
+  type FakePartEvent,
   type RecordedAudioOutput,
 } from '../../unit/audio/fake-audio'
+
+/** Whether `voice` is one of the four accompaniment parts. */
+function isPartVoice(voice: AccompanimentVoice): voice is PartVoice {
+  return (PART_VOICES as readonly AccompanimentVoice[]).includes(voice)
+}
 
 /**
  * The harness's audio: the transport the workspace gets, the API published for specs, the Start
@@ -212,6 +229,30 @@ export function createHarnessAudio(
     audibleGuide: () => audibleGuideOf(parts.events()),
     setGuideOn: (guide, on) => transport.setGuideOn(guide, on),
     setGuideVolume: (guide, level) => transport.setGuideVolume(guide, level),
+    setPartOn: (part, on) => transport.setPartOn(part, on),
+    partNotes: () => parts.events().filter((e): e is FakePartEvent => e.kind === 'part'),
+    heardPartNotes: () => {
+      const { heardAt, notes } = transport.heardPartNotes()
+      return { heardAt, notes: notes.map(({ voice, at, until }) => ({ voice, at, until })) }
+    },
+    failedParts: () => [...transport.failedParts()],
+    shownPhraseParts: () =>
+      arrangeAccompaniment(shownPhrase(), { arrangerVersion: ARRANGER_VERSION }).flatMap(
+        ({ voice, notes }) =>
+          isPartVoice(voice)
+            ? [
+                {
+                  voice,
+                  notes: notes.map(({ start, duration, sound, velocity }) => ({
+                    start: { numerator: start.numerator, denominator: start.denominator },
+                    duration: { numerator: duration.numerator, denominator: duration.denominator },
+                    sound: { ...sound },
+                    velocity,
+                  })),
+                },
+              ]
+            : [],
+      ),
     stop: () => ({ ...transport.stop() }),
     mixDesign: () => {
       const { defaults, range } = pageMixDesign()

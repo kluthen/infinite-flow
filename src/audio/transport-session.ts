@@ -8,8 +8,8 @@
  */
 
 import { arrangeAccompaniment, ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
-import type { ArrangerPhrase } from '../domain/backing/accompaniment-part'
-import type { AudioTime, ScheduledPartNote, SessionBus } from './audio-ports'
+import type { ArrangerPhrase, PartVoice } from '../domain/backing/accompaniment-part'
+import type { AudioClock, AudioTime, ScheduledPartNote, SessionBus } from './audio-ports'
 import { phraseFirstBeat, phraseStartsAt, scheduleParts } from './backing-track'
 import { beatAt, clicksBetween, withTempoFrom, type ClickPlan } from './click-track'
 import type { MixChannel } from './sound-roles'
@@ -26,7 +26,8 @@ export type PhraseOneStart = 'count-in-end' | 'handed-over'
  * A running session: its bus, where its phrase 1 starts, its click plan (replaced by a new tempo
  * map as each phrase is queued at its tempo), phrase 1's first beat (null until handed over, in a
  * session whose phrase 1 start is handed over), every part's notes queued but not yet planned (in
- * time order), the phrase the next queued phrase must be, and how far planning has reached.
+ * time order), the accompaniment parts' notes the bus sounded (in time order; whoever reads them
+ * prunes those over), the phrase the next queued phrase must be, and how far planning has reached.
  */
 // @spec-link [[module_session_transport_tempo_map]]
 // @spec-link [[module_session_start_without_phrase_one]]
@@ -37,6 +38,7 @@ export interface RunningSession {
   plan: ClickPlan
   phraseOneBeat: number | null
   pending: readonly ScheduledPartNote[]
+  heard: ScheduledPartNote<PartVoice>[]
   nextPhrase: number
   plannedUntil: AudioTime
 }
@@ -48,16 +50,18 @@ function pitchOf({ sound }: ScheduledPartNote): number {
 }
 
 /**
- * Send one queued note to the bus: a backing note always (its on/off gain mutes it), a guide
- * note or an accompaniment part's note only while its channel, the mix channel named after its
- * voice, is on (per `channelOn`).
+ * Send one queued note to the session's bus: a backing note always (its on/off gain mutes it), a
+ * guide note or an accompaniment part's note only while its channel, the mix channel named after
+ * its voice, is on (per `channelOn`); a part's note the bus sounded is added to the session's
+ * heard notes.
  */
 // @spec-link [[req_session_backing_track]]
 // @spec-link [[rule_guide_switch_takes_effect]]
 // @spec-link [[rule_part_switch_takes_effect]]
 // @spec-link [[module_accompaniment_part_playback]]
+// @spec-link [[rule_playing_light_follows_heard_sound]]
 function sendNote(
-  bus: SessionBus,
+  { bus, heard }: RunningSession,
   note: ScheduledPartNote,
   channelOn: (channel: MixChannel) => boolean,
 ): void {
@@ -68,7 +72,7 @@ function sendNote(
   } else if (channelOn(note.voice)) {
     if (note.voice === 'melody-guide' || note.voice === 'rhythm-guide') {
       bus.scheduleGuideNote({ role: note.voice, pitch: pitchOf(note), at, until })
-    } else bus.schedulePartNote(note)
+    } else if (bus.schedulePartNote(note)) heard.push(note)
   }
 }
 
@@ -89,7 +93,7 @@ export function planWindow(
 ): void {
   clicksBetween(session.plan, from, to).forEach(session.bus.scheduleClick)
   for (const note of session.pending) {
-    if (from <= note.at && note.at < to) sendNote(session.bus, note, channelOn)
+    if (from <= note.at && note.at < to) sendNote(session, note, channelOn)
   }
   session.pending = session.pending.filter((note) => note.at >= to)
   session.plannedUntil = to
@@ -204,14 +208,14 @@ export function queuePhrase(
 ): void {
   if (phraseNumber !== running.nextPhrase) {
     throw new Error(
-      `audio transport: backing is due for phrase ${running.nextPhrase} next, got phrase ${phraseNumber}`,
+      `audio transport: phrase ${running.nextPhrase} is due next, got phrase ${phraseNumber}`,
     )
   }
   const phraseOneBeat = phraseOneBeatOf(running, phraseNumber)
   const startsAt = phraseStartsAt(running.plan, phraseNumber, phraseOneBeat)
   if (startsAt < running.plannedUntil) {
     throw new Error(
-      `audio transport: phrase ${phraseNumber}'s backing is queued too late: it starts at ${startsAt}, planning has reached ${running.plannedUntil}`,
+      `audio transport: phrase ${phraseNumber} is queued too late: it starts at ${startsAt}, planning has reached ${running.plannedUntil}`,
     )
   }
   const plan = planWithPhraseTempo(running, phraseNumber, tempo, phraseOneBeat)
@@ -237,4 +241,28 @@ export function sessionPhraseStartsAt(running: RunningSession, phraseNumber: num
     )
   }
   return phraseStartsAt(running.plan, phraseNumber, phraseOneBeat)
+}
+
+/** The parts' notes as heard at `heardAt` (see `AudioTransport.heardPartNotes`). */
+// @spec-link [[rule_playing_light_follows_heard_sound]]
+export interface HeardPartNotes {
+  readonly heardAt: AudioTime
+  readonly notes: readonly Pick<ScheduledPartNote<PartVoice>, 'voice' | 'at' | 'until'>[]
+}
+
+/**
+ * The part notes of `running` (none with no session) the bus sounded and not over at heard time,
+ * `clock`'s time less its output latency, of the parts `channelOn` says are switched on now; the
+ * notes over are dropped from the session first.
+ */
+// @spec-link [[rule_playing_light_follows_heard_sound]]
+// @spec-link [[rule_part_switch_takes_effect]]
+export function heardPartNotes(
+  running: RunningSession | null,
+  clock: AudioClock,
+  channelOn: (channel: MixChannel) => boolean,
+): HeardPartNotes {
+  const heardAt = clock.now() - clock.outputLatency()
+  const heard = running ? (running.heard = running.heard.filter((n) => n.until >= heardAt)) : []
+  return { heardAt, notes: heard.filter((n) => channelOn(n.voice)) }
 }

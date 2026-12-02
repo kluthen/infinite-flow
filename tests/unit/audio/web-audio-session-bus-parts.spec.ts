@@ -163,3 +163,24 @@ describe('fading a session out with its parts', () => {
     expect(instance.drumEnds).toEqual([[drums, 5.1]])
   })
 })
+
+// @test-link [[rule_playing_light_follows_heard_sound]]
+// @test-link [[module_accompaniment_part_playback]]
+describe('whether a part note sounded', () => {
+  // @test-link [[rule_playing_light_follows_heard_sound]]
+  it('says a note sounded only when the library played it', () => {
+    const ready = setUp((library) => ({ instance: library, since: 6 }))
+    const bus = ready.output.openSessionBus()
+    expect(bus.schedulePartNote(partNote('thirds', 6))).toBe(true)
+    expect(bus.schedulePartNote(partNote('thirds', 5.9))).toBe(false)
+    ready.instance.failingParts.add('drums')
+    expect(bus.schedulePartNote(partNote('drums', 6))).toBe(false)
+    ready.instance.failingParts.clear()
+    expect(bus.schedulePartNote(partNote('drums', 6))).toBe(false)
+
+    const loading = setUp(() => undefined).output.openSessionBus()
+    expect(loading.schedulePartNote(partNote('fills'))).toBe(false)
+    const failed = setUp(() => 'failed').output.openSessionBus()
+    expect(failed.schedulePartNote(partNote('fills'))).toBe(false)
+  })
+})

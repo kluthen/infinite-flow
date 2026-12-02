@@ -61,6 +61,7 @@ function guideNotesBetween(
     plan: createClickPlan(0, 120),
     phraseOneBeat: 4,
     pending: queue,
+    heard: [],
     nextPhrase: 2,
     plannedUntil: from,
   }

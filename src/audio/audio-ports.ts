@@ -108,9 +108,9 @@ export interface SessionBus {
    * Schedule one note of an accompaniment part on this session's bus, through that part's
    * channel. It sounds only on the sound library, once the library is set up for this session at
    * or before the note's phrase start; otherwise it is dropped. A part whose sound fails is sent
-   * nothing more for the rest of the session.
+   * nothing more for the rest of the session. Returns whether the note sounded.
    */
-  readonly schedulePartNote: (note: ScheduledPartNote<PartVoice>) => void
+  readonly schedulePartNote: (note: ScheduledPartNote<PartVoice>) => boolean
   /**
    * The parts whose sound failed in this session, in `PART_VOICES` order: all four when the sound
    * library failed.
