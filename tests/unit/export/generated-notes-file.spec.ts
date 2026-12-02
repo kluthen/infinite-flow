@@ -18,7 +18,7 @@ import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import {
   GeneratedNotesFileError,
   WHOLE_SESSION,
-  backingForExport,
+  accompanimentForExport,
   buildGeneratedNotesFile,
   generatedNotesFileName,
   type ExportDoodleSection,
@@ -176,7 +176,10 @@ describe('buildGeneratedNotesFile on a recorded session', () => {
     const smf = readSmf(file.bytes)
     expect(smf.tracks).toHaveLength(3)
     expect(file.bytes).toEqual(
-      encodeGeneratedNotesMidi(midiInputFromHistory(records, backingForExport(records))),
+      encodeGeneratedNotesMidi({
+        ...midiInputFromHistory(records, accompanimentForExport(records, null).backing),
+        parts: [],
+      }),
     )
     const backing = notesOf(smf.tracks[2]!)
     expect(backing.every((note) => note.channel === 1)).toBe(true)

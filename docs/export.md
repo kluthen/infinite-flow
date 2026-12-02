@@ -37,7 +37,8 @@ it is given.
 | `src/export/midi/smf-writer.ts`                | The Standard MIDI File byte layer: variable-length quantities, header and track chunks, note and meta events.                                                                                                                                                                                                                                                            |
 | `src/export/export-file.ts`                    | What every export file shares: `ExportFile`, `ExportableHistory`, the scope (`ExportScope`, `WHOLE_SESSION`), the session-stamped name stem (`exportFileStem`) and the scope's name suffix (`scopeNameSuffix`).                                                                                                                                                          |
 | `src/export/favorites-selection.ts`            | `phrasesInScope`: the phrases a scope exports, the favorites laid back to back (see [Favorites only](#favorites-only)), and its typed `FavoritesSelectionError`.                                                                                                                                                                                                         |
-| `src/export/generated-notes-file.ts`           | `buildGeneratedNotesFile`: the one file the player asked for (bytes, file name, MIME type), built from the phrases the scope picks from the session history; `generatedNotesFileName`; `backingForExport`, the backing track's notes.                                                                                                                                    |
+| `src/export/generated-notes-file.ts`           | `buildGeneratedNotesFile`: the one file the player asked for (bytes, file name, MIME type), built from the phrases the scope picks from the session history; `generatedNotesFileName`; `accompanimentForExport`, the backing's and the parts' notes, from the accompaniment arranger.                                                                                    |
+| `src/export/midi/midi-part-tracks.ts`          | `partTracksEvents`: the accompaniment part tracks of the generated-notes MIDI file, their names (`PART_TRACK_NAMES`), channels and velocities, and the General MIDI drum notes (`GENERAL_MIDI_DRUM_NOTES`).                                                                                                                                                              |
 | `src/export/played-notes-file.ts`              | `buildPlayedNotesFile`: the played-notes file, built the same way; `playedNotesFileName`.                                                                                                                                                                                                                                                                                |
 | `src/export/load-generated-notes-export.ts`    | `loadGeneratedNotesExport`, the lazy-loading boundary of `generated-notes-file.ts`, and its typed `GeneratedNotesExportLoadError`.                                                                                                                                                                                                                                       |
 | `src/export/browser-download.ts`               | `downloadFile`: one export file handed to the browser as a download, and its typed `BrowserDownloadError`.                                                                                                                                                                                                                                                               |
@@ -195,12 +196,24 @@ on files exactly as the app downloads them: see [Hand check](#hand-check).
   for it, one entry per phrase, in the same order and with the same numbers, each holding that
   phrase's backing notes. A backing note has exactly a `pitch` (a concert MIDI note number), a
   `start` counted from the beginning of its phrase and a `duration`, both exact values in whole
-  notes. The encoder doesn't render the backing: `backingForExport` in
-  `src/export/generated-notes-file.ts` passes it the backing renderer's notes for each phrase's
-  stored harmony, in 4/4 as the audio renders it. That renderer is `renderBacking` in
-  `src/domain/backing/backing-renderer.ts`, the one the audio plays from (see
-  [the backing](audio-transport.md#the-renderer)); its `BackingNote` has the same shape as
-  `MidiBackingNote`, and its bass (MIDI 36 to 47) and chords (MIDI 53 to 64) never share a pitch.
+  notes. The encoder doesn't render the backing: `accompanimentForExport` in
+  `src/export/generated-notes-file.ts` renders each exported phrase once with the accompaniment
+  arranger (`arrangeAccompaniment`, under the session's arranger version) and passes the notes of
+  its `bass` part then its `chords` part. Those two parts carry, unchanged in pitch, start and
+  length, the notes of `renderBacking` in `src/domain/backing/backing-renderer.ts` for the
+  phrase's stored harmony in 4/4, the renderer the audio plays from (see
+  [the backing](audio-transport.md#the-renderer)), so the file's backing is what sounded. Its bass
+  (MIDI 36 to 47) and chords (MIDI 53 to 64) never share a pitch.
+- `parts` (optional, and only beside the backing): the accompaniment parts that go in, each
+  `{ voice, phrases }`, in the parts' order Thirds, Counter-melody, Fills, Drums, each voice at
+  most once. `phrases` holds one entry per phrase, numbered like the phrases, each with that
+  part's notes in the phrase. A part note has exactly a `sound` (`{ kind: 'pitch', pitch }`, or
+  `{ kind: 'drum', drum }` with `drum` one of `kick`, `snare`, `closed-hi-hat`), a `start` and a
+  `duration` as a backing note has, and a `velocity`. `accompanimentForExport` passes, from the
+  same render as the backing, one part per voice the session had on at its end
+  (`ExportableHistory.accompaniment().partsOn`); a session kept before the parts existed
+  (`accompaniment()` null) gets none, so its file holds the backing only. Absent and empty give
+  the same bytes. No guide part (melody guide, rhythm guide) is ever a part here.
 
 There is no field for played notes, and none can be added: `validateMidiExportInput` rejects any
 extra field on the input, on a phrase, on a backing entry or on a backing note. The
@@ -217,7 +230,13 @@ The check also rejects, each with a `MidiExportError`:
   starts before its phrase or ends after it;
 - two backing notes of the same pitch that overlap: one MIDI channel can't sound the same pitch
   twice at once, so the file couldn't say which release ends which note. A note may start exactly
-  where the same pitch ends.
+  where the same pitch ends;
+- parts without the backing; a voice that isn't one of the four parts, twice, or out of order; a
+  part that doesn't hold exactly one entry per phrase, numbered like the phrases;
+- a part note that has no length, starts before its phrase or ends after it, has a velocity that
+  isn't a whole number from 1 to 127, or sounds the wrong kind (a drum outside the drums, a pitch
+  in them, a pitch outside 0 to 127, an unknown drum); and two notes of one part with the same
+  sound that overlap.
 
 Encoding also stops with a `MidiExportError` on a time that falls between two MIDI ticks (see
 below), and on a tie continuation that doesn't follow a sounding note of the same pitch.
@@ -247,8 +266,16 @@ One Standard MIDI File, type 1 (several tracks played together), as a `Uint8Arra
 - **Track 3, the backing**, named "Backing", on MIDI channel 2, only when the input carries the
   backing: every backing note, placed from its phrase's start. A seventh chord's backing holds its
   four notes, as the backing played it.
+- **Tracks 4 on, the parts**, only beside the backing: one track per part the input carries, in
+  the parts' order, named "Thirds", "Counter-melody", "Fills" and "Drums", each note placed from
+  its phrase's start as the backing's are. Thirds, Counter-melody and Fills take the next free
+  channels, 3, 4 and 5, packed in order among the parts present (Fills alone is on channel 3).
+  Drums are always on MIDI channel 10, the General MIDI drum channel, with the General MIDI drum
+  notes: kick 36, snare 38, closed hi-hat 42. A part with no note still has its track.
 - **Velocities.** The generated line has no dynamics, so every note has the same note-on velocity:
-  96 for the generated line, 72 for the backing, so the line stands out when the file plays. Every
+  96 for the generated line, 72 for the backing, so the line stands out when the file plays.
+  Every note of Thirds, Counter-melody and Fills has velocity 64; the drums keep each note's own
+  velocity, the groove's (kick 100, snare 90, closed hi-hat 70 on the beat and 50 off it). Every
   note-off has the neutral release velocity 64.
 - **Event order.** Events sit in time order. At the same MIDI tick, every release comes before
   every attack, so a pitch that ends one note and starts the next is released before it sounds
@@ -295,12 +322,13 @@ its phrase's start, so the two files never drift apart from each other (see
   notes, which is where DAWs look for them. The played-notes encoder makes the same track from the
   same function, `conductorTrackEvents`, with the same name, `MIDI_FILE_NAME`, so the two files
   share their tempo map and markers byte for byte.
-- **Backing notes as input, not harmony.** The encoder writes notes; the backing renderer decides
-  them. Taking its output keeps one source for what the backing plays, so the file and the audio
-  can't disagree.
-- **One channel per track.** The generated line on channel 1 and the backing on channel 2 keep
-  their sounds apart when a tool plays the file through one synthesizer. Channel 10 is the
-  General MIDI drum channel and is avoided.
+- **Backing and part notes as input, not harmony.** The encoder writes notes; the accompaniment
+  arranger decides them. Taking its output keeps one source for what the accompaniment plays, so
+  the file and the audio can't disagree.
+- **One channel per track.** The generated line on channel 1, the backing on channel 2 and each
+  pitched part on a channel of its own keep their sounds apart when a tool plays the file through
+  one synthesizer. Channel 10 is the General MIDI drum channel: only the drums use it, so any
+  General MIDI player plays them on drum sounds.
 - **A hand-written byte writer, not a library.** The file is small and fixed in shape. About 150
   lines keep the bytes fully determined by the code and add no dependency to the bundle.
 
@@ -482,6 +510,10 @@ The unit specs are in `tests/unit/export/midi/`:
   as one note), channels and velocities, release before attack at a phrase join, the backing on
   and off, and the same bytes for the same session. Its round-trip test reads a five-phrase file
   back and gets the same notes and the same tempo map as the session.
+- `midi-part-tracks.spec.ts` checks the part tracks: their order and names, the packed channels
+  and velocity 64 of the pitched parts, the drums on channel 10 with only notes 36, 38 and 42 at
+  their own velocities, every track ending with the last phrase, no part giving the bytes of the
+  file without parts, and every rejection of the parts listed above.
 - `midi-export-input.spec.ts` checks the input contract: no field for played notes, in the type
   and at run time, and every rejection listed above.
 - `midi-time.spec.ts` checks the resolution, the 1 ms bound, exact conversion and the tempo value.
@@ -621,9 +653,10 @@ phrases `scope` picks (the whole session when it is left out). The request holds
 - **MusicXML**: `musicXmlInputFromHistory` then `encodeGeneratedNotesMusicXml`, as UTF-8 bytes,
   with the MIME type `application/vnd.recordare.musicxml+xml`, in the session instrument
   profile's [written pitch](music/lexicon.md#written-pitch).
-- **MIDI**: `midiInputFromHistory`, with `backingForExport`'s notes when the backing track is
-  asked for and `null` otherwise, then `encodeGeneratedNotesMidi`, with the MIME type
-  `audio/midi`, at [concert pitch](music/lexicon.md#concert-pitch).
+- **MIDI**: `midiInputFromHistory`, with `accompanimentForExport`'s backing and parts (the parts
+  on at the session's end, none for a session kept before the parts) when the backing track is
+  asked for, and `null` and no parts otherwise, then `encodeGeneratedNotesMidi`, with the MIME
+  type `audio/midi`, at [concert pitch](music/lexicon.md#concert-pitch).
 
 Nothing is regenerated: both read the stored phrases (see
 [Handing a session to the encoders](session-engine.md#handing-a-session-to-the-encoders)). The
@@ -689,10 +722,17 @@ The unit specs:
 
 - `tests/unit/export/generated-notes-file.spec.ts`: each format's bytes are the encoder's output
   for the history's adapter; MusicXML ignores the backing-track choice; the MIDI backing track is
-  `renderBacking`'s notes, phrase by phrase, only when asked for; the same bytes on a second
+  `renderBacking`'s notes (through the arranger's bass and chords parts), phrase by phrase, only
+  when asked for; the same bytes on a second
   build; no played note in any format or backing setting; the file names, zero-padded, from the
   recorded start in local time, not the time of the export, and refused for a start that is not a
   finite time.
+- `tests/unit/export/accompaniment-export-file.spec.ts`: with the backing option on, the Backing
+  track and one track per part on at the session's end, holding the arranger's notes for every
+  exported phrase, whole session and favorites alike, never a guide track; nothing of the
+  accompaniment with the option off; the backing only for a session kept before the parts, the
+  same bytes as with every part off; the same MusicXML file whatever parts were on; and no part
+  note under a Jam's doodle.
 - `tests/unit/export/load-generated-notes-export.spec.ts`: one shared load, a failed import as the
   typed error, and a new `import()` call after a failure (Vitest's mocked import runs again; a
   browser may not, see [Loading the export code](#loading-the-export-code)).

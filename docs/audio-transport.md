@@ -159,7 +159,8 @@ result is frozen.
   Cmaj7 is played G3, B3, C4, E4; G7 is played F3, G3, B3, D4. The bass reads the triad only, so
   it is the same under a seventh chord as under its triad (v3.3 chunk 9, spec §D7.3). The session
   and the MIDI export take these notes as they are: `scheduleBacking` puts every chord note on the
-  `chord` voice at the same loudness, and `backingForExport` writes them to the backing track.
+  `chord` voice at the same loudness, and `accompanimentForExport` writes them, through the
+  accompaniment arranger's bass and chords parts, to the backing track.
 - **The register.** `BACKING_REGISTER` holds the proposed default
   [register](music/lexicon.md#register) (how high or low the notes sit) of the master spec's open
   question O57: the bass from MIDI 36 to 47, the chords' top note at most MIDI 64. It is a

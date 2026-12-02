@@ -2,11 +2,18 @@
  * The input of the generated-notes MIDI encoder, and its boundary check. A session reaches the
  * encoder as its phrases in session order, each carrying only its session number, the concert
  * timeline that sounded, and the tempo it played at, plus, only when the player asks for it, the
- * backing's notes for each phrase. Nothing else can travel with it: in particular, no note the
+ * backing's notes for each phrase and, beside the backing, the notes of each accompaniment part
+ * that goes in. Nothing else can travel with it: in particular, no note the
  * player played. The generated-notes file never holds played notes; they leave the app only
  * through their own export. The check below rejects any extra field at run time, so the type and
  * the value agree on that.
  */
+import {
+  DRUM_SOUNDS,
+  PART_VOICES,
+  type PartSound,
+  type PartVoice,
+} from '@/domain/backing/accompaniment-part'
 import type { ConcertPitch } from '@/domain/events/concert-pitch'
 import type { ConcertEventTimeline } from '@/domain/events/timeline'
 import { addRational, compareRational, makeRational, type Rational } from '@/domain/time/rational'
@@ -68,19 +75,48 @@ export interface MidiDoodleSection {
 }
 
 /**
+ * One note of an accompaniment part: its sound (a concert pitch, or a drum sound in the drums
+ * part), its start and length in whole notes from the beginning of its phrase, and its velocity.
+ */
+// @spec-link [[rule_accompaniment_export_tracks]]
+export interface MidiPartNote {
+  readonly sound: PartSound
+  readonly start: Rational
+  readonly duration: Rational
+  readonly velocity: number
+}
+
+/** One accompaniment part's notes in one phrase, under that phrase's session number. */
+// @spec-link [[rule_accompaniment_export_tracks]]
+export interface MidiPartPhrase {
+  readonly number: number
+  readonly notes: readonly MidiPartNote[]
+}
+
+/** One accompaniment part as its track holds it: its voice and its notes, phrase by phrase. */
+// @spec-link [[rule_accompaniment_export_tracks]]
+export interface MidiPartTrack {
+  readonly voice: PartVoice
+  readonly phrases: readonly MidiPartPhrase[]
+}
+
+/**
  * The whole encoder input: the phrases the file holds (every phrase that sounded, or the
  * favorites only), in session order, and the backing: `null` when the player left it off (the
  * default), or one entry per phrase, in the same order and with the same numbers, when they asked
- * for it; and, in a Jam only, the doodle the file opens with. It has no field for played notes,
- * and the run-time check rejects one.
+ * for it; beside the backing only, the accompaniment parts that go in, in `PART_VOICES` order, each
+ * with one entry per phrase (absent or empty: no part track); and, in a Jam only, the doodle the
+ * file opens with. It has no field for played notes, and the run-time check rejects one.
  */
 // @spec-link [[rule_generated_notes_midi_export]]
 // @spec-link [[req_session_export]]
 // @spec-link [[rule_export_contents_never_merged]]
 // @spec-link [[rule_jam_exports_open_with_doodle]]
+// @spec-link [[rule_accompaniment_export_tracks]]
 export interface GeneratedNotesMidiInput {
   readonly phrases: readonly MidiSessionPhrase[]
   readonly backing: readonly MidiBackingPhrase[] | null
+  readonly parts?: readonly MidiPartTrack[]
   readonly doodle?: MidiDoodleSection
 }
 
@@ -92,16 +128,21 @@ export interface GeneratedNotesMidiInput {
 const SLOWEST_BPM = 60
 const FASTEST_BPM = 240
 const MIDI_PITCH_MAX = 127
+const MIDI_VELOCITY_MAX = 127
 const PHRASE_LENGTH_WHOLE_NOTES = makeRational(4, 1)
 const ZERO = makeRational(0, 1)
 
 const INPUT_KEYS: readonly string[] = ['phrases', 'backing']
-const JAM_INPUT_KEYS: readonly string[] = [...INPUT_KEYS, 'doodle']
+const OPTIONAL_INPUT_KEYS: readonly string[] = ['parts', 'doodle']
 const DOODLE_KEYS: readonly string[] = ['measureCount', 'tempo', 'notes']
 const MAX_DOODLE_MEASURES = 4
 const PHRASE_KEYS: readonly string[] = ['number', 'timeline', 'tempo']
 const BACKING_PHRASE_KEYS: readonly string[] = ['number', 'notes']
 const BACKING_NOTE_KEYS: readonly string[] = ['pitch', 'start', 'duration']
+const PART_TRACK_KEYS: readonly string[] = ['voice', 'phrases']
+const PART_NOTE_KEYS: readonly string[] = ['sound', 'start', 'duration', 'velocity']
+const PITCH_SOUND_KEYS: readonly string[] = ['kind', 'pitch']
+const DRUM_SOUND_KEYS: readonly string[] = ['kind', 'drum']
 
 /** Crash early unless `value` has exactly the named own keys, no more and no fewer. */
 // @spec-link [[rule_generated_notes_midi_export]]
@@ -238,6 +279,115 @@ function assertBacking(
 }
 
 /**
+ * Crash early unless a part note of `voice` sounds what its part sounds (a drum sound among
+ * `DRUM_SOUNDS` in the drums, a MIDI pitch in every other part), has a positive length, lies
+ * wholly inside its four-measure phrase and has a whole-number velocity from 1 to 127.
+ */
+function assertPartNote(note: MidiPartNote, voice: PartVoice, phraseNumber: number): void {
+  const owner = `Phrase ${phraseNumber}`
+  assertExactKeys(note, PART_NOTE_KEYS, `A ${voice} note of phrase ${phraseNumber}`)
+  const { sound } = note
+  if (voice === 'drums') {
+    if (sound.kind !== 'drum' || !DRUM_SOUNDS.includes(sound.drum)) {
+      throw new MidiExportError(`${owner} has a drums note that is no drum sound.`)
+    }
+    assertExactKeys(sound, DRUM_SOUND_KEYS, `A drums sound of phrase ${phraseNumber}`)
+  } else {
+    if (sound.kind !== 'pitch') {
+      throw new MidiExportError(`${owner} has a ${voice} note that is no pitch.`)
+    }
+    assertExactKeys(sound, PITCH_SOUND_KEYS, `A ${voice} sound of phrase ${phraseNumber}`)
+    const pitch: number = sound.pitch
+    if (!Number.isInteger(pitch) || pitch < 0 || pitch > MIDI_PITCH_MAX) {
+      throw new MidiExportError(
+        `${owner} has a ${voice} pitch ${pitch} outside the MIDI range 0 to 127.`,
+      )
+    }
+  }
+  if (compareRational(note.duration, ZERO) <= 0) {
+    throw new MidiExportError(`${owner} has a ${voice} note with no length.`)
+  }
+  const end = addRational(note.start, note.duration)
+  if (
+    compareRational(note.start, ZERO) < 0 ||
+    compareRational(end, PHRASE_LENGTH_WHOLE_NOTES) > 0
+  ) {
+    throw new MidiExportError(`${owner} has a ${voice} note outside the phrase.`)
+  }
+  const { velocity } = note
+  if (!Number.isInteger(velocity) || velocity < 1 || velocity > MIDI_VELOCITY_MAX) {
+    throw new MidiExportError(
+      `${owner} has a ${voice} note at velocity ${velocity}, not a whole number from 1 to 127.`,
+    )
+  }
+}
+
+/** What a part note sounds, as a key: its pitch's number, or its drum sound's name. */
+function soundKey(note: MidiPartNote): string {
+  return note.sound.kind === 'drum' ? note.sound.drum : String(note.sound.pitch)
+}
+
+/**
+ * Crash early when two notes of one part sounding the same (the same pitch, or the same drum
+ * sound) overlap: one channel cannot sound one key twice at once. A note may start exactly where
+ * the same sound ends.
+ */
+function assertNoSameSoundOverlap(phrase: MidiPartPhrase, voice: PartVoice): void {
+  const ordered = [...phrase.notes].sort(
+    (a, b) => soundKey(a).localeCompare(soundKey(b)) || compareRational(a.start, b.start),
+  )
+  ordered.forEach((note, index) => {
+    const next = ordered[index + 1]
+    if (next === undefined || soundKey(next) !== soundKey(note)) return
+    if (compareRational(addRational(note.start, note.duration), next.start) > 0) {
+      throw new MidiExportError(
+        `Phrase ${phrase.number} has two overlapping ${voice} notes of ${soundKey(note)}.`,
+      )
+    }
+  })
+}
+
+/**
+ * Crash early unless the parts are distinct voices in `PART_VOICES` order, each holding one
+ * valid entry per phrase, numbered alike.
+ */
+function assertParts(parts: readonly MidiPartTrack[], phrases: readonly MidiSessionPhrase[]): void {
+  let next = 0
+  for (const part of parts) {
+    assertExactKeys(part, PART_TRACK_KEYS, 'A part track')
+    const index = PART_VOICES.findIndex((voice) => voice === part.voice)
+    if (index < next) {
+      throw new MidiExportError(
+        `The parts must be distinct part voices in the order ${PART_VOICES.join(', ')}; ` +
+          `got ${String(part.voice)} out of place.`,
+      )
+    }
+    next = index + 1
+    if (part.phrases.length !== phrases.length) {
+      throw new MidiExportError(
+        `The ${part.voice} part must hold one entry per phrase (${phrases.length}); got ` +
+          `${part.phrases.length}.`,
+      )
+    }
+    part.phrases.forEach((phrase, position) => {
+      assertExactKeys(
+        phrase,
+        BACKING_PHRASE_KEYS,
+        `The ${part.voice} entry at position ${position}`,
+      )
+      if (phrase.number !== phrases[position]!.number) {
+        throw new MidiExportError(
+          `The ${part.voice} entry at position ${position} is numbered ${phrase.number}, not ` +
+            `${phrases[position]!.number} as its phrase.`,
+        )
+      }
+      phrase.notes.forEach((note) => assertPartNote(note, part.voice, phrase.number))
+      assertNoSameSoundOverlap(phrase, part.voice)
+    })
+  }
+}
+
+/**
  * Crash early unless a doodle section has a whole number of measures from 1 to 4 and a
  * whole-number tempo the export accepts, and its notes are ones the file can hold inside it.
  */
@@ -273,15 +423,20 @@ function assertMidiDoodle(doodle: MidiDoodleSection): void {
  * Reject an encoder input that breaks the contract: an extra field anywhere (a
  * played-note list among them), an empty session, phrase numbers that are not whole numbers from 1
  * up, each above the one before, a tempo outside whole numbers from 60 to 240 BPM, a backing that
- * does not match the phrases or holds a note the file could not represent, or a doodle section
+ * does not match the phrases or holds a note the file could not represent, parts without the
+ * backing, out of order, not matching the phrases or holding such a note, or a doodle section
  * (a Jam's only) that is not 1 to 4 measures at such a tempo or holds such a note.
  */
 // @spec-link [[rule_generated_notes_midi_export]]
 // @spec-link [[req_session_export]]
 // @spec-link [[rule_export_contents_never_merged]]
 // @spec-link [[rule_jam_exports_open_with_doodle]]
+// @spec-link [[rule_accompaniment_export_tracks]]
 export function validateMidiExportInput(input: GeneratedNotesMidiInput): void {
-  const inputKeys = Object.hasOwn(input, 'doodle') ? JAM_INPUT_KEYS : INPUT_KEYS
+  const inputKeys = [
+    ...INPUT_KEYS,
+    ...OPTIONAL_INPUT_KEYS.filter((key) => Object.hasOwn(input, key)),
+  ]
   assertExactKeys(input, inputKeys, 'The MIDI export input')
   if (input.phrases.length === 0) {
     throw new MidiExportError('A MIDI export needs at least one phrase.')
@@ -292,5 +447,11 @@ export function validateMidiExportInput(input: GeneratedNotesMidiInput): void {
   assertNumberedInOrder(input.phrases, 'Phrases')
   input.phrases.forEach(assertTempo)
   if (input.backing !== null) assertBacking(input.backing, input.phrases)
+  if (input.parts !== undefined) {
+    if (input.backing === null) {
+      throw new MidiExportError('The parts go in only beside the backing.')
+    }
+    assertParts(input.parts, input.phrases)
+  }
   if (input.doodle !== undefined) assertMidiDoodle(input.doodle)
 }
