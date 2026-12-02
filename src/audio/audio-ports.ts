@@ -7,10 +7,29 @@
  * ./sound-roles.ts.
  */
 
+import type { AccompanimentVoice, PartSound, PartVoice } from '../domain/backing/accompaniment-part'
 import type { AudioTime } from '../session/session-types'
 import type { MixChannel, ScheduledBackingNote, ScheduledGuideNote } from './sound-roles'
 
 export type { AudioTime }
+
+/**
+ * One queued note of a phrase's part `V` (any voice by default, one type per voice, so checking
+ * `voice` narrows it): its sound and velocity as the part gives them, when it starts and when its
+ * written length ends on the audio clock, and when its phrase starts.
+ */
+// @spec-link [[module_accompaniment_part_playback]]
+export type ScheduledPartNote<V extends AccompanimentVoice = AccompanimentVoice> =
+  V extends AccompanimentVoice
+    ? {
+        readonly voice: V
+        readonly sound: PartSound
+        readonly velocity: number
+        readonly at: AudioTime
+        readonly until: AudioTime
+        readonly phraseAt: AudioTime
+      }
+    : never
 
 /**
  * One simultaneous reading of the audio clock and the performance.now() timeline: an audio time on
@@ -66,7 +85,7 @@ export interface ScheduledClick {
 export type MixGain = `${MixChannel}-enable` | `${MixChannel}-volume`
 
 /**
- * The sound of one session, its clicks, its backing and its guides. Every voice a session
+ * The sound of one session, its clicks, its backing, its guides and its parts. Every voice a session
  * schedules goes through its own bus, so fading the bus out on stop silences everything it
  * scheduled, including sound planned past the fade and guide notes still ringing, without
  * touching a later session.
@@ -74,6 +93,7 @@ export type MixGain = `${MixChannel}-enable` | `${MixChannel}-volume`
 // @spec-link [[rule_stop_ends_session]]
 // @spec-link [[req_session_backing_track]]
 // @spec-link [[req_guide_playback]]
+// @spec-link [[module_accompaniment_part_playback]]
 export interface SessionBus {
   /** Schedule one click on this session's bus. */
   readonly scheduleClick: (click: ScheduledClick) => void
@@ -84,6 +104,18 @@ export interface SessionBus {
    * note still ringing fades the ringing one out quickly from the new start.
    */
   readonly scheduleGuideNote: (note: ScheduledGuideNote) => void
+  /**
+   * Schedule one note of an accompaniment part on this session's bus, through that part's
+   * channel. It sounds only on the sound library, once the library is set up for this session at
+   * or before the note's phrase start; otherwise it is dropped. A part whose sound fails is sent
+   * nothing more for the rest of the session.
+   */
+  readonly schedulePartNote: (note: ScheduledPartNote<PartVoice>) => void
+  /**
+   * The parts whose sound failed in this session, in `PART_VOICES` order: all four when the sound
+   * library failed.
+   */
+  readonly failedParts: () => readonly PartVoice[]
   /** Fade this session's bus out, from `at`, to silence over `durationSeconds`. */
   readonly fadeOut: (at: AudioTime, durationSeconds: number) => void
   /**

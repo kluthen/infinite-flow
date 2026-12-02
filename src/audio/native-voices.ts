@@ -18,6 +18,8 @@ import type {
   SoundLibraryOscillatorNodePort,
   SoundLibraryParamPort,
 } from './sound-library-ports'
+import type { PartVoice } from '../domain/backing/accompaniment-part'
+import type { ScheduledPartNote } from './audio-ports'
 import {
   LIBRARY_DRUMS,
   LIBRARY_VOICES,
@@ -51,6 +53,9 @@ const DECAY_FLOOR = 1e-4
 
 /** How fast a note whose place a new note takes is faded out, from the new note's start. */
 const STEAL_FADE_SECONDS = 0.005
+
+/** The top MIDI velocity: a drum note at it hits at full level. */
+const MAX_VELOCITY = 127
 
 /**
  * The automation that fits `envelope`, scaled to `peak`, inside a note from `at` to `until`:
@@ -133,6 +138,7 @@ export function createNativeVoices(
 ): SoundLibraryInstance {
   const sounding = new Map<LibraryVoiceName, Sounding[]>()
   const reverbInputs = new WeakSet<WebAudioNodePort>()
+  const drumKits = new WeakMap<WebAudioNodePort, SoundLibraryDrumKit>()
 
   /** An oscillator of `type` at `hz` from `at`. */
   function oscillator(type: OscillatorType, hz: number, at: number) {
@@ -256,10 +262,36 @@ export function createNativeVoices(
     }
   }
 
+  /**
+   * Sound one accompaniment part's note into `dry` (and `wet`): a pitched note on its part's
+   * voice, a drum note as a hit at its velocity over 127 on the kit opened into `dry` at its first
+   * hit, the closed hi-hat on the hi-hat.
+   */
+  // @spec-link [[module_accompaniment_part_playback]]
+  function playPart(
+    { voice, sound, velocity, at, until }: ScheduledPartNote<PartVoice>,
+    dry: WebAudioNodePort,
+    wet?: WebAudioNodePort,
+  ): void {
+    if (voice !== 'drums') {
+      if (sound.kind !== 'pitch') throw new Error(`A ${voice} note must have a pitch`)
+      return playNote(voice, { pitch: sound.pitch, at, until }, dry, wet)
+    }
+    if (sound.kind !== 'drum') throw new Error('A drums note must be a drum sound')
+    let kit = drumKits.get(dry)
+    if (kit === undefined) {
+      kit = openDrumKit(dry)
+      drumKits.set(dry, kit)
+    }
+    kit.hit(sound.drum === 'closed-hi-hat' ? 'hi-hat' : sound.drum, at, velocity / MAX_VELOCITY)
+  }
+
   return {
     context,
     playNote,
     openDrumKit,
+    playPart,
+    endDrums: (destination, at) => drumKits.get(destination)?.end(at),
     connectReverb: (input, into) => {
       if (reverbInputs.has(input)) return
       reverbInputs.add(input)

@@ -19,6 +19,7 @@ import {
   type WakeTimer,
 } from '../../../src/audio/audio-ports'
 import type { BackingVoice, GuideRole } from '../../../src/audio/sound-roles'
+import type { PartSound, PartVoice } from '../../../src/domain/backing/accompaniment-part'
 
 /** Two times this close are the same step boundary; it absorbs the float error of `k * interval`. */
 const SAME_TIME_EPSILON = 1e-9
@@ -54,6 +55,22 @@ export interface FakeGuideEvent {
   readonly pitch: number
   readonly at: AudioTime
   readonly until: AudioTime
+  readonly scheduledAt: AudioTime
+}
+
+/**
+ * One accompaniment part's note scheduled on a session bus, from `at` until `until`, in the phrase
+ * starting at `phraseAt`.
+ */
+export interface FakePartEvent {
+  readonly kind: 'part'
+  readonly bus: number
+  readonly voice: PartVoice
+  readonly sound: PartSound
+  readonly velocity: number
+  readonly at: AudioTime
+  readonly until: AudioTime
+  readonly phraseAt: AudioTime
   readonly scheduledAt: AudioTime
 }
 
@@ -95,6 +112,7 @@ export type FakeAudioEvent =
   | FakeClickEvent
   | FakeBackingEvent
   | FakeGuideEvent
+  | FakePartEvent
   | FakeGainEvent
   | FakeFadeEvent
   | FakeOpenBusEvent
@@ -172,6 +190,8 @@ export interface FakeAudioRig {
   readonly guideNotes: () => readonly FakeGuideEvent[]
   /** The guide notes that actually start sounding, with the gain they sound at. */
   readonly audibleGuide: () => readonly AudibleGuideNote[]
+  /** Every scheduled accompaniment part note, in order. */
+  readonly partNotes: () => readonly FakePartEvent[]
   /** Report an interruption to every `onInterrupted` listener, as the browser would. */
   readonly interrupt: () => void
   /** Change the output latency the output reports from now on. */
@@ -344,6 +364,11 @@ export function recordAudioOutput(inner: AudioOutput): RecordedAudioOutput {
         innerBus.scheduleGuideNote(note)
         log.push({ kind: 'guide', bus, ...note, scheduledAt: inner.now() })
       },
+      schedulePartNote: (note) => {
+        innerBus.schedulePartNote(note)
+        log.push({ kind: 'part', bus, ...note, scheduledAt: inner.now() })
+      },
+      failedParts: () => innerBus.failedParts(),
       fadeOut: (at, duration) => {
         innerBus.fadeOut(at, duration)
         log.push({ kind: 'fade', bus, at, duration, scheduledAt: inner.now() })
@@ -376,6 +401,8 @@ const SILENT_BUS: SessionBus = {
   scheduleClick: () => {},
   scheduleBackingNote: () => {},
   scheduleGuideNote: () => {},
+  schedulePartNote: () => {},
+  failedParts: () => [],
   fadeOut: () => {},
   forceClickUntil: () => {},
 }
@@ -463,6 +490,7 @@ export function createFakeAudioRig(options: FakeAudioRigOptions = {}): FakeAudio
     audibleBacking: () => audibleBackingOf(recorded.events()),
     guideNotes: () => recorded.events().filter((e): e is FakeGuideEvent => e.kind === 'guide'),
     audibleGuide: () => audibleGuideOf(recorded.events()),
+    partNotes: () => recorded.events().filter((e): e is FakePartEvent => e.kind === 'part'),
     interrupt: () => interruptListeners.forEach((listener) => listener()),
     setOutputLatency: (seconds) => {
       latency = seconds

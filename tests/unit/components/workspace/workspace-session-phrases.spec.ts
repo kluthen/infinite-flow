@@ -25,8 +25,8 @@ function phrasesRig() {
   const scheduled: { at: number; action: () => void }[] = []
   const phrases = createSessionPhrases({
     audio: {
-      queueBacking: (n, harmony, timeline, tempo) =>
-        calls.push(['queueBacking', n, harmony, timeline, tempo]),
+      queuePhrase: (n, phrase, tempo) =>
+        calls.push(['queuePhrase', n, phrase.harmony, phrase.timeline, tempo]),
       phraseStartsAt: (n) => 10 * n,
     },
     display: {
@@ -55,7 +55,7 @@ describe('session phrase steps', () => {
 
     rig.phrases.phraseTempo(2, 95)
     expect(rig.calls.slice(1)).toEqual([
-      ['queueBacking', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 95],
+      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 95],
       ['midi.phraseReady', 2, two.outcome.result.timeline, 95],
       ['display.phraseTempo', 2, 95],
     ])
@@ -74,11 +74,11 @@ describe('session phrase steps', () => {
     rig.phrases.phraseTempo(2, 90)
     rig.phrases.phraseTempo(3, 95)
 
-    const queued = rig.calls.filter((call) => call[0] === 'queueBacking')
+    const queued = rig.calls.filter((call) => call[0] === 'queuePhrase')
     expect(queued).toEqual([
-      ['queueBacking', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
+      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
       [
-        'queueBacking',
+        'queuePhrase',
         3,
         three.outcome.provenance.harmony.events,
         three.outcome.result.timeline,
@@ -122,10 +122,10 @@ describe('session phrase steps', () => {
       ['display.phraseReady', 3],
       ['display.phraseTempo', 3, 90],
     ])
-    expect(rig.calls.filter((call) => call[0] === 'queueBacking')).toEqual([
-      ['queueBacking', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
+    expect(rig.calls.filter((call) => call[0] === 'queuePhrase')).toEqual([
+      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
       [
-        'queueBacking',
+        'queuePhrase',
         3,
         threeAgain.outcome.provenance.harmony.events,
         threeAgain.outcome.result.timeline,

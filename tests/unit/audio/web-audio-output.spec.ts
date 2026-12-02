@@ -336,7 +336,13 @@ function recordingSoundLibrary(): SoundLibrarySessions & {
   readonly openedOn: SoundLibraryContextPort[]
 } {
   const openedOn: SoundLibraryContextPort[] = []
-  const view: SessionSoundLibrary = { atPhraseOne: () => undefined }
+  const view: SessionSoundLibrary = {
+    atPhraseOne: () => undefined,
+    forParts: () => undefined,
+    reportFailure: (error) => {
+      throw error
+    },
+  }
   return {
     openedOn,
     openSession: (context) => {

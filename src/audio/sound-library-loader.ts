@@ -1,8 +1,9 @@
 /**
  * The sound library's loader: one per page. It starts the library chunk's dynamic import (once),
  * holds the library's state, sets the library up on an audio context (once per context, started
- * as a session starts and never awaited), and opens each session's view of the library, latched
- * at the session's first backing note. Nothing here waits: Start stays synchronous.
+ * as a session starts, or as its parts first ask once the library is ready, and never awaited),
+ * and opens each session's view of the library: latched at the session's first backing note for
+ * the backing, asked anew by its parts. Nothing here waits: Start stays synchronous.
  */
 
 import type {
@@ -40,27 +41,27 @@ export interface SoundLibraryLoader extends SoundLibrarySessions {
   load(): void
 }
 
-/** One context's setup: pending, then ended with its instance, or failed. */
+/** One context's setup: pending, then ended with its instance and when it ended, or failed. */
 type ContextSetup =
   | { readonly status: 'pending' }
-  | { readonly status: 'ended'; readonly instance: SoundLibraryInstance }
+  | { readonly status: 'ended'; readonly instance: SoundLibraryInstance; readonly since: number }
   | { readonly status: 'failed' }
-
-/** The session view of a session started while the library was loading or failed. */
-const LOADING_SESSION: SessionSoundLibrary = { atPhraseOne: () => undefined }
 
 /**
  * Build a loader, loading and with nothing imported yet. `load()` starts the import once; it
  * resolving makes the loader ready, it rejecting makes it failed. `openSession(context)`, called
- * at session start, returns the loading-session view unless the loader is ready; when ready, it
- * starts the setup on `context` if none was started on it, synchronously and without awaiting
- * it, and returns a view whose first `atPhraseOne()` latches the setup's instance if it has
- * ended by then, `undefined` otherwise. A failed import or setup is reported through
- * `reportFailure` and leaves the loader failed until the page is reloaded.
+ * at session start, starts the setup on `context` when the loader is ready and none was started on
+ * it, synchronously and without awaiting it, and returns a view whose first `atPhraseOne()`
+ * latches that setup's instance if it has ended by then, `undefined` otherwise (always `undefined`
+ * when the loader was not ready at session start). The view's `forParts()` answers from the
+ * loader's state and the context's setup at each call, starting that setup once the loader is
+ * ready. A failed import or setup is reported through `reportFailure` and leaves the loader failed
+ * until the page is reloaded; the view's `reportFailure` reports through it too.
  */
 // @spec-link [[module_sound_library_loading]]
 // @spec-link [[rule_session_start_never_waits_for_sound_library]]
 // @spec-link [[rule_parts_unavailable_without_sound_library]]
+// @spec-link [[module_accompaniment_part_playback]]
 export function createSoundLibraryLoader(deps: SoundLibraryLoaderDependencies): SoundLibraryLoader {
   let state: SoundLibraryState = 'loading'
   let library: SoundLibraryModule | null = null
@@ -105,7 +106,7 @@ export function createSoundLibraryLoader(deps: SoundLibraryLoaderDependencies): 
     setups.set(context, setup)
     new Promise<SoundLibraryInstance>((resolve) => resolve(loaded.setUp(context))).then(
       (instance) => {
-        setup.current = { status: 'ended', instance }
+        setup.current = { status: 'ended', instance, since: context.currentTime }
       },
       (error: unknown) => {
         setup.current = { status: 'failed' }
@@ -115,18 +116,25 @@ export function createSoundLibraryLoader(deps: SoundLibraryLoaderDependencies): 
     return setup
   }
 
-  /** A session's view: loading unless ready now; else latched at its first `atPhraseOne()`. */
+  /** The setup ended on `context`, if any: started now when the loader is ready and none was. */
+  function endedOn(context: SoundLibraryContextPort) {
+    if (library === null) return undefined
+    const { current } = setupOn(library, context)
+    return current.status === 'ended' ? current : undefined
+  }
+
+  /** A session's view: the backing's answer latched at its first `atPhraseOne()`. */
   function openSession(context: SoundLibraryContextPort): SessionSoundLibrary {
-    if (state !== 'ready' || library === null) return LOADING_SESSION
-    const setup = setupOn(library, context)
+    const readyAtStart = state === 'ready'
+    if (readyAtStart) endedOn(context)
     let latched: { readonly instance: SoundLibraryInstance | undefined } | null = null
     return {
       atPhraseOne: () => {
-        latched ??= {
-          instance: setup.current.status === 'ended' ? setup.current.instance : undefined,
-        }
+        latched ??= { instance: readyAtStart ? endedOn(context)?.instance : undefined }
         return latched.instance
       },
+      forParts: () => (state === 'failed' ? 'failed' : endedOn(context)),
+      reportFailure: deps.reportFailure,
     }
   }
 

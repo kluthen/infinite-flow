@@ -12,8 +12,10 @@ import type {
   SoundLibraryNote,
 } from '@/audio/sound-library-ports'
 import { createSoundLibraryLoader, type SoundLibraryLoader } from '@/audio/sound-library-loader'
+import type { ScheduledPartNote } from '@/audio/audio-ports'
 import type { LibraryVoiceName } from '@/audio/sound-roles'
 import type { WebAudioNodePort } from '@/audio/web-audio-voices'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 
 /** One note a fake library instance was asked to play, with where its dry and wet sound go. */
 export interface FakeLibraryNote {
@@ -23,9 +25,22 @@ export interface FakeLibraryNote {
   readonly wet: WebAudioNodePort | undefined
 }
 
-/** A recording library instance: every note played and every reverb connection asked for. */
+/** One accompaniment part's note a fake library instance was asked to play, and where it goes. */
+export interface FakeLibraryPartNote {
+  readonly note: ScheduledPartNote<PartVoice>
+  readonly dry: WebAudioNodePort
+  readonly wet: WebAudioNodePort | undefined
+}
+
+/**
+ * A recording library instance: every note and part note played, every drum kit ended and every
+ * reverb connection asked for. A part named in `failingParts` throws on its notes.
+ */
 export interface FakeSoundLibraryInstance extends SoundLibraryInstance {
   readonly notes: FakeLibraryNote[]
+  readonly partNotes: FakeLibraryPartNote[]
+  readonly drumEnds: (readonly [destination: WebAudioNodePort, at: number])[]
+  readonly failingParts: Set<PartVoice>
   readonly reverbConnections: (readonly [input: WebAudioNodePort, into: WebAudioNodePort])[]
 }
 
@@ -34,13 +49,26 @@ export function createFakeSoundLibraryInstance(
   context: SoundLibraryContextPort,
 ): FakeSoundLibraryInstance {
   const notes: FakeLibraryNote[] = []
+  const partNotes: FakeLibraryPartNote[] = []
+  const drumEnds: (readonly [WebAudioNodePort, number])[] = []
+  const failingParts = new Set<PartVoice>()
   const reverbConnections: (readonly [WebAudioNodePort, WebAudioNodePort])[] = []
   return {
     context,
     notes,
+    partNotes,
+    drumEnds,
+    failingParts,
     reverbConnections,
     playNote: (voice, note, dry, wet) => {
       notes.push({ voice, note: { ...note }, dry, wet })
+    },
+    playPart: (note, dry, wet) => {
+      if (failingParts.has(note.voice)) throw new Error(`fake sound library: ${note.voice} failed`)
+      partNotes.push({ note, dry, wet })
+    },
+    endDrums: (destination, at) => {
+      drumEnds.push([destination, at])
     },
     openDrumKit: () => {
       throw new Error('fake sound library: no test opens a drum kit on the fake instance')

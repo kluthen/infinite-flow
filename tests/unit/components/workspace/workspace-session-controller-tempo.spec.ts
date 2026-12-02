@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { deriveExpectedNotes } from '@/domain/acknowledgement/expected-note'
-import type { ConcertEventTimeline } from '@/domain/events/timeline'
+import type { ArrangerPhrase } from '@/domain/backing/accompaniment-part'
 import type { HarmonyEvent } from '@/domain/harmony/harmony-types'
 import { measureSeconds } from '@/session/session-timing'
 import type { SessionOutput } from '@/session/session-types'
@@ -46,16 +46,16 @@ interface QueuedBacking {
 /** Log every backing the controller queues, with the runner output it was acting on. */
 function logQueuedBacking(rig: ControllerRig): QueuedBacking[] {
   const queued: QueuedBacking[] = []
-  const queue = rig.transport.queueBacking
+  const queue = rig.transport.queuePhrase
   Object.assign(rig.transport, {
-    queueBacking: (
-      phraseNumber: number,
-      harmony: readonly HarmonyEvent[],
-      timeline: ConcertEventTimeline,
-      tempo: number,
-    ) => {
-      queued.push({ phraseNumber, harmony, tempo, onOutput: rig.outputs.at(-1) })
-      queue(phraseNumber, harmony, timeline, tempo)
+    queuePhrase: (phraseNumber: number, phrase: ArrangerPhrase, tempo: number) => {
+      queued.push({
+        phraseNumber,
+        harmony: phrase.harmony,
+        tempo,
+        onOutput: rig.outputs.at(-1),
+      })
+      queue(phraseNumber, phrase, tempo)
     },
   })
   return queued

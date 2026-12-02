@@ -142,6 +142,19 @@ type WorkspaceHarnessAudioEvent =
       readonly scheduledAt: number
     }
   | {
+      readonly kind: 'part'
+      readonly bus: number
+      readonly voice: 'thirds' | 'counter-melody' | 'fills' | 'drums'
+      readonly sound:
+        | { readonly kind: 'pitch'; readonly pitch: number }
+        | { readonly kind: 'drum'; readonly drum: 'kick' | 'snare' | 'closed-hi-hat' }
+      readonly velocity: number
+      readonly at: number
+      readonly until: number
+      readonly phraseAt: number
+      readonly scheduledAt: number
+    }
+  | {
       readonly kind: 'gain'
       readonly gain: WorkspaceHarnessMixGain
       readonly value: number
@@ -259,11 +272,11 @@ interface WorkspaceHarnessAudioApi {
   /** The recorded clicks that sound, with the gain they sound at. */
   audibleClicks: () => readonly WorkspaceHarnessAudibleClick[]
   /**
-   * Queue the running session's phrase `phraseNumber` (1, 2, 3… in order) with the harmony and
-   * the concert timeline of the phrase the workspace currently shows
-   * (`outcome.provenance.harmony.events`, `outcome.result.timeline`), through the transport's own
-   * `queueBacking` at the tempo the last session started at, and return that harmony. Throws with no phrase shown or no session ever started, and whenever the transport's
-   * `queueBacking` throws (no session, out of order, too late).
+   * Queue the running session's phrase `phraseNumber` (1, 2, 3… in order) as the phrase the
+   * workspace currently shows (its timeline, harmony, window, scale and seed), through the
+   * transport's own `queuePhrase` at the tempo the last session started at, and return that
+   * harmony. Throws with no phrase shown or no session ever started, and whenever the transport's
+   * `queuePhrase` throws (no session, out of order, too late).
    */
   queueBacking: (phraseNumber: number) => readonly WorkspaceHarnessQueuedHarmonyEvent[]
   /** Every scheduled backing note, in call order. */

@@ -22,7 +22,7 @@ import { makeConcertEventTimeline, type ConcertEventTimeline } from '@/domain/ev
 import type { HarmonyEvent } from '@/domain/harmony/harmony-types'
 import { addRational, makeRational, type Rational } from '@/domain/time/rational'
 import { phraseFromBars } from '../domain/acknowledgement/acknowledgement-fixtures'
-import { twoPhraseHarmonies } from './backing-harmony'
+import { phraseOf, twoPhraseHarmonies } from './backing-harmony'
 import type { FakeAudioEvent, FakeGuideEvent } from './fake-audio'
 import { recordGuideOffScenarios, type RecordedScenario } from './guide-off-scenarios'
 import { RIG_START, transportRig, type TransportRig } from './transport-rig'
@@ -140,8 +140,8 @@ function guideRun(switches: Switches, tempos: readonly [number, number] = [120, 
   transport.setGuideOn('rhythm-guide', switches.rhythm)
   transport.setBackingOn(switches.backing)
   const { startAt } = transport.start({ tempo: tempos[0] })
-  transport.queueBacking(1, harmonies[0], timelineFor(1), tempos[0])
-  transport.queueBacking(2, harmonies[1], timelineFor(2), tempos[1])
+  transport.queuePhrase(1, phraseOf(harmonies[0], timelineFor(1)), tempos[0])
+  transport.queuePhrase(2, phraseOf(harmonies[1], timelineFor(2)), tempos[1])
   rig.advanceTo(transport.phraseStartsAt(3) + 1)
   const first = createClickPlan(startAt, tempos[0])
   const plan = tempos[1] === tempos[0] ? first : withTempoFrom(first, 20, tempos[1])
@@ -205,7 +205,7 @@ describe('the guides off: the session as before the guides', () => {
   // @test-link [[rule_guide_changes_only_sound]]
   it("makes exactly the calls it made before the guides, apart from the guides' and the parts' gains set at unlock", () => {
     const scenarios = recordGuideOffScenarios((transport, n, harmony, tempo) =>
-      transport.queueBacking(n, harmony, timelineFor(n), tempo),
+      transport.queuePhrase(n, phraseOf(harmony, timelineFor(n)), tempo),
     )
 
     expect(scenarios.map((scenario) => scenario.name)).toEqual(
@@ -328,7 +328,7 @@ describe('guide notes on the tempo map', () => {
     transport.setGuideOn('melody-guide', true)
     transport.setGuideOn('rhythm-guide', true)
     const { startAt } = transport.start({ tempo: 240 })
-    expect(() => transport.queueBacking(1, harmony, timeline, 240)).not.toThrow()
+    expect(() => transport.queuePhrase(1, phraseOf(harmony, timeline), 240)).not.toThrow()
     expect(() => rig.advanceTo(transport.phraseStartsAt(2) + 1)).not.toThrow()
 
     const plan = createClickPlan(startAt, 240)
@@ -359,8 +359,8 @@ describe('switching a guide mid-session', () => {
     transport.unlock()
     transport.setGuideOn('melody-guide', true)
     const { countInEndsAt } = transport.start({ tempo: 120 })
-    transport.queueBacking(1, harmonies[0], timelineFor(1), 120)
-    transport.queueBacking(2, harmonies[1], timelineFor(2), 120)
+    transport.queuePhrase(1, phraseOf(harmonies[0], timelineFor(1)), 120)
+    transport.queuePhrase(2, phraseOf(harmonies[1], timelineFor(2)), 120)
     rig.advanceTo(countInEndsAt + 1.6)
     const switchAt = rig.now()
     const before = rig.events().length
@@ -391,8 +391,8 @@ describe('switching a guide mid-session', () => {
     const harmonies = twoPhraseHarmonies()
     transport.unlock()
     const { countInEndsAt } = transport.start({ tempo: 120 })
-    transport.queueBacking(1, harmonies[0], timelineFor(1), 120)
-    transport.queueBacking(2, harmonies[1], timelineFor(2), 120)
+    transport.queuePhrase(1, phraseOf(harmonies[0], timelineFor(1)), 120)
+    transport.queuePhrase(2, phraseOf(harmonies[1], timelineFor(2)), 120)
     const caught = firstNoteAfter(reference, 'rhythm-guide', countInEndsAt + 2)
     const switchAt = caught.at - LOOK_AHEAD_SECONDS / 2
     rig.advanceTo(switchAt)
@@ -471,7 +471,7 @@ describe("the guides from phrase 1's first beat", () => {
     const barline = beatAt(plan, 12)
     transport.startPhraseOneAt(barline)
     transport.forceClickUntil(barline)
-    transport.queueBacking(1, harmony, timelineFor(1), 100)
+    transport.queuePhrase(1, phraseOf(harmony, timelineFor(1)), 100)
     rig.advanceTo(barline + 12)
 
     const audible = rig.audibleGuide()
@@ -497,8 +497,8 @@ describe('stopping with the guides on', () => {
     transport.setGuideOn('melody-guide', true)
     transport.setGuideOn('rhythm-guide', true)
     const { countInEndsAt } = transport.start({ tempo: 120 })
-    transport.queueBacking(1, harmonies[0], timelineFor(1), 120)
-    transport.queueBacking(2, harmonies[1], timelineFor(2), 120)
+    transport.queuePhrase(1, phraseOf(harmonies[0], timelineFor(1)), 120)
+    transport.queuePhrase(2, phraseOf(harmonies[1], timelineFor(2)), 120)
     rig.advanceTo(countInEndsAt + 1.6)
     const stopAt = rig.now()
 
