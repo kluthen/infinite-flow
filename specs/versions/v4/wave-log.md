@@ -255,3 +255,9 @@ state.
 - 2026-12-01: session stopped by the owner after P2. **Next session:** send the five corrections
   to `spec-writer` on `v4.0-w2`, relay D609 and the two rule rewordings to the owner, then cut
   chunk 8's branch and brief it, with the `module_kept_session_save` note.
+- 2026-12-02: session resumed. Owner told D609 and the rewordings of
+  `rule_session_start_never_waits_for_sound_library` and
+  `rule_parts_unavailable_without_sound_library`; accepted ("ok you may continue working on wave
+  2"), recorded as spec D611. `spec-writer` 688fb8e2: P2's five corrections applied, plan v5.
+  Chunk 8 dispatched (`coding-leader`, chunk mode, branch `v4.0-c8-kept-parts-midi`), its brief
+  carrying the `module_kept_session_save` note.
