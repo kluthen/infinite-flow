@@ -322,3 +322,21 @@ state.
   (§10.3: the render on the main thread at queue time). Wave 3's controls cannot fit: owner's call
   (spec D571). **M5** (240 BPM, every part and the reverb, reference laptop, 5 min): open, the
   owner's. Wave sync dispatched (`documentalist`).
+- 2026-12-02: **wave 2 sync** (`documentalist` 009cfa90). Contract 19.1.0 → 20.0.0
+  (`rule_no_recorded_sound` STABLE on the surface line); C1 sign-off recorded in the change set.
+  STABLE: A1 `req_session_backing_track`, A5 `rule_kept_session_content`, A6 kept-session half
+  (`entity_kept_session_record`, `module_kept_session_codec`),
+  `specification_browser_only_operation_verification` (D599). REVIEW: `rule_generated_notes_midi_export`,
+  `module_review_export_pipeline`, `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
+  `module_guide_playback_layers`. D609/D611 rewordings and the five captures at DRAFT 0.2. MIDI
+  channel packing matches `rule_accompaniment_export_tracks`. **Drift, open:** (1) contract-level:
+  v4.0 bodies stay at data version 5 with a new key, so a v3.4 tab reads them as damaged and
+  deletes them, against `rule_outdated_tab_reads_what_it_can` / `rule_outdated_tab_stops_saving`
+  (fix: data version 6 + upgrade step, or accept with a contract change): owner; (2) a drum-worklet
+  processor error isn't counted as a part failure; (3) a session started within ~1.5 s of Stop can
+  hear the old reverb tail; (4) `module_session_transport_tempo_map`, `service_session_controller`
+  still name `queueBacking`; (5) `service_session_history` lacks `recordAccompaniment` and the
+  request; (6) `rule_voice_sounds_not_chosen` has no test link. Owner's calls also: a "Version
+  20.0" paragraph in the contract; the start-up budget before wave 3 (33 B left); M5 needs the parts
+  on in the app (switches come with chunk 9). Wave figures: 16 agents, 1,100 tool calls, 158.2M
+  tokens in / 881k out, max context 336k (chunk 7's owner), $68.00 at API prices.
