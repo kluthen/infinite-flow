@@ -1,6 +1,6 @@
 ---
 id: rule_no_recorded_sound
-status: DRAFT
+status: STABLE
 type: RULE
 priority: 1
 human_name: The App Plays No Recorded Sound

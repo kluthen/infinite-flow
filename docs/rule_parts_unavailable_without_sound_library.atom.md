@@ -10,7 +10,7 @@ dependents:
   - [[module_session_end_parts]]
   - [[module_sound_library_loading]]
 layer: BUSINESS
-version: 0.1
+version: 0.2
 tags: [v4, release-v4.0, session, audio, accompaniment]
 ---
 
@@ -20,11 +20,12 @@ tags: [v4, release-v4.0, session, audio, accompaniment]
 Tell the player plainly when the parts cannot play, without breaking anything else.
 
 ## THE RULE / LOGIC
-When the sound library fails to load, the parts are unavailable until the page is reloaded: at Idle the four parts' switches are disabled, with a short reason, and the backing keeps its fallback sound, made from the browser's oscillators. Sessions run as they would with every part off.
+When the sound library fails to load, or its setup fails, the parts are unavailable until the page is reloaded: at Idle the four parts' switches are disabled, with a short reason, and the backing keeps its fallback sound, made from the browser's oscillators. While the parts are unavailable, every part counts as off, whatever its switch says: sessions run as they would with every part off.
 
 ## TECHNICAL INTERFACE
-The four parts' switches are disabled, with a short reason, while the sound library has failed to load.
+The four parts' switches are disabled, with a short reason, while the sound library has failed to load or to set up.
 
 ## EXPECTATION
-- After the library fails to load, no part can be switched on and none sounds until a reload.
+- After the library fails to load, or its setup fails, no part can be switched on and none sounds until a reload.
+- While the parts are unavailable, a session counts every part off, the parts it is kept with included.
 - The backing, the click and the guides still play.

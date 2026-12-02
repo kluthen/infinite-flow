@@ -6,7 +6,7 @@ human_name: Session Backing Track
 parents:
   - [[req_rolling_practice_session]]
 type: REQUIREMENT
-version: 0.3
+version: 0.4
 priority: 1
 tags: [v2, release-v2.0, session, audio]
 dependents:
@@ -25,9 +25,8 @@ Give the player a simple harmonic bed that follows each session phrase's own har
 ## THE RULE / LOGIC
 - During a session the app plays a backing of a bass line and block chords that follow the phrase's own generated harmony, in pitch and on the beat.
 - The backing is a pure, deterministic rendering of that harmony, not a generated voice with its own seed: the bass plays the chord's root, in MIDI 36 to 47 (C2 to B2), at each harmony event and on every beat 1, with the fifth, kept in the same band, on beats 3 and 4 of a measure held under one chord; the chords play every note of the chord the phrase uses, three for a triad and four for a seventh chord, in the highest close position (the chord's notes packed inside one octave) whose top note is at or below E4, attacked at each chord change and on each downbeat, never on beat 3.
-- It is synthesized in the app itself from simple oscillators, with no sample library and no extra download, so it stays usable offline and carries no licensing entanglement.
+- It is synthesized in the app itself, with no recorded sound: the bass and the chords play on the software-synthesized voices of the app's sound library, which is part of the app and kept for offline use, and on the app's own oscillator voices for a session started before the library was ready, or after it failed to load. It stays usable offline and carries no licensing entanglement.
 - It plays only while a session is running, and keeps playing through the player's silences.
-- There is no playback of the generated lead line, and no accompaniment with musical roles such as harmonizing, responding to or contrasting with the player.
 
 ## TECHNICAL INTERFACE
 The backing sounds during a session under the backing on/off and backing volume controls.

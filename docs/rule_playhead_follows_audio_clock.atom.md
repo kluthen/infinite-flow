@@ -9,7 +9,7 @@ dependents:
   - [[service_session_controller]]
   - [[service_workspace_session_flow]]
 layer: BUSINESS
-version: 0.3
+version: 0.4
 priority: 1
 human_name: Playhead Follows the Audio Clock
 parents:
@@ -23,11 +23,11 @@ type: RULE
 Keep what the player sees in step with what they hear.
 
 ## THE RULE / LOGIC
-The audio clock is the one master clock for the backing, the click, the on-screen playhead and the matching of played notes: everything is scheduled and read against it, not against wall-clock time, so the playhead and the audio it represents never visibly drift apart. A muted backing does not stop this clock: muting silences the sound and never suspends the clock.
+The audio clock is the one master clock for the backing, the accompaniment parts, the click, the on-screen playhead, the parts' playing lights and the matching of played notes: everything is scheduled and read against it, not against wall-clock time, so the playhead and the lights never visibly drift apart from the audio they represent. A muted backing or part does not stop this clock: muting silences the sound and never suspends the clock.
 
 ## TECHNICAL INTERFACE
-Backing, click, playhead and acknowledgement timing all read one shared audio clock.
+Backing, parts, click, playhead, playing lights and acknowledgement timing all read one shared audio clock.
 
 ## EXPECTATION
 - The on-screen playhead stays within 20 ms of the actual audio output position over a five-minute session in Chromium. This is measured in real Chromium on the reference machine, one of the real-hardware checks of the v2.0 release gate.
-- Muting the backing never affects timing.
+- Muting the backing or a part never affects timing.

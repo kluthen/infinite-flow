@@ -4,7 +4,7 @@ status: STABLE
 human_name: Infinite Flow First-Release Contract
 type: CONTRACT
 layer: BUSINESS
-version: 19.1.0
+version: 20.0.0
 priority: 1
 tags: contract,first-release
 parents: []
@@ -30,7 +30,7 @@ The guaranteed surface is the set of STABLE, human-confirmed BUSINESS and ARCHIT
 - Controller loss: rule_controller_loss_mid_session, rule_start_while_controller_away.
 - Session end with a controller: rule_silence_timeout_ends_session, rule_controller_reconnection_window.
 - Screen during a session: rule_screen_wake_lock_during_session, rule_session_ends_on_portrait_view.
-- Backing and audio mix: req_session_backing_track, req_session_audio_mix, rule_click_volume_never_silent.
+- Backing, sound and audio mix: req_session_backing_track, rule_no_recorded_sound, req_session_audio_mix, rule_click_volume_never_silent.
 - Settings mutation and carry-in: rule_key_change_drops_harmonic_carry_in, rule_join_carry_in_limited, rule_harmony_change_drops_unfit_harmonic_carry_in, rule_setting_change_rechecks_pitch_carry_in, rule_mutation_setting_scales, rule_mutation_marks_profile_customized, rule_mutation_sixteenth_blocked_after_step_down, rule_mutation_reverts_at_session_end, rule_vary_settings_figure_step, rule_vary_settings_marks_custom, rule_vary_settings_stays_inside_restriction, module_settings_mutation.
 - Adaptive tempo and tension arc: rule_adaptive_tempo_flat_schedule, rule_multi_phrase_tension_arc_cycle, rule_tension_across_phrases_never_marks_custom.
 - Review and privacy: req_last_session_review, rule_review_played_notes_toggle, rule_optional_midi_privacy, rule_played_notes_kept_only_after_opt_in.
