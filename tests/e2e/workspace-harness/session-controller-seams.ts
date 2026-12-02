@@ -84,7 +84,13 @@ function inflatedHistory(real: ReviewedHistory, phraseCount: number): ReviewedHi
       phraseNumber: index + 1,
     })),
   )
-  return Object.freeze({ phrases: () => inflated, phraseCount, startedAt: real.startedAt })
+  const accompaniment = real.accompaniment()
+  return Object.freeze({
+    phrases: () => inflated,
+    phraseCount,
+    startedAt: real.startedAt,
+    accompaniment: () => accompaniment,
+  })
 }
 
 /**

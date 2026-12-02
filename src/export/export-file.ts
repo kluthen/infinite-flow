@@ -5,7 +5,7 @@
  * played-notes files sort side by side, and the scope that picks which phrases a file holds. Pure: no DOM, no clock read, no storage, no network.
  */
 
-import type { ReviewedPhrase } from '../session/session-history'
+import type { ReviewedPhrase, SessionAccompaniment } from '../session/session-history'
 import type { MidiDoodleSection } from './midi/midi-export-input'
 import type { MusicXmlDoodleSection } from './musicxml/musicxml-export-input'
 
@@ -17,11 +17,17 @@ export interface ExportFile {
   readonly bytes: Uint8Array<ArrayBuffer>
 }
 
-/** The session history as the export reads it: its phrases and its start time. */
+/**
+ * The session history as the export reads it: its phrases, its start time and the parts on at
+ * its end (null for a session kept before v4.0, whose accompaniment is the backing only).
+ */
 // @spec-link [[req_session_export]]
 export interface ExportableHistory {
   phrases(): readonly ReviewedPhrase[]
   readonly startedAt: number
+  // @spec-link [[module_session_end_parts]]
+  // @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
+  accompaniment(): SessionAccompaniment | null
 }
 
 /**

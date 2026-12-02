@@ -13,6 +13,7 @@
 import type { Preset } from '@/domain/presets/preset-selection'
 import type { SessionHistory } from '@/session/session-history'
 import type { SessionEndCause } from '@/session/session-types'
+import { accompanimentAtEnd } from './session-end-parts'
 import { jamPartOf } from './session-jam-part'
 import { endedSession, openedReview, settledKeeping } from './session-review-state'
 import {
@@ -110,7 +111,8 @@ export function createSessionEnds(
 
   /**
    * End the running session for `cause`, the one path every end takes: the notes still
-   * held end now and are recorded, the engine gets `end` (its `ended` output closes the history),
+   * held end now and are recorded, the parts on are read from the mix's switches into the history,
+   * the engine gets `end` (its `ended` output closes the history),
    * then the session is torn down and summed up, a Jam that sounded phrase 1 with its Jam part and
    * the key minted for its save, before anything else of its end. Once phrase 1 has sounded, the
    * Review opens over the closed history and that session becomes the most recent one, not
@@ -138,6 +140,7 @@ export function createSessionEnds(
     core.active = null
     try {
       session.midi?.releaseHeld()
+      session.history.recordAccompaniment(accompanimentAtEnd(audio.mix()))
       dispatchAt(session, audio.now(), { kind: 'end', cause })
     } finally {
       tearDown(core, session)

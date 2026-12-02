@@ -43,6 +43,7 @@ import { KeptRecordError } from './kept-record-shape'
 import {
   keptSessionBodyRecord,
   rewrittenKeptBodyRecord,
+  type KeptAccompaniment,
   type KeptDoodle,
   type KeptPlayedNotesClock,
   type KeptSessionBodyRecord,
@@ -70,6 +71,7 @@ export {
   type KeptReading,
 } from './kept-reading'
 export type {
+  KeptAccompaniment,
   KeptDoodle,
   KeptPlayedNotesClock,
   KeptSessionBodyRecord,
@@ -134,7 +136,7 @@ export interface KeptSessionRecords {
 /** What the encoder reads from a finished session's history. */
 export type KeptSessionHistory = Pick<
   SessionHistory,
-  'phrases' | 'startedAt' | 'instrumentProfileId' | 'selection' | 'sessionSeed'
+  'phrases' | 'startedAt' | 'instrumentProfileId' | 'selection' | 'sessionSeed' | 'accompaniment'
 >
 
 /**
@@ -164,14 +166,17 @@ export interface KeptJam {
 }
 
 /**
- * A decoded kept session: its session-wide facts, its phrases in sounding order and its Jam parts,
- * null for a session that is no Jam.
+ * A decoded kept session: its session-wide facts, its phrases in sounding order, its Jam parts,
+ * null for a session that is no Jam, and the parts on at its end, null for a session kept before
+ * v4.0.
  */
 // @spec-link [[module_kept_session_codec]]
+// @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
 export interface KeptSession {
   readonly summary: KeptSessionSummary
   readonly phrases: readonly KeptPhrase[]
   readonly jam: KeptJam | null
+  readonly accompaniment: KeptAccompaniment | null
 }
 
 /**
@@ -250,7 +255,8 @@ function playedNotesRecord(
  * kept, each written by `appVersion`, the session-wide record at data version 4, the body at data
  * version 5 (each phrase's intent with its Seventh chords level, each harmony with its seventh
  * chords), the played notes at data version 1, every field copied by name. The body holds a Jam's doodle and,
- * for a fresh Jam, its played-notes clock, kept whether or not the played notes are. Every time is
+ * for a fresh Jam, its played-notes clock, kept whether or not the played notes are, and the parts
+ * on at the session's end when the history recorded them. Every time is
  * in seconds from phrase 1's scheduled start, but a fresh Jam's played notes, its raw doodle notes
  * included, which are in seconds from its count-in's first beat. Throws, as a caller defect, on a
  * history with no phrase, an empty app version, a comment over 500 characters, an unknown or
@@ -306,6 +312,7 @@ export function encodeKeptSession(
       records,
       favorites,
       { doodle, playedNotesClock: clock },
+      history.accompaniment(),
       appVersion,
     ),
     playedNotes: facts.playedNotesKept
@@ -351,7 +358,8 @@ export interface RewrittenKeptBody {
 
 /**
  * A stored body encoded again after the session's save with phrase `phraseNumber` marked
- * a favorite or not, as `favorite` says, every other mark and field (the doodle too) as stored,
+ * a favorite or not, as `favorite` says, every other mark and field (the doodle and the
+ * accompaniment too, none when it holds none) as stored,
  * written by `appVersion`; with the number of favorites it then holds. Nothing when no body is
  * stored, or it cannot be read, or a newer app wrote it. Throws, as a caller defect, on a phrase
  * the body does not hold or an empty app version.
@@ -412,7 +420,8 @@ function splitByClock(
 /**
  * The decoded phrases with the played notes placed in them exactly as the session history
  * places them (each in the phrase its onset falls in, by onset), every field copied by name, and
- * an outcome holding only what the records hold: the result's id and seed are the stored request's.
+ * an outcome holding only what the records hold: the result's id and seed are the stored request's,
+ * and the request is the stored one.
  */
 function keptPhrases(
   phrases: readonly ParsedKeptPhrase[],
@@ -435,6 +444,7 @@ function keptPhrases(
         timeline: phrase.timeline,
       },
       provenance: { harmony: phrase.harmony },
+      request: phrase.request,
     },
     intent: phrase.intent,
     tempo: phrase.tempo,
@@ -467,7 +477,12 @@ function keptSession(stored: StoredKeptSession): KeptSession {
     body.doodle === null
       ? null
       : { doodle: body.doodle, playedNotesClock: body.playedNotesClock, rawDoodleNotes }
-  return deepFreeze({ summary, phrases: keptPhrases(body.phrases, fromPhraseOne), jam })
+  return deepFreeze({
+    summary,
+    phrases: keptPhrases(body.phrases, fromPhraseOne),
+    jam,
+    accompaniment: body.accompaniment,
+  })
 }
 
 /**
@@ -478,7 +493,8 @@ function keptSession(stored: StoredKeptSession): KeptSession {
  * beat, every other note counted from phrase 1's start before it is placed. Without a clock, a
  * played note before phrase 1 is refused. Any newer record leaves the whole session unread
  * (`newer`); any unreadable or invalid one, or records that disagree (a doodle exactly on a Jam
- * included), make it `unreadable`, never repaired, defaulted or partly decoded.
+ * included), make it `unreadable`, never repaired, defaulted or partly decoded. Its accompaniment
+ * is the parts on at its end as its body holds them, null when the body holds none.
  */
 // @spec-link [[module_kept_session_codec]]
 // @spec-link [[rule_outdated_tab_reads_what_it_can]]

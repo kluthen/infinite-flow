@@ -92,7 +92,8 @@ function keptJamPart(jam: KeptJam, suggestionDeclined: boolean): ReviewedJamPart
 }
 
 /**
- * The session a decoded kept session's Review draws: its phrases and start, the
+ * The session a decoded kept session's Review draws: its phrases, start and parts on at its end
+ * (none for a session kept before v4.0), the
  * instrument's name and the preset label its summary holds (never looked up by id or rebuilt from
  * the current settings), the tempo it reached, whether it
  * is pinned, the key it was read by, whether its played notes are kept, its favorite phrases and
@@ -101,11 +102,15 @@ function keptJamPart(jam: KeptJam, suggestionDeclined: boolean): ReviewedJamPart
 // @spec-link [[req_kept_session_review]]
 // @spec-link [[module_kept_session_codec]]
 // @spec-link [[rule_preset_label_kept_with_session]]
-function keptReviewedSession({ summary, phrases, jam }: KeptSession, key: string): ReviewedSession {
+function keptReviewedSession(
+  { summary, phrases, jam, accompaniment }: KeptSession,
+  key: string,
+): ReviewedSession {
   const history = Object.freeze({
     phrases: () => phrases,
     phraseCount: phrases.length,
     startedAt: summary.startedAt,
+    accompaniment: () => accompaniment,
   })
   return Object.freeze({
     history,

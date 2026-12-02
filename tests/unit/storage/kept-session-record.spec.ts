@@ -83,7 +83,11 @@ function decoded(stored: StoredKeptSession): KeptSession {
 
 /** The decoded session as the exports read a history. */
 function exportable(session: KeptSession) {
-  return { phrases: () => session.phrases, startedAt: session.summary.startedAt }
+  return {
+    phrases: () => session.phrases,
+    startedAt: session.summary.startedAt,
+    accompaniment: () => session.accompaniment,
+  }
 }
 
 /**
@@ -280,6 +284,7 @@ describe('decodeKeptSession of a stored session, for each built-in instrument', 
       expect(phrase.outcome).toEqual({
         result: record.outcome.result,
         provenance: { harmony: record.outcome.provenance.harmony },
+        request: record.outcome.request,
       })
       expect(phrase.intent).toEqual(record.intent)
       expect(phrase.tempo).toBe(record.tempo)
@@ -289,8 +294,7 @@ describe('decodeKeptSession of a stored session, for each built-in instrument', 
       expect(phrase.clef).toBe('treble')
     })
     const keys = allKeys(session)
-    for (const forbidden of [...FORBIDDEN_KEYS, 'request'])
-      expect(keys.has(forbidden), forbidden).toBe(false)
+    for (const forbidden of FORBIDDEN_KEYS) expect(keys.has(forbidden), forbidden).toBe(false)
     expect(isDeepFrozen(session)).toBe(true)
   })
 

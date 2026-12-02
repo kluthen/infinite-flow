@@ -1366,7 +1366,11 @@ sessions' `changes` (the changes after a session's save) throw unless a spec pas
 so do its `reports` of damaged sessions' deletions;
 `workspace-session-controller-damaged-sessions.spec.ts` passes a fake device of the three
 kept-session stores whose `changeKept` runs each change against it (refusals of the read or the
-batch, a gate and saving off injected) and logs every report.
+batch, a gate and saving off injected) and logs every report. The transport's mix starts from the
+stylesheet design's defaults unless a spec passes the saved mix it starts from
+(`controllerRig(script, fixedParts, { loadedMix })`, handed to `transportRig(outputLatency,
+loadedMix)`): `workspace-session-end-parts.spec.ts` turns parts on that way to check the parts a
+session ends with.
 
 ## Fake staff fit
 

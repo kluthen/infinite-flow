@@ -41,7 +41,11 @@ function decoded(records: KeptSessionRecords): KeptSession {
 /** The decoded session as the exports read a history. */
 function exportable(session: KeptSession): Parameters<typeof buildGeneratedNotesFile>[0] {
   const { phrases } = session
-  return { phrases: (): readonly KeptPhrase[] => phrases, startedAt: session.summary.startedAt }
+  return {
+    phrases: (): readonly KeptPhrase[] => phrases,
+    startedAt: session.summary.startedAt,
+    accompaniment: () => session.accompaniment,
+  }
 }
 
 /** The MusicXML file's text, built from a history-shaped value. */

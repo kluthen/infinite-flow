@@ -8,14 +8,17 @@
  * instrument profile and the preset selection of the locked settings and the session seed
  * the session started with; nothing derived from that seed is kept beside it. Every phrase carries the clef the session's instrument
  * was drawn in at its start, as display data beside the phrase, never in its intent. Beside the
- * phrases it keeps the mutations the session skipped at a dead end, which no kept session holds.
+ * phrases it keeps the mutations the session skipped at a dead end, which no kept session holds,
+ * and, recorded at the session's end, which accompaniment parts were on then.
  * It never reads the system time, touches no browser API and stores nothing outside memory.
  */
 
 import type { ExpectedNoteIdentity } from '../domain/acknowledgement/expected-note'
+import { ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
 import type { ConcertPitch } from '../domain/events/concert-pitch'
 import { deepFreeze } from '../domain/events/deep-freeze'
 import type { GenerationIntent } from '../domain/generation/generation-intent'
+import type { GenerationRequest } from '../domain/generation/generation-request'
 import type { GenerationResult } from '../domain/generation/generation-result'
 import type { GenerationProvenance } from '../domain/generation/orchestration/orchestration-types'
 import type { PresetSelection } from '../domain/presets/preset-selection'
@@ -29,6 +32,7 @@ import {
   type InstrumentProfileId,
 } from '../domain/profile/instrument-profiles'
 import type { Seed } from '../domain/random/seed'
+import { isPartsOnList, type SessionAccompaniment } from './session-accompaniment'
 import {
   doodlePlayedNotes,
   withPlayedNotes,
@@ -44,6 +48,7 @@ import type {
   SuccessfulOutcome,
 } from './session-types'
 
+export { arrangerPhraseOf, isPartsOnList, type SessionAccompaniment } from './session-accompaniment'
 export type {
   PlayedNoteIdentity,
   DoodleSuggestion,
@@ -62,7 +67,8 @@ export interface RecordedPlayedNote {
 
 /**
  * The parts of a phrase's outcome the Review and the exports read: its result (the shown concert
- * timeline) and the harmony its chord symbols and backing come from. A kept session holds exactly
+ * timeline), the harmony its chord symbols and backing come from, and the register and register
+ * window its request resolved, which place the accompaniment parts. A kept session holds exactly
  * these, so decoding one invents nothing the readers need.
  */
 // @spec-link [[service_session_history]]
@@ -70,6 +76,7 @@ export interface RecordedPlayedNote {
 export interface ReviewedOutcome {
   readonly result: GenerationResult
   readonly provenance: Pick<GenerationProvenance, 'harmony'>
+  readonly request: Pick<GenerationRequest, 'register' | 'registerWindow'>
 }
 
 /**
@@ -147,9 +154,12 @@ export interface SessionHistory {
   recordAcknowledgement(identity: ExpectedNoteIdentity): void
   recordDoodle(doodle: RecordedDoodle): void
   recordSuggestion(suggestion: DoodleSuggestion): void
+  recordAccompaniment(accompaniment: SessionAccompaniment): void
   phrases(): readonly SessionHistoryRecord[]
   doodle(): SessionDoodle | null
   suggestion(): DoodleSuggestion | null
+  /** The parts on at the session's end, or null until recorded. */
+  accompaniment(): SessionAccompaniment | null
   // @spec-link [[rule_vary_settings_skips_dead_end]]
   skippedMutations(): readonly SkippedMutation[]
   // @spec-link [[rule_adaptive_tempo_resets_after_session]]
@@ -330,6 +340,25 @@ function assertEndMatches(output: EndedOutput, recorded: number): void {
     )
 }
 
+/**
+ * A deep-frozen copy of the parts on at a session's end, or a SessionHistoryError when its
+ * arranger version is not this arranger's or its parts are not part voices, each once, in
+ * `PART_VOICES` order.
+ */
+// @spec-link [[service_session_history]]
+function checkedAccompaniment(accompaniment: SessionAccompaniment): SessionAccompaniment {
+  const { arrangerVersion, partsOn } = accompaniment
+  if (arrangerVersion !== ARRANGER_VERSION)
+    throw new SessionHistoryError(
+      `The accompaniment's arranger version must be ${ARRANGER_VERSION}, got ${String(arrangerVersion)}.`,
+    )
+  if (!isPartsOnList(partsOn))
+    throw new SessionHistoryError(
+      `The parts on must be distinct parts in order, got ${JSON.stringify(partsOn)}.`,
+    )
+  return deepFreeze({ arrangerVersion, partsOn: [...partsOn] })
+}
+
 /** The highest MIDI velocity; a played note's velocity is 1 to this. */
 const MAX_VELOCITY = 127
 
@@ -485,6 +514,7 @@ export function createSessionHistory(
   const skips: SkippedMutation[] = []
   let doodle: RecordedDoodle | null = null
   let suggestion: DoodleSuggestion | null = null
+  let endParts: SessionAccompaniment | null = null
   let snapshot: readonly SessionHistoryRecord[] | undefined
   let ended = false
 
@@ -554,6 +584,22 @@ export function createSessionHistory(
       if (suggestion !== null)
         throw new SessionHistoryError('The session already holds a suggestion.')
       suggestion = deepFreeze({ ...worked })
+    },
+    /**
+     * Keep the parts on at the session's end, once, before the end closes the history;
+     * an invalid one throws a SessionHistoryError.
+     */
+    // @spec-link [[service_session_history]]
+    recordAccompaniment(accompaniment: SessionAccompaniment): void {
+      assertOpen('The accompaniment')
+      if (endParts !== null)
+        throw new SessionHistoryError('The session already holds its accompaniment.')
+      endParts = checkedAccompaniment(accompaniment)
+    },
+    /** The parts on at the session's end, frozen, or null until recorded. */
+    // @spec-link [[service_session_history]]
+    accompaniment(): SessionAccompaniment | null {
+      return endParts
     },
     /** The suggestion kept with the session, or null when none was worked out. */
     suggestion(): DoodleSuggestion | null {

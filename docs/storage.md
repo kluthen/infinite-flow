@@ -327,11 +327,11 @@ first beat (a fresh Jam is one whose doodle was played in the session, not a kep
 
 Each record holds the envelope's two versions, then exactly these keys, and no other:
 
-| Record       | Keys                                                                                                                                                                                                                                                                 |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Session-wide | `startedAt`, `lengthSeconds`, `phraseCount`, `presetLabel`, `instrument`, `startingTempo`, `tempoReached`, `pinned`, `favoritesCount`, `comment`, `playedNotesKept`, `recordedByAppVersion`, `sessionSeed`, `isJam`, and `suggestionDeclined` on a Jam session only. |
-| Body         | `phrases`, in sounding order, each with `phraseNumber`, `startsAt`, `request`, `timeline`, `harmony`, `intent`, `tempo`, `isRepeat`, `repeatOf` (only on a repeat), `favorite`, `clef`; `doodle` on a Jam session only; `playedNotesClock` on a fresh Jam only.      |
-| Played notes | `notes`, in onset order, each with `pitch`, `velocity`, `onset`, `release`.                                                                                                                                                                                          |
+| Record       | Keys                                                                                                                                                                                                                                                                                                            |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Session-wide | `startedAt`, `lengthSeconds`, `phraseCount`, `presetLabel`, `instrument`, `startingTempo`, `tempoReached`, `pinned`, `favoritesCount`, `comment`, `playedNotesKept`, `recordedByAppVersion`, `sessionSeed`, `isJam`, and `suggestionDeclined` on a Jam session only.                                            |
+| Body         | `phrases`, in sounding order, each with `phraseNumber`, `startsAt`, `request`, `timeline`, `harmony`, `intent`, `tempo`, `isRepeat`, `repeatOf` (only on a repeat), `favorite`, `clef`; `doodle` on a Jam session only; `playedNotesClock` on a fresh Jam only; `accompaniment` on a session kept from v4.0 on. |
+| Played notes | `notes`, in onset order, each with `pitch`, `velocity`, `onset`, `release`.                                                                                                                                                                                                                                     |
 
 The session-wide record holds what a list row shows:
 
@@ -374,6 +374,16 @@ and `captureTempo`, the tempo it was captured at. A fresh Jam's body also holds 
 `playedNotesClock`: `doodleFirstBarline`, the doodle's first barline, and `phraseOneStart`,
 phrase 1's start, both in seconds from the count-in's first beat. A Jam on a kept doodle has no
 clock. The body keeps the doodle and the clock whether or not the played notes are kept.
+
+A session kept from v4.0 on holds its `accompaniment`: exactly `arrangerVersion`, the version of
+the accompaniment arranger whose rules render its parts (1), and `partsOn`, the accompaniment parts
+that were on when the session ended, read from the mix's part switches, each once in the
+arranger's part order (`thirds`, `counter-melody`, `fills`, `drums`), empty when every part was
+off. Nothing rendered is kept: a review or an export renders the parts again from each phrase's
+timeline, harmony and seed. The key is optional, so the body's data version stays 5 and no upgrade
+step runs: a body without it is a session kept before v4.0, read with no accompaniment (its
+accompaniment the backing only), and a favorite rewrite keeps it as stored, absent staying absent.
+The data version 4 reader, which only the upgrade step to data version 5 runs, refuses the key.
 
 Nothing else is kept: no acknowledgement, no rhythm or tension provenance, no diagnostics. The
 encoder copies every field by name onto fresh records, so what the history holds beyond them never
@@ -428,7 +438,9 @@ refusing a seventh. When the phrase had them, the intent also holds its carry-in
 group and its steering block, each read through the generation request's own parsers; a carry-in
 from no phrase is read only beside a steering block. An intent's instrument profile is read from the data it holds, through the
 domain's profile parser, and never rebuilt from its id, so a phrase reads back as it was played.
-A played-notes clock holds exactly its two moments, each finite and at least 0.
+A played-notes clock holds exactly its two moments, each finite and at least 0. An accompaniment
+holds exactly its two keys: `arrangerVersion` exactly 1, and `partsOn` a list of distinct parts in
+the arranger's part order; anything else makes the session unreadable.
 
 The records must also agree:
 
@@ -453,10 +465,12 @@ Only a refusal of a stored value turns into `unreadable`: an error that `isKeptP
 recognizes, from the kept-session validators or the domain parsers they call. Any other error is a
 defect and is thrown.
 
-The decoded value is a `KeptSession`: the `summary`, the `phrases`, each a `KeptPhrase`, and
-`jam`, null for a session that is no Jam. A `KeptPhrase` is a `ReviewedPhrase` with its repeat
-mark, its favorite mark and its clef. Its outcome holds only what the records hold: the `result`
-(the request id and seed of the stored request, and the timeline) and `provenance.harmony`. A
+The decoded value is a `KeptSession`: the `summary`, the `phrases`, each a `KeptPhrase`, `jam`,
+null for a session that is no Jam, and `accompaniment`, null for a session kept before v4.0. A
+`KeptPhrase` is a `ReviewedPhrase` with its repeat mark, its favorite mark and its clef. Its
+outcome holds only what the records hold: the `result` (the request id and seed of the stored
+request, and the timeline), `provenance.harmony` and the stored `request`, whose register and
+register window place the accompaniment parts (`arrangerPhraseOf`). A
 Jam's `jam` holds its `doodle` with its capture tempo, its `playedNotesClock` (null for a Jam on a
 kept doodle) and its `rawDoodleNotes`. With a clock, the played notes are split at
 `phraseOneStart` (`splitAtPhraseOne`): those before it are the raw doodle notes, kept as read, in
