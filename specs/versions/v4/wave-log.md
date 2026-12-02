@@ -273,3 +273,19 @@ state.
   backing export now renders all four parts (no throw on any corpus). Figures: 3 agents, 214 tool
   calls, 27.1M tokens in / 147k out, max context 232k, $12.31 at API prices.
   Chunk 6 dispatched (branch `v4.0-c6-sound-library`).
+- 2026-12-02: **chunk 6 merged** (48b93fbe; 6a 560be39d, 6b b2c19f47). Done when met: one
+  AudioContext and the worklet added once in `tests/e2e/audio/sound-library-real.spec.ts`; library
+  chunk 3,768 B, worklet 3,166 B, both lazy and precached, no audio file in the build
+  (`verify:boundaries` passes); a Start while loading starts at once on oscillators; a failed load
+  or setup stays failed, oscillator backing kept. Checks: typecheck, lint, format, link lint;
+  vitest audio + boundaries 707; Playwright tests/e2e/audio 52 passed. **Start-up 409,059 B of
+  409,600 B (541 B left)**: chunk 7's brief carries it; a lever is the owner's call. For L1:
+  every peak, envelope, filter sweep, FM/AM setting, reverb send and drum sound still to tune by
+  ear. For the sync: A1, `req_session_backing_track`, `rule_no_recorded_sound` STABLE, D599's
+  rewording; the three DRAFT module atoms worded from `createSoundLibraryLoader`/`loadWhenIdle`,
+  `SoundLibraryInstance` (`playNote`, `openDrumKit`, `connectReverb`),
+  `src/audio/worklets/drum-kit.worklet.ts`. Risks: a session opened within ~1.5 s of Stop may hear
+  a faint reverb tail; `tests/e2e/workspace-harness/main.ts` over the 400-line warning. Figures: 3
+  agents, 214 tool calls, 30.1M tokens in / 231k out, max context 268k, $14.18 at API prices.
+  Branch `v4.0-c1-spike` may now go (the plan kept it until chunk 6 merged); left for the owner's
+  word. Chunk 7 dispatched (branch `v4.0-c7-parts-played`).

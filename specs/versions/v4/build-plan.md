@@ -423,7 +423,12 @@ Architecture capture: none
 
 ### Chunk 6 — The sound library adopted
 
-Status: in progress (scope B, the fallback, by gate SPK, spec D608)
+Status: merged (w2, 48b93fbe)
+Record: 560be39d (6a), b2c19f47 (6b), merged 48b93fbe. No deviation. Choices inside the chunk, for
+the sync and L1: a note past a voice's polyphony replaces the oldest (5 ms fade); each reverb-fed
+channel's send carries its own on/off and volume gain, set with the main one; the reverb's output
+fades at Stop and is restored by the next session; the library is chosen at the session's first
+scheduled backing note (phrase 1, spec D609); all three drums in the worklet.
 Wave: 2
 Depends on: SPK (done), P2 (its capture), C1 (merge, A1)
 Architecture capture: **the sound library's loading and sounding**: the lazy chunk fetched when
@@ -477,7 +482,7 @@ as `module_sound_library_loading`, `module_sound_library_voices` and
 
 ### Chunk 7 — The parts played
 
-Status: planned
+Status: in progress
 Wave: 2
 Depends on: 6 (P2's capture fixes the sounding), 8 (P2's capture fixes the parts a session ends
 with), wave 1 (2–5)
