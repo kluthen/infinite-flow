@@ -63,7 +63,19 @@ type WorkspaceHarnessAudioMode = 'fake' | 'real'
  */
 type WorkspaceHarnessSoundLibraryMode = 'ready' | 'loading' | 'failed' | 'setup-fails'
 
-/** The page's sound-library loader, on the fake chunk the URL chose. */
+/** One note the real sound library was asked to play: its voice, its pitch and its times. */
+interface WorkspaceHarnessLibraryNote {
+  readonly voice: 'bass' | 'chords' | 'thirds' | 'counter-melody' | 'fills'
+  readonly pitch: number
+  readonly at: number
+  readonly until: number
+}
+
+/**
+ * The page's sound-library loader, on the chunk the URL chose: with `?audio=real`, the `ready`
+ * mode's chunk (and the `loading` mode's, once loaded) is the real library, its notes recorded;
+ * otherwise a fake one.
+ */
 interface WorkspaceHarnessSoundLibraryApi {
   mode: () => WorkspaceHarnessSoundLibraryMode
   /** The loader's state now. */
@@ -72,6 +84,8 @@ interface WorkspaceHarnessSoundLibraryApi {
   finishLoading: () => void
   /** The message of every failure the loader reported, in order. */
   failures: () => readonly string[]
+  /** Every note the real library was asked to play, in order; empty on a fake chunk. */
+  libraryNotes: () => readonly WorkspaceHarnessLibraryNote[]
 }
 
 /** A started session's timeline on the audio clock, in seconds. */

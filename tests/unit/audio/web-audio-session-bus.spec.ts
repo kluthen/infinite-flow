@@ -11,8 +11,14 @@ import { describe, expect, it } from 'vitest'
 import { envelopeOf, pathToDestination } from './fake-web-audio-context'
 import { MIDDLE_C_HZ, setUp } from './web-audio-bus-rig'
 
-/** How many mix gains the output builds before any bus opens: two per channel. */
-const MIX_GAIN_COUNT = 16
+/**
+ * How many mix gains the output builds before any bus opens: two per channel, a wet twin of both
+ * for each of the three reverb-fed channels, the reverb input and the reverb return.
+ */
+const MIX_GAIN_COUNT = 24
+
+/** How many fade gains a bus opens: one per route, then the backing's wet fade. */
+const BUS_FADE_COUNT = 6
 
 // @test-link [[rule_count_in_always_clicks]]
 describe('click routes', () => {
@@ -218,7 +224,7 @@ describe('the synthesized backing', () => {
 
     expect([...fake.accessedMembers].sort()).toEqual(['createGain', 'createOscillator'])
     expect(fake.oscillators).toHaveLength(2)
-    expect(fake.gains).toHaveLength(MIX_GAIN_COUNT + 5 + 2)
+    expect(fake.gains).toHaveLength(MIX_GAIN_COUNT + BUS_FADE_COUNT + 2)
   })
 
   // @test-link [[req_session_backing_track]]
@@ -302,7 +308,7 @@ describe('the guide routes', () => {
   it("sends each guide's notes through its own fade gain, its on/off gain, then its volume", () => {
     const { fake, output, melodyEnable, melodyVolume, rhythmEnable, rhythmVolume } = setUp()
     const bus = output.openSessionBus()
-    const fades = fake.gains.slice(MIX_GAIN_COUNT)
+    const fades = fake.gains.slice(MIX_GAIN_COUNT, MIX_GAIN_COUNT + 5)
     expect(fades.map((node) => node.gain.value)).toEqual([1, 1, 1, 1, 1])
     bus.scheduleGuideNote({ role: 'melody-guide', pitch: 60, at: 2, until: 2.5 })
     bus.scheduleGuideNote({ role: 'rhythm-guide', pitch: 60, at: 2, until: 2.5 })
@@ -328,7 +334,7 @@ describe('the guide routes', () => {
     const { fake, output } = setUp()
     output.openSessionBus().fadeOut(5, 0.1)
 
-    const fades = fake.gains.slice(MIX_GAIN_COUNT)
+    const fades = fake.gains.slice(MIX_GAIN_COUNT, MIX_GAIN_COUNT + 5)
     expect(fades).toHaveLength(5)
     for (const fade of fades) {
       expect(fade.gain.calls).toEqual([
@@ -349,6 +355,6 @@ describe('the guide routes', () => {
 
     expect([...fake.accessedMembers].sort()).toEqual(['createGain', 'createOscillator'])
     expect(fake.oscillators).toHaveLength(2)
-    expect(fake.gains).toHaveLength(MIX_GAIN_COUNT + 5 + 2)
+    expect(fake.gains).toHaveLength(MIX_GAIN_COUNT + BUS_FADE_COUNT + 2)
   })
 })

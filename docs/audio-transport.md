@@ -257,10 +257,11 @@ last measure of the phrase before, so it is queued a measure before it starts, w
 
 ### The voices
 
-The backing is synthesized from oscillators and gains only: no sample, no audio file and no extra
-download. Its two sound roles' entries in `SOUND_ROLE_VOICES` (`audio-ports.ts`, see
-[The guide playback](#the-guide-playback)) set its placeholder timbre and levels, unchanged since
-v2.0:
+In a session the sound library was ready and set up for, the backing sounds on the library's bass
+and chords voices (see [The sound library](#the-sound-library)). Otherwise it is synthesized from
+oscillators and gains only: no sample, no audio file and no extra download. Its two sound roles'
+entries in `SOUND_ROLE_VOICES` (`sound-roles.ts`, see [The guide playback](#the-guide-playback))
+set this oscillator timbre and its levels, unchanged since v2.0:
 
 - the bass is a triangle wave, each chord note a quieter sine wave;
 - each note gets its own oscillator and its own envelope gain: it rises from silence in 5 ms,
@@ -270,9 +271,9 @@ v2.0:
 - a note shorter than the rise plus the fall (45 ms), or a pitch that isn't a whole MIDI number
   from 0 to 127, is refused.
 
-`npm run verify:boundaries` keeps it that way: it rejects the sample and decoding calls of Web Audio
-anywhere in `src/`, and any audio or sample file in the build output (see
-[`docs/testing.md`](testing.md#scripts)).
+`npm run verify:boundaries` keeps every voice free of recorded sound: it rejects the decoding and
+streaming calls of Web Audio anywhere in `src/`, and any audio or sample file in the build output
+(see [`docs/testing.md`](testing.md#scripts)).
 
 ## The mix
 
@@ -284,7 +285,16 @@ count-in route:                      click-volume -> destination
 backing route:       backing-enable -> backing-volume -> destination
 melody-guide route:  melody-guide-enable -> melody-guide-volume -> destination
 rhythm-guide route:  rhythm-guide-enable -> rhythm-guide-volume -> destination
+backing reverb send: backing-wet-enable -> backing-wet-volume -> reverb input
+reverb:              reverb input -> (the library's convolver) -> reverb return -> destination
 ```
+
+Each channel a library voice sends to the reverb from (the backing, the counter-melody and the
+fills, read from the voices' data) has a **wet twin** of its two gains, feeding the one reverb
+input. `setGain('<channel>-enable' | '<channel>-volume')` sets the dry gain and its wet twin alike,
+so a channel's switch and volume govern its reverb too; the output's API is unchanged. The reverb
+input goes nowhere until a session's first backing note finds the library set up and routes it
+through the library's convolver into the reverb return.
 
 The mix has four **channels**, `click`, `backing`, `melody-guide` and `rhythm-guide`
 (`MIX_CHANNELS`), each with an on/off gain `<channel>-enable` and a volume gain
@@ -370,14 +380,66 @@ How the transport plays them:
   range and first-load levels are the `--mix-melody-guide-volume-{min,default}` and
   `--mix-rhythm-guide-volume-{min,default}` tokens, the maximum and step shared.
 
+## The sound library
+
+The v4 accompaniment sounds on a **sound library** of our own code: plain Web Audio, the pitched
+voices from native nodes, the drums in one AudioWorklet, one shared convolution reverb, no
+dependency and no recorded sound (master spec §9). So far the session bus sounds only the backing
+on it; the parts' voices and the drums are built and wait for the parts' sounding.
+
+- **Loading.** The library is a lazy chunk, `src/audio/sound-library.ts`, reached only through the
+  loader's dynamic `import()` (`sound-library-loader.ts`), started once the page is idle after its
+  first paint; the service worker precaches it with the app's other JavaScript. The loader's state
+  is `loading`, then `ready`, or `failed` for good when the import or a setup fails.
+- **Setup at Start.** The app's one audio context is still created in the Start (or "Connect
+  controller") click. As each session bus opens, the loader opens the session's view of the
+  library; when the library is ready, that starts its setup on the context, once per context and
+  never awaited: `soundLibrary.setUp(context)` adds the drum-kit worklet module, generates the
+  reverb's impulse with `context.createBuffer` and builds the one convolver on it, then resolves
+  the `SoundLibraryInstance`. The library creates no context, no `OfflineAudioContext` and no
+  buffer source.
+- **The latch.** The bus reads the session's view (`atPhraseOne()`) once, when it schedules the
+  session's first backing note. If the setup has ended by then, every backing note of the session
+  sounds on the library (bass on `bass`, chord notes on `chords`, their sends into the backing's
+  wet fade) and the reverb input is routed through the library's reverb
+  (`connectReverb(input, return)`, once per input). Otherwise (the library loading, failed, or its
+  setup not ended) every backing note of the session sounds on its oscillators, as in v3.4. The
+  notes' pitches and times are the same either way; the click and the two guides always keep their
+  oscillators.
+- **Voices as data.** Each library voice is one entry in `sound-roles.ts`, beside the oscillator
+  entries: `LIBRARY_VOICES` (bass, chords, thirds, counter-melody, fills: the kind, `filtered`,
+  `fm` or `am`, with its options, the peak, the envelope as `[attack, decay, sustain, release]`, the
+  polyphony, the reverb send level and the mix channel) and `LIBRARY_DRUMS` (kick, snare, hi-hat:
+  the kind, the peak, the 60 dB decay, the kick's pitch sweep, the mix channel). No setting reads
+  them. The values are set by ear and tuned at the listening check.
+- **The pitched voices** (`native-voices.ts`, in the lazy chunk) build each note from oscillators,
+  gains and biquad filters: the bass a square through a low-pass falling from 700 Hz, dry; the
+  chords FM at harmonicity 3 with a low index, up to 8 at once; the thirds AM, a 25 ms attack,
+  quieter than the melody guide; the counter-melody a sawtooth through a 1.2 kHz low-pass, a 60 ms
+  attack; the fills FM with a bright attack and a fast decay. Each note's envelope fits inside the
+  note (`envelopeEvents`): silence at its start, the release over by its end, where every source
+  stops; every node of the note is unhooked once it has ended, so the node count does not grow. A
+  note over a voice's polyphony takes the oldest one's place, which fades out over 5 ms.
+- **The worklet** (`src/audio/worklets/drum-kit.worklet.ts`) synthesizes the kick (a falling
+  sine), the snare (seeded white noise) and the hi-hat (inharmonic squares, high-passed), each hit
+  posted with its audio time and started on that exact sample frame (`drum-kit-dsp.ts`, plain
+  functions a unit test renders). It is built as its own JavaScript file through Vite's
+  `?worker&url` import, loaded from `'self'` (no security-policy change) and precached; the
+  drum-kit node, `openDrumKit(destination)`, takes hits and an end, and is unhooked once its
+  processor has ended.
+- **The reverb** is one convolver per context, its impulse 1.5 s of seeded white noise falling by
+  60 dB, fed by the chords, the counter-melody and the fills through their send levels.
+
 ## Stop
 
 Every session opens a fresh **session bus**: five fade gains, one per click route, one for the
-backing and one per guide. On stop the bus fades all five to silence over `STOP_FADE_SECONDS` (0.1 s, the rule's
-"about 100 ms") and the scheduler halts. Sound already planned past the fade goes through the
-faded bus and stays silent, guide notes still ringing included, and the next
-session gets a fresh bus that the fade never touched. `stop` returns `fadeEndsAt`, when the fade
-reaches silence.
+backing and one per guide, and a wet fade for the backing's reverb send. On stop the bus fades
+them all, and the reverb's return, to silence over `STOP_FADE_SECONDS` (0.1 s, the rule's "about
+100 ms") and the scheduler halts, so the fade cuts every library voice and the reverb's tail with
+the rest. Sound already planned past the fade goes through the faded bus and stays silent, guide
+notes still ringing included, and the next session gets a fresh bus that the fade never touched;
+opening it sets the reverb return back to full level at that moment. `stop` returns `fadeEndsAt`,
+when the fade reaches silence.
 
 A hidden tab ends the session exactly like Stop. The session controller detects it through its
 page-visibility port (see [Ends](session-engine.md#ends)).

@@ -6,7 +6,59 @@
  * reached only through a dynamic `import()`.
  */
 
+import type { LibraryDrumName, LibraryVoiceName } from './sound-roles'
 import type { WebAudioContextPort } from './web-audio-output'
+import type {
+  WebAudioNodePort,
+  WebAudioOscillatorNodePort,
+  WebAudioParamPort,
+} from './web-audio-voices'
+import type { DrumKitMessage } from './worklets/drum-kit-protocol'
+
+/** An audio parameter as the library automates it: it can also hold its curve at a time. */
+export interface SoundLibraryParamPort extends WebAudioParamPort {
+  cancelAndHoldAtTime(cancelTime: number): unknown
+}
+
+/** An audio node as the library wires it: into another node, or into a node's parameter. */
+export interface SoundLibraryNodePort extends WebAudioNodePort {
+  connect(destination: WebAudioNodePort | SoundLibraryParamPort): unknown
+}
+
+/** A gain node as the library uses it. */
+export interface SoundLibraryGainNodePort extends SoundLibraryNodePort {
+  readonly gain: SoundLibraryParamPort
+}
+
+/** An oscillator as the library uses it. */
+export interface SoundLibraryOscillatorNodePort
+  extends SoundLibraryNodePort, Omit<WebAudioOscillatorNodePort, 'connect' | 'frequency'> {
+  readonly frequency: SoundLibraryParamPort
+}
+
+/** A biquad filter as the library uses it. */
+export interface SoundLibraryFilterNodePort extends SoundLibraryNodePort {
+  type: BiquadFilterType
+  readonly frequency: SoundLibraryParamPort
+  readonly Q: SoundLibraryParamPort
+}
+
+/** A convolver as the library uses it: its impulse buffer. */
+export interface SoundLibraryConvolverNodePort extends SoundLibraryNodePort {
+  buffer: SoundLibraryBufferPort | null
+}
+
+/**
+ * The library's drum-kit worklet node: messages go to its processor through `port`, and the
+ * processor's one message back says it has ended.
+ */
+export interface SoundLibraryDrumNodePort extends WebAudioNodePort {
+  readonly port: {
+    postMessage(message: DrumKitMessage): void
+    addEventListener(type: 'message', listener: (event: { readonly data: unknown }) => void): void
+    start(): void
+  }
+}
 
 /** An audio buffer as the library fills it: one channel's samples, written in place. */
 // @spec-link [[module_sound_library_loading]]
@@ -27,15 +79,48 @@ export interface SoundLibraryContextPort extends WebAudioContextPort {
   readonly sampleRate: number
   readonly audioWorklet: { addModule(moduleUrl: string): Promise<void> }
   createBuffer(numberOfChannels: number, length: number, sampleRate: number): SoundLibraryBufferPort
+  createGain(): SoundLibraryGainNodePort
+  createOscillator(): SoundLibraryOscillatorNodePort
+  createBiquadFilter(): SoundLibraryFilterNodePort
+  createConvolver(): SoundLibraryConvolverNodePort
+}
+
+/** One note a pitched library voice plays: its concert MIDI pitch, its start and its end. */
+// @spec-link [[module_sound_library_voices]]
+export interface SoundLibraryNote {
+  readonly pitch: number
+  readonly at: number
+  readonly until: number
+}
+
+/** One drum-kit node, opened into one destination. */
+// @spec-link [[module_sound_library_voices]]
+export interface SoundLibraryDrumKit {
+  /** Sound `drum` from audio time `at` at `velocity` (above 0, at most 1). */
+  hit(drum: LibraryDrumName, at: number, velocity: number): void
+  /** Stop the kit at audio time `at`; the node is unhooked once its processor has ended. */
+  end(at: number): void
 }
 
 /**
- * The library set up on one audio context. In this form it only names the context it was set up
- * on; the library's voices are added to it as they are built.
+ * The library set up on one audio context: the context, its voices and its shared reverb.
+ * `playNote` sounds one note of a pitched voice, starting at the note's start and silent by its
+ * end, into `dry`, and, for a voice with a reverb send, its send into `wet` (required then).
+ * `openDrumKit` opens a drum-kit node into `destination`. `connectReverb` routes `input` through
+ * the reverb into `into`, once per input. Every method throws on an argument it cannot play.
  */
 // @spec-link [[module_sound_library_loading]]
+// @spec-link [[module_sound_library_voices]]
 export interface SoundLibraryInstance {
   readonly context: SoundLibraryContextPort
+  playNote(
+    voice: LibraryVoiceName,
+    note: SoundLibraryNote,
+    dry: WebAudioNodePort,
+    wet?: WebAudioNodePort,
+  ): void
+  openDrumKit(destination: WebAudioNodePort): SoundLibraryDrumKit
+  connectReverb(input: WebAudioNodePort, into: WebAudioNodePort): void
 }
 
 /**

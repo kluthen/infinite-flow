@@ -1,5 +1,6 @@
 /**
- * The Web Audio output against a recording fake context: the sixteen mix gains and their wiring, how
+ * The Web Audio output against a recording fake context: the sixteen dry mix gains and their wiring
+ * (the reverb's gains are in ./web-audio-output-reverb.spec.ts), how
  * a gain change is scheduled, the audio clock readings, the interruption notice, that nothing
  * ever suspends or closes the context, and how the one real context is opened.
  */
@@ -21,6 +22,12 @@ import {
   type FakeWebAudioContext,
 } from './fake-web-audio-context'
 
+/**
+ * How many mix gains the output builds: two per channel, a wet twin of both for each of the three
+ * reverb-fed channels, the reverb input and the reverb return.
+ */
+const MIX_GAIN_COUNT = 24
+
 // @test-link [[req_session_audio_mix]]
 describe('the mix gains', () => {
   // @test-link [[req_session_audio_mix]]
@@ -32,7 +39,7 @@ describe('the mix gains', () => {
     const backingEnable = mixNode(output, fake, 'backing-enable')
     const backingVolume = mixNode(output, fake, 'backing-volume')
 
-    expect(fake.gains).toHaveLength(16)
+    expect(fake.gains).toHaveLength(MIX_GAIN_COUNT)
     expect(pathToDestination(clickEnable, fake.destination)).toEqual([
       clickEnable,
       clickVolume,
@@ -60,7 +67,7 @@ describe('the mix gains', () => {
       const volume = mixNode(output, fake, `${guide}-volume`)
 
       expect(new Set(gains).size).toBe(16)
-      expect(fake.gains).toHaveLength(16)
+      expect(fake.gains).toHaveLength(MIX_GAIN_COUNT)
       expect(pathToDestination(enable, fake.destination)).toEqual([
         enable,
         volume,
@@ -79,7 +86,7 @@ describe('the mix gains', () => {
     const backingEnable = mixNode(output, fake, 'backing-enable')
 
     output.openSessionBus()
-    const fades = fake.gains.slice(16, 19)
+    const fades = fake.gains.slice(MIX_GAIN_COUNT, MIX_GAIN_COUNT + 3)
     expect(fades.map((fade) => fade.outputs)).toEqual([
       [clickVolume],
       [clickEnable],
@@ -96,7 +103,7 @@ describe('the mix gains', () => {
     const rhythmEnable = mixNode(output, fake, 'rhythm-guide-enable')
 
     const bus = output.openSessionBus()
-    const fades = fake.gains.slice(16)
+    const fades = fake.gains.slice(MIX_GAIN_COUNT, MIX_GAIN_COUNT + 5)
     expect(fades).toHaveLength(5)
     expect(fades.slice(3).map((fade) => fade.outputs)).toEqual([[melodyEnable], [rhythmEnable]])
 
@@ -125,10 +132,14 @@ describe('the mix gains', () => {
 
   // @test-link [[req_session_audio_mix]]
   // @test-link [[req_guide_playback]]
-  it('starts all sixteen gains at 1, both guides and the four parts included', () => {
+  it('starts all sixteen dry gains at 1, both guides and the four parts included', () => {
     const fake = createFakeWebAudioContext()
-    createWebAudioOutput(fake.port, fake.performanceNow, unloadedSoundLibrary())
-    expect(fake.gains.map((node) => node.gain.value)).toEqual([
+    const output = createWebAudioOutput(fake.port, fake.performanceNow, unloadedSoundLibrary())
+    const gains = MIX_CHANNELS.flatMap((channel) => [
+      mixNode(output, fake, `${channel}-enable`),
+      mixNode(output, fake, `${channel}-volume`),
+    ])
+    expect(gains.map((node) => node.gain.value)).toEqual([
       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     ])
   })

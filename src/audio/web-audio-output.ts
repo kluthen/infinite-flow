@@ -1,14 +1,16 @@
 /**
  * The audio output on Web Audio: the one audio context's clock, the mix's gains, two per channel,
  * and the per-session buses. The graph is built once: each channel's on/off gain feeds its volume
- * gain, which feeds the speakers. Muting is always a gain at zero; nothing here suspends, closes or pauses the
- * context, so the audio clock never stops while the app runs.
+ * gain, which feeds the speakers; each reverb-fed channel also has a wet twin of both gains,
+ * feeding the one reverb input, and the reverb's return feeds the speakers once the sound library
+ * routes the input through its reverb. Muting is always a gain at zero; nothing here suspends,
+ * closes or pauses the context, so the audio clock never stops while the app runs.
  */
 
 import type { AudioOutput, ClockAnchor, MixGain } from './audio-ports'
 import type { SoundLibraryContextPort, SoundLibrarySessions } from './sound-library-ports'
-import { MIX_CHANNELS, type MixChannel } from './sound-roles'
-import { createWebAudioSessionBus } from './web-audio-session-bus'
+import { LIBRARY_VOICES, MIX_CHANNELS, type MixChannel } from './sound-roles'
+import { createWebAudioSessionBus, type SessionBusReverb } from './web-audio-session-bus'
 import type {
   WebAudioGainNodePort,
   WebAudioNodeFactory,
@@ -30,15 +32,39 @@ export interface WebAudioContextPort extends WebAudioNodeFactory {
   addEventListener(type: 'statechange', listener: () => void): void
 }
 
-/** A new gain node at gain 1, connected on to `destination`. */
+/** A new gain node at gain 1, connected on to `destination` when one is given. */
 function mixGainInto(
   context: WebAudioNodeFactory,
-  destination: WebAudioNodePort,
+  destination?: WebAudioNodePort,
 ): WebAudioGainNodePort {
   const node = context.createGain()
   node.gain.value = 1
-  node.connect(destination)
+  if (destination) node.connect(destination)
   return node
+}
+
+/**
+ * The mix's reverb gains, each at 1: the reverb input (connected on only when the sound library
+ * routes it through its reverb), the reverb return into the speakers, and, for each channel a
+ * library voice sends to the reverb from, a wet volume gain into the input and a wet on/off gain
+ * into that volume, keyed by the dry gain they mirror.
+ */
+// @spec-link [[req_session_audio_mix]]
+// @spec-link [[module_sound_library_voices]]
+function buildReverbMix(context: WebAudioContextPort) {
+  const input = mixGainInto(context)
+  const channels = new Set(
+    Object.values(LIBRARY_VOICES)
+      .filter((voice) => voice.send > 0)
+      .map((voice) => voice.channel),
+  )
+  const wet: Partial<Record<MixGain, WebAudioGainNodePort>> = {}
+  for (const channel of channels) {
+    const volume = mixGainInto(context, input)
+    wet[`${channel}-volume`] = volume
+    wet[`${channel}-enable`] = mixGainInto(context, volume)
+  }
+  return { input, returnGain: mixGainInto(context, context.destination), wet }
 }
 
 /**
@@ -121,9 +147,12 @@ function readClockAnchor(context: WebAudioContextPort, performanceNow: () => num
  * The audio output over `context`: its clock readings (the clock anchor reads
  * `performanceNow` for the page's performance.now() timeline), the mix's gains built once, a
  * fresh bus per session (its click routes into the click gains, its backing into the backing
- * on/off gain, each guide into its own on/off gain), handed the session's view of the sound
- * library that `soundLibrary` opens on `context` as the bus opens, synchronously, and the
- * interruption notice. Muting is a gain at zero; it never suspends, closes or pauses the context.
+ * on/off gain, each guide into its own on/off gain, the backing's reverb send into its wet on/off
+ * gain), handed the session's view of the sound library that `soundLibrary` opens on `context` as
+ * the bus opens, synchronously, and the interruption notice. A gain change sets the gain and, for
+ * a reverb-fed channel, its wet twin alike. Opening a bus sets the reverb return back to 1 at that
+ * moment, after the previous session's fade cut it. Muting is a gain at zero; it never suspends,
+ * closes or pauses the context.
  */
 // @spec-link [[req_session_audio_mix]]
 // @spec-link [[rule_playhead_follows_audio_clock]]
@@ -135,6 +164,12 @@ export function createWebAudioOutput(
   soundLibrary: SoundLibrarySessions,
 ): AudioOutput {
   const mix = buildMix(context)
+  const { input, returnGain, wet } = buildReverbMix(context)
+  const reverb: SessionBusReverb = {
+    sends: { backing: wet['backing-enable']! },
+    input,
+    returnGain,
+  }
   const interruptionListeners: (() => void)[] = []
   watchInterruptions(context, interruptionListeners)
   return {
@@ -147,11 +182,16 @@ export function createWebAudioOutput(
           `A ${gain} gain change needs a finite value and time, got ${value} at ${at}`,
         )
       }
-      mix[gain].gain.cancelScheduledValues(at)
-      mix[gain].gain.setValueAtTime(value, at)
+      for (const node of [mix[gain], wet[gain]]) {
+        node?.gain.cancelScheduledValues(at)
+        node?.gain.setValueAtTime(value, at)
+      }
     },
-    openSessionBus: () =>
-      createWebAudioSessionBus(
+    openSessionBus: () => {
+      const now = context.currentTime
+      returnGain.gain.cancelScheduledValues(now)
+      returnGain.gain.setValueAtTime(1, now)
+      return createWebAudioSessionBus(
         context,
         {
           'count-in': mix['click-volume'],
@@ -161,7 +201,9 @@ export function createWebAudioOutput(
           'rhythm-guide': mix['rhythm-guide-enable'],
         },
         soundLibrary.openSession(context),
-      ),
+        reverb,
+      )
+    },
     onInterrupted: (listener) => {
       interruptionListeners.push(listener)
     },

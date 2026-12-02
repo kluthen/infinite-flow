@@ -1,15 +1,55 @@
 /**
- * Stand-ins for the sound library's lazy chunk, for the loader specs and the workspace harness: a
- * dynamic import a test settles by hand, a library module whose setups a test settles by hand,
- * and the four harness modes built from them (ready, loading, failed, setup-fails).
+ * Stand-ins for the sound library's lazy chunk, for the loader and bus specs and the workspace
+ * harness: a recording library instance, a dynamic import a test settles by hand, a library module
+ * whose setups a test settles by hand, and the four harness modes built from them (ready, loading,
+ * failed, setup-fails).
  */
 
 import type {
   SoundLibraryContextPort,
   SoundLibraryInstance,
   SoundLibraryModule,
+  SoundLibraryNote,
 } from '@/audio/sound-library-ports'
 import { createSoundLibraryLoader, type SoundLibraryLoader } from '@/audio/sound-library-loader'
+import type { LibraryVoiceName } from '@/audio/sound-roles'
+import type { WebAudioNodePort } from '@/audio/web-audio-voices'
+
+/** One note a fake library instance was asked to play, with where its dry and wet sound go. */
+export interface FakeLibraryNote {
+  readonly voice: LibraryVoiceName
+  readonly note: SoundLibraryNote
+  readonly dry: WebAudioNodePort
+  readonly wet: WebAudioNodePort | undefined
+}
+
+/** A recording library instance: every note played and every reverb connection asked for. */
+export interface FakeSoundLibraryInstance extends SoundLibraryInstance {
+  readonly notes: FakeLibraryNote[]
+  readonly reverbConnections: (readonly [input: WebAudioNodePort, into: WebAudioNodePort])[]
+}
+
+/** A library instance on `context` that records what it is asked and sounds nothing. */
+export function createFakeSoundLibraryInstance(
+  context: SoundLibraryContextPort,
+): FakeSoundLibraryInstance {
+  const notes: FakeLibraryNote[] = []
+  const reverbConnections: (readonly [WebAudioNodePort, WebAudioNodePort])[] = []
+  return {
+    context,
+    notes,
+    reverbConnections,
+    playNote: (voice, note, dry, wet) => {
+      notes.push({ voice, note: { ...note }, dry, wet })
+    },
+    openDrumKit: () => {
+      throw new Error('fake sound library: no test opens a drum kit on the fake instance')
+    },
+    connectReverb: (input, into) => {
+      reverbConnections.push([input, into])
+    },
+  }
+}
 
 /** A promise and the two hands that settle it. */
 interface Deferred<T> {
@@ -36,7 +76,7 @@ export interface ManualSoundLibraryModule {
   /** The contexts `setUp` was called on, in call order. */
   readonly setUpCalls: readonly SoundLibraryContextPort[]
   /** End the setup started on `context` (its oldest pending one); throws if none is pending. */
-  readonly endSetUp: (context: SoundLibraryContextPort) => SoundLibraryInstance
+  readonly endSetUp: (context: SoundLibraryContextPort) => FakeSoundLibraryInstance
   /** Fail the setup started on `context`; throws if none is pending. */
   readonly failSetUp: (context: SoundLibraryContextPort, error: Error) => void
 }
@@ -64,7 +104,7 @@ export function createManualSoundLibraryModule(): ManualSoundLibraryModule {
     },
     setUpCalls,
     endSetUp: (context) => {
-      const instance = { context }
+      const instance = createFakeSoundLibraryInstance(context)
       takePending(context).resolve(instance)
       return instance
     },
@@ -130,9 +170,9 @@ export interface FakeSoundLibrary {
   readonly finishLoading: () => void
 }
 
-/** A library module whose setup ends at once with an instance on the context. */
+/** A library module whose setup ends at once with a recording instance on the context. */
 const instantModule: SoundLibraryModule = {
-  setUp: (context) => Promise.resolve({ context }),
+  setUp: (context) => Promise.resolve(createFakeSoundLibraryInstance(context)),
 }
 
 /** A library module whose setup always fails. */
@@ -142,16 +182,19 @@ const failingSetUpModule: SoundLibraryModule = {
 
 /**
  * A loader on a fake chunk in `mode`, its load started at once. Failures are reported through
- * `reportFailure`, as the production loader reports them.
+ * `reportFailure`, as the production loader reports them. The chunk that loads in `ready` mode,
+ * and in `loading` mode at `finishLoading`, is `readyModule`: by default one whose setup ends at
+ * once with a recording instance.
  */
 export function createFakeSoundLibrary(
   mode: FakeSoundLibraryMode,
   reportFailure: (error: unknown) => void,
+  readyModule: SoundLibraryModule = instantModule,
 ): FakeSoundLibrary {
   const chunk = createManualLibraryImport()
   const loader = createSoundLibraryLoader({ importLibrary: chunk.importLibrary, reportFailure })
   loader.load()
-  if (mode === 'ready') chunk.resolve(instantModule)
+  if (mode === 'ready') chunk.resolve(readyModule)
   if (mode === 'setup-fails') chunk.resolve(failingSetUpModule)
   if (mode === 'failed') chunk.reject(new Error('fake sound library: the chunk failed to load'))
   return {
@@ -160,7 +203,7 @@ export function createFakeSoundLibrary(
       if (mode !== 'loading') {
         throw new Error(`fake sound library: finishLoading() needs the loading mode, not ${mode}`)
       }
-      chunk.resolve(instantModule)
+      chunk.resolve(readyModule)
     },
   }
 }
