@@ -36,6 +36,11 @@
  *   Web Audio output with `?audio=real`, both recorded, started only by a click on the page's own
  *   "Start audio (harness)" button, which stands in for chunk 15's Start click, with backing
  *   queued from the shown phrase's harmony, read here from the session's own result;
+ * - the sound library (sound-library-seams.ts): the page's loader on a library chunk,
+ *   `?soundLibrary=ready` by default, or `loading` (until `soundLibrary.finishLoading()`),
+ *   `failed` or `setup-fails`; with `?audio=real` the chunk that loads is the real library, its
+ *   notes recorded, and the real Web Audio output opens each session's view of the library
+ *   through it; on the fake audio rig the chunk is a fake;
  * - the MIDI controller (midi-seams.ts): the production controller on a fake Web MIDI access by
  *   default, a fake browser without Web MIDI with `?midi=unsupported`, or the browser's own with
  *   `?midi=real`, reading the harness audio transport's clock, with its states and notes recorded;
@@ -134,6 +139,7 @@ import {
   type HarnessShownPhrase,
 } from './audio-seams'
 import { createHarnessMidi, harnessMidiMode } from './midi-seams'
+import { createHarnessSoundLibrary, harnessSoundLibraryMode } from './sound-library-seams'
 import { createHarnessSessionBrowser } from './session-browser-seams'
 import { createHarnessSessionController } from './session-controller-seams'
 import {
@@ -321,10 +327,15 @@ function loadedMix(): SavedDataLoad['settings']['mix'] {
   return savedData.settings.mix
 }
 
+const harnessSoundLibrary = createHarnessSoundLibrary(
+  harnessSoundLibraryMode(window.location.search),
+  harnessAudioMode(window.location.search) === 'real',
+)
 const harnessAudio = createHarnessAudio(
   harnessAudioMode(window.location.search),
   shownPhrase,
   loadedMix,
+  harnessSoundLibrary.loader,
 )
 bindHarnessAudioStart(document, harnessAudio.startFromClick)
 const harnessMidi = createHarnessMidi(harnessMidiMode(window.location.search), harnessAudio)
@@ -618,6 +629,7 @@ const harnessApi: WorkspaceHarnessApi = {
   prewarmInstrumentProfiles: () => prewarmInstrumentProfiles.map((profile) => ({ ...profile })),
   prewarmRhythmSettings: () => prewarmRhythmSettings.map((setting) => ({ ...setting })),
   audio: harnessAudio.api,
+  soundLibrary: harnessSoundLibrary.api,
   midi: harnessMidi.api,
   screenLocks: harnessBrowser.screenLocks,
   page: harnessBrowser.page,

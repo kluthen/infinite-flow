@@ -4,7 +4,7 @@
  * reads a browser without Web MIDI as unsupported, and places played notes on the clock anchor of
  * the session's own audio transport. No real browser `Worker` is ever constructed.
  */
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createWorkspaceSession } from '@/components/workspace/create-workspace-session'
 import type { PlayedNoteEvent } from '@/midi/played-note-tracker'
@@ -56,6 +56,11 @@ describe('createWorkspaceSession: the MIDI controller', () => {
   beforeAll(async () => {
     await import('@/generation-worker/generation-worker-client')
     await import('@/components/workspace/browser-session-ports')
+  })
+
+  // jsdom has no idle callbacks; the session's sound-library load waits for one that never comes.
+  beforeEach(() => {
+    vi.stubGlobal('requestIdleCallback', () => 0)
   })
 
   afterEach(() => {

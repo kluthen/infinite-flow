@@ -29,21 +29,23 @@ const alwaysForbidden =
   /\b(getUserMedia|mediaDevices|XMLHttpRequest|WebSocket|EventSource|sendBeacon|cookieStore)\b|\bnew\s+Audio\s*\(|\bfetch\s*\(|document\.cookie/u
 
 /**
- * Web Audio calls no authored source file may make, in any directory, `src/audio/` included: the
- * session's voices (click and backing) are synthesized from oscillators and gains only, so nothing
- * decodes, buffers or streams recorded sound. `new AudioBuffer` is matched as its exact
- * construction form; the other three are unambiguous method names.
+ * Calls no authored source file may make, in any directory, `src/audio/` included, because they
+ * decode, stream or play recorded audio: `decodeAudioData`, `createMediaElementSource` (both
+ * unambiguous method names) and a media element's construction, `new Audio(`, which the
+ * always-forbidden APIs above also reject. The network (`fetch(`) is among the always-forbidden
+ * APIs. Sound the app generates itself passes: buffers it fills (`createBuffer`,
+ * `createBufferSource`, `new AudioBuffer(`), audio worklets and effects.
  */
-// @spec-link [[req_session_backing_track]]
-const sampledAudioApis =
-  /\b(decodeAudioData|createBufferSource|createMediaElementSource)\b|\bnew\s+AudioBuffer\s*\(/u
+// @spec-link [[module_recorded_sound_boundary]]
+// @spec-link [[rule_no_recorded_sound]]
+const recordedSoundApis = /\b(decodeAudioData|createMediaElementSource)\b|\bnew\s+Audio\s*\(/u
 
 /**
  * File extensions of recorded audio, MIDI files and sample libraries, none of which the build
- * output may ship: the backing is synthesized in the app, with no sample library and no extra
- * download. Matched case-insensitively.
+ * output may ship: the app plays no recorded sound. Matched case-insensitively.
  */
-// @spec-link [[req_session_backing_track]]
+// @spec-link [[module_recorded_sound_boundary]]
+// @spec-link [[rule_no_recorded_sound]]
 const audioAssetExtensions = new Set([
   '.wav',
   '.mp3',
@@ -128,9 +130,9 @@ export function sourceBoundaryViolations(relativePath, contents) {
   if (alwaysForbidden.test(contents)) {
     boundaries.push('browser-only boundary: network, cookie, microphone or media-element API found')
   }
-  if (sampledAudioApis.test(contents)) {
+  if (recordedSoundApis.test(contents)) {
     boundaries.push(
-      'synthesized-backing boundary: sampled or decoded audio API found (voices are oscillators and gains only)',
+      'recorded-sound boundary: recorded audio decoded, streamed or played (no recorded sound)',
     )
   }
   for (const { pattern, allowedDirectory, boundary } of directoryScopedApis) {
@@ -165,10 +167,13 @@ async function everyFile(directory) {
  * @param {string} relativePath
  * @returns {string[]}
  */
-// @spec-link [[req_session_backing_track]]
+// @spec-link [[module_recorded_sound_boundary]]
+// @spec-link [[rule_no_recorded_sound]]
 export function buildOutputBoundaryViolations(relativePath) {
   if (audioAssetExtensions.has(extname(relativePath).toLowerCase())) {
-    return ['synthesized-backing boundary: audio or sample asset found in the build output']
+    return [
+      'recorded-sound boundary: audio, MIDI or sample file found in the build output (no recorded sound)',
+    ]
   }
   return []
 }
@@ -181,7 +186,7 @@ export function buildOutputBoundaryViolations(relativePath) {
  * @param {string} outputRoot
  * @returns {Promise<{ files: string[], violations: { file: string, boundary: string }[] }>}
  */
-// @spec-link [[req_session_backing_track]]
+// @spec-link [[module_recorded_sound_boundary]]
 export async function scanBuildOutputBoundaries(outputRoot) {
   const files = (await everyFile(outputRoot))
     .map((absolutePath) => relative(outputRoot, absolutePath).split(sep).join('/'))
@@ -872,7 +877,7 @@ async function verifyBoundaries() {
   }
 
   console.log(
-    `Boundary verification passed for ${files.length} authored source files, ${outputFiles.length} build-output files with no audio or sample asset, ${precacheableAssetCount} precacheable dist/assets entries, and ${jsChunkCount} JS chunk(s) within budget ` +
+    `Boundary verification passed for ${files.length} authored source files, ${outputFiles.length} build-output files with no audio, MIDI or sample file (no recorded sound), ${precacheableAssetCount} precacheable dist/assets entries, and ${jsChunkCount} JS chunk(s) within budget ` +
       `(startup JavaScript ${startupJavaScriptByteBudget / 1024} kB, generation.worker ${generationWorkerChunkByteBudget / 1024} kB, vexflow-engraver ${vexflowEngraverChunkByteBudget / 1024} kB, lexicon-words ${lexiconWordsChunkByteBudget / 1024} kB, other ${defaultChunkByteBudget / 1024} kB).`,
   )
   console.log(

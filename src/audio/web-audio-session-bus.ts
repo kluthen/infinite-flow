@@ -1,14 +1,22 @@
 /**
  * One session's sound on Web Audio: five fade gains, one per click route, one for the backing and
- * one per guide, that every sound of the session goes through, each sound made in
- * ./web-audio-voices.ts (the synthesized click, and each note an oscillator shaped by its role's
- * voice entry). Fading the five gains out on stop silences everything the session scheduled, sound
- * planned past the fade and guide notes still ringing included, while the next session opens its
- * own fresh set. With ./web-audio-voices.ts, it is the only part of the guide playback that knows
- * Web Audio.
+ * one per guide, and a wet fade for the backing's reverb send, that every sound of the session
+ * goes through, each sound made in ./web-audio-voices.ts (the synthesized click, and each note an
+ * oscillator shaped by its role's voice entry) or, for the backing in a session the sound library
+ * was set up for, on the library's voices. Fading the fades and the reverb's return out on stop
+ * silences everything the session scheduled, sound planned past the fade, guide notes still
+ * ringing and the reverb's tail included, while the next session opens its own fresh set. With
+ * ./web-audio-voices.ts, it is the only part of the session's sound that knows Web Audio and the
+ * library.
  */
 import type { AudioTime, ClickRoute, ScheduledClick, SessionBus } from './audio-ports'
-import { SOUND_ROLE_VOICES, type GuideRole, type ScheduledGuideNote } from './sound-roles'
+import type { SessionSoundLibrary, SoundLibraryInstance } from './sound-library-ports'
+import {
+  SOUND_ROLE_VOICES,
+  type GuideRole,
+  type ScheduledBackingNote,
+  type ScheduledGuideNote,
+} from './sound-roles'
 import {
   assertFinite,
   assertPlayableNote,
@@ -44,6 +52,22 @@ const SESSION_BUS_ROUTES: readonly SessionBusRoute[] = [
 // @spec-link [[rule_count_in_always_clicks]]
 // @spec-link [[req_session_audio_mix]]
 export type SessionBusTargets = Readonly<Record<SessionBusRoute, WebAudioNodePort>>
+
+/** The bus's routes whose library voices send to the reverb. */
+// @spec-link [[req_session_audio_mix]]
+export type ReverbRoute = Extract<SessionBusRoute, 'backing'>
+
+/**
+ * The mix's reverb as a bus sees it: where each reverb-fed route's wet fade feeds (its channel's
+ * wet on/off gain), the reverb input those feed, and the reverb's return into the speakers.
+ */
+// @spec-link [[req_session_audio_mix]]
+// @spec-link [[module_sound_library_voices]]
+export interface SessionBusReverb {
+  readonly sends: Readonly<Record<ReverbRoute, WebAudioNodePort>>
+  readonly input: WebAudioNodePort
+  readonly returnGain: WebAudioGainNodePort
+}
 
 /** A new gain node at gain 1, connected on to `destination`. */
 function openFadeGain(
@@ -83,9 +107,14 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
  * own on/off gate. Once the click is forced on, a click-track click before the forced end takes
  * the count-in's way around the gate, the count-in's bypass extended. The bus remembers, per guide
  * and pitch, the last note it sounded, across phrases, so a guide note starting on the pitch of
- * that guide's note still ringing fades the ringing one out quickly from the new start. Fading the
- * bus out fades all five routes, guide notes still ringing included, and leaves every other bus
- * alone.
+ * that guide's note still ringing fades the ringing one out quickly from the new start. The
+ * session's first backing note reads `soundLibrary`, the session's view of the sound library
+ * opened as the session started, once: with the library's instance, every backing note of the
+ * session sounds on its bass and chords voices, the chords' reverb send into the backing's wet
+ * fade, and the reverb input is routed through the library's reverb into its return; without it,
+ * every backing note of the session sounds on its oscillators. Fading the bus out fades all five
+ * routes, the wet fade and the reverb's return, guide notes still ringing included, and leaves
+ * every other bus's fades alone.
  */
 // @spec-link [[rule_count_in_always_clicks]]
 // @spec-link [[rule_jam_click_runs_until_phrase_one]]
@@ -93,13 +122,20 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
 // @spec-link [[req_session_audio_mix]]
 // @spec-link [[rule_guide_same_pitch_reattack]]
 // @spec-link [[module_guide_playback_layers]]
+// @spec-link [[module_sound_library_voices]]
+// @spec-link [[rule_session_start_never_waits_for_sound_library]]
 export function createWebAudioSessionBus(
   factory: WebAudioNodeFactory,
   targets: SessionBusTargets,
+  soundLibrary: SessionSoundLibrary,
+  reverb: SessionBusReverb,
 ): SessionBus {
   const fades = Object.fromEntries(
     SESSION_BUS_ROUTES.map((route) => [route, openFadeGain(factory, targets[route])]),
   ) as Readonly<Record<SessionBusRoute, WebAudioGainNodePort>>
+  const wetFade = openFadeGain(factory, reverb.sends.backing)
+  /** The session's library, read at its first backing note; unread until then. */
+  let library: { readonly instance: SoundLibraryInstance | undefined } | undefined
   /** Click-track clicks before this time go around the gate; none before a force. */
   let forcedUntil: AudioTime = Number.NEGATIVE_INFINITY
   /** Each guide's last sounded note per pitch. */
@@ -123,13 +159,29 @@ export function createWebAudioSessionBus(
     sounded.set(note.pitch, soundNote(factory, voice, note, fades[note.role]))
   }
 
+  /**
+   * Sound one backing note: on the session's library voices when its first backing note found
+   * the library set up, on its oscillators otherwise.
+   */
+  // @spec-link [[req_session_backing_track]]
+  // @spec-link [[module_sound_library_voices]]
+  function scheduleBackingNote(note: ScheduledBackingNote): void {
+    if (!library) {
+      library = { instance: soundLibrary.atPhraseOne() }
+      library.instance?.connectReverb(reverb.input, reverb.returnGain)
+    }
+    const { instance } = library
+    if (!instance) return soundBackingNote(factory, note, fades.backing)
+    instance.playNote(note.voice === 'chord' ? 'chords' : 'bass', note, fades.backing, wetFade)
+  }
+
   return {
     scheduleClick: (click) => soundClick(factory, click, fades[routeOf(click, forcedUntil)]),
     forceClickUntil: (until) => {
       if (Number.isNaN(until)) throw new Error('A forced click end must be a time, got NaN')
       forcedUntil = until
     },
-    scheduleBackingNote: (note) => soundBackingNote(factory, note, fades.backing),
+    scheduleBackingNote,
     scheduleGuideNote,
     fadeOut: (at, durationSeconds) => {
       assertFinite(at, 'A fade-out time')
@@ -137,7 +189,9 @@ export function createWebAudioSessionBus(
       if (durationSeconds < 0) {
         throw new Error(`A fade-out duration can't be negative, got ${durationSeconds}`)
       }
-      for (const route of SESSION_BUS_ROUTES) fadeToSilence(fades[route], at, durationSeconds)
+      for (const fade of [...Object.values(fades), wetFade, reverb.returnGain]) {
+        fadeToSilence(fade, at, durationSeconds)
+      }
     },
   }
 }

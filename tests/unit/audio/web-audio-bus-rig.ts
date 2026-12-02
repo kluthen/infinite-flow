@@ -5,6 +5,7 @@
  */
 
 import { createWebAudioOutput } from '@/audio/web-audio-output'
+import { unloadedSoundLibrary } from './fake-sound-library'
 import { createFakeWebAudioContext, mixNode } from './fake-web-audio-context'
 
 /** Middle C's frequency in equal temperament, A4 = 440 Hz. */
@@ -13,7 +14,7 @@ export const MIDDLE_C_HZ = 440 * 2 ** ((60 - 69) / 12)
 /** A fresh output on a fake context, with the click's, the backing's and both guides' mix gains found. */
 export function setUp() {
   const fake = createFakeWebAudioContext()
-  const output = createWebAudioOutput(fake.port, fake.performanceNow)
+  const output = createWebAudioOutput(fake.port, fake.performanceNow, unloadedSoundLibrary())
   const clickEnable = mixNode(output, fake, 'click-enable')
   const clickVolume = mixNode(output, fake, 'click-volume')
   const backingEnable = mixNode(output, fake, 'backing-enable')
