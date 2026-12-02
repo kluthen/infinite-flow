@@ -8,6 +8,7 @@
  * Web Audio.
  */
 import type { AudioTime, ClickRoute, ScheduledClick, SessionBus } from './audio-ports'
+import type { SessionSoundLibrary } from './sound-library-ports'
 import { SOUND_ROLE_VOICES, type GuideRole, type ScheduledGuideNote } from './sound-roles'
 import {
   assertFinite,
@@ -85,7 +86,8 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
  * and pitch, the last note it sounded, across phrases, so a guide note starting on the pitch of
  * that guide's note still ringing fades the ringing one out quickly from the new start. Fading the
  * bus out fades all five routes, guide notes still ringing included, and leaves every other bus
- * alone.
+ * alone. `soundLibrary` is the session's view of the sound library, opened as the session
+ * started; the bus holds it but does not read it yet.
  */
 // @spec-link [[rule_count_in_always_clicks]]
 // @spec-link [[rule_jam_click_runs_until_phrase_one]]
@@ -96,7 +98,10 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
 export function createWebAudioSessionBus(
   factory: WebAudioNodeFactory,
   targets: SessionBusTargets,
+  soundLibrary: SessionSoundLibrary,
 ): SessionBus {
+  // Held, not read yet: no session sound uses the library so far.
+  void soundLibrary
   const fades = Object.fromEntries(
     SESSION_BUS_ROUTES.map((route) => [route, openFadeGain(factory, targets[route])]),
   ) as Readonly<Record<SessionBusRoute, WebAudioGainNodePort>>

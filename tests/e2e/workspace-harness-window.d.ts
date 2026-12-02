@@ -57,6 +57,23 @@ interface WorkspaceHarnessSnapshot {
 /** Where the harness's audio runs: the fake audio rig (the default) or `?audio=real`. */
 type WorkspaceHarnessAudioMode = 'fake' | 'real'
 
+/**
+ * The harness's fake sound-library chunk, chosen with `?soundLibrary=`: `ready` (the default),
+ * `loading`, `failed` or `setup-fails`.
+ */
+type WorkspaceHarnessSoundLibraryMode = 'ready' | 'loading' | 'failed' | 'setup-fails'
+
+/** The page's sound-library loader, on the fake chunk the URL chose. */
+interface WorkspaceHarnessSoundLibraryApi {
+  mode: () => WorkspaceHarnessSoundLibraryMode
+  /** The loader's state now. */
+  state: () => 'loading' | 'ready' | 'failed'
+  /** In `loading` mode, let the chunk load (setups then end at once); throws in another mode. */
+  finishLoading: () => void
+  /** The message of every failure the loader reported, in order. */
+  failures: () => readonly string[]
+}
+
 /** A started session's timeline on the audio clock, in seconds. */
 interface WorkspaceHarnessAudioTimeline {
   readonly startAt: number
@@ -881,6 +898,8 @@ interface WorkspaceHarnessApi {
   prewarmRhythmSettings: () => readonly WorkspaceHarnessPrewarmRhythmSetting[]
   /** The audio transport's seams (see `WorkspaceHarnessAudioApi`). */
   audio: WorkspaceHarnessAudioApi
+  /** The page's sound-library loader (see `WorkspaceHarnessSoundLibraryApi`). */
+  soundLibrary: WorkspaceHarnessSoundLibraryApi
   /** The MIDI controller's seams (see `WorkspaceHarnessMidiApi`). */
   midi: WorkspaceHarnessMidiApi
   /** The session's screen locks (see `WorkspaceHarnessScreenLocksApi`). */

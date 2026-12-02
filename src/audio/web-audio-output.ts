@@ -6,6 +6,7 @@
  */
 
 import type { AudioOutput, ClockAnchor, MixGain } from './audio-ports'
+import type { SoundLibraryContextPort, SoundLibrarySessions } from './sound-library-ports'
 import { MIX_CHANNELS, type MixChannel } from './sound-roles'
 import { createWebAudioSessionBus } from './web-audio-session-bus'
 import type {
@@ -120,15 +121,18 @@ function readClockAnchor(context: WebAudioContextPort, performanceNow: () => num
  * The audio output over `context`: its clock readings (the clock anchor reads
  * `performanceNow` for the page's performance.now() timeline), the mix's gains built once, a
  * fresh bus per session (its click routes into the click gains, its backing into the backing
- * on/off gain, each guide into its own on/off gain) and the interruption notice. Muting is a gain at zero; it never suspends,
- * closes or pauses the context.
+ * on/off gain, each guide into its own on/off gain), handed the session's view of the sound
+ * library that `soundLibrary` opens on `context` as the bus opens, synchronously, and the
+ * interruption notice. Muting is a gain at zero; it never suspends, closes or pauses the context.
  */
 // @spec-link [[req_session_audio_mix]]
 // @spec-link [[rule_playhead_follows_audio_clock]]
 // @spec-link [[rule_session_never_pauses]]
+// @spec-link [[module_sound_library_loading]]
 export function createWebAudioOutput(
-  context: WebAudioContextPort,
+  context: SoundLibraryContextPort,
   performanceNow: () => number,
+  soundLibrary: SoundLibrarySessions,
 ): AudioOutput {
   const mix = buildMix(context)
   const interruptionListeners: (() => void)[] = []
@@ -147,13 +151,17 @@ export function createWebAudioOutput(
       mix[gain].gain.setValueAtTime(value, at)
     },
     openSessionBus: () =>
-      createWebAudioSessionBus(context, {
-        'count-in': mix['click-volume'],
-        click: mix['click-enable'],
-        backing: mix['backing-enable'],
-        'melody-guide': mix['melody-guide-enable'],
-        'rhythm-guide': mix['rhythm-guide-enable'],
-      }),
+      createWebAudioSessionBus(
+        context,
+        {
+          'count-in': mix['click-volume'],
+          click: mix['click-enable'],
+          backing: mix['backing-enable'],
+          'melody-guide': mix['melody-guide-enable'],
+          'rhythm-guide': mix['rhythm-guide-enable'],
+        },
+        soundLibrary.openSession(context),
+      ),
     onInterrupted: (listener) => {
       interruptionListeners.push(listener)
     },
@@ -166,10 +174,12 @@ export function createWebAudioOutput(
  * Start or "Connect controller" click handler: that click is what lets the browser start audio.
  * The resume is not awaited, and a rejection is left to surface as an unhandled rejection. The
  * clock anchor reads the page's own `performance.now()`, the timeline MIDI timestamps are on.
+ * Each session's view of the sound library is opened by `soundLibrary` on this one context.
  */
 // @spec-link [[rule_audio_unlocked_by_player_click]]
-export function openWebAudioOutput(): AudioOutput {
+// @spec-link [[module_sound_library_loading]]
+export function openWebAudioOutput(soundLibrary: SoundLibrarySessions): AudioOutput {
   const context = new AudioContext({ latencyHint: 'interactive' })
   if (context.state === 'suspended') void context.resume()
-  return createWebAudioOutput(context, () => performance.now())
+  return createWebAudioOutput(context, () => performance.now(), soundLibrary)
 }

@@ -3,7 +3,9 @@
  * harness's own "Start audio" button standing in for chunk 15's Start click, and the
  * `window.__workspaceHarness.audio` API. The URL chooses the mode: by default the transport runs on
  * the fake audio rig (a clock only `advance` moves), and with `?audio=real` it runs on the real
- * Web Audio output and the real wake-up Worker. Both modes record what the transport schedules
+ * Web Audio output and the real wake-up Worker, each session's view of the sound library opened
+ * through the harness's sound-library loader (sound-library-seams.ts). Both modes record what the
+ * transport schedules
  * with the same recorder, as the same `FakeAudioEvent` shape, and read audible clicks, backing
  * notes and guide notes the same way. The backing a spec queues is the harmony of the phrase the workspace shows,
  * read by the harness page from its own session (no production hook).
@@ -14,6 +16,7 @@ import {
   type AudioMixDesign,
 } from '../../../src/audio/audio-mix'
 import type { AudioOutput, DisposableWakeTimer, WakeTimer } from '../../../src/audio/audio-ports'
+import type { SoundLibrarySessions } from '../../../src/audio/sound-library-ports'
 import {
   createAudioTransport,
   type AudioTransport,
@@ -87,13 +90,14 @@ function fakeModeParts(): AudioModeParts {
 
 /**
  * The production seams, with the real Web Audio output wrapped by the recorder when the
- * player's click opens it. The clock is the real audio clock, so it cannot be advanced by hand.
+ * player's click opens it, its sessions' views of the sound library opened by `soundLibrary`.
+ * The clock is the real audio clock, so it cannot be advanced by hand.
  */
-function realModeParts(): AudioModeParts {
+function realModeParts(soundLibrary: SoundLibrarySessions): AudioModeParts {
   let recorded: RecordedAudioOutput | null = null
   return {
     openOutput: () => {
-      recorded = recordAudioOutput(openWebAudioOutput())
+      recorded = recordAudioOutput(openWebAudioOutput(soundLibrary))
       return recorded.output
     },
     createWakeTimer: () => createWorkerWakeTimer(createBrowserWakeTimerWorker()),
@@ -137,7 +141,8 @@ function queuedHarmonyView(harmony: readonly HarmonyEvent[]): WorkspaceHarnessQu
  * session, from a real click, at the tempo `armStart` set beforehand. `shownPhrase` reads the
  * harmony and timeline of the phrase the workspace shows, which `queueBacking` hands to the
  * transport at the tempo the last session started at. `loadedMix` reads the mix the saved-data load gave, on the
- * transport's first use, as the app's transport does.
+ * transport's first use, as the app's transport does. `soundLibrary` opens each session's view of
+ * the sound library in the real mode; the fake rig has no Web Audio context and never calls it.
  */
 // @test-link [[rule_audio_unlocked_by_player_click]]
 // @test-link [[rule_playhead_follows_audio_clock]]
@@ -146,8 +151,9 @@ export function createHarnessAudio(
   mode: WorkspaceHarnessAudioMode,
   shownPhrase: () => HarnessShownPhrase,
   loadedMix: () => AudioMix,
+  soundLibrary: SoundLibrarySessions,
 ): HarnessAudio {
-  const parts = mode === 'real' ? realModeParts() : fakeModeParts()
+  const parts = mode === 'real' ? realModeParts(soundLibrary) : fakeModeParts()
   const transport = createAudioTransport({
     openOutput: parts.openOutput,
     createWakeTimer: parts.createWakeTimer,

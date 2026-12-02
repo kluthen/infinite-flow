@@ -3,10 +3,12 @@
  * it creates remembers what it was connected to and every call made on its parameters, so a test
  * can read back the graph and the automation the output built. The context itself records the
  * name of every member read on it, so a test can prove nothing ever reached for suspend or close.
+ * It also offers what the sound library's setup uses: a sample rate, a worklet registry that
+ * records every module added, and buffers of zeroed channels.
  */
 
 import type { AudioOutput, MixGain } from '@/audio/audio-ports'
-import type { WebAudioContextPort } from '@/audio/web-audio-output'
+import type { SoundLibraryBufferPort, SoundLibraryContextPort } from '@/audio/sound-library-ports'
 import type {
   WebAudioGainNodePort,
   WebAudioNodePort,
@@ -48,8 +50,10 @@ export interface FakeOscillatorNode extends FakeNode, WebAudioOscillatorNodePort
 
 /** The test's handle on a fake context: the port to hand to the output, and its recordings. */
 export interface FakeWebAudioContext {
-  readonly port: WebAudioContextPort
+  readonly port: SoundLibraryContextPort
   readonly destination: FakeNode
+  /** The worklet module URLs added to the context, in call order. */
+  readonly addedModules: readonly string[]
   readonly gains: FakeGainNode[]
   readonly oscillators: FakeOscillatorNode[]
   readonly accessedMembers: Set<string | symbol>
@@ -127,6 +131,20 @@ function fakeOscillator(label: string): FakeOscillatorNode {
   }
 }
 
+/** A fake buffer of `numberOfChannels` zeroed channels of `length` samples. */
+function fakeBuffer(numberOfChannels: number, length: number): SoundLibraryBufferPort {
+  const channels = Array.from({ length: numberOfChannels }, () => new Float32Array(length))
+  return {
+    length,
+    numberOfChannels,
+    getChannelData: (channel) => {
+      const data = channels[channel]
+      if (data === undefined) throw new Error(`fake buffer: no channel ${channel}`)
+      return data
+    },
+  }
+}
+
 /**
  * A real gain node starts at 1; a fake one starts at NaN, so a test sees that the output set every
  * starting gain it relies on instead of inheriting it.
@@ -143,11 +161,21 @@ export function createFakeWebAudioContext(initialState = 'running'): FakeWebAudi
   let resumeCalls = 0
   let outputTimestamp: FakeOutputTimestamp = { contextTime: 0, performanceTime: 0 }
   let performanceNowMs = 0
+  const addedModules: string[] = []
   const context = {
     currentTime: 0,
     outputLatency: 0.02,
+    sampleRate: 48_000,
     state: initialState,
     destination,
+    audioWorklet: {
+      addModule: (moduleUrl: string): Promise<void> => {
+        addedModules.push(moduleUrl)
+        return Promise.resolve()
+      },
+    },
+    createBuffer: (numberOfChannels: number, length: number): SoundLibraryBufferPort =>
+      fakeBuffer(numberOfChannels, length),
     createGain: (): FakeGainNode => {
       const node = { ...fakeNode(`gain ${gains.length}`), gain: fakeParam(UNSET_GAIN) }
       gains.push(node)
@@ -174,6 +202,7 @@ export function createFakeWebAudioContext(initialState = 'running'): FakeWebAudi
   return {
     port,
     destination,
+    addedModules,
     gains,
     oscillators,
     accessedMembers,
