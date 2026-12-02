@@ -309,3 +309,16 @@ state.
   part failure. Figures: 3 agents, 305 tool calls, 57.0M tokens in / 254k out, max context 336k
   (over 300k: two executor halves' verification plus a 56 B overrun to claw back), $21.54 at API
   prices. Every wave 2 chunk merged: wave gate starts.
+- 2026-12-02: **wave 2 gate** (this machine, 2026-12-02, on 947ab016). `npm run quality`: format,
+  lint, link lint, health lint 0 errors; 693 files / 10,690 unit tests passed; build;
+  `verify:boundaries` passed; e2e 794 passed, 1 skipped, 3 failed. The 3 failures (review-doodle
+  :223, kept-sessions-carried-over :90 and :277) traced to chunk 8: the e2e helper that turns a
+  freshly kept body into "v3.0–v3.2" data kept the new `accompaniment` key, which the data version 4
+  reader refuses as designed. No code fault; real v3.x bodies never hold the key. Fix 7601aa46 (the
+  helper drops the key); tests/e2e/storage + tests/e2e/review 249 passed; typecheck, lint, format
+  clean. **M1**: start-up JavaScript 409,567 B (+14,672 B on wave 1's 394,895 B; 20 chunks, was
+  19), entry 352,034 B (+12,431 B); budget 409,600 B, 33 B left. Far above M1's "the loader's few
+  hundred bytes": chunk 7's transport calls the arranger, so every part renderer is start-up code
+  (§10.3: the render on the main thread at queue time). Wave 3's controls cannot fit: owner's call
+  (spec D571). **M5** (240 BPM, every part and the reverb, reference laptop, 5 min): open, the
+  owner's. Wave sync dispatched (`documentalist`).
