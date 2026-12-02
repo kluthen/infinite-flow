@@ -423,7 +423,7 @@ Architecture capture: none
 
 ### Chunk 6 — The sound library adopted
 
-Status: planned (scope B, the fallback, by gate SPK, spec D608)
+Status: in progress (scope B, the fallback, by gate SPK, spec D608)
 Wave: 2
 Depends on: SPK (done), P2 (its capture), C1 (merge, A1)
 Architecture capture: **the sound library's loading and sounding**: the lazy chunk fetched when
@@ -528,7 +528,11 @@ for the output latency as the playhead is (the lights' source). Captured by P2 a
 
 ### Chunk 8 — Kept sessions and the MIDI export
 
-Status: in progress
+Status: merged (w2, d905d8ce)
+Record: 27634a6e (8a), 615ede64 (8b), merged d905d8ce. No deviation; `saveEndedSession(...)`'s
+shape unchanged (the parts reach the save through the session history). Choice inside the chunk,
+to confirm at the sync: the pitched parts take the next free channels in order among the parts
+present (one-based 3, 4, 5), drums on 10.
 Wave: 2
 Depends on: wave 1 (2–5), C1 (merge, A5 and A6's kept-session half)
 Architecture capture: **the parts a session ends with**: at a session's end its save is handed

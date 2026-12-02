@@ -261,3 +261,15 @@ state.
   2"), recorded as spec D611. `spec-writer` 688fb8e2: P2's five corrections applied, plan v5.
   Chunk 8 dispatched (`coding-leader`, chunk mode, branch `v4.0-c8-kept-parts-midi`), its brief
   carrying the `module_kept_session_save` note.
+- 2026-12-02: **chunk 8 merged** (d905d8ce; 8a 27634a6e, 8b 615ede64). Done when met (v3.4 bodies
+  read as `accompaniment: null` and export byte-identically; parts' tracks per phrase under both
+  scopes; backing-only MIDI unchanged; v3.2 corpus, replay-key corpora, goldens unchanged, 394
+  tests in the guard). `saveEndedSession(...)` unchanged: no owner OK needed. For the sync: A5,
+  A6's kept-session half (optional `accompaniment` key, strict reading, absent = before v4.0),
+  `rule_generated_notes_midi_export`, `module_review_export_pipeline` (`accompanimentForExport`
+  replaces `backingForExport`); confirm the channel packing (pitched parts on the next free
+  channels among those present). Risks for the sync: no data version bump, so a v3.4 tab still
+  open beside v4.0 that opens a v4.0 kept session reads the new key as damage and deletes it; every
+  backing export now renders all four parts (no throw on any corpus). Figures: 3 agents, 214 tool
+  calls, 27.1M tokens in / 147k out, max context 232k, $12.31 at API prices.
+  Chunk 6 dispatched (branch `v4.0-c6-sound-library`).
