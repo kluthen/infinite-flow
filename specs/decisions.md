@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.155
+Status: draft v2.156
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -397,3 +397,9 @@ archive notice lists.
   phrase 1 is treated as a library still loading. Why: a worklet module needs the context the
   click makes, so read literally §9.4 would leave the backing on oscillators in every session.
   Now in: [§9.4](versions/v4/master-spec.md#94-loading).
+- **D611 (2026-12-02, the owner, during v4.0's wave 2): D609 told to the owner and accepted.** The
+  owner was told D609 (the library's setup at Start) and the rewording it brings to two DRAFT rules,
+  `rule_session_start_never_waits_for_sound_library` (setup ended before phrase 1) and
+  `rule_parts_unavailable_without_sound_library` (a failed setup; a part counts as off while
+  unavailable), and accepted it: "ok you may continue working on wave 2". The atoms are reworded by
+  `documentalist` at wave 2's sync. Now in: [build plan](versions/v4/build-plan.md) status line.

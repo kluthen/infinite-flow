@@ -1,9 +1,11 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v4 (2026-12-01): phones gate nothing (spec D607); gate SPK decided for plain Web Audio, so
-chunk 6 builds its fallback scope with no dependency, and the library's setup at Start is read
-(spec D608, D609). Approved by the owner (spec D601); carries wave 1's preflight corrections (spec
-D602, D603) and one chunk open at a time (spec D606).
+Status: v5 (2026-12-02): wave 2's preflight corrections (gate P2) written in: the captures named,
+chunks 6, 7 and 8's atoms, revisions and files; the owner accepted D609 (spec D611). v4 (2026-12-01):
+phones gate nothing (spec D607); gate SPK decided for plain Web Audio, so chunk 6 builds its
+fallback scope with no dependency, and the library's setup at Start is read (spec D608, D609).
+Approved by the owner (spec D601); carries wave 1's preflight corrections (spec D602, D603) and one
+chunk open at a time (spec D606).
 
 Written from the [v4.0 master spec](master-spec.md) v1.0.3 (approved by the owner on 2026-11-24,
 spec D596; its patches by spec D597, D604, D605, D607–D609) and the v4.0 design at the `ui_ux/` root (ux D499–D507, merged on
@@ -54,7 +56,7 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 | **C1**  | The owner signs off part A's STABLE wordings (A1–A6), recorded in the change set and in the commit that applies each (build workflow, contract sign-off).                                                                                                                                                                                                                             | The owner, `documentalist`       | The merges of 6 (A1), 8 (A5, A6's kept sessions), 9 (A2–A4, A6's settings) | done (2026-11-24, spec D601; recorded in the change set at each applying sync) |
 | **P1**  | Wave 1's preflight: a verdict per chunk; before any code, the captures of chunk 2 (`entity_accompaniment_part`, `module_accompaniment_arranger`); `rule_responding_part_target` and `rule_responding_part_shapes` reworded to master spec v1.0.1 (spec D597: the target's chord, the four-note turn).                                                                                     | `documentalist`                  | 1–5                                          | done (2026-11-24, d00357dd)             |
 | **SPK** | The spike's decision (O322): the measure table of [M3](#m3--the-spike) on the reference laptop and **hand check HS**, the owner hearing adapters A and B. Decided by the survey's rule ([master spec §9.1](master-spec.md#91-the-library)) for plain Web Audio with a small AudioWorklet, closing O322; chunk 6's fallback scope stands. | The wave driver, the owner       | 6                                            | done (2026-12-01, spec D608)            |
-| **P2**  | Wave 2's preflight, before chunk 8 starts: a verdict per chunk; before any code, chunk 6's capture (the sound library's loading and sounding, and the recorded-sound boundary), carrying only the fallback scope's items (spec D608: the worklet module and its setup at Start, the default chunk budget, no security policy change; none of Tone.js's lazy-chunk budget or `worker-src`), chunk 7's (a phrase's parts queued and sounded by part) and chunk 8's (the parts a session ends with). | `documentalist`                  | 6, 7, 8                                      | done (2026-12-01, 9cefc883)             |
+| **P2**  | Wave 2's preflight, before chunk 8 starts: a verdict per chunk; before any code, chunk 6's capture (the sound library's loading and sounding, and the recorded-sound boundary), carrying only the fallback scope's items (spec D608: the worklet module and its setup at Start, the default chunk budget, no security policy change; none of Tone.js's lazy-chunk budget or `worker-src`), chunk 7's (a phrase's parts queued and sounded by part) and chunk 8's (the parts a session ends with). Captured as `module_sound_library_loading`, `module_sound_library_voices`, `module_recorded_sound_boundary` (chunk 6), `module_accompaniment_part_playback` (chunk 7) and `module_session_end_parts` (chunk 8). | `documentalist`                  | 6, 7, 8                                      | done (2026-12-01, 9cefc883)             |
 | **S2**  | `security-advisor` dependency check after chunk 6 merges. Not run: chunk 6 adds no dependency (spec D608).                                                                                                                                                                                                                                                                          | `security-advisor`               | —                                            | not needed (spec D608)                  |
 | **P3**  | Wave 3's preflight: a verdict for chunks 9 and 10. No capture: neither decides an interface.                                                                                                                                                                                                                                                                                         | `documentalist`                  | 9, 10                                        | open                                    |
 | **HT**  | **Hand check on the reference tablet on its stand**, right after chunk 9 merges: Q90 (do both staff systems stay in view under the two-row toolbar at a session's start?) and the playing light's readability at 70 to 100 cm (a filled disc told from a hollow ring). `ux-writer` stands by: a failure gets its remedy, one that keeps Stop in view (Q90) or a token value (the light), built in chunk 11. | The owner; `ux-writer` on a fail | 11                                           | open                                    |
@@ -430,9 +432,9 @@ audio context, the library's voices and its worklet module set up on it as the s
 (master spec §9.4, spec D609); ready, loading and failed states, a failed setup counting as a
 failed load; a voice's sound as one data entry behind the sound-roles seam, sounded with an exact
 audio time; the backing on oscillators when the library is late; the recorded-sound boundary
-(part F's last item), with the default chunk budget and no security policy change. Recorded as a
-new module or as a revision of `module_guide_playback_layers`, as P2 decides. P2 writes the
-fallback scope's items only (spec D608).
+(part F's last item), with the default chunk budget and no security policy change. Captured by P2
+as `module_sound_library_loading`, `module_sound_library_voices` and
+`module_recorded_sound_boundary`, with the fallback scope's items only (spec D608).
 
 - **Goal:** the system voices have their v4.0 sounds, loaded without touching start-up or the
   synchronous Start.
@@ -460,8 +462,9 @@ fallback scope's items only (spec D608).
   [§10.6](master-spec.md#106-budgets-security-policy-and-boundaries); items 7, 8, 9.
 - **Atoms:** `rule_voice_sounds_not_chosen`, `rule_voices_keep_lead_clear`, `rule_no_recorded_sound`,
   `rule_session_start_never_waits_for_sound_library`, `rule_parts_unavailable_without_sound_library`
-  (v4.0); `rule_audio_unlocked_by_player_click`, `rule_guide_sound_from_oscillators` (kept true).
-  Drift check: `module_guide_playback_layers`.
+  (v4.0); `rule_audio_unlocked_by_player_click`, `rule_guide_sound_from_oscillators`,
+  `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`, `req_session_audio_mix` (kept
+  true). Drift check: `module_guide_playback_layers`.
 - **Revisions:** A1, `req_session_backing_track` (gate C1); `rule_no_recorded_sound` to STABLE;
   `specification_browser_only_operation_verification` (spec D599).
 - **Done when:** one audio context in a Playwright run; the library absent from the first load
@@ -481,7 +484,8 @@ with), wave 1 (2–5)
 Architecture capture: **a phrase's parts queued and sounded by part**: the transport queues the
 arranger's parts per phrase; the session bus sounds a note by part through the part's channel
 gains; each part's notes as heard are available to the interface on the audio clock, corrected
-for the output latency as the playhead is (the lights' source).
+for the output latency as the playhead is (the lights' source). Captured by P2 as
+`module_accompaniment_part_playback`.
 
 - **Goal:** in a running session the four parts sound as switched, from phrase 1's first beat, in
   plain sessions and in Jam, and stop with Stop.
@@ -495,7 +499,8 @@ for the output latency as the playhead is (the lights' source).
 - **Files:** `src/audio/transport-session.ts`, `src/audio/audio-transport.ts`,
   `src/audio/audio-ports.ts`, `src/audio/backing-track.ts`, `src/audio/guide-track.ts`; the
   workspace session start and phrase wiring (`src/components/workspace/workspace-session-start.ts`,
-  `workspace-session-phrases.ts`); the parts a session ends with (`workspace-session-ends.ts`);
+  `workspace-session-phrases.ts`, and `workspace-session-phrase-one-entry.ts`, the third place a
+  phrase is queued: Jam's phrase 1); the parts a session ends with (`workspace-session-ends.ts`);
   their tests.
 - **Spec sections:** [§6.1](master-spec.md#61-rules-every-part-keeps),
   [§7](master-spec.md#7-the-playing-lights), [§8](master-spec.md#8-controls),
@@ -509,9 +514,11 @@ for the output latency as the playhead is (the lights' source).
   `rule_kept_session_content` (revised with chunk 8); `rule_jam_no_backing_before_phrase_one`,
   `rule_click_volume_never_silent`, `module_session_transport_tempo_map`,
   `module_session_start_without_phrase_one`, `req_guide_playback`, `rule_melody_guide_notes`,
-  `rule_rhythm_guide_notes` (kept true). Drift check: `module_guide_playback_layers`.
+  `rule_rhythm_guide_notes` (kept true).
 - **Revisions:** `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
-  `module_guide_playback_layers`.
+  `module_guide_playback_layers` (its seam, sounding and queueing for the parts, deferring to
+  `module_accompaniment_part_playback` and `module_sound_library_voices`; its first expectation
+  reads "…apart from the mix gains each channel sets at unlock").
 - **Done when:** a harness session with every part on plays each part's notes at their audio times;
   a mid-session switch behaves as §8 states; Jam's parts start with phrase 1; Stop fades every
   voice and the reverb's tail; a session whose sounds failed is kept with every part off.
@@ -527,7 +534,7 @@ Depends on: wave 1 (2–5), C1 (merge, A5 and A6's kept-session half)
 Architecture capture: **the parts a session ends with**: at a session's end its save is handed
 the parts on then, read from the mix's switches, beside the arranger's version; chunk 7 narrows
 them (a part whose sounds failed counts off). The kept record's and codec's new fields are worded
-from the built code at the sync (A6).
+from the built code at the sync (A6). Captured by P2 as `module_session_end_parts`.
 
 - **Goal:** a kept session remembers which parts were on at its end, and the MIDI export carries
   them as tracks.
@@ -551,8 +558,11 @@ from the built code at the sync (A6).
   (Exports: Generated-notes export).
 - **Atoms:** `rule_accompaniment_export_parts`, `rule_accompaniment_export_tracks`,
   `rule_earlier_kept_sessions_export_backing_only` (v4.0); `rule_guide_never_exported`,
-  `rule_generated_notes_musicxml_export`, `rule_favorites_only_export`, `req_session_export` (kept
-  true).
+  `rule_generated_notes_musicxml_export`, `rule_favorites_only_export`, `req_session_export`,
+  `rule_jam_exports_open_with_doodle`, `module_kept_session_save` (kept true).
+  `module_kept_session_save` is STABLE and on the CONTRACT: if this chunk changes
+  `saveEndedSession(...)`'s shape, the owner's OK is needed at the wave sync (the change would
+  ride 20.0.0).
 - **Revisions:** A5 `rule_kept_session_content`, A6's kept-session half (the record's and codec's
   shapes, gate C1, spec D603);
   `rule_generated_notes_midi_export`, `module_review_export_pipeline`.
