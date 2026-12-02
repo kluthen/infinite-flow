@@ -289,3 +289,23 @@ state.
   agents, 214 tool calls, 30.1M tokens in / 231k out, max context 268k, $14.18 at API prices.
   Branch `v4.0-c1-spike` may now go (the plan kept it until chunk 6 merged); left for the owner's
   word. Chunk 7 dispatched (branch `v4.0-c7-parts-played`).
+- 2026-12-02: **chunk 7 merged** (06e36efb; 7a f875f40e, 7b d2c13723). Done when met: parts'
+  notes at their audio times (`tests/e2e/audio/parts-played.spec.ts` a), mid-session switch per
+  §8 (b), Jam's parts from phrase 1 (c), Stop fades every route, wet fade and the reverb return and
+  ends the drum kit (d), failed library or a part failing mid-session kept off (e1, e2), parts
+  joining at the next phrase once the library is ready (f). Checks: typecheck, lint, format, link
+  lint, health 0 errors; corpus guard green, new backing/guide identity test green before and after;
+  1,985 unit tests; Playwright 76/76. **Start-up 409,567 B of 409,600 B (33 B left)**: the
+  transport now calls the arranger, so every part renderer is start-up code, and
+  `accompaniment-part.ts` became its own shared start-up chunk; wave 3 will overrun: owner's call
+  (spec D571) needed before chunk 9. For the sync: `module_accompaniment_part_playback`'s interface
+  (no `guide-track.ts`; `scheduleParts`, `web-audio-part-sound.ts`, `queuePhrase`,
+  `setPartOn`/`setPartVolume`, `heardPartNotes`, `failedParts`, `forParts`/`reportFailure`),
+  `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`, `module_guide_playback_layers`
+  (Revisions wording, `queuePhrase`), `module_sound_library_loading`/`_voices` (`forParts`,
+  `reportFailure`, `playPart`, `endDrums`), `module_session_end_parts` (`audio.failedParts()`).
+  Left: `docs/phrase-workspace.md` MixControls (chunk 9). Risks: one real-Chromium guide test failed
+  once under parallel load, then 30/30 and 76/76; a drum-worklet processor error is not caught as a
+  part failure. Figures: 3 agents, 305 tool calls, 57.0M tokens in / 254k out, max context 336k
+  (over 300k: two executor halves' verification plus a 56 B overrun to claw back), $21.54 at API
+  prices. Every wave 2 chunk merged: wave gate starts.

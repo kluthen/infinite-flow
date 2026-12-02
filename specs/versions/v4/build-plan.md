@@ -69,7 +69,7 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 | Wave | Chunks                                                                                                                                                               | Waits for                                                                                                                                                                                                                                                                              | Status  |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | 1    | 1 The sound-library spike · 2 The part shape and the arranger · 3 Thirds and Counter-melody · 4 Fills and Drums · 5 The parts' mix channels and saved settings      | A0, G0, I0, P1; S1 (1); T0 (5). In-wave 2 → 3 and 2 → 4: P1's captures fix the part shape and the arranger's per-part functions, so 3 and 4 fill files 2 creates. 1, 3, 4 and 5 have no path between them and share no source file.                                                     | merged (2026-11-25; chunk 1 waits on SPK) |
-| 2    | 8 Kept sessions and the MIDI export · 6 The sound library adopted · 7 The parts played                                                                                | Wave 1 merged; P2 (before 8); SPK (6, done); C1 (merges of 6 and 8). Order 8, 6, 7 (spec D606): 8 needs neither SPK nor 6. In-wave 6 → 7: P2's capture of the sounding fixes what 7 calls; 8 → 7: P2's capture of the parts a session ends with fixes what 7 narrows. 8 has no path to 6 and shares no source file with it. | in progress |
+| 2    | 8 Kept sessions and the MIDI export · 6 The sound library adopted · 7 The parts played                                                                                | Wave 1 merged; P2 (before 8); SPK (6, done); C1 (merges of 6 and 8). Order 8, 6, 7 (spec D606): 8 needs neither SPK nor 6. In-wave 6 → 7: P2's capture of the sounding fixes what 7 calls; 8 → 7: P2's capture of the parts a session ends with fixes what 7 narrows. 8 has no path to 6 and shares no source file with it. | gate |
 | 3    | 9 The part switches, lights and volumes · 10 The accompaniment tracks option                                                                                         | Wave 2 merged; T0; P3; C1 (merge of 9). Two chunks: both need wave 2's sounding and records, and nothing else is left before the owner's checks. Hand check HT follows 9's merge.                                                                                                     | planned |
 | 4    | 11 Tuning after the listening check and the tablet fit                                                                                                                | Wave 3 merged; HT; L1. One chunk: it can only be written from the owner's checks on the built app. Dropped by decision if HT and L1 change nothing; the wave sync still runs to reword any atom number L1 moved (spec D598).                                                              | planned |
 
@@ -482,7 +482,13 @@ as `module_sound_library_loading`, `module_sound_library_voices` and
 
 ### Chunk 7 — The parts played
 
-Status: in progress
+Status: merged (w2, 06e36efb)
+Record: f875f40e (7a), d2c13723 (7b), merged 06e36efb. No deviation from the spec or the design.
+Code shape for the sync: `src/audio/guide-track.ts` deleted, one placement function
+(`scheduleParts` in `backing-track.ts`) for the backing, guides and parts; `queuePhrase` replaces
+`queueBacking`; part sounding in `src/audio/web-audio-part-sound.ts`; within a window the bus
+receives notes in time order across kinds. Pitched part notes at their voice's peak; only drums
+use velocity. Start-up 409,567 B (33 B left).
 Wave: 2
 Depends on: 6 (P2's capture fixes the sounding), 8 (P2's capture fixes the parts a session ends
 with), wave 1 (2–5)
