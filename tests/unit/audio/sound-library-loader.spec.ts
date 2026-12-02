@@ -211,6 +211,82 @@ describe("a session's view of the library", () => {
 })
 
 // @test-link [[module_sound_library_loading]]
+// @test-link [[module_accompaniment_part_playback]]
+describe("a session's view of the library for its parts", () => {
+  // @test-link [[module_sound_library_loading]]
+  it('gives nothing while the library loads', () => {
+    const { loader, chunk } = setUp()
+    loader.load()
+    const session = loader.openSession(createFakeWebAudioContext().port)
+    expect(session.forParts()).toBeUndefined()
+    expect(chunk.imports()).toBe(1)
+  })
+
+  // @test-link [[module_sound_library_loading]]
+  it('gives the instance once the setup ended, with the audio time the setup ended at', async () => {
+    const { loader, library } = await readyLoader()
+    const fake = createFakeWebAudioContext()
+    const session = loader.openSession(fake.port)
+    expect(session.forParts()).toBeUndefined()
+    fake.setCurrentTime(3.25)
+    const instance = library.endSetUp(fake.port)
+    await flushPromises()
+    fake.setCurrentTime(9)
+    expect(session.forParts()).toMatchObject({ instance, since: 3.25 })
+  })
+
+  // @test-link [[module_sound_library_loading]]
+  it('starts the setup on the session context once the library turns ready mid-session', async () => {
+    const { loader, chunk, library } = setUp()
+    loader.load()
+    const fake = createFakeWebAudioContext()
+    const session = loader.openSession(fake.port)
+    chunk.resolve(library.module)
+    await flushPromises()
+    expect(library.setUpCalls).toEqual([])
+
+    expect(session.forParts()).toBeUndefined()
+    expect(library.setUpCalls).toEqual([fake.port])
+    expect(session.forParts()).toBeUndefined()
+    expect(library.setUpCalls).toEqual([fake.port])
+
+    fake.setCurrentTime(12.5)
+    const instance = library.endSetUp(fake.port)
+    await flushPromises()
+    expect(session.forParts()).toMatchObject({ instance, since: 12.5 })
+    expect(session.atPhraseOne()).toBeUndefined()
+  })
+
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  it('says failed when the chunk failed to load, or the setup failed', async () => {
+    const failedChunk = setUp()
+    failedChunk.loader.load()
+    failedChunk.chunk.reject(new Error('offline'))
+    await flushPromises()
+    expect(failedChunk.loader.openSession(createFakeWebAudioContext().port).forParts()).toBe(
+      'failed',
+    )
+
+    const { loader, library } = await readyLoader()
+    const context = createFakeWebAudioContext().port
+    const session = loader.openSession(context)
+    library.failSetUp(context, new Error('worklet refused'))
+    await flushPromises()
+    expect(session.forParts()).toBe('failed')
+  })
+
+  // @test-link [[module_sound_library_loading]]
+  it('reports a failure through the loader without turning it failed', async () => {
+    const { loader, failures } = await readyLoader()
+    const session = loader.openSession(createFakeWebAudioContext().port)
+    const error = new Error('a part failed')
+    session.reportFailure(error)
+    expect(failures).toEqual([error])
+    expect(loader.state()).toBe('ready')
+  })
+})
+
+// @test-link [[module_sound_library_loading]]
 describe('the idle load', () => {
   // @test-link [[module_sound_library_loading]]
   it('starts the chunk import only once the page is idle after its first paint', () => {

@@ -1,30 +1,79 @@
 /**
- * The backing timing: a phrase's rendered backing placed on the session's beat grid with the very
- * arithmetic the click track uses, so a backing note on a beat falls exactly on that beat's click,
- * and handed out one half-open look-ahead window at a time.
+ * The backing timing: a phrase's rendered backing, as its bass and chords parts, placed on the
+ * session's beat grid with the very arithmetic the click track uses, so a backing note on a beat
+ * falls exactly on that beat's click, and handed to the bus one half-open look-ahead window at a
+ * time.
  */
 
 import { describe, expect, it } from 'vitest'
 
+import type { ScheduledPartNote, SessionBus } from '@/audio/audio-ports'
 import type { ScheduledBackingNote } from '@/audio/sound-roles'
+import { phraseFirstBeat, phraseStartsAt, scheduleParts } from '@/audio/backing-track'
 import {
-  backingNotesBetween,
-  phraseFirstBeat,
-  phraseStartsAt,
-  scheduleBacking,
-} from '@/audio/backing-track'
-import {
+  beatAt,
   clicksBetween,
   countInEndsAt,
   createClickPlan,
   withTempoFrom,
   type ClickPlan,
 } from '@/audio/click-track'
+import { planWindow } from '@/audio/transport-session'
+import { backingParts } from '@/domain/backing/accompaniment-part'
 import { renderBacking, type RenderedBacking } from '@/domain/backing/backing-renderer'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import { FOUR_FOUR_METER } from '@/domain/generation/generation-request'
 import { makeRational } from '@/domain/time/rational'
 import { renderedAttacks, twoPhraseHarmonies } from './backing-harmony'
+
+/** Phrase `phraseNumber`'s backing placed as its bass and chords parts, as backing notes. */
+function scheduleBacking(
+  plan: ClickPlan,
+  phraseNumber: number,
+  backing: RenderedBacking,
+  phraseOneBeat?: number,
+): ScheduledBackingNote[] {
+  return scheduleParts(plan, phraseNumber, backingParts(backing), phraseOneBeat).map(asBacking)
+}
+
+/** A placed bass or chords part note as the backing note the bus is sent. */
+function asBacking(note: ScheduledPartNote): ScheduledBackingNote {
+  if (note.sound.kind !== 'pitch') throw new Error('a drum note in the backing')
+  const { at, until } = note
+  return { voice: note.voice === 'bass' ? 'bass' : 'chord', pitch: note.sound.pitch, at, until }
+}
+
+/**
+ * The backing notes `planWindow` sends a bus for the window `[from, to)` out of `queue`, and the
+ * queue it leaves.
+ */
+function planBacking(queue: readonly ScheduledPartNote[], from: number, to: number) {
+  const sent: ScheduledBackingNote[] = []
+  const unexpected = (): never => {
+    throw new Error('backing-track spec: the backing alone reaches the bus')
+  }
+  const bus: SessionBus = {
+    scheduleClick: () => {},
+    scheduleBackingNote: (note) => sent.push(note),
+    scheduleGuideNote: unexpected,
+    schedulePartNote: unexpected,
+    failedParts: unexpected,
+    fadeOut: unexpected,
+    forceClickUntil: unexpected,
+  }
+  const session = {
+    bus,
+    phraseOneStart: 'count-in-end' as const,
+    plan: createClickPlan(5.1, 120),
+    phraseOneBeat: 4,
+    pending: queue,
+    heard: [],
+    nextPhrase: 3,
+    plannedUntil: from,
+  }
+  planWindow(session, from, to, () => false)
+  return { sent, left: session.pending }
+}
 
 /** The time of every click of `plan` up to session beat `lastBeat`, indexed by beat. */
 function clickTimes(plan: ClickPlan, lastBeat: number): number[] {
@@ -84,7 +133,7 @@ describe('placing a phrase on the beat grid', () => {
   })
 
   // @test-link [[req_session_backing_track]]
-  it('throws on a backing note that does not start and end on a whole beat', () => {
+  it('places a note off a whole beat at its exact position through the tempo map', () => {
     const plan = createClickPlan(5.1, 120)
     const offBeat = (start: number, duration: number): RenderedBacking => ({
       bass: [
@@ -96,9 +145,12 @@ describe('placing a phrase on the beat grid', () => {
       ],
       chords: [],
     })
-    expect(() => scheduleBacking(plan, 1, offBeat(1, 2))).toThrow(/whole beat/)
-    expect(() => scheduleBacking(plan, 1, offBeat(2, 1))).toThrow(/whole beat/)
-    expect(scheduleBacking(plan, 1, offBeat(2, 4))).toHaveLength(1)
+    expect(scheduleBacking(plan, 1, offBeat(1, 2))).toEqual([
+      { voice: 'bass', pitch: 36, at: beatAt(plan, 4.5), until: beatAt(plan, 5.5) },
+    ])
+    expect(scheduleBacking(plan, 1, offBeat(2, 4))).toEqual([
+      { voice: 'bass', pitch: 36, at: beatAt(plan, 5), until: beatAt(plan, 7) },
+    ])
   })
 })
 
@@ -154,35 +206,40 @@ describe('handing out the backing one window at a time', () => {
   it('gives every note exactly once across consecutive half-open windows', () => {
     const plan = createClickPlan(5.1, 240)
     const [first, second] = twoPhraseHarmonies()
-    const queue = [
-      ...scheduleBacking(plan, 1, renderBacking(first, FOUR_FOUR_METER)),
-      ...scheduleBacking(plan, 2, renderBacking(second, FOUR_FOUR_METER)),
+    let queue: readonly ScheduledPartNote[] = [
+      ...scheduleParts(plan, 1, backingParts(renderBacking(first, FOUR_FOUR_METER))),
+      ...scheduleParts(plan, 2, backingParts(renderBacking(second, FOUR_FOUR_METER))),
     ]
+    const expected = queue.map(asBacking)
     const handedOut: ScheduledBackingNote[] = []
     let from = 5
     for (let step = 1; from < 20; step += 1) {
       const to = 5 + step * 0.0625
-      const window = backingNotesBetween(queue, from, to)
-      window.forEach((note) => {
+      const { sent, left } = planBacking(queue, from, to)
+      sent.forEach((note) => {
         expect(note.at).toBeGreaterThanOrEqual(from)
         expect(note.at).toBeLessThan(to)
       })
-      handedOut.push(...window)
+      handedOut.push(...sent)
+      queue = left
       from = to
     }
-    expect(handedOut).toEqual(queue)
+    expect(handedOut).toEqual(expected)
   })
 
   // @test-link [[rule_playhead_follows_audio_clock]]
   it('includes a note on the window start and leaves one on its end to the next window', () => {
     const plan = createClickPlan(5.1, 120)
-    const queue = scheduleBacking(plan, 1, renderBacking(twoPhraseHarmonies()[0], FOUR_FOUR_METER))
+    const backing = backingParts(renderBacking(twoPhraseHarmonies()[0], FOUR_FOUR_METER))
+    const queue = scheduleParts(plan, 1, backing)
     const phraseStart = phraseStartsAt(plan, 1)
-    expect(backingNotesBetween(queue, phraseStart - 0.1, phraseStart)).toEqual([])
-    const atStart = backingNotesBetween(queue, phraseStart, phraseStart + 0.1)
+    const before = planBacking(queue, phraseStart - 0.1, phraseStart)
+    expect(before.sent).toEqual([])
+    expect(before.left).toEqual(queue)
+    const atStart = planBacking(queue, phraseStart, phraseStart + 0.1).sent
     expect(atStart.length).toBeGreaterThanOrEqual(4)
     expect(atStart.every((note) => note.at === phraseStart)).toBe(true)
-    expect(() => backingNotesBetween(queue, 7, 6)).toThrow(/backwards/)
+    expect(() => planBacking(queue, 7, 6)).toThrow(/backwards/)
   })
 })
 

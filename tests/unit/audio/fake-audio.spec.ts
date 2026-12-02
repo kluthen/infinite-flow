@@ -21,6 +21,8 @@ function spyOutput() {
     scheduleClick: vi.fn(),
     scheduleBackingNote: vi.fn(),
     scheduleGuideNote: vi.fn(),
+    schedulePartNote: vi.fn(),
+    failedParts: vi.fn(() => []),
     fadeOut: vi.fn(),
     forceClickUntil: vi.fn(),
   } satisfies SessionBus

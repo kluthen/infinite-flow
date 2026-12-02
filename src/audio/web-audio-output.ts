@@ -10,7 +10,13 @@
 import type { AudioOutput, ClockAnchor, MixGain } from './audio-ports'
 import type { SoundLibraryContextPort, SoundLibrarySessions } from './sound-library-ports'
 import { LIBRARY_VOICES, MIX_CHANNELS, type MixChannel } from './sound-roles'
-import { createWebAudioSessionBus, type SessionBusReverb } from './web-audio-session-bus'
+import {
+  createWebAudioSessionBus,
+  REVERB_ROUTES,
+  SESSION_BUS_ROUTES,
+  type SessionBusReverb,
+  type SessionBusTargets,
+} from './web-audio-session-bus'
 import type {
   WebAudioGainNodePort,
   WebAudioNodeFactory,
@@ -82,6 +88,20 @@ function buildMix(context: WebAudioContextPort): Readonly<Record<MixGain, WebAud
   return Object.fromEntries(gains) as Readonly<Record<MixGain, WebAudioGainNodePort>>
 }
 
+/** Each of `routes` with the node `nodeOf` gives it; throws on a route given none. */
+function byRoute<R extends string>(
+  routes: readonly R[],
+  nodeOf: (route: R) => WebAudioNodePort | undefined,
+): Readonly<Record<R, WebAudioNodePort>> {
+  const nodes: Partial<Record<R, WebAudioNodePort>> = {}
+  for (const route of routes) {
+    const node = nodeOf(route)
+    if (node === undefined) throw new Error(`No mix gain for the ${route} route`)
+    nodes[route] = node
+  }
+  return nodes as Record<R, WebAudioNodePort>
+}
+
 /**
  * Call every listener when the context leaves the running state after having run, which
  * only the browser does (a device change, an OS interruption), never the app.
@@ -146,9 +166,9 @@ function readClockAnchor(context: WebAudioContextPort, performanceNow: () => num
 /**
  * The audio output over `context`: its clock readings (the clock anchor reads
  * `performanceNow` for the page's performance.now() timeline), the mix's gains built once, a
- * fresh bus per session (its click routes into the click gains, its backing into the backing
- * on/off gain, each guide into its own on/off gain, the backing's reverb send into its wet on/off
- * gain), handed the session's view of the sound library that `soundLibrary` opens on `context` as
+ * fresh bus per session (its count-in route into the click volume, every other route into its
+ * channel's on/off gain, each reverb-sending route's wet fade into its channel's wet on/off gain),
+ * handed the session's view of the sound library that `soundLibrary` opens on `context` as
  * the bus opens, synchronously, and the interruption notice. A gain change sets the gain and, for
  * a reverb-fed channel, its wet twin alike. Opening a bus sets the reverb return back to 1 at that
  * moment, after the previous session's fade cut it. Muting is a gain at zero; it never suspends,
@@ -166,10 +186,13 @@ export function createWebAudioOutput(
   const mix = buildMix(context)
   const { input, returnGain, wet } = buildReverbMix(context)
   const reverb: SessionBusReverb = {
-    sends: { backing: wet['backing-enable']! },
+    sends: byRoute(REVERB_ROUTES, (route) => wet[`${route}-enable`]),
     input,
     returnGain,
   }
+  const targets: SessionBusTargets = byRoute(SESSION_BUS_ROUTES, (route) =>
+    route === 'count-in' ? mix['click-volume'] : mix[`${route}-enable`],
+  )
   const interruptionListeners: (() => void)[] = []
   watchInterruptions(context, interruptionListeners)
   return {
@@ -191,18 +214,7 @@ export function createWebAudioOutput(
       const now = context.currentTime
       returnGain.gain.cancelScheduledValues(now)
       returnGain.gain.setValueAtTime(1, now)
-      return createWebAudioSessionBus(
-        context,
-        {
-          'count-in': mix['click-volume'],
-          click: mix['click-enable'],
-          backing: mix['backing-enable'],
-          'melody-guide': mix['melody-guide-enable'],
-          'rhythm-guide': mix['rhythm-guide-enable'],
-        },
-        soundLibrary.openSession(context),
-        reverb,
-      )
+      return createWebAudioSessionBus(context, targets, soundLibrary.openSession(context), reverb)
     },
     onInterrupted: (listener) => {
       interruptionListeners.push(listener)

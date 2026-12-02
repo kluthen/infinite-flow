@@ -16,7 +16,12 @@ import {
 } from '@/audio/audio-mix'
 import type { AudioTime } from '@/audio/audio-ports'
 import { createAudioTransport, type AudioTransport } from '@/audio/audio-transport'
-import { createFakeAudioRig, type FakeAudioEvent, type FakeAudioRig } from './fake-audio'
+import {
+  createFakeAudioRig,
+  type FakeAudioEvent,
+  type FakeAudioRig,
+  type FakeAudioRigOptions,
+} from './fake-audio'
 
 /** Where every rig's clock starts: not zero, so no time is right by accident. */
 export const RIG_START = 5
@@ -48,11 +53,16 @@ export interface TransportRig {
 
 /**
  * A fresh transport on a fresh fake rig whose clock starts at `RIG_START`, its mix starting from
- * `loadedMix` when given, the design's defaults otherwise.
+ * `loadedMix` when given, the design's defaults otherwise, its buses' part answers as `parts` says
+ * (see `FakeAudioRigOptions`).
  */
 // @test-link [[rule_audio_unlocked_by_player_click]]
-export function transportRig(outputLatency = 0, loadedMix?: () => AudioMix): TransportRig {
-  const rig = createFakeAudioRig({ startTime: RIG_START, outputLatency })
+export function transportRig(
+  outputLatency = 0,
+  loadedMix?: () => AudioMix,
+  parts: Pick<FakeAudioRigOptions, 'partSounds' | 'failedParts'> = {},
+): TransportRig {
+  const rig = createFakeAudioRig({ startTime: RIG_START, outputLatency, ...parts })
   const readMixDesign = vi.fn(themeDesign)
   const transport = createAudioTransport({
     openOutput: rig.openOutput,

@@ -121,6 +121,7 @@ import type {
 } from '../../../src/domain/generation/orchestration/orchestration-types'
 import { makeSeed, type Seed } from '../../../src/domain/random/seed'
 import * as seedPlan from '../../../src/session/session-seed-plan'
+import { arrangerPhraseOf } from '../../../src/session/session-accompaniment'
 import { createBrowserGenerationWorker } from '../../../src/generation-worker/browser-generation-worker'
 import {
   GenerationCancelledError,
@@ -576,9 +577,8 @@ function setChordFamilyLevel(family: string, level: string): boolean {
 }
 
 /**
- * The harmony (its outcome's provenance) and the concert timeline of the phrase the
- * workspace shows, for the audio seams' `queueBacking`. Throws before the session mounts or while
- * no phrase is shown.
+ * The phrase the workspace shows, as the arranger takes it, for the audio seams'
+ * `queueBacking`. Throws before the session mounts or while no phrase is shown.
  */
 // @test-link [[req_session_backing_track]]
 function shownPhrase(): HarnessShownPhrase {
@@ -589,10 +589,7 @@ function shownPhrase(): HarnessShownPhrase {
   if (result === null) {
     throw new Error('Workspace harness: queueBacking() needs a shown phrase; generate one first.')
   }
-  return {
-    harmony: result.outcome.provenance.harmony.events,
-    timeline: result.outcome.result.timeline,
-  }
+  return arrangerPhraseOf(result)
 }
 
 const harnessApi: WorkspaceHarnessApi = {

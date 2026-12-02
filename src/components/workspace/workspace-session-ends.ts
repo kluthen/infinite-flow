@@ -112,6 +112,7 @@ export function createSessionEnds(
   /**
    * End the running session for `cause`, the one path every end takes: the notes still
    * held end now and are recorded, the parts on are read from the mix's switches into the history,
+   * a part whose sound failed in the session (the transport's `failedParts`) recorded off,
    * the engine gets `end` (its `ended` output closes the history),
    * then the session is torn down and summed up, a Jam that sounded phrase 1 with its Jam part and
    * the key minted for its save, before anything else of its end. Once phrase 1 has sounded, the
@@ -140,7 +141,7 @@ export function createSessionEnds(
     core.active = null
     try {
       session.midi?.releaseHeld()
-      session.history.recordAccompaniment(accompanimentAtEnd(audio.mix()))
+      session.history.recordAccompaniment(accompanimentAtEnd(audio.mix(), audio.failedParts()))
       dispatchAt(session, audio.now(), { kind: 'end', cause })
     } finally {
       tearDown(core, session)

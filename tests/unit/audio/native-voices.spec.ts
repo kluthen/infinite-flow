@@ -11,6 +11,7 @@ import { createNativeVoices, envelopeEvents, type CreateDrumNode } from '@/audio
 import type { SoundLibraryDrumNodePort } from '@/audio/sound-library-ports'
 import { LIBRARY_DRUMS, LIBRARY_VOICES, SOUND_ROLE_VOICES } from '@/audio/sound-roles'
 import type { DrumKitMessage } from '@/audio/worklets/drum-kit-protocol'
+import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import { createFakeWebAudioContext, type FakeNode } from './fake-web-audio-context'
 
 /** Middle C's frequency in equal temperament. */
@@ -305,5 +306,66 @@ describe("the library's reverb and drums", () => {
     expect(() => kit.hit('kick', Number.NaN, 1)).toThrow(/finite/)
     expect(() => kit.hit('kick', 1, 0)).toThrow(/velocity/)
     expect(() => kit.hit('kick', 1, 1.5)).toThrow(/velocity/)
+  })
+})
+
+// @test-link [[module_sound_library_voices]]
+// @test-link [[module_accompaniment_part_playback]]
+describe("an accompaniment part's note on the library", () => {
+  /** One part note of phrase 1, from 2 to 2.5. */
+  const note = { velocity: 64, at: 2, until: 2.5, phraseAt: 1 } as const
+
+  // @test-link [[module_accompaniment_part_playback]]
+  it("plays a pitched part's note on its own voice, at its pitch and times", () => {
+    const { fake, voices, dry, wet, before } = setUp()
+    voices.playPart(
+      { ...note, voice: 'counter-melody', sound: { kind: 'pitch', pitch: makeConcertPitch(60) } },
+      dry,
+      wet,
+    )
+    const [source] = fake.oscillators
+    expect(source!.type).toBe('sawtooth')
+    expect(source!.frequency.calls).toEqual([['setValueAtTime', MIDDLE_C_HZ, 2]])
+    expect(source!.startedAt()).toBe(2)
+    expect(source!.stops()).toEqual([2.5])
+    const sends = fake.gains
+      .slice(before)
+      .filter((gain) => gain.outputs.includes(fake.gains[before - 1]!))
+    expect(sends).toHaveLength(1)
+  })
+
+  // @test-link [[module_accompaniment_part_playback]]
+  it('hits each drum on one kit opened into its destination, at its velocity', () => {
+    const { voices, drums, dry } = setUp()
+    voices.playPart({ ...note, voice: 'drums', sound: { kind: 'drum', drum: 'kick' } }, dry)
+    voices.playPart(
+      {
+        ...note,
+        at: 2.25,
+        voice: 'drums',
+        velocity: 127,
+        sound: { kind: 'drum', drum: 'closed-hi-hat' },
+      },
+      dry,
+    )
+    expect(drums.made).toHaveLength(1)
+    expect(drums.made[0]!.node.outputs).toEqual([dry])
+    expect(drums.made[0]!.posted).toEqual([
+      { type: 'hit', drum: 'kick', at: 2, velocity: 64 / 127 },
+      { type: 'hit', drum: 'hi-hat', at: 2.25, velocity: 1 },
+    ])
+  })
+
+  // @test-link [[module_accompaniment_part_playback]]
+  // @test-link [[rule_stop_ends_session]]
+  it("ends the kit opened into a destination, and only that one's", () => {
+    const { voices, drums, dry, wet } = setUp()
+    voices.endDrums(dry, 3)
+    expect(drums.made).toEqual([])
+    voices.playPart({ ...note, voice: 'drums', sound: { kind: 'drum', drum: 'snare' } }, dry)
+    voices.playPart({ ...note, voice: 'drums', sound: { kind: 'drum', drum: 'snare' } }, wet)
+    voices.endDrums(dry, 4)
+    expect(drums.made[0]!.posted.at(-1)).toEqual({ type: 'end', at: 4 })
+    expect(drums.made[1]!.posted.some((message) => message.type === 'end')).toBe(false)
   })
 })

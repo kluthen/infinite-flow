@@ -1,14 +1,15 @@
 /**
- * One session's sound on Web Audio: five fade gains, one per click route, one for the backing and
- * one per guide, and a wet fade for the backing's reverb send, that every sound of the session
- * goes through, each sound made in ./web-audio-voices.ts (the synthesized click, and each note an
- * oscillator shaped by its role's voice entry) or, for the backing in a session the sound library
- * was set up for, on the library's voices. Fading the fades and the reverb's return out on stop
- * silences everything the session scheduled, sound planned past the fade, guide notes still
- * ringing and the reverb's tail included, while the next session opens its own fresh set. With
- * ./web-audio-voices.ts, it is the only part of the session's sound that knows Web Audio and the
- * library.
+ * One session's sound on Web Audio: nine fade gains, one per click route, one for the backing, one
+ * per guide and one per accompaniment part, and a wet fade per reverb-sending route, that every
+ * sound of the session goes through, each sound made in ./web-audio-voices.ts (the synthesized
+ * click, and each note an oscillator shaped by its role's voice entry) or, for the backing in a
+ * session the sound library was set up for and for every part, on the library's voices. Fading the
+ * fades and the reverb's return out on stop silences everything the session scheduled, sound
+ * planned past the fade, guide notes still ringing and the reverb's tail included, while the next
+ * session opens its own fresh set. With ./web-audio-voices.ts, it is the only part of the session's
+ * sound that knows Web Audio and the library.
  */
+import { PART_VOICES, type PartVoice } from '../domain/backing/accompaniment-part'
 import type { AudioTime, ClickRoute, ScheduledClick, SessionBus } from './audio-ports'
 import type { SessionSoundLibrary, SoundLibraryInstance } from './sound-library-ports'
 import {
@@ -17,6 +18,7 @@ import {
   type ScheduledBackingNote,
   type ScheduledGuideNote,
 } from './sound-roles'
+import { createSessionPartSound } from './web-audio-part-sound'
 import {
   assertFinite,
   assertPlayableNote,
@@ -31,21 +33,22 @@ import {
 } from './web-audio-voices'
 
 /**
- * The paths a session's sound takes into the mix: the two click routes, the backing, and one per
- * guide.
+ * The paths a session's sound takes into the mix: the two click routes, the backing, one per
+ * guide and one per accompaniment part.
  */
 // @spec-link [[rule_count_in_always_clicks]]
 // @spec-link [[req_session_audio_mix]]
 // @spec-link [[req_guide_playback]]
-export type SessionBusRoute = ClickRoute | 'backing' | GuideRole
+export type SessionBusRoute = ClickRoute | 'backing' | GuideRole | PartVoice
 
 /** Every route, in the order a bus opens and fades them. */
-const SESSION_BUS_ROUTES: readonly SessionBusRoute[] = [
+export const SESSION_BUS_ROUTES: readonly SessionBusRoute[] = [
   'count-in',
   'click',
   'backing',
   'melody-guide',
   'rhythm-guide',
+  ...PART_VOICES,
 ]
 
 /** Where each route's fade gain feeds into the mix. */
@@ -55,7 +58,10 @@ export type SessionBusTargets = Readonly<Record<SessionBusRoute, WebAudioNodePor
 
 /** The bus's routes whose library voices send to the reverb. */
 // @spec-link [[req_session_audio_mix]]
-export type ReverbRoute = Extract<SessionBusRoute, 'backing'>
+export type ReverbRoute = Extract<SessionBusRoute, 'backing' | 'counter-melody' | 'fills'>
+
+/** Every reverb-sending route, in the order a bus opens and fades their wet fades. */
+export const REVERB_ROUTES: readonly ReverbRoute[] = ['backing', 'counter-melody', 'fills']
 
 /**
  * The mix's reverb as a bus sees it: where each reverb-fed route's wet fade feeds (its channel's
@@ -112,9 +118,12 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
  * opened as the session started, once: with the library's instance, every backing note of the
  * session sounds on its bass and chords voices, the chords' reverb send into the backing's wet
  * fade, and the reverb input is routed through the library's reverb into its return; without it,
- * every backing note of the session sounds on its oscillators. Fading the bus out fades all five
- * routes, the wet fade and the reverb's return, guide notes still ringing included, and leaves
- * every other bus's fades alone.
+ * every backing note of the session sounds on its oscillators. Each accompaniment part's note goes
+ * to ./web-audio-part-sound.ts with its route's fade and its wet fade, if any; the reverb input is
+ * routed once, by whichever of the backing and the parts first uses the instance.
+ * Fading the bus out fades every route, every wet fade and the reverb's return, guide notes still
+ * ringing included, ends the parts' drum kit at the fade's end, and leaves every other bus's fades
+ * alone.
  */
 // @spec-link [[rule_count_in_always_clicks]]
 // @spec-link [[rule_jam_click_runs_until_phrase_one]]
@@ -133,9 +142,14 @@ export function createWebAudioSessionBus(
   const fades = Object.fromEntries(
     SESSION_BUS_ROUTES.map((route) => [route, openFadeGain(factory, targets[route])]),
   ) as Readonly<Record<SessionBusRoute, WebAudioGainNodePort>>
-  const wetFade = openFadeGain(factory, reverb.sends.backing)
+  const wetFades = Object.fromEntries(
+    REVERB_ROUTES.map((route) => [route, openFadeGain(factory, reverb.sends[route])]),
+  ) as Partial<Record<SessionBusRoute, WebAudioGainNodePort>>
   /** The session's library, read at its first backing note; unread until then. */
   let library: { readonly instance: SoundLibraryInstance | undefined } | undefined
+  /** Whether the reverb input was routed through the library's reverb. */
+  let reverbRouted = false
+  const parts = createSessionPartSound(soundLibrary, fades, wetFades, routed)
   /** Click-track clicks before this time go around the gate; none before a force. */
   let forcedUntil: AudioTime = Number.NEGATIVE_INFINITY
   /** Each guide's last sounded note per pitch. */
@@ -159,6 +173,13 @@ export function createWebAudioSessionBus(
     sounded.set(note.pitch, soundNote(factory, voice, note, fades[note.role]))
   }
 
+  /** `instance`, the reverb input routed through its reverb the first time. */
+  function routed(instance: SoundLibraryInstance): SoundLibraryInstance {
+    if (!reverbRouted) instance.connectReverb(reverb.input, reverb.returnGain)
+    reverbRouted = true
+    return instance
+  }
+
   /**
    * Sound one backing note: on the session's library voices when its first backing note found
    * the library set up, on its oscillators otherwise.
@@ -167,12 +188,17 @@ export function createWebAudioSessionBus(
   // @spec-link [[module_sound_library_voices]]
   function scheduleBackingNote(note: ScheduledBackingNote): void {
     if (!library) {
-      library = { instance: soundLibrary.atPhraseOne() }
-      library.instance?.connectReverb(reverb.input, reverb.returnGain)
+      const instance = soundLibrary.atPhraseOne()
+      library = { instance: instance && routed(instance) }
     }
     const { instance } = library
     if (!instance) return soundBackingNote(factory, note, fades.backing)
-    instance.playNote(note.voice === 'chord' ? 'chords' : 'bass', note, fades.backing, wetFade)
+    instance.playNote(
+      note.voice === 'chord' ? 'chords' : 'bass',
+      note,
+      fades.backing,
+      wetFades.backing,
+    )
   }
 
   return {
@@ -183,15 +209,18 @@ export function createWebAudioSessionBus(
     },
     scheduleBackingNote,
     scheduleGuideNote,
+    schedulePartNote: parts.schedulePartNote,
+    failedParts: parts.failedParts,
     fadeOut: (at, durationSeconds) => {
       assertFinite(at, 'A fade-out time')
       assertFinite(durationSeconds, 'A fade-out duration')
       if (durationSeconds < 0) {
         throw new Error(`A fade-out duration can't be negative, got ${durationSeconds}`)
       }
-      for (const fade of [...Object.values(fades), wetFade, reverb.returnGain]) {
+      for (const fade of [...Object.values(fades), ...Object.values(wetFades), reverb.returnGain]) {
         fadeToSilence(fade, at, durationSeconds)
       }
+      parts.endDrums(at + durationSeconds)
     },
   }
 }

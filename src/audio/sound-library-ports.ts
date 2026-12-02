@@ -6,6 +6,8 @@
  * reached only through a dynamic `import()`.
  */
 
+import type { PartVoice } from '../domain/backing/accompaniment-part'
+import type { ScheduledPartNote } from './audio-ports'
 import type { LibraryDrumName, LibraryVoiceName } from './sound-roles'
 import type { WebAudioContextPort } from './web-audio-output'
 import type {
@@ -106,8 +108,12 @@ export interface SoundLibraryDrumKit {
  * The library set up on one audio context: the context, its voices and its shared reverb.
  * `playNote` sounds one note of a pitched voice, starting at the note's start and silent by its
  * end, into `dry`, and, for a voice with a reverb send, its send into `wet` (required then).
- * `openDrumKit` opens a drum-kit node into `destination`. `connectReverb` routes `input` through
- * the reverb into `into`, once per input. Every method throws on an argument it cannot play.
+ * `openDrumKit` opens a drum-kit node into `destination`. `playPart` sounds one note of an
+ * accompaniment part into `dry` (and `wet`, as `playNote`): a pitched part's on its own voice at
+ * the voice's level, a drum hit at its velocity on the one drum kit it opens into `dry` at its
+ * first hit (a closed hi-hat on the hi-hat). `endDrums` ends the drum kit opened into
+ * `destination` at audio time `at`, if any. `connectReverb` routes `input` through the reverb into
+ * `into`, once per input. Every method throws on an argument it cannot play.
  */
 // @spec-link [[module_sound_library_loading]]
 // @spec-link [[module_sound_library_voices]]
@@ -120,6 +126,8 @@ export interface SoundLibraryInstance {
     wet?: WebAudioNodePort,
   ): void
   openDrumKit(destination: WebAudioNodePort): SoundLibraryDrumKit
+  playPart(note: ScheduledPartNote<PartVoice>, dry: WebAudioNodePort, wet?: WebAudioNodePort): void
+  endDrums(destination: WebAudioNodePort, at: number): void
   connectReverb(input: WebAudioNodePort, into: WebAudioNodePort): void
 }
 
@@ -139,12 +147,24 @@ export interface SoundLibraryModule {
  * session: the instance when the library was ready at session start and its setup on the
  * session's context had ended by then, `undefined` otherwise (the session then plays as one
  * started while the library was loading). Every later call returns the latched answer.
+ * `forParts()` answers anew at each call: `'failed'` once the library failed, `undefined` while it
+ * loads or its setup on the session's context has not ended (a ready library's first call starts
+ * that setup if none was, never awaited), and otherwise the instance with `since`, the audio time
+ * the setup ended at. `reportFailure` reports a part's sound failing, never silently.
  */
 // @spec-link [[module_sound_library_loading]]
 // @spec-link [[rule_session_start_never_waits_for_sound_library]]
+// @spec-link [[module_accompaniment_part_playback]]
 export interface SessionSoundLibrary {
   atPhraseOne(): SoundLibraryInstance | undefined
+  forParts(): SoundLibraryForParts
+  reportFailure(error: unknown): void
 }
+
+/** The library as a session's parts find it: set up since an audio time, failed, or not yet. */
+// @spec-link [[module_accompaniment_part_playback]]
+export type SoundLibraryForParts =
+  { readonly instance: SoundLibraryInstance; readonly since: number } | 'failed' | undefined
 
 /** What opens a session's view of the library on the app's one audio context, at session start. */
 // @spec-link [[module_sound_library_loading]]

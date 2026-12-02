@@ -2,26 +2,17 @@
  * The audio transport's running session (./audio-transport.ts runs one at a time): its bus, its
  * click plan with the tempo map each queued phrase extends, where its phrase 1 starts (at the
  * count-in's end, or at the barline handed over later in a session started without phrase 1), and
- * the backing and guide notes queued for the look-ahead scheduler, each window planned on the bus
- * with only the guides switched on. Every function here works on the session it is given, and
- * throws, leaving it as it was, on a refused hand-over or phrase.
+ * every part's notes queued for the look-ahead scheduler, each window planned on the bus with the
+ * backing always and the other parts only when switched on. Every function here works on the
+ * session it is given, and throws, leaving it as it was, on a refused hand-over or phrase.
  */
 
-import { renderBacking } from '../domain/backing/backing-renderer'
-import { renderGuide } from '../domain/backing/guide-renderer'
-import type { ConcertEventTimeline } from '../domain/events/timeline'
-import { FOUR_FOUR_METER } from '../domain/generation/generation-request-envelope'
-import type { HarmonyEvent } from '../domain/harmony/harmony-types'
-import type { AudioTime, SessionBus } from './audio-ports'
-import {
-  backingNotesBetween,
-  phraseFirstBeat,
-  phraseStartsAt,
-  scheduleBacking,
-} from './backing-track'
+import { arrangeAccompaniment, ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
+import type { ArrangerPhrase, PartVoice } from '../domain/backing/accompaniment-part'
+import type { AudioClock, AudioTime, ScheduledPartNote, SessionBus } from './audio-ports'
+import { phraseFirstBeat, phraseStartsAt, scheduleParts } from './backing-track'
 import { beatAt, clicksBetween, withTempoFrom, type ClickPlan } from './click-track'
-import { guideNotesBetween, scheduleGuide } from './guide-track'
-import type { GuideRole, ScheduledBackingNote, ScheduledGuideNote } from './sound-roles'
+import type { MixChannel } from './sound-roles'
 
 /**
  * Where a session's phrase 1 starts: at the count-in's end (a session started with phrase 1), or
@@ -34,45 +25,77 @@ export type PhraseOneStart = 'count-in-end' | 'handed-over'
 /**
  * A running session: its bus, where its phrase 1 starts, its click plan (replaced by a new tempo
  * map as each phrase is queued at its tempo), phrase 1's first beat (null until handed over, in a
- * session whose phrase 1 start is handed over), the backing and guide notes queued but not yet
- * planned (each in time order), the phrase the next backing must be for, and how far planning has
- * reached.
+ * session whose phrase 1 start is handed over), every part's notes queued but not yet planned (in
+ * time order), the accompaniment parts' notes the bus sounded (in time order; whoever reads them
+ * prunes those over), the phrase the next queued phrase must be, and how far planning has reached.
  */
 // @spec-link [[module_session_transport_tempo_map]]
 // @spec-link [[module_session_start_without_phrase_one]]
+// @spec-link [[module_accompaniment_part_playback]]
 export interface RunningSession {
   readonly bus: SessionBus
   readonly phraseOneStart: PhraseOneStart
   plan: ClickPlan
   phraseOneBeat: number | null
-  pendingBacking: readonly ScheduledBackingNote[]
-  pendingGuide: readonly ScheduledGuideNote[]
+  pending: readonly ScheduledPartNote[]
+  heard: ScheduledPartNote<PartVoice>[]
   nextPhrase: number
   plannedUntil: AudioTime
 }
 
+/** The concert pitch of a backing or guide note; throws on a drum note. */
+function pitchOf({ sound }: ScheduledPartNote): number {
+  if (sound.kind !== 'pitch') throw new Error('audio transport: a drum note in a pitched part')
+  return sound.pitch
+}
+
 /**
- * Plan one look-ahead window of a session on its bus: the clicks, the queued backing
- * notes and the queued notes of each guide switched on (per `guideOn`), all with
- * `from <= at < to`, then forget every note of the window, sent or not, and note how far planning
- * has reached. A guide switched off sends nothing, so with both off no guide note reaches the bus.
+ * Send one queued note to the session's bus: a backing note always (its on/off gain mutes it), a
+ * guide note or an accompaniment part's note only while its channel, the mix channel named after
+ * its voice, is on (per `channelOn`); a part's note the bus sounded is added to the session's
+ * heard notes.
+ */
+// @spec-link [[req_session_backing_track]]
+// @spec-link [[rule_guide_switch_takes_effect]]
+// @spec-link [[rule_part_switch_takes_effect]]
+// @spec-link [[module_accompaniment_part_playback]]
+// @spec-link [[rule_playing_light_follows_heard_sound]]
+function sendNote(
+  { bus, heard }: RunningSession,
+  note: ScheduledPartNote,
+  channelOn: (channel: MixChannel) => boolean,
+): void {
+  const { at, until } = note
+  if (note.voice === 'bass' || note.voice === 'chords') {
+    const voice = note.voice === 'bass' ? 'bass' : 'chord'
+    bus.scheduleBackingNote({ voice, pitch: pitchOf(note), at, until })
+  } else if (channelOn(note.voice)) {
+    if (note.voice === 'melody-guide' || note.voice === 'rhythm-guide') {
+      bus.scheduleGuideNote({ role: note.voice, pitch: pitchOf(note), at, until })
+    } else if (bus.schedulePartNote(note)) heard.push(note)
+  }
+}
+
+/**
+ * Plan one look-ahead window of a session on its bus: the clicks, then the queued notes with
+ * `from <= at < to` in time order, each sent as `sendNote` says, then forget every note of the
+ * window, sent or not, and note how far planning has reached.
  */
 // @spec-link [[req_session_backing_track]]
 // @spec-link [[rule_playhead_follows_audio_clock]]
 // @spec-link [[rule_guide_switch_takes_effect]]
+// @spec-link [[rule_part_switch_takes_effect]]
 export function planWindow(
   session: RunningSession,
   from: AudioTime,
   to: AudioTime,
-  guideOn: (guide: GuideRole) => boolean,
+  channelOn: (channel: MixChannel) => boolean,
 ): void {
   clicksBetween(session.plan, from, to).forEach(session.bus.scheduleClick)
-  backingNotesBetween(session.pendingBacking, from, to).forEach(session.bus.scheduleBackingNote)
-  for (const note of guideNotesBetween(session.pendingGuide, from, to)) {
-    if (guideOn(note.role)) session.bus.scheduleGuideNote(note)
+  for (const note of session.pending) {
+    if (from <= note.at && note.at < to) sendNote(session, note, channelOn)
   }
-  session.pendingBacking = session.pendingBacking.filter((note) => note.at >= to)
-  session.pendingGuide = session.pendingGuide.filter((note) => note.at >= to)
+  session.pending = session.pending.filter((note) => note.at >= to)
   session.plannedUntil = to
 }
 
@@ -162,53 +185,44 @@ function planWithPhraseTempo(
 }
 
 /**
- * Render phrase `phraseNumber`'s backing from its harmony and its guide notes from its
- * concert timeline and harmony, and queue both at `tempo`, so the click runs at that tempo from
- * the phrase's first beat and the scheduler plays the backing on the session's beat grid, and
- * each guide note at its exact position through the tempo map, from phrase 1's first beat. Both
- * guides' notes are queued whatever the switches say; planning sends only those of a guide
- * switched on. Phrases must come 1, 2, 3… in order,
+ * Render phrase `phraseNumber`'s parts with the arranger, once, and queue every part's notes at
+ * `tempo`, so the click runs at that tempo from the phrase's first beat and each note plays at its
+ * exact position through the tempo map, from phrase 1's first beat. Every part is queued whatever
+ * the switches say; planning sends only what `planWindow` sends. Phrases must come 1, 2, 3… in order,
  * once phrase 1's start is known, each before planning reaches its start, so no click of the
  * phrase was planned at the old tempo; otherwise, or on a refused tempo, this throws and the
  * queue and the tempo map are left as they were. A phrase never queued simply leaves silence: the
  * transport can't tell it is missing until the next call, which then throws (out of order, or
- * too late).
+ * too late). The arranger's failures on a phrase it cannot render pass through.
  */
 // @spec-link [[req_session_backing_track]]
 // @spec-link [[module_session_transport_tempo_map]]
 // @spec-link [[rule_guide_plays_from_phrase_one]]
-// @spec-link [[module_guide_playback_layers]]
+// @spec-link [[module_accompaniment_part_playback]]
+// @spec-link [[rule_parts_play_from_phrase_one]]
 export function queuePhrase(
   running: RunningSession,
   phraseNumber: number,
-  harmony: readonly HarmonyEvent[],
-  timeline: ConcertEventTimeline,
+  phrase: ArrangerPhrase,
   tempo: number,
 ): void {
   if (phraseNumber !== running.nextPhrase) {
     throw new Error(
-      `audio transport: backing is due for phrase ${running.nextPhrase} next, got phrase ${phraseNumber}`,
+      `audio transport: phrase ${running.nextPhrase} is due next, got phrase ${phraseNumber}`,
     )
   }
   const phraseOneBeat = phraseOneBeatOf(running, phraseNumber)
   const startsAt = phraseStartsAt(running.plan, phraseNumber, phraseOneBeat)
   if (startsAt < running.plannedUntil) {
     throw new Error(
-      `audio transport: phrase ${phraseNumber}'s backing is queued too late: it starts at ${startsAt}, planning has reached ${running.plannedUntil}`,
+      `audio transport: phrase ${phraseNumber} is queued too late: it starts at ${startsAt}, planning has reached ${running.plannedUntil}`,
     )
   }
   const plan = planWithPhraseTempo(running, phraseNumber, tempo, phraseOneBeat)
-  const rendered = renderBacking(harmony, FOUR_FOUR_METER)
-  const notes = scheduleBacking(plan, phraseNumber, rendered, phraseOneBeat)
-  const guideNotes = scheduleGuide(
-    plan,
-    phraseNumber,
-    renderGuide(timeline, harmony),
-    phraseOneBeat,
-  )
+  const parts = arrangeAccompaniment(phrase, { arrangerVersion: ARRANGER_VERSION })
+  const notes = scheduleParts(plan, phraseNumber, parts, phraseOneBeat)
   running.plan = plan
-  running.pendingBacking = [...running.pendingBacking, ...notes]
-  running.pendingGuide = [...running.pendingGuide, ...guideNotes]
+  running.pending = [...running.pending, ...notes]
   running.nextPhrase += 1
 }
 
@@ -227,4 +241,28 @@ export function sessionPhraseStartsAt(running: RunningSession, phraseNumber: num
     )
   }
   return phraseStartsAt(running.plan, phraseNumber, phraseOneBeat)
+}
+
+/** The parts' notes as heard at `heardAt` (see `AudioTransport.heardPartNotes`). */
+// @spec-link [[rule_playing_light_follows_heard_sound]]
+export interface HeardPartNotes {
+  readonly heardAt: AudioTime
+  readonly notes: readonly Pick<ScheduledPartNote<PartVoice>, 'voice' | 'at' | 'until'>[]
+}
+
+/**
+ * The part notes of `running` (none with no session) the bus sounded and not over at heard time,
+ * `clock`'s time less its output latency, of the parts `channelOn` says are switched on now; the
+ * notes over are dropped from the session first.
+ */
+// @spec-link [[rule_playing_light_follows_heard_sound]]
+// @spec-link [[rule_part_switch_takes_effect]]
+export function heardPartNotes(
+  running: RunningSession | null,
+  clock: AudioClock,
+  channelOn: (channel: MixChannel) => boolean,
+): HeardPartNotes {
+  const heardAt = clock.now() - clock.outputLatency()
+  const heard = running ? (running.heard = running.heard.filter((n) => n.until >= heardAt)) : []
+  return { heardAt, notes: heard.filter((n) => channelOn(n.voice)) }
 }

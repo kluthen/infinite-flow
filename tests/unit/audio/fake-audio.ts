@@ -15,10 +15,12 @@ import {
   type ClickRoute,
   type MixGain,
   type DisposableWakeTimer,
+  type ScheduledPartNote,
   type SessionBus,
   type WakeTimer,
 } from '../../../src/audio/audio-ports'
 import type { BackingVoice, GuideRole } from '../../../src/audio/sound-roles'
+import type { PartSound, PartVoice } from '../../../src/domain/backing/accompaniment-part'
 
 /** Two times this close are the same step boundary; it absorbs the float error of `k * interval`. */
 const SAME_TIME_EPSILON = 1e-9
@@ -54,6 +56,23 @@ export interface FakeGuideEvent {
   readonly pitch: number
   readonly at: AudioTime
   readonly until: AudioTime
+  readonly scheduledAt: AudioTime
+}
+
+/**
+ * One accompaniment part's note scheduled on a session bus, from `at` until `until`, in the phrase
+ * starting at `phraseAt`, and whether the bus said it sounded.
+ */
+export interface FakePartEvent {
+  readonly kind: 'part'
+  readonly bus: number
+  readonly voice: PartVoice
+  readonly sound: PartSound
+  readonly velocity: number
+  readonly at: AudioTime
+  readonly until: AudioTime
+  readonly phraseAt: AudioTime
+  readonly sounded: boolean
   readonly scheduledAt: AudioTime
 }
 
@@ -95,6 +114,7 @@ export type FakeAudioEvent =
   | FakeClickEvent
   | FakeBackingEvent
   | FakeGuideEvent
+  | FakePartEvent
   | FakeGainEvent
   | FakeFadeEvent
   | FakeOpenBusEvent
@@ -122,13 +142,17 @@ export interface AudibleGuideNote extends FakeGuideEvent {
 export const FAKE_PERFORMANCE_OFFSET_MS = 50_000
 
 /**
- * Where the fake clock starts and the output latency it reports, both 0 by default, and how far
- * the fake performance.now() timeline runs ahead of it (`FAKE_PERFORMANCE_OFFSET_MS` by default).
+ * Where the fake clock starts and the output latency it reports, both 0 by default, how far
+ * the fake performance.now() timeline runs ahead of it (`FAKE_PERFORMANCE_OFFSET_MS` by default),
+ * whether each part note sent to a bus sounds (every one by default), and the parts a bus says
+ * failed (none by default).
  */
 export interface FakeAudioRigOptions {
   readonly startTime?: number
   readonly outputLatency?: number
   readonly performanceOffsetMs?: number
+  readonly partSounds?: (note: ScheduledPartNote<PartVoice>) => boolean
+  readonly failedParts?: () => readonly PartVoice[]
 }
 
 /** The fake clock, wake-up timer and audio output, with the controls and queries a test needs. */
@@ -172,6 +196,8 @@ export interface FakeAudioRig {
   readonly guideNotes: () => readonly FakeGuideEvent[]
   /** The guide notes that actually start sounding, with the gain they sound at. */
   readonly audibleGuide: () => readonly AudibleGuideNote[]
+  /** Every scheduled accompaniment part note, in order. */
+  readonly partNotes: () => readonly FakePartEvent[]
   /** Report an interruption to every `onInterrupted` listener, as the browser would. */
   readonly interrupt: () => void
   /** Change the output latency the output reports from now on. */
@@ -344,6 +370,12 @@ export function recordAudioOutput(inner: AudioOutput): RecordedAudioOutput {
         innerBus.scheduleGuideNote(note)
         log.push({ kind: 'guide', bus, ...note, scheduledAt: inner.now() })
       },
+      schedulePartNote: (note) => {
+        const sounded = innerBus.schedulePartNote(note)
+        log.push({ kind: 'part', bus, ...note, sounded, scheduledAt: inner.now() })
+        return sounded
+      },
+      failedParts: () => innerBus.failedParts(),
       fadeOut: (at, duration) => {
         innerBus.fadeOut(at, duration)
         log.push({ kind: 'fade', bus, at, duration, scheduledAt: inner.now() })
@@ -371,13 +403,23 @@ export function recordAudioOutput(inner: AudioOutput): RecordedAudioOutput {
   }
 }
 
-/** A session bus that makes no sound: the fake output's buses, whose calls the recorder logs. */
-const SILENT_BUS: SessionBus = {
-  scheduleClick: () => {},
-  scheduleBackingNote: () => {},
-  scheduleGuideNote: () => {},
-  fadeOut: () => {},
-  forceClickUntil: () => {},
+/**
+ * A session bus that makes no sound, its part notes said to sound as `partSounds` answers and
+ * its failed parts `failedParts`: the fake output's buses, whose calls the recorder logs.
+ */
+function silentBus(
+  partSounds: (note: ScheduledPartNote<PartVoice>) => boolean,
+  failedParts: () => readonly PartVoice[],
+): SessionBus {
+  return {
+    scheduleClick: () => {},
+    scheduleBackingNote: () => {},
+    scheduleGuideNote: () => {},
+    schedulePartNote: partSounds,
+    failedParts,
+    fadeOut: () => {},
+    forceClickUntil: () => {},
+  }
 }
 
 /**
@@ -410,7 +452,8 @@ export function createFakeAudioRig(options: FakeAudioRigOptions = {}): FakeAudio
     outputLatency: () => latency,
     anchor: () => ({ audioTime: current, performanceTimeMs: performanceTimeAt(current) }),
     setGain: () => {},
-    openSessionBus: () => SILENT_BUS,
+    openSessionBus: () =>
+      silentBus(options.partSounds ?? (() => true), options.failedParts ?? (() => [])),
     onInterrupted: (listener) => interruptListeners.push(listener),
   })
   const output = recorded.output
@@ -463,6 +506,7 @@ export function createFakeAudioRig(options: FakeAudioRigOptions = {}): FakeAudio
     audibleBacking: () => audibleBackingOf(recorded.events()),
     guideNotes: () => recorded.events().filter((e): e is FakeGuideEvent => e.kind === 'guide'),
     audibleGuide: () => audibleGuideOf(recorded.events()),
+    partNotes: () => recorded.events().filter((e): e is FakePartEvent => e.kind === 'part'),
     interrupt: () => interruptListeners.forEach((listener) => listener()),
     setOutputLatency: (seconds) => {
       latency = seconds

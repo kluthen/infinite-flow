@@ -43,8 +43,8 @@ describe('session controller: holding the saves while a session runs', () => {
 
   it('releases once when a start is undone part-way', () => {
     const rig = controllerRig()
-    const failure = new Error('queueBacking exploded')
-    vi.spyOn(rig.transport, 'queueBacking').mockImplementationOnce(() => {
+    const failure = new Error('queuePhrase exploded')
+    vi.spyOn(rig.transport, 'queuePhrase').mockImplementationOnce(() => {
       throw failure
     })
 
@@ -91,10 +91,10 @@ describe("session controller: the session's own save", () => {
     const rig = controllerRig()
     rig.controller.start()
     rig.controller.stop()
-    vi.spyOn(rig.transport, 'queueBacking').mockImplementationOnce(() => {
-      throw new Error('queueBacking exploded')
+    vi.spyOn(rig.transport, 'queuePhrase').mockImplementationOnce(() => {
+      throw new Error('queuePhrase exploded')
     })
-    expect(() => rig.controller.start()).toThrow('queueBacking exploded')
+    expect(() => rig.controller.start()).toThrow('queuePhrase exploded')
     // Long enough for the codec to load, had a save been asked for.
     await import('@/storage/records/kept-session-record')
     await flush()

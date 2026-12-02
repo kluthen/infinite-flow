@@ -7,8 +7,10 @@
  * through the harness's sound-library loader (sound-library-seams.ts). Both modes record what the
  * transport schedules
  * with the same recorder, as the same `FakeAudioEvent` shape, and read audible clicks, backing
- * notes and guide notes the same way. The backing a spec queues is the harmony of the phrase the workspace shows,
- * read by the harness page from its own session (no production hook).
+ * notes and guide notes the same way. The phrase a spec queues is the phrase the workspace shows,
+ * read by the harness page from its own session (no production hook); the API also switches the
+ * accompaniment parts, reads their notes sent, heard and failed, and gives the shown phrase's
+ * parts as the arranger renders them.
  */
 import {
   readAudioMixDesign,
@@ -27,7 +29,16 @@ import {
   createBrowserWakeTimerWorker,
   createWorkerWakeTimer,
 } from '../../../src/audio/worker-wake-timer'
-import type { ConcertEventTimeline } from '../../../src/domain/events/timeline'
+import {
+  arrangeAccompaniment,
+  ARRANGER_VERSION,
+} from '../../../src/domain/backing/accompaniment-arranger'
+import {
+  PART_VOICES,
+  type AccompanimentVoice,
+  type ArrangerPhrase,
+  type PartVoice,
+} from '../../../src/domain/backing/accompaniment-part'
 import type { HarmonyEvent } from '../../../src/domain/harmony/harmony-types'
 import {
   audibleBackingOf,
@@ -38,8 +49,14 @@ import {
   type FakeAudioEvent,
   type FakeBackingEvent,
   type FakeGuideEvent,
+  type FakePartEvent,
   type RecordedAudioOutput,
 } from '../../unit/audio/fake-audio'
+
+/** Whether `voice` is one of the four accompaniment parts. */
+function isPartVoice(voice: AccompanimentVoice): voice is PartVoice {
+  return (PART_VOICES as readonly AccompanimentVoice[]).includes(voice)
+}
 
 /**
  * The harness's audio: the transport the workspace gets, the API published for specs, the Start
@@ -119,11 +136,8 @@ function pageMixDesign(): AudioMixDesign {
   return readAudioMixDesign(getComputedStyle(document.documentElement))
 }
 
-/** The phrase the workspace shows, as `queueBacking` queues it: its harmony and its timeline. */
-export interface HarnessShownPhrase {
-  readonly harmony: readonly HarmonyEvent[]
-  readonly timeline: ConcertEventTimeline
-}
+/** The phrase the workspace shows, as `queueBacking` queues it: as the arranger takes it. */
+export type HarnessShownPhrase = ArrangerPhrase
 
 /** The harness's plain-JSON view of the harmony events `queueBacking` queued. */
 function queuedHarmonyView(harmony: readonly HarmonyEvent[]): WorkspaceHarnessQueuedHarmonyEvent[] {
@@ -139,8 +153,8 @@ function queuedHarmonyView(harmony: readonly HarmonyEvent[]): WorkspaceHarnessQu
  * Build the harness's audio in `mode`: a transport on that mode's seams, and the API a
  * spec drives it through. `start` is not on the API: only the harness's Start button starts a
  * session, from a real click, at the tempo `armStart` set beforehand. `shownPhrase` reads the
- * harmony and timeline of the phrase the workspace shows, which `queueBacking` hands to the
- * transport at the tempo the last session started at. `loadedMix` reads the mix the saved-data load gave, on the
+ * phrase the workspace shows, which `queueBacking` hands to the transport's `queuePhrase` at the
+ * tempo the last session started at. `loadedMix` reads the mix the saved-data load gave, on the
  * transport's first use, as the app's transport does. `soundLibrary` opens each session's view of
  * the sound library in the real mode; the fake rig has no Web Audio context and never calls it.
  */
@@ -200,9 +214,9 @@ export function createHarnessAudio(
     events: () => [...parts.events()],
     audibleClicks: () => audibleClicksOf(parts.events()),
     queueBacking: (phraseNumber) => {
-      const { harmony, timeline: phraseTimeline } = shownPhrase()
-      transport.queueBacking(phraseNumber, harmony, phraseTimeline, sessionTempo())
-      return queuedHarmonyView(harmony)
+      const phrase = shownPhrase()
+      transport.queuePhrase(phraseNumber, phrase, sessionTempo())
+      return queuedHarmonyView(phrase.harmony)
     },
     backingNotes: () => parts.events().filter((e): e is FakeBackingEvent => e.kind === 'backing'),
     audibleBacking: () => audibleBackingOf(parts.events()),
@@ -215,6 +229,30 @@ export function createHarnessAudio(
     audibleGuide: () => audibleGuideOf(parts.events()),
     setGuideOn: (guide, on) => transport.setGuideOn(guide, on),
     setGuideVolume: (guide, level) => transport.setGuideVolume(guide, level),
+    setPartOn: (part, on) => transport.setPartOn(part, on),
+    partNotes: () => parts.events().filter((e): e is FakePartEvent => e.kind === 'part'),
+    heardPartNotes: () => {
+      const { heardAt, notes } = transport.heardPartNotes()
+      return { heardAt, notes: notes.map(({ voice, at, until }) => ({ voice, at, until })) }
+    },
+    failedParts: () => [...transport.failedParts()],
+    shownPhraseParts: () =>
+      arrangeAccompaniment(shownPhrase(), { arrangerVersion: ARRANGER_VERSION }).flatMap(
+        ({ voice, notes }) =>
+          isPartVoice(voice)
+            ? [
+                {
+                  voice,
+                  notes: notes.map(({ start, duration, sound, velocity }) => ({
+                    start: { numerator: start.numerator, denominator: start.denominator },
+                    duration: { numerator: duration.numerator, denominator: duration.denominator },
+                    sound: { ...sound },
+                    velocity,
+                  })),
+                },
+              ]
+            : [],
+      ),
     stop: () => ({ ...transport.stop() }),
     mixDesign: () => {
       const { defaults, range } = pageMixDesign()

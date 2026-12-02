@@ -40,7 +40,13 @@ function setUp(answers: readonly ('instance' | 'none')[]) {
       const answer = answers[views.length]
       const view = { atPhraseOne: vi.fn(() => (answer === 'instance' ? instance : undefined)) }
       views.push(view)
-      return view
+      return {
+        ...view,
+        forParts: () => undefined,
+        reportFailure: (error) => {
+          throw error
+        },
+      }
     },
   }
   const output = createWebAudioOutput(fake.port, fake.performanceNow, sessions)
@@ -150,7 +156,7 @@ describe("the backing's sound in a session the library was not set up for", () =
 // @test-link [[module_sound_library_voices]]
 describe('fading a session out with the library', () => {
   // @test-link [[rule_stop_ends_session]]
-  it("ramps the bus's five dry fades, its wet fade and the reverb return to silence", () => {
+  it("ramps the bus's nine dry fades, its three wet fades and the reverb return to silence", () => {
     const { fake, output } = setUp(['instance'])
     const bus = output.openSessionBus()
     bus.scheduleBackingNote(CHORD)
@@ -160,7 +166,7 @@ describe('fading a session out with the library', () => {
     bus.fadeOut(5, 0.1)
 
     const fades = fake.gains.slice(MIX_GAIN_COUNT)
-    expect(fades).toHaveLength(6)
+    expect(fades).toHaveLength(12)
     const ramp = [
       ['cancelScheduledValues', 5],
       ['setValueAtTime', 1, 5],

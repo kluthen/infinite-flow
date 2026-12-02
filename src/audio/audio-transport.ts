@@ -1,6 +1,6 @@
 /**
  * The audio transport: it opens the one audio output when the player's click unlocks it, plays a
- * session's count-in, click, and each queued phrase's backing and guide notes planned ahead on the
+ * session's count-in, click, and each queued phrase's parts planned ahead on the
  * audio clock, applies the mix controls as gains at any moment, and fades a session out on stop. It never suspends or
  * pauses the clock: the output offers no such operation. Time comes only from the output's clock.
  * The running session's plan, its phrase 1 start and its queued phrases are in
@@ -19,8 +19,11 @@ import {
   type AudioMix,
   type AudioMixDesign,
 } from './audio-mix'
-import type { ConcertEventTimeline } from '../domain/events/timeline'
-import type { HarmonyEvent } from '../domain/harmony/harmony-types'
+import {
+  PART_VOICES,
+  type ArrangerPhrase,
+  type PartVoice,
+} from '../domain/backing/accompaniment-part'
 import type { AudioOutput, AudioTime, ClockAnchor, MixGain, WakeTimer } from './audio-ports'
 import { countInEndsAt, createClickPlan } from './click-track'
 import {
@@ -28,17 +31,19 @@ import {
   LOOK_AHEAD_SECONDS,
   type LookAheadScheduler,
 } from './look-ahead-scheduler'
-import { GUIDE_ROLES, MIX_CHANNELS, type GuideRole } from './sound-roles'
+import { GUIDE_ROLES, MIX_CHANNELS, type GuideRole, type MixChannel } from './sound-roles'
 import {
   handOverPhraseOne,
+  heardPartNotes,
   planWindow,
   queuePhrase,
   sessionPhraseStartsAt,
+  type HeardPartNotes,
   type PhraseOneStart,
   type RunningSession,
 } from './transport-session'
 
-export type { PhraseOneStart } from './transport-session'
+export type { HeardPartNotes, PhraseOneStart } from './transport-session'
 
 /** How far after `start` the count-in's first click falls, so it too is planned ahead. */
 // @spec-link [[rule_playhead_follows_audio_clock]]
@@ -123,19 +128,14 @@ export interface AudioTransport {
    */
   readonly startPhraseOneAt: (soundsAt: AudioTime) => void
   /**
-   * Queue the backing and the guide notes of the running session's phrase `phraseNumber` (1, 2,
-   * 3… in order) from its harmony and its concert timeline, at `tempo` BPM, the phrase's tempo: the
-   * click runs at it from the phrase's first beat. Throws with no session running, before phrase
-   * 1's start is handed over in a session started without phrase 1, out of order, too late to play
-   * all of it, on phrase 1 at a tempo other than the starting tempo, on a later tempo that is not a
-   * whole 60..240 BPM, and on a timeline the guide cannot render.
+   * Queue every part of the running session's phrase `phraseNumber` (1, 2, 3… in order), the
+   * arranger rendering them from `phrase` now, at `tempo` BPM, the phrase's tempo: the click runs
+   * at it from the phrase's first beat. Throws with no session running, before phrase 1's start is
+   * handed over in a session started without phrase 1, out of order, too late to play all of it,
+   * on phrase 1 at a tempo other than the starting tempo, on a later tempo that is not a whole
+   * 60..240 BPM, and on a phrase the arranger cannot render.
    */
-  readonly queueBacking: (
-    phraseNumber: number,
-    harmony: readonly HarmonyEvent[],
-    timeline: ConcertEventTimeline,
-    tempo: number,
-  ) => void
+  readonly queuePhrase: (phraseNumber: number, phrase: ArrangerPhrase, tempo: number) => void
   /**
    * When the running session's phrase `phraseNumber` (from 1) starts sounding, for any phrase up
    * to the one after the last queued: it depends only on phrase 1's start and the tempos of the
@@ -160,6 +160,26 @@ export interface AudioTransport {
   readonly setGuideOn: (guide: GuideRole, on: boolean) => void
   /** Set one guide's volume; throws on a level outside its range. */
   readonly setGuideVolume: (guide: GuideRole, level: number) => void
+  /** Switch one accompaniment part on or off, as `setGuideOn` does a guide. */
+  readonly setPartOn: (part: PartVoice, on: boolean) => void
+  /** Set one accompaniment part's volume; throws on a level outside its range. */
+  readonly setPartVolume: (part: PartVoice, level: number) => void
+  /**
+   * The accompaniment parts' notes as heard: read at heard time `heardAt`, the audio clock's time
+   * less the output latency (as the playhead reads it), every note of the running session the bus
+   * sounded (a note it dropped never shows) and not over at `heardAt` (its `until` not before it),
+   * from phrase 1 on, in time order, each with its part and its start and end on the audio clock;
+   * a note that has not started yet included. A part switched off shows none of its notes from
+   * the switch on, notes still ringing included; switched on again, it shows those still to be
+   * heard. No note shows with no session running (before any, after Stop or an interruption).
+   * Notes over are forgotten at each reading. Throws before unlock.
+   */
+  readonly heardPartNotes: () => HeardPartNotes
+  /**
+   * The accompaniment parts whose sound failed in the last session started (running or ended), in
+   * `PART_VOICES` order, all four while the sound library has failed; none before any session.
+   */
+  readonly failedParts: () => readonly PartVoice[]
   /** Register a listener called when the browser interrupts a running session's audio. */
   readonly onInterrupted: (listener: () => void) => void
 }
@@ -169,9 +189,14 @@ const MIX_GAIN_ORDER: readonly MixGain[] = MIX_CHANNELS.flatMap(
   (channel) => [`${channel}-enable`, `${channel}-volume`] as const,
 )
 
-/** Throw unless `guide` names one of the two guides. */
-function assertGuide(guide: GuideRole): void {
-  if (!GUIDE_ROLES.includes(guide)) throw new Error(`audio transport: ${String(guide)} is no guide`)
+/** The channels a guide or part switch acts on: the two guides and the four parts. */
+const SWITCHED_CHANNELS: readonly MixChannel[] = [...GUIDE_ROLES, ...PART_VOICES]
+
+/** Throw unless `channel` names one of the two guides or the four parts. */
+function assertSwitched(channel: GuideRole | PartVoice): void {
+  if (!SWITCHED_CHANNELS.includes(channel)) {
+    throw new Error(`audio transport: ${String(channel)} is no guide or part`)
+  }
 }
 
 /**
@@ -192,6 +217,8 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
   let current: AudioMix | null = null
   let scheduler: LookAheadScheduler | null = null
   let session: RunningSession | null = null
+  /** The last session started, running or ended. */
+  let last: RunningSession | null = null
   const interruptListeners: (() => void)[] = []
 
   /** The mix design, read once on first use. */
@@ -231,9 +258,26 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
 
   /** Store a new mix and, once unlocked, set the one gain it changed, at once. */
   // @spec-link [[rule_guide_switch_takes_effect]]
+  // @spec-link [[rule_part_switch_takes_effect]]
   function updateMix(next: AudioMix, gain: MixGain): void {
     current = next
     if (output !== null) output.setGain(gain, mixGains(next)[gain], output.now())
+  }
+
+  /** Switch a guide or a part on or off; its notes follow from the next planned window. */
+  // @spec-link [[rule_guide_switch_takes_effect]]
+  // @spec-link [[rule_part_switch_takes_effect]]
+  function setSwitchedOn(channel: GuideRole | PartVoice, on: boolean): void {
+    assertSwitched(channel)
+    updateMix(withChannelOn(currentMix(), channel, on), `${channel}-enable`)
+  }
+
+  /** Set a guide's or a part's volume; throws on a level outside its range. */
+  // @spec-link [[rule_part_switch_takes_effect]]
+  function setSwitchedVolume(channel: GuideRole | PartVoice, level: number): void {
+    assertSwitched(channel)
+    validateChannelVolume(channel, level, mixDesign().range)
+    updateMix(withChannelVolume(currentMix(), channel, level), `${channel}-volume`)
   }
 
   /** End the running session after the browser interrupted the audio, then say so. */
@@ -288,33 +332,30 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
       phraseOneStart,
       plan,
       phraseOneBeat: phraseOneStart === 'count-in-end' ? plan.countInBeats : null,
-      pendingBacking: [],
-      pendingGuide: [],
+      pending: [],
+      heard: [],
       nextPhrase: 1,
       plannedUntil: out.now(),
     }
     if (clickForced) fresh.bus.forceClickUntil(Number.POSITIVE_INFINITY)
-    scheduler.run((from, to) => planWindow(fresh, from, to, guideOn))
-    session = fresh
+    scheduler.run((from, to) => planWindow(fresh, from, to, isOn))
+    session = last = fresh
     return { startAt: plan.startAt, countInEndsAt: countInEndsAt(plan) }
   }
 
-  /** Whether `guide` is switched on in the current mix, read as each window is planned. */
+  /** Whether `channel` is switched on in the current mix, read as each window is planned. */
   // @spec-link [[rule_guide_switch_takes_effect]]
-  function guideOn(guide: GuideRole): boolean {
-    return channelOn(currentMix(), guide)
+  // @spec-link [[rule_part_switch_takes_effect]]
+  function isOn(channel: MixChannel): boolean {
+    return channelOn(currentMix(), channel)
   }
 
   /** Fade the running session's bus out from now and stop planning its sound. */
   function stop(): TransportStop {
-    const out = unlockedOutput()
-    if (session === null || scheduler === null) {
-      throw new Error('audio transport: no session is running')
-    }
-    const at = out.now()
-    session.bus.fadeOut(at, STOP_FADE_SECONDS)
+    const at = unlockedOutput().now()
+    runningSession().bus.fadeOut(at, STOP_FADE_SECONDS)
     session = null
-    scheduler.halt()
+    scheduler?.halt()
     return { fadeEndsAt: at + STOP_FADE_SECONDS }
   }
 
@@ -325,8 +366,8 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
     outputLatency: () => unlockedOutput().outputLatency(),
     clockAnchor: () => unlockedOutput().anchor(),
     start,
-    queueBacking: (phraseNumber, harmony, timeline, tempo) =>
-      queuePhrase(runningSession(), phraseNumber, harmony, timeline, tempo),
+    queuePhrase: (phraseNumber, phrase, tempo) =>
+      queuePhrase(runningSession(), phraseNumber, phrase, tempo),
     phraseStartsAt: (phraseNumber) => sessionPhraseStartsAt(runningSession(), phraseNumber),
     forceClickUntil: (until) => runningSession().bus.forceClickUntil(until),
     startPhraseOneAt: (soundsAt) => handOverPhraseOne(runningSession(), soundsAt),
@@ -343,15 +384,12 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
       validateBackingVolume(level, mixDesign().range)
       updateMix({ ...currentMix(), backingVolume: level }, 'backing-volume')
     },
-    setGuideOn: (guide, on) => {
-      assertGuide(guide)
-      updateMix(withChannelOn(currentMix(), guide, on), `${guide}-enable`)
-    },
-    setGuideVolume: (guide, level) => {
-      assertGuide(guide)
-      validateChannelVolume(guide, level, mixDesign().range)
-      updateMix(withChannelVolume(currentMix(), guide, level), `${guide}-volume`)
-    },
+    setGuideOn: setSwitchedOn,
+    setGuideVolume: setSwitchedVolume,
+    setPartOn: setSwitchedOn,
+    setPartVolume: setSwitchedVolume,
+    heardPartNotes: () => heardPartNotes(session, unlockedOutput(), isOn),
+    failedParts: () => last?.bus.failedParts() ?? [],
     onInterrupted: (listener) => {
       interruptListeners.push(listener)
     },

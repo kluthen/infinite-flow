@@ -1614,8 +1614,9 @@ production's `src/main.ts` does, and calls `app.provide(WORKSPACE_SESSION_FACTOR
   background attempts, and `backgroundGeneration()` counts them by how they settled (see
   [The workspace harness](testing.md#the-workspace-harness)).
 
-`tests/e2e/workspace-harness-window.d.ts` is the single ambient declaration of the published
-`window.__workspaceHarness` API (`queueSeeds`, `holdGeneration`, `releaseGeneration`,
+`tests/e2e/workspace-harness-window.d.ts` is the ambient declaration of the published
+`window.__workspaceHarness` API, its audio and sound-library types in
+`tests/e2e/workspace-harness-audio-window.d.ts` (`queueSeeds`, `holdGeneration`, `releaseGeneration`,
 `failNextGeneration`, `failNextNotation`, `queueFitVerdicts`, the `seedsDrawn`/`fitChecks`/
 `engravings`/`roomChecks` counters, `snapshot`, `prewarmCount`, and the `audio`, `midi`,
 `screenLocks`, `page`, `windowShape` and `session` seams, which

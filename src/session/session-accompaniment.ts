@@ -41,10 +41,14 @@ export function isPartsOnList(parts: readonly unknown[]): parts is readonly Part
 /**
  * A phrase as the accompaniment arranger renders its parts from it: its shown timeline, its
  * harmony's events, the register and register window its request resolved, the scale of its
- * intent's tonal center and collection, and its result's seed. Pure.
+ * intent's tonal center and collection, and its result's seed. It reads only the phrase's outcome
+ * and intent, so a reviewed phrase, a session's phrase and Idle's phrase 1 all fit. Pure.
  */
 // @spec-link [[module_session_end_parts]]
-export function arrangerPhraseOf(phrase: ReviewedPhrase): ArrangerPhrase {
+// @spec-link [[module_accompaniment_part_playback]]
+export function arrangerPhraseOf(
+  phrase: Pick<ReviewedPhrase, 'outcome' | 'intent'>,
+): ArrangerPhrase {
   const { outcome, intent } = phrase
   return {
     timeline: outcome.result.timeline,

@@ -1,18 +1,73 @@
 /**
- * The guides' timing: a phrase's rendered guide notes placed on the audio clock at the exact time
- * of their rational positions through the tempo map (on a beat, exactly that beat's click; off a
- * beat and in triplets, the time the position falls at), and handed out one half-open look-ahead
- * window at a time.
+ * The guides' timing: a phrase's rendered guide notes, as its two guide parts, placed on the audio
+ * clock at the exact time of their rational positions through the tempo map (on a beat, exactly
+ * that beat's click; off a beat and in triplets, the time the position falls at), and handed to
+ * the bus one half-open look-ahead window at a time.
  */
 
 import { describe, expect, it } from 'vitest'
 
+import type { ScheduledPartNote, SessionBus } from '@/audio/audio-ports'
+import { scheduleParts } from '@/audio/backing-track'
 import type { ScheduledGuideNote } from '@/audio/sound-roles'
 import { clicksBetween, createClickPlan, withTempoFrom, type ClickPlan } from '@/audio/click-track'
-import { guideNotesBetween, scheduleGuide } from '@/audio/guide-track'
+import { planWindow } from '@/audio/transport-session'
+import { guideParts } from '@/domain/backing/accompaniment-part'
 import type { GuideNote, RenderedGuide } from '@/domain/backing/guide-renderer'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import { makeRational } from '@/domain/time/rational'
+
+/** A placed guide part note as the guide note the bus is sent. */
+function asGuide(note: ScheduledPartNote): ScheduledGuideNote {
+  if (note.voice !== 'melody-guide' && note.voice !== 'rhythm-guide') {
+    throw new Error(`${note.voice} is no guide`)
+  }
+  if (note.sound.kind !== 'pitch') throw new Error('a drum note in a guide')
+  return { role: note.voice, pitch: note.sound.pitch, at: note.at, until: note.until }
+}
+
+/** Phrase `phraseNumber`'s guides placed as its two guide parts, as guide notes. */
+function scheduleGuide(
+  plan: ClickPlan,
+  phraseNumber: number,
+  guide: RenderedGuide,
+  phraseOneBeat?: number,
+): ScheduledGuideNote[] {
+  return scheduleParts(plan, phraseNumber, guideParts(guide), phraseOneBeat).map(asGuide)
+}
+
+/** The guide notes `planWindow` sends a bus, both guides on, for `[from, to)` out of `queue`. */
+function guideNotesBetween(
+  queue: readonly ScheduledPartNote[],
+  from: number,
+  to: number,
+): ScheduledGuideNote[] {
+  const sent: ScheduledGuideNote[] = []
+  const unexpected = (): never => {
+    throw new Error('guide spec: the guides alone reach the bus')
+  }
+  const bus: SessionBus = {
+    scheduleClick: () => {},
+    scheduleBackingNote: unexpected,
+    scheduleGuideNote: (note) => sent.push(note),
+    schedulePartNote: unexpected,
+    failedParts: unexpected,
+    fadeOut: unexpected,
+    forceClickUntil: unexpected,
+  }
+  const session = {
+    bus,
+    phraseOneStart: 'count-in-end' as const,
+    plan: createClickPlan(0, 120),
+    phraseOneBeat: 4,
+    pending: queue,
+    heard: [],
+    nextPhrase: 2,
+    plannedUntil: from,
+  }
+  planWindow(session, from, to, () => true)
+  return sent
+}
 
 /** A guide note from a MIDI pitch and a start and length as whole-note fractions. */
 function guideNote(
@@ -224,33 +279,34 @@ describe('placing guide notes on the audio clock', () => {
   // @test-link [[rule_guide_notes_placed_exactly]]
   it('refuses a phrase whose tempo changes inside it, and keeps the phrases around it', () => {
     const plan = withTempoFrom(createClickPlan(0, 120), 12, 150)
-    expect(() => scheduleGuide(plan, 1, ON_BEATS)).toThrow(/^guide track: /)
+    expect(() => scheduleGuide(plan, 1, ON_BEATS)).toThrow(/tempo changes inside it/)
     expect(() => scheduleGuide(plan, 2, ON_BEATS)).not.toThrow()
   })
 })
 
 // @test-link [[rule_guide_notes_placed_exactly]]
 describe('handing guide notes to the look-ahead scheduler', () => {
-  const queue = scheduleGuide(createClickPlan(0, 120), 1, OFF_BEATS)
+  const parts = scheduleParts(createClickPlan(0, 120), 1, guideParts(OFF_BEATS))
+  const queue = parts.map(asGuide)
 
   // @test-link [[rule_guide_notes_placed_exactly]]
   it('hands out the notes starting in a half-open window, in queue order', () => {
     const from = queue[2]!.at
     const to = queue[6]!.at
-    expect(guideNotesBetween(queue, from, to)).toEqual(queue.slice(2, 6))
-    expect(guideNotesBetween(queue, from, from)).toEqual([])
+    expect(guideNotesBetween(parts, from, to)).toEqual(queue.slice(2, 6))
+    expect(guideNotesBetween(parts, from, from)).toEqual([])
   })
 
   // @test-link [[rule_guide_notes_placed_exactly]]
   it('never repeats or drops a note across consecutive windows', () => {
     const windows = [0, 2.1, 2.25, 2.4, 2.5, 10].map((edge, i, edges) =>
-      i === 0 ? [] : guideNotesBetween(queue, edges[i - 1]!, edge),
+      i === 0 ? [] : guideNotesBetween(parts, edges[i - 1]!, edge),
     )
     expect(windows.flat()).toEqual(queue)
   })
 
   // @test-link [[rule_guide_notes_placed_exactly]]
   it('throws on a backwards window', () => {
-    expect(() => guideNotesBetween(queue, 3, 2)).toThrow(/^guide track: /)
+    expect(() => guideNotesBetween(parts, 3, 2)).toThrow(/backwards/)
   })
 })

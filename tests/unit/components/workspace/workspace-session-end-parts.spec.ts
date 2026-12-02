@@ -7,6 +7,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import type { AudioMix } from '@/audio/audio-mix'
+import { PART_VOICES, type PartVoice } from '@/domain/backing/accompaniment-part'
 import type { KeptSessionsSeam } from '@/components/workspace/workspace-session-controller-types'
 import type { SessionSaveOutcome } from '@/storage/save-policy'
 import type { KeptSessionChanges } from '@/storage/settings-saver'
@@ -37,16 +38,21 @@ function everyPartOff(): AudioMix {
   }
 }
 
-/** A rig over `mix`, its saves resolving `outcomes` in turn, then saved. */
+/**
+ * A rig over `mix`, its saves resolving `outcomes` in turn, then saved, its sessions' buses
+ * saying `failedParts` failed (none by default).
+ */
 function rigOver(
   mix: AudioMix,
   outcomes: (() => Promise<SessionSaveOutcome>)[] = [],
   keptSessions: Partial<KeptSessionsSeam> = {},
+  failedParts: () => readonly PartVoice[] = () => [],
 ): ControllerRig {
   return controllerRig(undefined, undefined, {
     loadedMix: () => mix,
     keptSessions,
     sessionSaveOutcome: () => outcomes.shift()?.() ?? Promise.resolve({ status: 'saved' }),
+    failedParts,
   })
 }
 
@@ -100,6 +106,26 @@ describe('session controller: the parts on at the session end', () => {
     const rig = await afterSession(rigOver(everyPartOff()))
 
     expect(savedBody(rig, 0)).toHaveProperty('accompaniment', { arrangerVersion: 1, partsOn: [] })
+  })
+
+  // @test-link [[module_session_end_parts]]
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  it('keeps a part whose sound failed off, its switch left on', async () => {
+    const rig = await afterSession(rigOver(thirdsAndDrumsOn(), [], {}, () => ['drums', 'fills']))
+
+    const expected = { arrangerVersion: 1, partsOn: ['thirds'] }
+    expect(rig.controller.state.lastHistory?.accompaniment()).toEqual(expected)
+    expect(savedBody(rig, 0)).toHaveProperty('accompaniment', expected)
+    expect(rig.transport.mix()).toMatchObject({ thirdsOn: true, drumsOn: true })
+  })
+
+  // @test-link [[module_session_end_parts]]
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  it('keeps every part off while the sound library has failed, the switches left on', async () => {
+    const rig = await afterSession(rigOver(thirdsAndDrumsOn(), [], {}, () => PART_VOICES))
+
+    expect(savedBody(rig, 0)).toHaveProperty('accompaniment', { arrangerVersion: 1, partsOn: [] })
+    expect(rig.transport.mix()).toMatchObject({ thirdsOn: true, drumsOn: true })
   })
 
   // @test-link [[module_session_end_parts]]
