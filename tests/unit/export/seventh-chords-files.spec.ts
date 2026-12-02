@@ -94,7 +94,7 @@ function recordedSession(
 
 /** A history holding exactly the given records. */
 function historyOf(records: readonly ReviewedPhrase[]): ExportableHistory {
-  return { phrases: () => records, startedAt: STARTED_AT_MS }
+  return { phrases: () => records, startedAt: STARTED_AT_MS, accompaniment: () => null }
 }
 
 /** The bytes of every generated-notes file of a session, in FILE_REQUESTS order. */

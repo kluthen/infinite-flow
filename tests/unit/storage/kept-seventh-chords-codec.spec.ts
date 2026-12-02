@@ -136,6 +136,8 @@ function exportBytes(phrases: readonly ReviewedPhrase[], startedAt: number): rea
     /** The phrases, as the exports read a history's. */
     phrases: () => phrases,
     startedAt,
+    /** No parts on, as a history the exports read may hold. */
+    accompaniment: () => null,
   }
   return EVERY_REQUEST.map((request) => buildGeneratedNotesFile(history, request).bytes)
 }

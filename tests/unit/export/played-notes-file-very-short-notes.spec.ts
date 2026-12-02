@@ -57,7 +57,7 @@ function keysOf(notes: readonly FixtureNote[]): string[] {
 
 /** A history over `records` as the export reads one. */
 function historyOf(records: readonly SessionHistoryRecord[]) {
-  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS }
+  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS, accompaniment: () => null }
 }
 
 // @test-link [[rule_played_notes_export_omits_stray_notes]]

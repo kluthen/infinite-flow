@@ -18,7 +18,7 @@ import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import {
   GeneratedNotesFileError,
   WHOLE_SESSION,
-  backingForExport,
+  accompanimentForExport,
   buildGeneratedNotesFile,
   generatedNotesFileName,
   type ExportDoodleSection,
@@ -176,7 +176,10 @@ describe('buildGeneratedNotesFile on a recorded session', () => {
     const smf = readSmf(file.bytes)
     expect(smf.tracks).toHaveLength(3)
     expect(file.bytes).toEqual(
-      encodeGeneratedNotesMidi(midiInputFromHistory(records, backingForExport(records))),
+      encodeGeneratedNotesMidi({
+        ...midiInputFromHistory(records, accompanimentForExport(records, null).backing),
+        parts: [],
+      }),
     )
     const backing = notesOf(smf.tracks[2]!)
     expect(backing.every((note) => note.channel === 1)).toBe(true)
@@ -189,7 +192,7 @@ describe('buildGeneratedNotesFile on a recorded session', () => {
   it("holds the renderer's four-note chords when the phrases' harmony is in seventh form", () => {
     const sevenths = records.map(inSeventhForm)
     const file = buildGeneratedNotesFile(
-      { phrases: () => sevenths, startedAt: SESSION_START_EPOCH_MS },
+      { phrases: () => sevenths, startedAt: SESSION_START_EPOCH_MS, accompaniment: () => null },
       { format: 'midi', backingTrack: true },
     )
 
@@ -224,7 +227,11 @@ describe('buildGeneratedNotesFile on a recorded session', () => {
 
   // @test-link [[req_session_export]]
   it("lets the history adapters' typed error through for an empty history", () => {
-    const empty = { phrases: () => [], startedAt: SESSION_START_EPOCH_MS }
+    const empty = {
+      phrases: () => [],
+      startedAt: SESSION_START_EPOCH_MS,
+      accompaniment: () => null,
+    }
 
     for (const request of EVERY_REQUEST) {
       expect(() => buildGeneratedNotesFile(empty, request)).toThrow(SessionHistoryExportError)
@@ -541,6 +548,7 @@ describe('generatedNotesFileName', () => {
     const history = {
       phrases: () => threeRecords(),
       startedAt: new Date(2026, 8, 30, 9, 5, 0).getTime(),
+      accompaniment: () => null,
     }
 
     expect(buildGeneratedNotesFile(history, { format: 'midi', backingTrack: false }).fileName).toBe(

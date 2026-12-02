@@ -206,6 +206,8 @@ export function corpusSessionFiles(session: CorpusSession): readonly SessionFile
     /** The session's recorded phrases, in order. */
     phrases: () => records,
     startedAt: STARTED_AT_MS,
+    /** No parts: the v3.2 corpus sessions were kept before v4.0. */
+    accompaniment: () => null,
   }
   const doodle = doodleSection(session, records[0]!)
   return [

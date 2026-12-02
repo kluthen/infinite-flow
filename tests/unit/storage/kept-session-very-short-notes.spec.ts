@@ -37,7 +37,7 @@ function sessionWithVeryShortNotes(): readonly SessionHistoryRecord[] {
 
 /** Decoded phrases as the export reads a history. */
 function exportableOf(phrases: KeptSession['phrases'], startedAt: number) {
-  return { phrases: () => phrases, startedAt }
+  return { phrases: () => phrases, startedAt, accompaniment: () => null }
 }
 
 /** The pitches of a played-notes file's notes. */

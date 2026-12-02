@@ -138,6 +138,8 @@ function exportBytes(kept: KeptSession): readonly Uint8Array[] {
     /** The decoded phrases, as the exports read a history's. */
     phrases: () => kept.phrases,
     startedAt: kept.summary.startedAt,
+    /** The decoded parts on at the session's end, as the exports read a history's. */
+    accompaniment: () => kept.accompaniment,
   }
   const files = EVERY_REQUEST.map((request) => buildGeneratedNotesFile(history, request))
   if (kept.summary.playedNotesKept) files.push(buildPlayedNotesFile(history))

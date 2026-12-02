@@ -38,7 +38,9 @@ function rawNote(pitch: number, startQuarters: number, quarters: number): MidiBa
 // @test-link [[rule_export_contents_never_merged]]
 describe('encodeGeneratedNotesMidi: input contract, no played notes', () => {
   it('has no field that could carry a played note', () => {
-    expectTypeOf<keyof GeneratedNotesMidiInput>().toEqualTypeOf<'phrases' | 'backing' | 'doodle'>()
+    expectTypeOf<keyof GeneratedNotesMidiInput>().toEqualTypeOf<
+      'phrases' | 'backing' | 'parts' | 'doodle'
+    >()
     expectTypeOf<keyof MidiDoodleSection>().toEqualTypeOf<'measureCount' | 'tempo' | 'notes'>()
     expectTypeOf<keyof MidiSessionPhrase>().toEqualTypeOf<'number' | 'timeline' | 'tempo'>()
     expectTypeOf<keyof MidiBackingPhrase>().toEqualTypeOf<'number' | 'notes'>()

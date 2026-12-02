@@ -16,6 +16,7 @@ import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import {
   createSessionHistory,
   type RecordedPlayedNote,
+  type SessionAccompaniment,
   type SessionHistory,
   type SessionHistoryRecord,
 } from '@/session/session-history'
@@ -128,12 +129,14 @@ export function recordedKeptSession(
 
 /**
  * A history-shaped value over given records, as the encoder reads one, its session's
- * preset selection the harness settings' unless given.
+ * preset selection the harness settings' unless given, and the parts on at its end none recorded
+ * (as before v4.0) unless given.
  */
 export function historyOf(
   records: readonly SessionHistoryRecord[],
   instrumentProfileId: InstrumentProfileId,
   selection: PresetSelection = sessionSettings().selection,
+  accompaniment: SessionAccompaniment | null = null,
 ): KeptSessionHistory {
   return {
     phrases: () => records,
@@ -141,6 +144,7 @@ export function historyOf(
     instrumentProfileId,
     selection,
     sessionSeed: DEFAULT_SESSION_SEED,
+    accompaniment: () => accompaniment,
   }
 }
 

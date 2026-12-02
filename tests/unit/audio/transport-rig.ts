@@ -8,7 +8,12 @@ import { readFileSync } from 'node:fs'
 
 import { vi, type Mock } from 'vitest'
 
-import { readAudioMixDesign, type AudioMixDesign, type DesignTokenSource } from '@/audio/audio-mix'
+import {
+  readAudioMixDesign,
+  type AudioMix,
+  type AudioMixDesign,
+  type DesignTokenSource,
+} from '@/audio/audio-mix'
 import type { AudioTime } from '@/audio/audio-ports'
 import { createAudioTransport, type AudioTransport } from '@/audio/audio-transport'
 import { createFakeAudioRig, type FakeAudioEvent, type FakeAudioRig } from './fake-audio'
@@ -41,15 +46,19 @@ export interface TransportRig {
   readonly readMixDesign: Mock<() => AudioMixDesign>
 }
 
-/** A fresh transport on a fresh fake rig whose clock starts at `RIG_START`. */
+/**
+ * A fresh transport on a fresh fake rig whose clock starts at `RIG_START`, its mix starting from
+ * `loadedMix` when given, the design's defaults otherwise.
+ */
 // @test-link [[rule_audio_unlocked_by_player_click]]
-export function transportRig(outputLatency = 0): TransportRig {
+export function transportRig(outputLatency = 0, loadedMix?: () => AudioMix): TransportRig {
   const rig = createFakeAudioRig({ startTime: RIG_START, outputLatency })
   const readMixDesign = vi.fn(themeDesign)
   const transport = createAudioTransport({
     openOutput: rig.openOutput,
     createWakeTimer: rig.createWakeTimer,
     readMixDesign,
+    ...(loadedMix === undefined ? {} : { loadedMix }),
   })
   return { rig, transport, readMixDesign }
 }

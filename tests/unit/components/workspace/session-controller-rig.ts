@@ -56,6 +56,7 @@ import type {
   SessionTransportEvent,
 } from '@/session/session-runner'
 import type { AudioTime, SessionOutput, SessionSettings } from '@/session/session-types'
+import type { AudioMix } from '@/audio/audio-mix'
 import type { AudioTransport } from '@/audio/audio-transport'
 import { createMidiController } from '@/midi/midi-controller'
 import type { MidiController } from '@/midi/midi-controller-state'
@@ -121,6 +122,8 @@ export interface ControllerRigOptions {
    * reports of damaged sessions' deletions that throw (none is ever told).
    */
   readonly keptSessions?: Partial<KeptSessionsSeam>
+  /** The saved mix the transport starts from; the stylesheet design's defaults by default. */
+  readonly loadedMix?: () => AudioMix
 }
 
 /** A pre-generation builder under the disabled policy: no background attempt, ever. */
@@ -287,7 +290,7 @@ export function controllerRig(
   fixedParts: () => Promise<StaffFixedParts> = () => Promise.resolve(RIG_FIXED_PARTS),
   options: ControllerRigOptions = {},
 ): ControllerRig {
-  const { rig: audioRig, transport } = transportRig()
+  const { rig: audioRig, transport } = transportRig(0, options.loadedMix)
   const browser = createFakeSessionBrowser()
   const settings = sessionSettings({ tempo: options.tempo ?? RIG_TEMPO })
   const phraseOne: WorkspaceSessionResult = {
