@@ -347,3 +347,11 @@ state.
   v1.0.4 (§10.4's exception). Sync drift items 2 and 3 (drum worklet error not counted as a part
   failure; old reverb tail after a quick restart) sent to a `coding-executor` on branch
   `v4.0-w2-gate-fixes`.
+- 2026-12-03: gate fixes 3216154c (merged 889d2027): a drum-kit `processorerror` counts Drums as
+  failed; a reverb gate shuts at each session's fade end and reopens 1.5 s later (`endSession`),
+  so a quick restart hears no old tail. For L1: reverb sent within 1.5 s of a Stop is muted.
+  Start-up 409,559 B. **Gate OT done** (`documentalist` 2d9113a4): both outdated-tab rules reworded,
+  STABLE, riding 20.0.0; the wording notes a v3.4 tab's own save can also delete an unpinned v4.0
+  session (its usual pruning). Records worded (`queuePhrase`, session history). Still open for the
+  owner (not blocking): the contract's "Version 20.0" paragraph; optional MIDI-channel wording.
+  `docs/session-engine.md` brought to `queuePhrase` by the driver. B3 study running.

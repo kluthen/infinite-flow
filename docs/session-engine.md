@@ -799,8 +799,8 @@ due by then, earliest first, ties in scheduling order. The agenda holds:
 - **each phrase's start, at its own tempo.** The phrase steps
   (`src/components/workspace/workspace-session-phrases.ts`) take phrases 2 on in two steps. On
   `phrase-ready` the phrase goes to the rolling display as read-ahead and is kept. On
-  `phrase-tempo`, once the engine has fixed its tempo, the kept phrase's backing is queued with
-  `audio.queueBacking(n, harmony, tempo)` (a repeat included), its expected notes go to the MIDI
+  `phrase-tempo`, once the engine has fixed its tempo, the kept phrase's parts are queued with
+  `audio.queuePhrase(n, arrangerPhraseOf(phrase), tempo)` (a repeat included), its expected notes go to the MIDI
   side at that tempo, the display's playhead takes the tempo, and `phrase-started-sounding` is
   scheduled at `audio.phraseStartsAt(n)`. Both steps must come in order; one out of order, or a
   tempo for a phrase never readied, throws. On `phrase-sounding` the controller's `sessionTempo`
