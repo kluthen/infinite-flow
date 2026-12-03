@@ -66,3 +66,21 @@ last.
   in the summary, not failing; `retries: 1`. For the sync: `module_idle_pregeneration_queue` names
   `VITE_HARNESS_PREGENERATION` (gone) and "runs the suite". Risk: `test:e2e:lanes` serves whatever
   harness build is already there. Figures: 2 agents, 91 tool calls, 8.7M tokens in / 65k out, max context 151k, $5.25 at API prices. Chunk 4 next.
+- 2026-12-03: **chunk 4 merged** (af76545e; 530c197f 4a, abd36942 4b). Done when met: build output
+  byte-identical (`diff -r` on `dist`, `dist-notation-harness`, `dist-workspace-harness`, same
+  HEAD); every project lists the same files and tests (`vitest list`; unit 10,745 tests, 700
+  files; perf 2, sweep 167, measure-sweep 62 passed after); unit wall time **163 s** against 236 s
+  just before and M0's 248 s (shared machine, load 2–7; environment setup 34% → 16% of the run).
+  Prettier runs `prettier .` with `.prettierignore` (now also checks `.claude/`, `docker/`,
+  `HARDWARE-CHECKLIST.md`, `package-lock.json`). `lexiconWordsPlugin` lives only in the new
+  `vite.shared.ts`, which `vite.config.ts`, `vite.workspace-harness.config.ts` and
+  `vitest.config.ts` build on (the notation harness takes it without the plugin);
+  `module-graph-plugin` stays in `vite.config.ts`. Deviations: unit runs as two projects (`unit`
+  in node, `unit-dom` for `tests/unit/components/**` and `App.spec.ts` in jsdom; `test:unit` runs
+  `--project 'unit*'`); 14 other specs carry `// @vitest-environment jsdom`; sweep scripts pass
+  `--reporter=default`. For the sync: `module_lexicon_single_source` must name `vite.shared.ts`.
+  Found, older than the chunk: the my-instrument sweep fails in 1 s (`MyInstrumentError: written
+  range must lie within 36 to 96`), same on the old config, so an issue is to be filed. Risk: a bare
+  `vitest run` now runs every project, sweeps included (documented). Figures: 1 agent, 72 tool
+  calls, 7.4M tokens in / 43k out, max context 136k, $3.54 at API prices. Every wave 1 chunk merged;
+  wave gate next.

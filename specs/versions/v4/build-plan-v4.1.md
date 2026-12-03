@@ -293,7 +293,12 @@ Architecture capture: none
 
 ### Chunk 4 — One config per tool
 
-Status: in progress (w1)
+Status: merged (w1, af76545e)
+Record: 530c197f (4a), abd36942 (4b), merged af76545e. Prettier `prettier .` with
+`.prettierignore`; one `vitest.config.ts` (projects unit, unit-dom, perf, sweep,
+my-instrument-sweep, measure-sweep) over `vite.shared.ts`; builds byte-identical; test counts
+unchanged (unit 10,745); unit wall 163 s (M0 248 s). Deviations: unit split into `unit` (node)
+and `unit-dom` (jsdom); 14 specs carry `// @vitest-environment jsdom`.
 Wave: 1
 Depends on: M0
 Architecture capture: none
