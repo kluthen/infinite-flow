@@ -49,10 +49,19 @@ const DEFAULT_LANE_IGNORE = [...ACCESSIBILITY_SPECS, ...MEASURE_SPECS, NOTATION_
 
 const chromium = devices['Desktop Chrome']
 
-/** A webServer for a harness built beforehand (`npm run build:harnesses`): preview only. */
-function harnessPreview(config: string, port: number, env: Record<string, string> = {}) {
+/**
+ * A webServer for a harness built beforehand (`npm run build:harnesses`): preview only. Vite's
+ * preview lock refuses a second preview with the same root, config and mode, so a second preview
+ * of one harness takes its own `mode`.
+ */
+function harnessPreview(
+  config: string,
+  port: number,
+  { env = {}, mode }: { env?: Record<string, string>; mode?: string } = {},
+) {
+  const modeOption = mode ? ` --mode ${mode}` : ''
   return {
-    command: `npx vite preview --config ${config} --host 127.0.0.1 --port ${port} --strictPort`,
+    command: `npx vite preview --config ${config} --host 127.0.0.1 --port ${port} --strictPort${modeOption}`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
     env,
@@ -102,7 +111,8 @@ export default defineConfig({
     harnessPreview('vite.notation-harness.config.ts', 4174),
     harnessPreview('vite.workspace-harness.config.ts', WORKSPACE_HARNESS_PORT),
     harnessPreview('vite.workspace-harness.config.ts', PREGENERATION_HARNESS_PORT, {
-      HARNESS_PREGENERATION: 'on',
+      env: { HARNESS_PREGENERATION: 'on' },
+      mode: 'pregeneration',
     }),
   ],
 })
