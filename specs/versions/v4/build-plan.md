@@ -1,6 +1,8 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v8 (2026-12-03): no playing lights on a phone, chunk 9's scope, design docs and done-when
+Status: v9 (2026-12-03): wave 3's preflight corrections (gate P3) written in: chunk 9's and
+chunk 10's atoms, chunk 9's two watch points, chunk 10's saved review-preference key kept.
+v8 (2026-12-03): no playing lights on a phone, chunk 9's scope, design docs and done-when
 narrowed (spec D617). v7 (2026-12-03): gate B3 decided for lever E, built on the wave branch before wave 2
 merges, the start-up budget kept (spec D616). v6 (2026-12-03): the owner's answers to wave 2's
 report: the outdated-tab exception reworded
@@ -637,7 +639,11 @@ Architecture capture: none
   silences under a beat, only while a part can sound, not colour alone, not announced; the
   `Volume` panel's eight sliders in two columns from `bp-tablet-landscape`; sounds still loading
   (nothing shown) and sounds unavailable (switches disabled, reading off, the one line; a failure
-  mid-session waiting for the end). The lexicon entries of the workflow deltas. Out: tuning
+  mid-session waiting for the end). Two watch points (P3): the two-column `Volume` panel keeps the
+  click's slider unable to reach silence (`rule_click_volume_never_silent`, STABLE, on the
+  CONTRACT); "switches disabled, reading off" while sounds are unavailable is a display state only
+  and never overwrites the player's saved part choices (`rule_saved_setting_is_players_choice`,
+  STABLE, on the CONTRACT). The lexicon entries of the workflow deltas. Out: tuning
   (chunk 11), Q90's remedy (chunk 11, if HT fails), any light, rule, style or test for a phone
   (below `bp-tablet-landscape`, spec D617).
 - **Files:** `src/components/workspace/MixControls.vue`, `MixVolumePanel.vue`, `MixVolumeButton.vue`,
@@ -649,10 +655,14 @@ Architecture capture: none
   (Audio mix: Two lines; Audio mix: The part switches; Audio mix: The playing light; Audio mix:
   Sounds unavailable; Audio mix: Sounds still loading; Audio mix: Volume popover; Audio mix: The
   parts' lexicon words; Responsive Behavior: The mix's lines; Volume panel columns; Edge cases: Sounds unavailable).
-- **Atoms:** `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`,
+- **Atoms:** `req_accompaniment_parts` (the parent that scopes the lights, spec D617),
+  `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`,
   `rule_playing_light_steady`, `rule_playing_light_only_while_part_can_sound`,
   `rule_playing_light_not_colour_alone`, `rule_parts_never_drawn`, `rule_parts_off_by_default`,
-  `rule_parts_unavailable_without_sound_library` (v4.0).
+  `rule_part_switch_takes_effect` (the light follows the switch, mid-session too),
+  `rule_parts_unavailable_without_sound_library`,
+  `rule_session_start_never_waits_for_sound_library` (sounds still loading) (v4.0);
+  `rule_click_volume_never_silent`, `rule_saved_setting_is_players_choice` (kept true).
 - **Revisions:** A2 `req_session_audio_mix`, A3 `rule_settings_saved_on_change`, A4
   `rule_saved_settings_load_tolerantly`, A6's settings half (the eight mix keys chunk 5 built; gate
   C1, spec D603).
@@ -673,7 +683,10 @@ Architecture capture: none
 - **Goal:** the review's MIDI option reads `Accompaniment tracks`, with its line naming what it
   holds.
 - **Scope:** the option's label and its line ("The backing only." or the parts on at the end); a
-  choice saved for `Backing track` carried over. Out: the encoder (chunk 8).
+  choice saved for `Backing track` carried over: its saved key (`review.backingTrack` in
+  `settings-record.ts`) keeps its name, so no settings upgrade step is needed (renaming it would
+  need a Revision of `rule_saved_settings_load_tolerantly` and an upgrade step; not planned). Out:
+  the encoder (chunk 8).
 - **Files:** `src/components/workspace/use-review-exports.ts`, `review-export.ts`,
   `ReviewArea.vue`, `src/storage/records/settings-record.ts` (the review preference only); their
   tests.
@@ -681,8 +694,9 @@ Architecture capture: none
 - **Design docs:** [last session review](../../../ui_ux/screens/last-session-review/handoff.md)
   (Exports: Generated-notes export); [review and export](../../../ui_ux/flows/review-and-export/handoff.md)
   (Export).
-- **Atoms:** `rule_accompaniment_export_tracks` (v4.0); `rule_generated_notes_midi_export` (revised
-  with chunk 8).
+- **Atoms:** `rule_accompaniment_export_parts`, `rule_earlier_kept_sessions_export_backing_only`
+  (v4.0); `rule_generated_notes_midi_export`, `module_review_export_pipeline` (the saved review
+  preference; both revised with chunk 8).
 - **Revisions:** none beyond chunk 8's.
 - **Done when:** the option and its line read as the handoff says for a backing-only session and
   for one with parts; a saved `Backing track` choice shows as `Accompaniment tracks`.
