@@ -59,17 +59,17 @@ ahead of it (the read-ahead), so the player always sees what comes next.
 The session controller's pure pieces live here too, under the same boundary (see
 [The session controller](#the-session-controller)):
 
-| File                          | Holds                                                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `session-start-conditions.ts` | `sessionStartBlocker(facts)`: the first start condition that fails, or `null`.                                              |
+| File                          | Holds                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `session-start-conditions.ts` | `sessionStartBlocker(facts)`: the first start condition that fails, or `null`. |
 
-| `session-agenda.ts`           | `createAudioTimeAgenda()`: actions due at audio times, fired when the clock reaches them.                                   |
-| `session-window.ts`           | The session window rule: the layout a session holds, and whether a window change ends it.                                   |
-| `rolling-display.ts`          | The rolling display as a pure plan: the playhead's measure, what each system shows, what waits.                             |
-| `session-browser-ports.ts`    | The ports of the browser capabilities a session uses: the two screen locks, page visibility, window.                        |
-| `starting-note.ts`            | `startingNoteOf(timeline, written)`: the note that starts a session from a MIDI controller, and its label.                  |
-| `session-acknowledgement.ts`  | `createSessionAcknowledgement(options)`: one session's acknowledgement, phrase by phrase, and its compensated played notes. |
-| `session-midi-timers.ts`      | The silence timeout and the reconnection countdown as pure arithmetic on the audio clock.                                   |
+| `session-agenda.ts` | `createAudioTimeAgenda()`: actions due at audio times, fired when the clock reaches them. |
+| `session-window.ts` | The session window rule: the layout a session holds, and whether a window change ends it. |
+| `rolling-display.ts` | The rolling display as a pure plan: the playhead's measure, what each system shows, what waits. |
+| `session-browser-ports.ts` | The ports of the browser capabilities a session uses: the two screen locks, page visibility, window. |
+| `starting-note.ts` | `startingNoteOf(timeline, written)`: the note that starts a session from a MIDI controller, and its label. |
+| `session-acknowledgement.ts` | `createSessionAcknowledgement(options)`: one session's acknowledgement, phrase by phrase, and its compensated played notes. |
+| `session-midi-timers.ts` | The silence timeout and the reconnection countdown as pure arithmetic on the audio clock. |
 
 The count-in display, `countInDisplayAt(startAt, tempo, now)` (each count-in beat's state, and when
 the display changes), reads its beat times from the click track, so it sits on the app side, beside
