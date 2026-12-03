@@ -410,3 +410,5 @@ state.
   `rule_session_start_never_waits_for_sound_library`); chunk 10 Atoms (+
   `rule_accompaniment_export_parts`, `rule_earlier_kept_sessions_export_backing_only`,
   `module_review_export_pipeline`); chunk 10 Scope (the saved preference key keeps its name).
+- 2026-12-03: `spec-writer` dcf8a2aa: P3's corrections and watch points written in (plan v9).
+  Chunk 9 dispatched (`coding-leader`, branch `v4.0-c9-part-controls`).
