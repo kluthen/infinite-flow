@@ -18,6 +18,8 @@ import {
   GenerationWorkerProtocolError,
   parseGenerationOutcome,
   parseGenerationWorkerResponse,
+  toGenerationReplyOutcome,
+  toGenerationWorkerReply,
 } from '@/generation-worker/generation-worker-protocol'
 import { handleGenerationWorkerMessage } from '@/generation-worker/generation-worker-handler'
 import {
@@ -80,8 +82,9 @@ describe('generation worker protocol with a carry-in', () => {
     expect(response.type).toBe('outcome')
     if (response.type !== 'outcome' || response.outcome.kind !== 'generation_success') return
     expect(response.outcome.request.carryIn).toStrictEqual(intent.carryIn)
-    const parsed = parseGenerationWorkerResponse(structuredClone(response))
-    expect(parsed).toStrictEqual(response)
+    const reply = toGenerationWorkerReply(response)
+    const parsed = parseGenerationWorkerResponse(structuredClone(reply))
+    expect(parsed).toStrictEqual(reply)
   })
 
   it('refuses a retained request whose window is not the carried window', () => {
@@ -91,7 +94,8 @@ describe('generation worker protocol with a carry-in', () => {
     )
     if (response.type !== 'outcome' || response.outcome.kind !== 'generation_success')
       throw new Error('Expected a successful outcome.')
-    const wire = structuredClone(response)
+    const wire = structuredClone(toGenerationWorkerReply(response))
+    if (wire.type !== 'outcome') throw new Error('Expected an outcome reply.')
     const request = wire.outcome.kind === 'generation_success' ? wire.outcome.request : undefined
     const tampered = {
       ...wire,
@@ -143,7 +147,8 @@ describe('generation worker protocol with a carry-in whose harmony was dropped',
     if (response.type !== 'outcome' || response.outcome.kind !== 'generation_success')
       throw new Error('Expected a successful outcome.')
     expect(response.outcome.request.carryIn).toStrictEqual(intent.carryIn)
-    expect(parseGenerationWorkerResponse(structuredClone(response))).toStrictEqual(response)
+    const reply = toGenerationWorkerReply(response)
+    expect(parseGenerationWorkerResponse(structuredClone(reply))).toStrictEqual(reply)
   })
 })
 
@@ -186,8 +191,9 @@ describe('generation worker protocol with a carried seventh chord', () => {
   it("round-trips the worker's outcome whose retained request holds the carried seventh", () => {
     const outcome = generateSuccess(buildIntent({ seed: 12, carryIn: carriedG7() }))
     expect(outcome.request.carryIn).toStrictEqual(carriedG7())
-    const parsed = parseGenerationOutcome(structuredClone(outcome))
-    expect(parsed).toStrictEqual(outcome)
+    const reply = toGenerationReplyOutcome(outcome)
+    const parsed = parseGenerationOutcome(structuredClone(reply))
+    expect(parsed).toStrictEqual(reply)
     if (parsed.kind !== 'generation_success') throw new Error('Expected a successful outcome.')
     expect(parsed.request.carryIn).toStrictEqual(carriedG7())
   })
@@ -201,8 +207,9 @@ describe('generation worker protocol with a carried seventh chord', () => {
     expect(() => parseGenerationWorkerRequest(message)).toThrow(CarryInError)
     expect(() => parseGenerationWorkerRequest(message)).toThrow(reason)
     const outcome = structuredClone(
-      generateSuccess(buildIntent({ seed: 12, carryIn: carriedG7() })),
+      toGenerationReplyOutcome(generateSuccess(buildIntent({ seed: 12, carryIn: carriedG7() }))),
     )
+    if (outcome.kind !== 'generation_success') throw new Error('Expected a successful outcome.')
     const tampered = { ...outcome, request: withWireSeventh(outcome.request, WRONG_SEVENTH) }
     expect(() => parseGenerationOutcome(tampered)).toThrow(GenerationRequestError)
     expect(() => parseGenerationOutcome(tampered)).toThrow(reason)

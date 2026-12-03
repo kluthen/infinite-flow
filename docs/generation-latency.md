@@ -183,6 +183,31 @@ the [cold-generation speed-up](#cold-generation-speed-up-on-the-reference-machin
 | Cold                    | 13.9   | 89.2 | 143.6 | 366.1 | 14.7, 116.3, 174.1, 522.0                |
 | Warm                    | 2.2    | 11.4 | 14.8  | 50.3  | 1.6, 9.3, 12.4, 42.2                     |
 
+## The worker's reply trimmed (M6, v4.1 chunk 6, 2026-12-03)
+
+The generation Worker's reply no longer carries the long candidate identity strings the page
+discards: the selected rhythm candidate's and tension binding's identities in the provenance, and
+the harmony, rhythm and binding identities of every window's diagnostics. Their candidate indices
+still travel. The harmony candidate's identity stays, because the session history and kept
+sessions keep the harmony provenance, and so do the selected rhythm's bars, from which the rhythm
+lock takes its locked bars. The Worker drops the fields only as it posts (`toGenerationWorkerReply`
+in `generation-worker-protocol.ts`), so the domain outcome inside the Worker is unchanged and
+`npm run replay:phrase` prints the same JSON as before. The page refuses a reply that still holds
+an identity.
+
+**M6** (`npm run measure:worker-reply`, Node 22, seed 1, one memo, every one of the 324 rhythm
+settings through the Worker's request handler, the posted reply's JSON in bytes; bytes do not
+depend on the machine):
+
+| M6 (bytes)                                                         | Before  | After  | Change  |
+| ------------------------------------------------------------------ | ------- | ------ | ------- |
+| Heaviest: Sixteenth / Strict / Sparse / Occasional offbeats / Settled | 130,214 | 30,385 | −76.7 % |
+| Median: Eighth / Strict / Breath-heavy / Straight / Settled        | 63,911  | 15,498 | −75.8 % |
+| Identity characters in the heaviest reply                          | 87,920  | 505    |         |
+
+The 505 characters left are the harmony candidate's identity. The post-v4.0 review's 103 kB was
+taken on another setting and seed; this script is the baseline from now on.
+
 ## Phrase 2 after pre-generation (M4, 2026-10-12)
 
 Measurement M4 (v3.0 build plan, chunk 24): the share of 240 BPM sessions whose phrase 2 joins

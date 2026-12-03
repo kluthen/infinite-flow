@@ -15,7 +15,7 @@
 import type { ChordFamilyLevel } from '@/domain/chords/chord-families'
 import type { Collection } from '@/domain/controls/generation-controls'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import type { CollectionDegree, HarmonyEvent, SeventhQuality } from '@/domain/harmony/harmony-types'
 import { isSeventhDrawn } from '@/domain/harmony/seventh-draw'
 
@@ -145,7 +145,7 @@ export function classifyPlan(
  */
 export function drawnSeventhsOf(
   intent: GenerationIntent,
-  outcome: Extract<GenerationOutcome, { kind: 'generation_success' }>,
+  outcome: Extract<GenerationReplyOutcome, { kind: 'generation_success' }>,
 ): number {
   const level = intent.chordFamilies['seventh-chords']
   return outcome.provenance.harmony.events.filter((event) =>
@@ -156,7 +156,7 @@ export function drawnSeventhsOf(
 /** The census of one generation outcome, or its failure code, with its level and mode. */
 export function seventhCensusOf(
   intent: GenerationIntent,
-  outcome: GenerationOutcome,
+  outcome: GenerationReplyOutcome,
 ): PhraseSeventhCensus | FailedSeventhCensus {
   const level = intent.chordFamilies['seventh-chords']
   const mode = intent.controls.collection

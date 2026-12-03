@@ -8,7 +8,7 @@
 import { type GenerationIntent } from '@/domain/generation/generation-intent'
 import {
   type GenerationFailureCode,
-  type GenerationOutcome,
+  type GenerationReplyOutcome,
 } from '@/domain/generation/orchestration/orchestration-types'
 
 import type { Seed } from '@/domain/random/seed'
@@ -20,7 +20,7 @@ import type { IdlePhraseSettings } from '@/session/idle-phrase-settings'
  */
 // @spec-link [[service_idle_generation_session]]
 export interface WorkspaceGeneratedPhrase {
-  readonly outcome: Extract<GenerationOutcome, { kind: 'generation_success' }>
+  readonly outcome: Extract<GenerationReplyOutcome, { kind: 'generation_success' }>
   readonly intent: GenerationIntent
   readonly settings: IdlePhraseSettings
 }
@@ -48,7 +48,7 @@ export class GenerationFailedError extends Error {
 }
 
 /**
- * Adapt a raw Step 7 `GenerationOutcome` producer into the session's injected `generate`
+ * Adapt a raw `GenerationReplyOutcome` producer (the worker client) into the session's injected `generate`
  * seam. A successful outcome becomes a `WorkspaceGeneratedPhrase` with the settings `chosen` read
  * as the request is posted, the very moment its intent was built from them; a failure crashes
  * early as a typed `GenerationFailedError` carrying the orchestration's failure code, rather than
@@ -56,7 +56,7 @@ export class GenerationFailedError extends Error {
  */
 // @spec-link [[service_idle_generation_session]]
 export function createWorkspaceGenerate(
-  generateOutcome: (intent: GenerationIntent) => Promise<GenerationOutcome>,
+  generateOutcome: (intent: GenerationIntent) => Promise<GenerationReplyOutcome>,
   chosen: () => IdlePhraseSettings,
 ): (intent: GenerationIntent) => Promise<WorkspaceGeneratedPhrase> {
   return async function workspaceGenerate(

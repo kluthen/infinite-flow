@@ -4,9 +4,10 @@
  * injected responder asynchronously, and structured-clones any response back before dispatching
  * it to registered listeners — so a test exercises exactly the same serialization boundary a real
  * Worker imposes, without spawning one. The default responder is the real Worker runtime over the
- * port's own fresh memo (one memo per worker, as in production), whose prewarm slices are queued
- * and never run on their own: a test runs them on demand with `runNextSlice`, so a generate posted
- * after a prewarm is served before any slice unless the test runs some first.
+ * port's own fresh memo (one memo per worker, as in production), answering with the trimmed reply
+ * of each response, as the real worker entry posts it. Its prewarm slices are queued and never run
+ * on their own: a test runs them on demand with `runNextSlice`, so a generate posted after a
+ * prewarm is served before any slice unless the test runs some first.
  */
 
 import {
@@ -14,17 +15,18 @@ import {
   type CanonicalRhythmDomainMemo,
 } from '@/domain/generation/orchestration/canonical-rhythm-domain'
 import type { GenerationWorkerPort } from '@/generation-worker/generation-worker-client'
-import type {
-  GenerationWorkerInboundMessage,
-  GenerationWorkerResponse,
+import {
+  toGenerationWorkerReply,
+  type GenerationWorkerInboundMessage,
+  type GenerationWorkerReply,
 } from '@/generation-worker/generation-worker-protocol'
 import { createGenerationWorkerRuntime } from '@/generation-worker/generation-worker-runtime'
 
 type PortListener = (event: Event | MessageEvent) => void
 type PortEventType = 'message' | 'error' | 'messageerror'
 
-/** A scripted worker: the response to one posted message, or undefined for none (a prewarm). */
-export type FakeWorkerResponder = (data: unknown) => GenerationWorkerResponse | undefined
+/** A scripted worker: the reply to one posted message, or undefined for none (a prewarm). */
+export type FakeWorkerResponder = (data: unknown) => GenerationWorkerReply | undefined
 
 /** Options of the default runtime-backed responder. */
 export interface FakeGenerationWorkerPortOptions {
@@ -56,6 +58,25 @@ function dispatchMessageEvent(listeners: ReadonlySet<PortListener>, data: unknow
 }
 
 /**
+ * The default responder: the real Worker runtime, its prewarm slices queued on `slices`, answering
+ * with the reply of each response it returns, as the real worker entry posts it.
+ */
+function runtimeResponder(
+  slices: (() => void)[],
+  options: FakeGenerationWorkerPortOptions,
+): FakeWorkerResponder {
+  const runtime = createGenerationWorkerRuntime({
+    now: options.now ?? (() => 0),
+    scheduleSlice: (run) => slices.push(run),
+    memo: options.memo ?? createCanonicalRhythmDomainMemo(),
+  })
+  return (data) => {
+    const response = runtime.handleMessage(data)
+    return response === undefined ? undefined : toGenerationWorkerReply(response)
+  }
+}
+
+/**
  * Build one fake port whose async responder defaults to the real Worker runtime (see the
  * file header), letting a caller override it (e.g. to script a `crash` response without touching
  * real generation). Passing `null` disables auto-responding entirely, for tests that must observe
@@ -75,13 +96,7 @@ export function createFakeGenerationWorkerPort(
   const slices: (() => void)[] = []
   let terminated = false
   const responder: FakeWorkerResponder | null =
-    respond === undefined
-      ? createGenerationWorkerRuntime({
-          now: options.now ?? (() => 0),
-          scheduleSlice: (run) => slices.push(run),
-          memo: options.memo ?? createCanonicalRhythmDomainMemo(),
-        }).handleMessage
-      : respond
+    respond === undefined ? runtimeResponder(slices, options) : respond
 
   function postMessage(message: GenerationWorkerInboundMessage): void {
     posted.push(message)

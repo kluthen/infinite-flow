@@ -8,7 +8,7 @@
  */
 
 import type { GenerationIntent } from '../domain/generation/generation-intent'
-import type { GenerationOutcome } from '../domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '../domain/generation/orchestration/orchestration-types'
 import {
   parseGenerationWorkerResponse,
   GenerationWorkerProtocolError,
@@ -36,7 +36,7 @@ export interface GenerationWorkerClientOptions {
 
 /** The session-facing generation seam this worker client implements. */
 export interface GenerationWorkerClient {
-  generate(intent: GenerationIntent, signal?: AbortSignal): Promise<GenerationOutcome>
+  generate(intent: GenerationIntent, signal?: AbortSignal): Promise<GenerationReplyOutcome>
   prewarm(intent: GenerationIntent): void
   dispose(): void
 }
@@ -90,7 +90,7 @@ export class GenerationCancelledError extends Error {
 
 interface PendingRequest {
   readonly intent: GenerationIntent
-  readonly resolve: (outcome: GenerationOutcome) => void
+  readonly resolve: (outcome: GenerationReplyOutcome) => void
   readonly reject: (error: Error) => void
   /** Detaches the request's abort listener, if it has a signal; called once it settles. */
   readonly detach: () => void
@@ -193,11 +193,14 @@ export function createGenerationWorkerClient(
    * its signal is already aborted; aborting `signal` while it is pending cancels it.
    */
   // @spec-link [[module_generation_worker_cancellation]]
-  function generate(intent: GenerationIntent, signal?: AbortSignal): Promise<GenerationOutcome> {
+  function generate(
+    intent: GenerationIntent,
+    signal?: AbortSignal,
+  ): Promise<GenerationReplyOutcome> {
     if (broken !== null) return Promise.reject(broken)
     if (signal?.aborted === true) return Promise.reject(new GenerationCancelledError())
     const id = nextId++
-    return new Promise<GenerationOutcome>((resolve, reject) => {
+    return new Promise<GenerationReplyOutcome>((resolve, reject) => {
       /** Cancel this request when its signal is aborted. */
       const onAbort = (): void => cancel(id)
       signal?.addEventListener('abort', onAbort, { once: true })

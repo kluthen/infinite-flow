@@ -27,6 +27,7 @@ import {
 import {
   GenerationWorkerProtocolError,
   parseGenerationWorkerResponse,
+  toGenerationWorkerReply,
 } from '@/generation-worker/generation-worker-protocol'
 import { createGenerationWorkerRuntime } from '@/generation-worker/generation-worker-runtime'
 import { NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
@@ -88,8 +89,10 @@ describe('a generation with my instrument crosses the worker', () => {
   // @test-link [[module_generation_worker_protocol]]
   it('answers a generate request with a phrase whose every note lies in the concert range', () => {
     const runtime = createGenerationWorkerRuntime({ now: () => 0, scheduleSlice: () => {} })
+    const answered = runtime.handleMessage(wire(myInstrumentIntent(7)))
+    if (answered === undefined) throw new Error('Expected a response to a generate request.')
     const response = parseGenerationWorkerResponse(
-      structuredClone(runtime.handleMessage(wire(myInstrumentIntent(7)))),
+      structuredClone(toGenerationWorkerReply(answered)),
     )
 
     expect(response.type).toBe('outcome')

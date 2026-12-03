@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import {
   GenerationCancelledError,
   GenerationWorkerCrashError,
@@ -32,7 +32,7 @@ import {
 interface PendingGeneration {
   readonly intent: GenerationIntent
   readonly signal: AbortSignal
-  readonly resolve: (outcome: GenerationOutcome) => void
+  readonly resolve: (outcome: GenerationReplyOutcome) => void
   readonly reject: (error: unknown) => void
 }
 
@@ -58,7 +58,7 @@ function cancelRig(tempo = 240): CancelRig {
   const runner = createSessionRunner(
     {
       generate: (intent, signal) =>
-        new Promise<GenerationOutcome>((resolve, reject) => {
+        new Promise<GenerationReplyOutcome>((resolve, reject) => {
           expect(signal, 'every attempt has its own abort signal').toBeInstanceOf(AbortSignal)
           generations.push({ intent, signal: signal!, resolve, reject })
         }),

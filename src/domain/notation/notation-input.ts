@@ -15,7 +15,7 @@ import type {
   TriadQuality,
 } from '../harmony/harmony-types'
 import type { GenerationIntent } from '../generation/generation-intent'
-import type { GenerationProvenance } from '../generation/orchestration/orchestration-types'
+import type { ReplyGenerationProvenance } from '../generation/orchestration/orchestration-types'
 import type { GenerationResult } from '../generation/generation-result'
 import { isInstrumentClef, type InstrumentClef } from '../profile/instrument-clef'
 import {
@@ -280,7 +280,7 @@ export function makeNotationPhraseInput(input: MakeNotationPhraseInputArgs): Not
 // @spec-link [[module_notation_display_convention]]
 export interface NotatedOutcome {
   readonly result: GenerationResult
-  readonly provenance: Pick<GenerationProvenance, 'harmony'>
+  readonly provenance: Pick<ReplyGenerationProvenance, 'harmony'>
 }
 
 /**

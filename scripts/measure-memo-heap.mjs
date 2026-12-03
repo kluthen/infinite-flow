@@ -141,6 +141,7 @@ function visit(m, memo, setting, name) {
  * @returns {Record<string, string>[]}
  */
 function settingGrid(m) {
+  /** @type {[string, readonly string[]][]} */
   const axes = [
     ['noteDensity', m.NOTE_DENSITIES],
     ['rhythmicVariety', m.RHYTHMIC_VARIETIES],

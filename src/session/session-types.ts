@@ -13,7 +13,7 @@ import type {
   GenerationIntent,
   GenerationIntentProviders,
 } from '../domain/generation/generation-intent'
-import type { GenerationOutcome } from '../domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '../domain/generation/orchestration/orchestration-types'
 import type { RhythmChangeKind } from '../domain/generation/request-rhythm-lock'
 import type { SteeringBlock } from '../domain/generation/steering-block'
 import type { KeyAndModeRestriction } from '../domain/presets/key-and-mode-restriction'
@@ -67,7 +67,7 @@ export type SessionPhraseOrigin = 'idle' | 'carry-in' | 'standalone' | 'repeat'
 
 /** A generation outcome that produced a phrase. */
 // @spec-link [[service_session_engine]]
-export type SuccessfulOutcome = Extract<GenerationOutcome, { kind: 'generation_success' }>
+export type SuccessfulOutcome = Extract<GenerationReplyOutcome, { kind: 'generation_success' }>
 
 /**
  * Session settings: those the player chose when the session started, which the player cannot edit
@@ -190,7 +190,7 @@ export type SessionEvent =
       readonly kind: 'generation-result'
       readonly at: AudioTime
       readonly attemptId: number
-      readonly outcome: GenerationOutcome
+      readonly outcome: GenerationReplyOutcome
     }
   | { readonly kind: 'generation-crashed'; readonly at: AudioTime; readonly attemptId: number }
   | {

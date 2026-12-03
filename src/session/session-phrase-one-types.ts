@@ -6,7 +6,7 @@
  */
 
 import type { GenerationIntent } from '../domain/generation/generation-intent'
-import type { GenerationOutcome } from '../domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '../domain/generation/orchestration/orchestration-types'
 import type { SteeringBlock } from '../domain/generation/steering-block'
 import type { AudioTime, SessionSettings, SessionStart } from './session-types'
 
@@ -36,7 +36,7 @@ export type PhraseOneAttemptResult =
   | { readonly kind: 'fits' }
   | {
       readonly kind: 'generation-failure'
-      readonly code: Exclude<GenerationOutcome, { kind: 'generation_success' }>['code']
+      readonly code: Exclude<GenerationReplyOutcome, { kind: 'generation_success' }>['code']
     }
   | { readonly kind: 'crash' }
   | { readonly kind: 'not-fitting' }
