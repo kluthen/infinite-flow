@@ -15,6 +15,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { reviewLink, reviewPanel, reviewTitle } from './review-helpers'
 import {
@@ -82,7 +83,6 @@ test.describe('favorites', () => {
   test('marking pins the session; removing the last leaves it pinned; after a new session and a reload it and its favorite are kept', async ({
     page,
   }) => {
-    test.setTimeout(150_000)
     await gotoStorageHarness(page)
     await playSession(page)
     const [key] = await untilKept(page, 1)
@@ -126,7 +126,6 @@ test.describe('favorites', () => {
   test('a kept session read back after a reload shows its favorites, pin and count', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     const [key] = await untilKept(page, 1)
@@ -147,7 +146,6 @@ test.describe('favorites', () => {
 
   // @test-link [[rule_new_session_never_asks_about_favorites]]
   test('starting a session from a Review with favorites asks nothing', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     await star(page, 1).click()
@@ -169,7 +167,6 @@ test.describe('Pin and Unpin', () => {
   test('pin and unpin at once without favorites, focus staying; with favorites, Unpin asks first', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     const [key] = await untilKept(page, 1)
@@ -215,7 +212,6 @@ test.describe('Pin and Unpin', () => {
   test('the first pin or favorite of a visit asks for persistent storage once, none after', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await spyOnPersist(page)
     await gotoStorageHarness(page)
     await playSession(page)
@@ -229,7 +225,7 @@ test.describe('Pin and Unpin', () => {
     await sheetAction(page, 'Unpin').click()
     await pinButton(page).click()
     await expect(pinButton(page)).toHaveText('Unpin')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     expect(await persistCalls(page)).toBe(1)
   })
 })
@@ -238,7 +234,6 @@ test.describe('Pin and Unpin', () => {
 // @test-link [[req_last_session_review]]
 test.describe('on a landscape phone', () => {
   test('every new control is there, the star without its word', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await page.setViewportSize(PHONE)
     await playSession(page)

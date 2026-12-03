@@ -208,7 +208,6 @@ test.describe('a bass-clef my instrument selected', () => {
   test('a session played with it keeps bass clef from Idle through Start to its Review, which names it', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await loadWithMyInstrument(page, BASS_TENOR)
     await readyToStart(page, 7)
     await expect.poll(() => staffClefs(page)).toEqual([F_CLEF])
@@ -259,7 +258,6 @@ test.describe('a bass-clef my instrument selected', () => {
 test('with my instrument selected, a phrase pre-generated at Idle and taken at Start lies inside its concert range', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   await seedMyInstrument(page, BASS_TENOR)
   await seedSettings(page, { 'controls.instrumentProfileId': MY_INSTRUMENT_ID })

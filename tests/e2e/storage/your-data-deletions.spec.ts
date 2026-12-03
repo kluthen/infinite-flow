@@ -59,7 +59,6 @@ test.afterEach(() => expectNoPageErrors())
 test('Delete every session: every session, the one in memory and an unreadable one, in one batch; the rest stays', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await seedMyInstrument(page, LOW_TENOR)
   await seedSettings(page, { theme: 'Dark' })
@@ -111,7 +110,6 @@ test('Delete every session: every session, the one in memory and an unreadable o
 test('Delete every session finding nothing stored: no write, the sessions in memory gone, the ordinary success', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await playSession(page)
   await expect.poll(() => summaryKeys(page)).toHaveLength(1)
@@ -147,7 +145,6 @@ test('Delete every session finding nothing stored: no write, the sessions in mem
 test('Delete all played notes deletes every played-notes record and nothing else; turning the switch off offers it', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await playSession(page)
   await expect.poll(() => summaryKeys(page)).toHaveLength(1)
@@ -195,7 +192,6 @@ test('Delete all played notes deletes every played-notes record and nothing else
 test('a refused deletion keeps its confirmation with its error line; the confirming action tries again', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await playSession(page)
   await openYourData(page)

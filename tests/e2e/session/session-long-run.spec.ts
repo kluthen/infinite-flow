@@ -25,7 +25,6 @@ const PHRASE_SECONDS = (16 * 60) / 90
 test('with no controller, a session runs through eight phrases and on until Stop', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoSessionHarness(page)
   await readyToStart(page)
   expect(await page.evaluate(() => window.__workspaceHarness.midi.state().kind)).toBe(

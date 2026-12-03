@@ -95,7 +95,6 @@ test.describe("a Jam's files open with the doodle", () => {
     test(`a ${measures}-measure doodle: Doodle at time zero, phrase 1 at its last barline, in all three files`, async ({
       page,
     }) => {
-      test.setTimeout(150_000)
       const downloads = collectDownloads(page)
       await gotoJamIdle(page)
       await jamReviewed(page, measures)
@@ -127,7 +126,6 @@ test.describe('the raw doodle notes are played notes', () => {
   test('a Jam in which only the doodle was played exports its doodle notes, in both scopes', async ({
     page,
   }) => {
-    test.setTimeout(150_000)
     const downloads = collectDownloads(page)
     await gotoJamIdle(page)
     await jamReviewed(page, 2)

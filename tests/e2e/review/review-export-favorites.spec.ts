@@ -70,7 +70,6 @@ test.describe('the favorites-only export scope', () => {
   test('is unavailable without a favorite; with one, every file holds the favorites only, named so; the last favorite removed brings Whole session back', async ({
     page,
   }) => {
-    test.setTimeout(180_000)
     const downloads = collectDownloads(page)
     // Two notes played in phrase 1, one in phrase 2 (pitch 30), each held 100 ms.
     await reviewOfSession(page, true)
@@ -126,7 +125,6 @@ test.describe('the favorites-only export scope', () => {
   test('disables Export played notes with the first reason that applies, updated at once by the option and the scope', async ({
     page,
   }) => {
-    test.setTimeout(180_000)
     const downloads = collectDownloads(page)
     await gotoSessionHarness(page)
     await fixWallClock(page)

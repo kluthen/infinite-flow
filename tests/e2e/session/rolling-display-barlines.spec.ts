@@ -154,7 +154,6 @@ for (const { layout, size } of LAYOUTS) {
 
   // @test-link [[module_session_staff_refill]]
   test(`${layout}: a drawn note never changes until its system is refilled`, async ({ page }) => {
-    test.setTimeout(180_000)
     await startIn(page, size, layout)
     await toCountInMiddle(page)
     await untilReady(page, 2)
@@ -191,7 +190,6 @@ for (const { layout, size } of LAYOUTS) {
 test('split: a look-ahead phrase late past its deadline leaves a measure of read-ahead', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await startIn(page, PHONE, 'split', PREGENERATION_OFF)
   await toCountInMiddle(page)
   await untilReady(page, 2)
@@ -268,7 +266,6 @@ for (const { layout, size, at, left, band, next } of REFILLS) {
   test(`${layout}: the system the playhead leaves fades out at once, then refills`, async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await startIn(page, size, layout)
     await toCountInMiddle(page)
     await untilReady(page, 2)

@@ -202,7 +202,6 @@ test("Jam's settings start from their first values, each survives a reload, sess
 // @test-link [[rule_delete_everything]]
 // @test-link [[rule_jam_settings_first_values]]
 test("Delete everything resets Jam's settings to their first values", async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await enterJam(page)
   await segment(page, 'Drift', 'Free').click()
@@ -225,7 +224,6 @@ test("Delete everything resets Jam's settings to their first values", async ({ p
 test('an instrument changed in Jam mode writes phrase 1 again on returning and discards the prepared phrases', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   await untilQueueFull(page)
@@ -266,7 +264,6 @@ test('an instrument changed in Jam mode writes phrase 1 again on returning and d
 test("any other Jam change leaves session mode's phrase and prepared phrases alone", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   await untilQueueFull(page)

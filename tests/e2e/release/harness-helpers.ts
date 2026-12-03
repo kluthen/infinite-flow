@@ -6,14 +6,16 @@
  */
 import { type Locator, type Page, expect } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { primaryButton } from '../workspace/helpers'
 
 export const WORKSPACE_HARNESS_URL = 'http://127.0.0.1:4175/'
 
 /** Land on the harness's empty workspace state with its deterministic API ready. */
 export async function gotoWorkspaceHarness(page: Page, search = ''): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness !== 'undefined')
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}${search}`, {
+    ready: () => typeof window.__workspaceHarness !== 'undefined',
+  })
 }
 
 /** Read the harness's current session snapshot (requestId/seed/timeline/operation/mode). */

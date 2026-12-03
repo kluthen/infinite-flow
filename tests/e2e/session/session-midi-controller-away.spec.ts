@@ -57,7 +57,6 @@ test.describe('Start with the selected controller away', () => {
   test('a controller-less session the device never joins; it reattaches once the session ends', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await connectDevice(page, KEYS)
     await readyToStart(page)

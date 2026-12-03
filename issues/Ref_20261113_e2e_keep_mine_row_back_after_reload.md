@@ -4,7 +4,7 @@
 **Ref:** `ISS-018`
 **Date:** 2026-11-13
 **Severity:** Low
-**Status:** Open
+**Status:** Resolved
 **Component:** `tests/e2e/review/review-suggestion.spec.ts`
 **Affects:** `npm run test:e2e:pregeneration`, `npm run quality` (wave gates)
 
@@ -67,6 +67,21 @@ when the page reloaded.
 
 ---
 
+## Resolution
+
+- **The test race:** fixed by 5b411116 (v4.0 wave 4 gate): the Keep test reloaded as soon as the
+  row left, racing the decline's asynchronous save; it now waits for the stored decline
+  (`summaryOf`) before the reload. No lost save: the app saves the decline, only later than the
+  row leaves.
+- **Every reload:** v4.1 chunk 2b (review §4.6 P3): `reloadHarness`
+  (`tests/e2e/storage/storage-helpers.ts`) first waits until the page's storage is idle
+  (`untilStorageIdle`, `tests/e2e/storage-idle.ts`: no IndexedDB transaction open and no storage
+  port call in flight, from the harness's storage activity), so no reload test can cut off a
+  write. Covered by `review-suggestion.spec.ts` and every spec that reloads through
+  `reloadHarness`.
+
+---
+
 ## Recommended Fix
 
 **Short term:** Find where "keep mine" is saved and whether the save is awaited before the
@@ -94,3 +109,10 @@ leaves (or flush it on `pagehide`), and add a unit test for the order.
 
 - `tests/e2e/review/review-suggestion.spec.ts`
 - [ISS-016](Ref_20261104_e2e_injected_failure_flaky_under_load.md), [ISS-017](Ref_20261110_e2e_harness_load_timeout_under_load.md): other load-only e2e failures
+
+---
+
+## Change Log
+
+- **2026-12-03**: Resolved: the test race by 5b411116; `reloadHarness` waits for the storage to be
+  idle before any reload (v4.1 chunk 2b).

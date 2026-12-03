@@ -74,7 +74,6 @@ test.describe('the Review on a landscape phone', () => {
   test('opens minimal with split staves, exports both formats, never overflows, and closes', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     const downloads = collectDownloads(page)
     await gotoSessionHarness(page, PHONE)
     await fixWallClock(page)

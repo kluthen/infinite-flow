@@ -8,18 +8,19 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilWorkspaceSettled } from '../storage-idle'
 import { radio } from '../workspace/helpers'
 import { KEYS, connectDevice } from '../session/session-midi-helpers'
 import {
   firstDraw,
   gotoStorageHarness,
   harnessReady,
+  openHeldLoad,
   recordFirstDraw,
   reloadHarness,
   seedSettings,
   shownControls,
 } from './storage-helpers'
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 /** A saved value for one setting of each kind, each differing from its default. */
 const SAVED = {
@@ -98,8 +99,9 @@ test('every seeded setting loads, the workspace is first drawn with it, and no c
   await expect(page.getByLabel('Backing volume')).toHaveValue('0.3')
   await page.getByRole('button', { name: 'Volume' }).first().click()
 
-  // The controller, its own chunk, has loaded since the first draw; nothing moved.
-  await page.waitForTimeout(500)
+  // The controller, its own chunk, has loaded since the first draw (the reload waited for it);
+  // once generation and saving have settled, nothing moved.
+  await untilWorkspaceSettled(page)
   expect(await shownControls(page)).toEqual(drawn)
   expect(await loadReport(page)).toEqual({ outcome: 'saved-data-read', saving: 'on' })
 })
@@ -111,8 +113,7 @@ test('until the load ends the page shows only its background, then the workspace
   await gotoStorageHarness(page)
   await seedSettings(page, { theme: 'Dark' })
 
-  await page.goto(`${WORKSPACE_HARNESS_URL}?storageLoad=held`)
-  await page.waitForFunction(() => window.__workspaceHarnessHeldLoad !== undefined)
+  await openHeldLoad(page)
   expect(await page.locator('#app').evaluate((app) => app.childElementCount)).toBe(0)
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/)
   const background = await page

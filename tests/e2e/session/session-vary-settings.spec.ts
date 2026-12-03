@@ -189,7 +189,6 @@ const NEUTRAL_LEVELS = {
 test('a figure step shows Custom in place at its phrase with nothing moving, and a hidden tab restores the selection and every setting', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   expect(await checkedIn(page, 'Vary settings')).toBe('Off')
   await expect(radiogroup(page, 'Vary settings')).toHaveAccessibleDescription(
@@ -258,7 +257,6 @@ test('a figure step shows Custom in place at its phrase with nothing moving, and
 test('a Tension move shows Custom based on Neutral at its phrase, and Stop gives back Neutral and Lift', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await queueMutationSeed(page, TENSION_ON_PHRASE_3)
   await readyToStart(page)
@@ -294,7 +292,6 @@ test('a Tension move shows Custom based on Neutral at its phrase, and Stop gives
 test('a register stepped from Varying is Varying again after Stop, and the flag is set in the Review', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await choosePreset(page, 'Jazz')
   await queueMutationSeed(page, REGISTER_ON_PHRASE_3)
@@ -335,7 +332,6 @@ test('a register stepped from Varying is Varying again after Stop, and the flag 
 test('a change while the next phrase is partly drawn leaves it as drawn and shows from the phrase after', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, PHONE)
   await readyToStart(page)
   await startSession(page)
@@ -390,7 +386,6 @@ const REEL_LEVELS = {
 test('under Reel a mode move to Dorian shows at its phrase and keeps Reel, and Stop gives back Mixolydian', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await choosePreset(page, 'Reel')
   await queueMutationSeed(page, REEL_MODE_ON_PHRASE_3)
@@ -433,7 +428,6 @@ test('under Reel a mode move to Dorian shows at its phrase and keeps Reel, and S
 test('under Reel a mode move to Ionian is drawn again as a figure step, Custom based on Reel in Mixolydian, and Stop gives back Reel', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await choosePreset(page, 'Reel')
   await queueMutationSeed(page, REEL_REDRAWN_ON_PHRASE_3)

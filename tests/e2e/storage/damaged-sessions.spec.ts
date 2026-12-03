@@ -122,7 +122,6 @@ test.beforeEach(({ page }) => {
 test('at load, a damaged session goes, its three records; the apology says so once; the list and links show the others', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   const [pinned, unpinned] = await keptSessions(page, 2)
   await seedDamagedSummary(page)
@@ -155,7 +154,6 @@ test('at load, a damaged session goes, its three records; the apology says so on
 test("a damaged summary written mid-visit goes with the next session's save, in the same transaction; the apology shows", async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   const [first] = await keptSessions(page, 1)
   await seedDamagedSummary(page)
@@ -180,7 +178,6 @@ test("a damaged summary written mid-visit goes with the next session's save, in 
 test('after a reload, Review last session finding its body damaged lands on the list without it; review-link then opens the one that started last', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   const [pinned, unpinned] = await keptSessions(page, 2)
   await damageBody(page, unpinned ?? '')
@@ -235,7 +232,6 @@ test("a row finding its body damaged leaves, focus moving as after that row's de
 // @test-link [[rule_failed_read_offers_only_delete_everything]]
 test.describe('nothing deleted and no apology', () => {
   test('for a read the device refuses at an opening: the row says it failed', async ({ page }) => {
-    test.setTimeout(180_000)
     await gotoStorageHarness(page)
     const [, unpinned] = await keptSessions(page, 2)
     await damageBody(page, unpinned ?? '')
@@ -251,7 +247,6 @@ test.describe('nothing deleted and no apology', () => {
   })
 
   test('for a session a newer version saved', async ({ page }) => {
-    test.setTimeout(180_000)
     await gotoStorageHarness(page)
     const [, unpinned] = await keptSessions(page, 2)
     await seedCopy(page, unpinned ?? '', 'session-9-9', { startedAt: startAt(3), newer: true })
@@ -285,7 +280,6 @@ test.describe('nothing deleted and no apology', () => {
   })
 
   test('in a visit from the defaults', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await keptSessions(page, 1)
     await seedDamagedSummary(page)

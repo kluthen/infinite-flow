@@ -4,7 +4,7 @@
 **Ref:** `ISS-016`
 **Date:** 2026-11-04
 **Severity:** Low
-**Status:** Open
+**Status:** Resolved
 **Component:** `tests/e2e/workspace-harness/main.ts`
 **Affects:** `tests/e2e/session/session-start-conditions.spec.ts` and
 `tests/e2e/session/session-midi-start.spec.ts` (both fixed 2026-11-13), the other specs that arm
@@ -91,6 +91,18 @@ generation then succeeds with no banner (shown on `main` b8e291e8 and on `v3.3-w
 
 ---
 
+## Resolution
+
+Fixed on 2026-12-03 in v4.1 chunk 2b (branch `v4.1-c2-harness-open`, review §4.6 P2): the
+harness's armed generation failures (`failNextGeneration`, `gatedGenerate` in
+`tests/e2e/workspace-harness/main.ts`) apply to foreground `generate` calls only; a background
+attempt never takes one and never counts toward its `skip`. The `holdBackground` workarounds in
+`session-start-conditions.spec.ts` and `session-midi-start.spec.ts` were dropped, so those two
+banner tests now cover the harness rule in the pregeneration pass. No other spec that arms a
+failure relied on a background attempt taking it.
+
+---
+
 ## Recommended Fix
 
 **Short term:** In a test that arms `failNextGeneration` for the click's generation while the queue
@@ -149,3 +161,7 @@ at 16 CPU hogs.
   open.
 - **2026-11-13**: `session-start-conditions.spec.ts:114` failed the same way in the next full run;
   fixed the same way. The other specs listed and the medium-term harness fix stay open.
+- **2026-12-03**: Resolved (v4.1 chunk 2b): armed failures skip background attempts in the
+  harness itself; the two specs' background holds removed. Covered by
+  `session-start-conditions.spec.ts` ('a generation-failure banner over the retained phrase:
+  disabled') and `session-midi-start.spec.ts` (item 22) in the pregeneration pass.

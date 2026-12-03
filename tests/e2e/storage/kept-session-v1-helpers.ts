@@ -13,10 +13,10 @@
  */
 import type { Page } from '@playwright/test'
 
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import { choosePreset } from '../workspace/helpers'
 import { sessionAt } from '../review/session-list-helpers'
 import { keyedRecords } from '../review/review-tools-helpers'
+import { openHeldLoad } from './storage-helpers'
 
 /** The musical profile selection v3.0 kept with a session: Jazz, edited away from the preset. */
 export const V30_SELECTION = { musicalProfile: 'Jazz', isCustom: true } as const
@@ -176,8 +176,7 @@ export function v30Session(stored: StoredSession): StoredSession {
 /** Open the harness with its load held, at the desktop size, and wait for the hold. */
 export async function gotoHeldLoad(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto(`${WORKSPACE_HARNESS_URL}?storageLoad=held`)
-  await page.waitForFunction(() => window.__workspaceHarnessHeldLoad !== undefined)
+  await openHeldLoad(page)
 }
 
 /**

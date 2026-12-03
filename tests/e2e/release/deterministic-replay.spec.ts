@@ -171,7 +171,6 @@ const SLICE_TIMEOUT_MS = 120_000
 test('a slice of the v3.0 replay-key corpus replays in the browser worker to its stored timelines, also as ifk5', async ({
   page,
 }) => {
-  test.setTimeout(SLICE_TIMEOUT_MS)
   const covered = new Set(V30_SLICE.flatMap((corpusCase) => coverageOf(corpusCase.key)))
   for (const value of ['ifk1', 'ifk2', 'Neutral', 'Jazz', 'my-instrument', 'carry-in'])
     expect(covered).toContain(value)
@@ -185,7 +184,6 @@ test('a slice of the v3.0 replay-key corpus replays in the browser worker to its
 test('a slice of the v2.0 replay-key corpus replays in the browser worker to its stored timelines, also as ifk5', async ({
   page,
 }) => {
-  test.setTimeout(SLICE_TIMEOUT_MS)
   const covered = new Set(V20_SLICE.flatMap((corpusCase) => coverageOf(corpusCase.key)))
   for (const value of ['ifk1', 'Neutral', 'Jazz', 'carry-in']) expect(covered).toContain(value)
   expect(V20_SLICE).toHaveLength(6)
@@ -198,7 +196,6 @@ test('a slice of the v2.0 replay-key corpus replays in the browser worker to its
 test('a slice of the v3.1 replay-key corpus replays in the browser worker to its stored timelines, also as ifk5', async ({
   page,
 }) => {
-  test.setTimeout(SLICE_TIMEOUT_MS)
   const covered = new Set(V31_SLICE.flatMap((corpusCase) => coverageOf(corpusCase.key)))
   for (const value of ['ifk3', 'built-in', 'my-instrument', 'standalone', 'carry-in'])
     expect(covered).toContain(value)

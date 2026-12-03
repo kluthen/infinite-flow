@@ -5,6 +5,7 @@
  */
 import type { Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 type MidiSpyWindow = Window & { __midiSpy: { installed: boolean; requests: number } }
@@ -15,8 +16,9 @@ export async function gotoMidiHarness(
   midi: WorkspaceHarnessMidiMode = 'fake',
   audio: WorkspaceHarnessAudioMode = 'fake',
 ): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=${audio}&midi=${midi}`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness?.midi !== 'undefined')
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?audio=${audio}&midi=${midi}`, {
+    ready: () => typeof window.__workspaceHarness?.midi !== 'undefined',
+  })
 }
 
 /**

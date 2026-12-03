@@ -6,6 +6,7 @@
  */
 import { expect, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 /** The tempo of the scripted runs, and its beat length in seconds. */
@@ -67,8 +68,10 @@ export async function gotoAudioHarness(
   page: Page,
   mode: WorkspaceHarnessAudioMode = 'fake',
 ): Promise<void> {
-  await page.goto(mode === 'real' ? `${WORKSPACE_HARNESS_URL}?audio=real` : WORKSPACE_HARNESS_URL)
-  await page.waitForFunction(() => typeof window.__workspaceHarness?.audio !== 'undefined')
+  const url = mode === 'real' ? `${WORKSPACE_HARNESS_URL}?audio=real` : WORKSPACE_HARNESS_URL
+  await openHarness(page, url, {
+    ready: () => typeof window.__workspaceHarness?.audio !== 'undefined',
+  })
 }
 
 /** The harness's Start audio button, which stands in for chunk 15's Start button. */

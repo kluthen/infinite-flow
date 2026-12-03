@@ -145,7 +145,6 @@ test.describe("a Jam session's Review opens with its doodle", () => {
     test(`a ${measures}-measure doodle: the section before phrase 1, its tempo, engraved and named with its length`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
       await gotoJamIdle(page)
 
       const captureTempo = await jamReviewed(page, measures)
@@ -168,7 +167,6 @@ test.describe("a Jam session's Review opens with its doodle", () => {
   test('with Played notes on, a lane under the doodle holds a bar per raw doodle note', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await jamReviewed(page, 2)
     await expectDoodleEngraved(page, 2)
@@ -201,7 +199,6 @@ test.describe('a kept session reopened from the session list', () => {
   // @test-link [[rule_review_opens_with_doodle]]
   // @test-link [[rule_jam_code_loaded_on_demand]]
   test('a kept Jam session shows its doodle section again after a reload', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     const captureTempo = await jamReviewed(page, 2)
     await untilKept(page, 1)
@@ -224,7 +221,6 @@ test.describe('a kept session reopened from the session list', () => {
     page,
     browser,
   }) => {
-    test.setTimeout(180_000)
     await gotoStorageHarness(page)
     await sessionAt(page, V31_STARTED_AT)
     const [played] = await untilKept(page, 1)
@@ -406,7 +402,6 @@ test.describe('the doodle on a landscape phone', () => {
     test(`a ${measures}-measure doodle reserves ${positions.length === 2 ? 'two system positions' : 'one system position'}, nothing cut or overlapping`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
       await gotoJamIdle(page, PHONE)
       await jamReviewed(page, measures)
       await expectDoodleEngraved(page, measures)

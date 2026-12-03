@@ -7,6 +7,7 @@
  */
 import { expect, type Locator, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import { DESKTOP } from '../session/session-helpers'
 
@@ -71,8 +72,9 @@ export async function gotoControllerHarness(
     params.set('midiDevices', JSON.stringify(options.atLoad.devices))
   }
   for (const [key, value] of Object.entries(options.query ?? {})) params.set(key, value)
-  await page.goto(`${WORKSPACE_HARNESS_URL}?${params.toString()}`)
-  await page.waitForFunction(() => window.__workspaceHarness?.session.loaded() === true)
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?${params.toString()}`, {
+    ready: () => window.__workspaceHarness?.session.loaded() === true,
+  })
 }
 
 /** The header's `controller-status` button, in whichever form it shows. */

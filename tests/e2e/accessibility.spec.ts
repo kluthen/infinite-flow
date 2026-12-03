@@ -485,7 +485,6 @@ for (const theme of ['Light', 'Dark'] as const) {
   test(`has no detectable axe violations with the Review's played-notes tools, ${theme} theme`, async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await reviewOfSession(page, true)
     await radio(page, 'Presentation theme', theme).click()
     await expect(reviewItems(page).first().locator('.review-staff svg').first()).toBeAttached({
@@ -517,7 +516,6 @@ for (const theme of ['Light', 'Dark'] as const) {
   test(`has no detectable axe violations in a Jam session's Review with its doodle section, ${theme} theme`, async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await radio(page, 'Presentation theme', theme).click()
     await startJamByClick(page)
@@ -630,7 +628,6 @@ for (const scan of REVIEW_TOOLS_SCANS) {
     test(`has no detectable axe violations with the Review's tools: ${scan.name}, ${theme} theme`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
       await reviewOfSession(
         page,
         scan.played !== 'none',

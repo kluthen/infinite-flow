@@ -107,7 +107,6 @@ test('Tension across phrases starts Off between Rising tempo and Vary settings, 
 test('a session with it on generates each group of four around Lift while the Tension control keeps showing Lift', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP, PREGENERATION_OFF)
   await readyToStart(page)
   expect(await checkedIn(page, 'Tension')).toBe('Lift')

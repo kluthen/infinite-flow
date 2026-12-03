@@ -181,7 +181,6 @@ test.describe('the Review played-notes lanes', () => {
   test('draw every played note under its staff on the staff time axis, one colour, the staff unchanged, and keep their state', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await reviewOfSession(page, true)
     await expectAllEngraved(page, 2)
     const history = await playedNotesPerPhrase(page)
@@ -260,7 +259,6 @@ test.describe('the Review played-notes lanes', () => {
   test('give each split-layout phrase on a landscape phone two lanes, named for their bars', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await reviewOfSession(page, true, PHONE)
     await expectAllEngraved(page, 2)
     await playedNotesToggle(page).click()

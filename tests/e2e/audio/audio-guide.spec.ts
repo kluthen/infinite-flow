@@ -394,6 +394,8 @@ for (const tempo of [90, 240] as const) {
             expect(note.at - note.scheduledAt).toBeLessThanOrEqual(LOOK_AHEAD_SECONDS + 1e-9)
           }
         }
+        // Scheduled and heard come from one page task, so the real clock's look-ahead cannot
+        // schedule between them: the exact count holds however late the read (ISS-017).
         const snapshot = await backingSnapshot(page)
         const backing = snapshot.scheduled.filter((note) => note.bus === bus)
         const heardBacking = snapshot.heard.filter((note) => note.bus === bus)
