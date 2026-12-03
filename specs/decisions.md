@@ -439,3 +439,16 @@ archive notice lists.
   (33 px at 1024×768, 1 px at 1280×800); `ux-writer` chose token values (ux D512, d1665bc8).
   Why in wave 3: a regression chunk 9 caused, needed for the wave gate. Chunk 11 keeps tuning and
   the light's remedy. Now in: [build plan](versions/v4/build-plan.md#gates) gate HT, chunks 9, 11.
+- **D619 (2026-12-03, the wave driver, on the owner's go to start wave 4): chunk 11 split into
+  11a, the lights' off-timing, and 11b, tuning after the owner's checks; gate HT's device open.**
+  Wave 3's headless M5 trial put the lights at 22.0 ms against the playhead's 20 ms (§13 item 6),
+  a cause in code (`part-lights.ts` holds from the last sounding frame, plus the playhead clock's
+  lead), so 11a needs no owner check and runs now; 11b waits on HT and L1, κ stays 1. The owner's
+  only tablet is an iPad (WebKit, no Web MIDI), not at hand: the device is theirs to settle. Now
+  in: [build plan](versions/v4/build-plan.md#waves), gate HT, chunks 11a and 11b.
+- **D620 (2026-12-03, the owner): chunk 11b leaves wave 4 and forms wave 5 alone; wave 4 closes
+  with 11a.** The build-plan model's blocked-chunk rule: 11b waits on HT (device still open, D619)
+  and L1, which the owner cannot do now. Wave 5 waits on HT, L1 and its own preflight P5 (P4's 11b
+  check, moved). The release gate follows wave 5, or wave 4 if 11b is dropped by decision; M5 on
+  the reference laptop stays open, owed at the release gate. Now in:
+  [build plan](versions/v4/build-plan.md#waves), gates P4, P5, chunk 11b.

@@ -481,3 +481,55 @@ state.
   velocities, the chords' top, spec D605's corpus facts; also chunk 6's sound choices and the
   reverb muted 1.5 s after Stop); 4) wave 4 (chunk 11, tuning after the owner's checks), then the
   release gate. Older owner questions: the options-panel worktree, a v3.4.1 tag.
+
+## Wave 4
+
+- 2026-12-03: **wave 4 started** (owner: "work on the security advisor part, and start working on
+  wave 4"). Wave worktree /home/bastien/work/infinite_flow-v4.0-w4, branch `v4.0-w4` from main
+  6737f95e. The owner cannot run HT now (their only tablet is an iPad, which v4.0 does not
+  support, and it is not at hand); M5 on the laptop and L1 come later, L1 still due. Plan v11
+  (`spec-writer` 0254421e, spec D619): chunk 11 split into **11a, the lights' off-timing** (wave
+  3's headless M5 lights row 22.0 ms against 20 ms; cause in the code), runnable now, and **11b,
+  tuning after the owner's checks** (depends on 11a, HT, L1). HT left open, "device to be settled
+  with the owner" (options put to the owner: an Android tablet later, a laptop approximation, or
+  `ux-writer`'s call). New gate P4.
+- 2026-12-03: **gate P4 for 11a** (`documentalist`, no record change): proceed; governing
+  `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`, `rule_playing_light_steady`
+  (no rewording; the fix makes the code meet them), `module_accompaniment_part_playback` in the
+  blast radius. Plan correction (Files: `part-lights.spec.ts` e2e, the transport's heard-parts
+  unit spec) applied by `spec-writer` 9ee58df4.
+- 2026-12-03: beside the wave, not a chunk: the six dev-only advisories of 2026-12-01/02
+  (`cross-spawn`, `glob`, `minimatch` ×3, `terser`) triaged by `security-advisor` (none shipped,
+  none reachable) and patched on branch `deps-security-2026-12-03` (worktree
+  /home/bastien/work/infinite_flow-deps), merged into `main` only on the owner's word.
+- 2026-12-03: **chunk 11a merged** (066e823b; 829a9556). Done when met: a 240 BPM unit test at
+  60 fps puts the first dark frame at 1.355 s (window ≥ 1.35, < 1.37; old code 1.3383, a frame
+  early), plus a sub-frame note test; the 7 existing unit tests unchanged; the e2e heard-notes
+  model moved to the note's end (intent unchanged). Checks: vitest lights specs 17, workspace
+  unit folder 1,568; eslint, prettier, typecheck, build; link lint, health, atd lint 0 errors;
+  Playwright lights + mix-controls 36. Clock lead not changed (lights read the playhead's heard
+  time, as `rule_playing_light_follows_heard_sound` asks). **Headless M5 lights row** (VM, 1 min,
+  never gates): max 17.1 ms (on 10.1, off 17.1; was 22.0), playhead 13.8 ms, barline 18.2 ms, 0
+  underruns. Risk: the off edge can still be a frame late less the lead; the owner's laptop M5
+  settles it. Figures: 2 agents, 47 tool calls, 3.2M tokens in / 25k out, max context 98k, $1.73
+  at API prices. Next: chunk 11b waits on HT (device open) and L1; the owner's M5.
+- 2026-12-03: owner "ok" to close wave 4 with 11a only: `spec-writer` a9954585 (spec D620, plan
+  v12: 11b alone in wave 5, behind HT, L1 and P5; M5 owed at the release gate) and the owner's
+  L1 listening sheet 22e2b79b (`l1-listening-checklist.md`; its chunk 6 sound choices match chunk
+  6's Record). Release notes drafted e06fe31b (`docs/release/v4.0-release-notes.md`: items 2, 4,
+  5, 8, 9 evidenced; 1, 3, 10 each with one point to find; 6, 7, 11 pending (owner); 12 at the
+  release gate). Owner, for after v4.0: a major review and refactoring session; size and
+  structure problems wait for it.
+- 2026-12-03: **wave 4 gate passed** (this machine, another project's Python tests loading it).
+  Run 1: 6 e2e failures; 5 passed alone (load timeouts); `review-suggestion.spec.ts:158` a test
+  race also on main 6737f95e (4 of 15), fixed 5b411116 (wait for the stored decline before the
+  reload; 15/15). Run 2: unit 699 files / 10,744 tests; build; `verify:boundaries`; **M1
+  401,018 B in 18 chunks** (+174 B on wave 3's 400,844 B); e2e 817 passed, 1 skipped; the
+  pregeneration e2e 813 passed, 4 load timeouts, each passed 3 of 3 alone; a11y 90; notation 121
+  passed, 4 skipped; atd lint and check pass. **Wave 4 sync** (`documentalist`, no record change):
+  the three light atoms and `module_accompaniment_part_playback` aligned, no tag missing; for the
+  owner, the light atoms to STABLE once L1 passes. `doc-ids compare main v4.0-w4`: 0 collisions.
+  Wave figures: 10 agents, 256 tool calls, 20.3M tokens in / 133k out, max context 154k, $11.02
+  at API prices. Main now 3cb4a182 (the dependency patch). **Next (wave 5):** the owner's HT
+  (device open: Android tablet later, laptop approximation, or `ux-writer`'s call), L1 (the
+  sheet), M5 on the laptop; then P5 and chunk 11b (or its drop), then the release gate.
