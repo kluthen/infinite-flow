@@ -150,6 +150,39 @@ one fresh page each, one first generation, then 12 regenerations (each with a ne
 then 10 re-engravings of the last phrase caused by a 16-pixel width change alone, with no
 generation. `ENGRAVING_OUT` names a JSON file for the full report.
 
+## The rhythm memo bounded (M5, v4.1 chunk 5, 2026-12-03)
+
+The canonical rhythm-domain memo became a size-bounded LRU: it keeps the setting in use plus
+100 MiB of estimated size for the other entries (1.5 bytes per character of the candidates'
+identity strings), and an evicted setting is rebuilt identically on its next lookup or pre-warm
+(see [phrase-workspace.md](phrase-workspace.md)). Output is unchanged: the replay-key corpora, the
+cold-generation goldens and the v3.2 backing and file corpus pass as they are.
+
+**M5** (`npm run measure:memo-heap`, Node 22, one memo, every one of the 324 rhythm settings
+visited in turn through `generatePhrase`, heap after a forced garbage collection):
+
+| M5 (MiB)                               | Before (unbounded) | After (bounded) |
+| -------------------------------------- | ------------------ | --------------- |
+| Retained at the end                    | 916.4              | 75.2            |
+| Highest retained during the visit      | 916.4              | 145.9           |
+| Largest single entry                   | 57.9               | 57.9            |
+| Cap plus the largest entry (the limit) | —                  | 215.8           |
+
+The post-v4.0 review measured 745 MiB by another method; M5 also holds the per-domain caches
+`generatePhrase` builds beside each list (the domain keyed by bars, the tie-key plans), which
+leave with their entry, and becomes the baseline for this figure. The
+largest entry is Sixteenth / Heavily varied / Sparse / Straight / Edge (2,932 candidates).
+
+**Warm and cold generation** (`npm run measure:latency`, Node, one run on the shared development
+machine under load, 2026-12-03; times never gate on one run). The harness uses a fresh memo per
+setting, so the bound does not enter these figures; they check that nothing else moved, against
+the [cold-generation speed-up](#cold-generation-speed-up-on-the-reference-machine-2026-09-30).
+
+| Node (ms), 284 settings | median | p90  | p95   | max   | speed-up figures (median, p90, p95, max) |
+| ----------------------- | ------ | ---- | ----- | ----- | ---------------------------------------- |
+| Cold                    | 13.9   | 89.2 | 143.6 | 366.1 | 14.7, 116.3, 174.1, 522.0                |
+| Warm                    | 2.2    | 11.4 | 14.8  | 50.3  | 1.6, 9.3, 12.4, 42.2                     |
+
 ## Phrase 2 after pre-generation (M4, 2026-10-12)
 
 Measurement M4 (v3.0 build plan, chunk 24): the share of 240 BPM sessions whose phrase 2 joins
