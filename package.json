@@ -16,7 +16,7 @@
     "lint:health": "node scripts/code-health-check.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "test:unit": "vitest run --project unit",
+    "test:unit": "vitest run --project 'unit*'",
     "test:sweep": "vitest run --project sweep --reporter=default",
     "sweep:my-instrument": "vitest run --project my-instrument-sweep --reporter=default",
     "measure:latency": "vitest run --project perf",

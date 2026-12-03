@@ -1,5 +1,5 @@
 import vue from '@vitejs/plugin-vue'
-import { defineConfig, mergeConfig } from 'vitest/config'
+import { configDefaults, defineConfig, mergeConfig } from 'vitest/config'
 
 import { sharedViteConfig } from './vite.shared.ts'
 
@@ -9,7 +9,11 @@ import { sharedViteConfig } from './vite.shared.ts'
  * (`vitest run --project <name>`, as the npm scripts do; see docs/testing.md): a bare `vitest run`
  * runs every project, the hour-long sweeps included.
  *
- * - `unit`: `tests/unit/**`, run by `npm run test:unit` and `npm run quality`.
+ * - `unit` and `unit-dom`: `tests/unit/**`, run together by `npm run test:unit` (`--project
+ *   'unit*'`) and `npm run quality`. `unit` runs in `node`; `unit-dom` runs the folders of
+ *   UNIT_DOM_FOLDERS in `jsdom`. A spec elsewhere that needs the DOM opens with
+ *   `// @vitest-environment jsdom`, one under those folders that does not with
+ *   `// @vitest-environment node`: creating a jsdom per file was a third of the unit time.
  * - `perf`: the Step 9 latency harness (`tests/perf/**`, `npm run measure:latency`), with long
  *   timeouts since one run walks the full 324-setting rhythm control catalog including its
  *   worst-case grammar expansion.
@@ -27,12 +31,15 @@ import { sharedViteConfig } from './vite.shared.ts'
  *   with another for the machine. The `sweep` project never runs the harnesses: they are not
  *   `*.spec.ts` files.
  *
- * Every project but `unit` is manual only, never part of `npm run quality` or `npm run test:unit`.
+ * Every other project is manual only, never part of `npm run quality` or `npm run test:unit`.
  * Their npm scripts pass `--reporter=default` (Vitest sets reporters for the whole run, not per
  * project) so the lines a sweep prints (`SWEEP-SKIPS`, `FIGURE-CENSUS`, `COST-GUARD`,
  * `SEVENTH-CENSUS`, the M3 table) reach its log whoever runs it: an AI agent's environment
  * otherwise picks a reporter that hides the console output of passing tests.
  */
+/** The unit-test folders (and the one file) whose specs mount Vue components, run in `jsdom`. */
+const UNIT_DOM_FOLDERS = ['tests/unit/components/**/*.spec.ts', 'tests/unit/App.spec.ts']
+
 export default mergeConfig(
   sharedViteConfig(),
   defineConfig({
@@ -43,8 +50,17 @@ export default mergeConfig(
           extends: true,
           test: {
             name: 'unit',
-            environment: 'jsdom',
+            environment: 'node',
             include: ['tests/unit/**/*.spec.ts'],
+            exclude: [...configDefaults.exclude, ...UNIT_DOM_FOLDERS],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: 'unit-dom',
+            environment: 'jsdom',
+            include: UNIT_DOM_FOLDERS,
           },
         },
         {

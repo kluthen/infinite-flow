@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The generated-notes files of sessions generated with the Seventh chords level, two ways.
  *

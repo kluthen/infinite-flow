@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The browser download of an export file, in a jsdom document: one click on a temporary
  * `<a download>` carrying the file name and a blob URL of the file's bytes, the URL revoked, and

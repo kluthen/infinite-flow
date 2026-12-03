@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Jam's "From your doodle" list (`doodle-readings`): seven lines in the handoff's order, each named
  * as session mode's control with its value in that control's option words; "(default)" for what

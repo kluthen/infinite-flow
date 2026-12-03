@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Jam's Idle staff over a stand-in engraver: `staff-frame staff-jam` with the empty system in the
  * top position's one `staff-content` unit and the instruction in the bottom one, both positions

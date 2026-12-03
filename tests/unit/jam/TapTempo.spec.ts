@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * `tap-tempo`, the button and its field-note in Jam's Tempo field: "Tap tempo" names its note
  * with `aria-describedby`, the note a polite live region in the words of the state it is given,

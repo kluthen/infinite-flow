@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * `buildStaveNote` in a clef: the glyph is given the instrument's clef, so VexFlow reads its key on
  * that clef's lines, and a rest takes its clef's own middle line (a whole rest the fourth line

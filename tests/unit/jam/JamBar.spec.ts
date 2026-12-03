@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The kept doodle's bar (`jam-bar`, flows/jam/handoff.md, Routing Rules; the phrase workspace's
  * handoff, The kept doodle's bar): its sentence, never in the tab order, then `New doodle`, a plain
