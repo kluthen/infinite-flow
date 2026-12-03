@@ -4,7 +4,8 @@ status: REVIEW
 layer: ARCHITECTURE
 version: 0.4
 human_name: Generation Prewarm
-dependents: []
+dependents:
+  - [[module_rhythm_domain_memo_bound]]
 type: MODULE
 priority: 1
 tags: workspace,generation-worker,prewarm

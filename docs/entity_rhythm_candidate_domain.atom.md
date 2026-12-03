@@ -15,6 +15,7 @@ parents:
   - [[rule_rhythm_distance]]
   - [[user_story_controlled_phrase_generation]]
 dependents:
+  - [[module_rhythm_domain_memo_bound]]
   - [[module_rhythm_lock_order]]
 ---
 

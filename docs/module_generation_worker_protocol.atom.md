@@ -5,6 +5,7 @@ human_name: Generation Worker Protocol
 type: MODULE
 version: 0.15
 dependents:
+  - [[api_generation_worker_reply]]
   - [[module_phrase_replay_key]]
   - [[service_headless_phrase_replay]]
 layer: ARCHITECTURE
