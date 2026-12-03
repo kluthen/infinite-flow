@@ -1,8 +1,8 @@
 # Music Lexicon
 
-Status: v1.9 (v3 research terms merged; preset catalogue terms merged 2026-10-07; v3.1 and v3.2 spec terms merged 2026-10-08; v4 accompaniment research terms merged 2026-10-11; endgame musical-identity research terms merged 2026-10-11; style atlas research terms merged 2026-10-11; v3.3 chord research terms added 2026-10-12; bass clef and octave sign added, clef entries revised for my instrument's clef, 2026-10-12; starting note and count-in say an out-of-date phrase asks first, 2026-10-13; the v4, musical-identity and style atlas terms merged from branch `v4-accompaniment-research` 2026-10-19; v3.1's figure, preset and Embellishments entries describe the built app, musical profile and grammar entries marked as replaced, 2026-10-21; Held doodle renamed Kept doodle for v3.2's re-scope (spec D413), 2026-10-21; Jam, Doodle, Drift, Rhythm lock, Starting note and Key and mode suggestion follow master spec Part C v1.2, Jam as its own mode, 2026-10-21; Drift's Close and Near worded as master spec C8 states them (spec D431), 2026-10-23; Doodle says a short gap is part of the note before it (spec D440), 2026-11-03; Key and mode suggestion and the entries naming it describe the review's built suggestion, 2026-11-04; the entries for v3.2's Jam words describe the built app, Jam's own rhythm lock and allowed rhythm changes included, with D406's provisional answers noted (spec D521), 2026-11-09; seventh chord, chord symbol, chord tone, run, voicing and the four seventh-chord kinds describe v3.3 as built (master spec §D16, spec D283), 2026-11-17; v3.4's lexicon pass (spec D560): Gesture and answer, Open ending, Recovery, Register window and Signature figure leave the Internal group with popups written for a player, and the eight longest app meanings (Allowed rhythm changes, Doodle, Drift, Jam, Key and mode suggestion, Rhythm lock, Starting note, Vary settings) are shortened to what the app does today, Vary settings now saying it is saved and never moves Seventh chords; Register window, Register and the Register control say a window is half the range and at least one octave, so one octave on the built-in instruments and wider on a wider My instrument, and the Register control names each preset's value and Varying's one window per session, 2026-11-22; Register spike, Octave and Octave displacement say a phrase's register window is half the range and at least one octave, no longer one octave, 2026-11-24)
+Status: v1.9 (v3 research terms merged; preset catalogue terms merged 2026-10-07; v3.1 and v3.2 spec terms merged 2026-10-08; v4 accompaniment research terms merged 2026-10-11; endgame musical-identity research terms merged 2026-10-11; style atlas research terms merged 2026-10-11; v3.3 chord research terms added 2026-10-12; bass clef and octave sign added, clef entries revised for my instrument's clef, 2026-10-12; starting note and count-in say an out-of-date phrase asks first, 2026-10-13; the v4, musical-identity and style atlas terms merged from branch `v4-accompaniment-research` 2026-10-19; v3.1's figure, preset and Embellishments entries describe the built app, musical profile and grammar entries marked as replaced, 2026-10-21; Held doodle renamed Kept doodle for v3.2's re-scope (spec D413), 2026-10-21; Jam, Doodle, Drift, Rhythm lock, Starting note and Key and mode suggestion follow master spec Part C v1.2, Jam as its own mode, 2026-10-21; Drift's Close and Near worded as master spec C8 states them (spec D431), 2026-10-23; Doodle says a short gap is part of the note before it (spec D440), 2026-11-03; Key and mode suggestion and the entries naming it describe the review's built suggestion, 2026-11-04; the entries for v3.2's Jam words describe the built app, Jam's own rhythm lock and allowed rhythm changes included, with D406's provisional answers noted (spec D521), 2026-11-09; seventh chord, chord symbol, chord tone, run, voicing and the four seventh-chord kinds describe v3.3 as built (master spec §D16, spec D283), 2026-11-17; v3.4's lexicon pass (spec D560): Gesture and answer, Open ending, Recovery, Register window and Signature figure leave the Internal group with popups written for a player, and the eight longest app meanings (Allowed rhythm changes, Doodle, Drift, Jam, Key and mode suggestion, Rhythm lock, Starting note, Vary settings) are shortened to what the app does today, Vary settings now saying it is saved and never moves Seventh chords; Register window, Register and the Register control say a window is half the range and at least one octave, so one octave on the built-in instruments and wider on a wider My instrument, and the Register control names each preset's value and Varying's one window per session, 2026-11-22; Register spike, Octave and Octave displacement say a phrase's register window is half the range and at least one octave, no longer one octave, 2026-11-24; v4.0's four accompaniment parts: Thirds, Counter-melody, Fills and Drums join App controls, and Accompaniment, Accompaniment role, Counter-melody, Fill, Groove and Parallel thirds and sixths describe the parts as built, 2026-12-03)
 
-Date: 2026-11-22
+Date: 2026-12-03
 
 ## How to use
 
@@ -703,9 +703,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** feel
 - **popup:** The repeating rhythmic feel that makes you want to move, mostly made by the drums and the bass together.
 - **definition:** A groove is the repeating rhythmic pattern and feel of a piece, the part that makes listeners tap their feet. It comes mostly from the drums and the bass playing together, and from details such as which beats are accented, how the beat is divided and whether the eighth notes swing. Musicians talk about "locking into" a groove when everyone shares the same feel.
-- **in_infinite_flow:** There is no groove part today: a session has a click and a count-in, but no drums. Drums are a candidate for v4.
-- **related:** `rhythm`, `backbeat`, `swing`, `beat`, `functional-layer`, `vamp`
-- **sources:** S127, S128
+- **in_infinite_flow:** The Drums switch (off by default) adds the app's one groove since v4.0: kick drum on beats 1 and 3, snare drum on beats 2 and 4 (the backbeat), closed hi-hat on every eighth note, the same in every measure and every phrase, with no swing, no fills and no variation. The click and its count-in keep their own sound: the drums never count in.
+- **related:** `rhythm`, `backbeat`, `swing`, `beat`, `functional-layer`, `vamp`, `control-drums`
+- **sources:** S127, S128, specs/versions/v4/master-spec.md, src/domain/backing/drums-part.ts
 
 ### Half note
 
@@ -2531,9 +2531,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** backing, accompanying parts
 - **popup:** The music that supports a main melody: for example a bass line and chords played under a singer or a soloist.
 - **definition:** Accompaniment is everything that plays alongside a main melody to support it: a bass line, chords, a rhythm part, short answering phrases. It sets the harmony and the beat and fills out the sound, while the melody stays the part a listener follows. The same tune can have very different accompaniments: a strummed guitar, a jazz trio, a full orchestra.
-- **in_infinite_flow:** The session backing (the Backing toggle) is a simple accompaniment: a bass note and a block chord at every chord change and every downbeat, worked out from the phrase's harmony alone. v4 plans side instruments with distinct roles (not built).
-- **related:** `melody`, `harmony`, `chord`, `accompaniment-role`, `texture`, `voice`
-- **sources:** S124, S126, src/domain/backing/backing-renderer.ts, specs/versions/v4/README.md
+- **in_infinite_flow:** The session backing (the Backing toggle, on by default) is a simple accompaniment: a bass note and a block chord at every chord change and every downbeat, worked out from the phrase's harmony alone. Since v4.0 four parts can join it, each switched on in the score toolbar's second row, all off by default: Thirds, Counter-melody, Fills and Drums. Each has its own level in `Volume` and, from tablet landscape up, a light that shows when it plays. They sound only in a running session, follow the phrase as written, never the notes you play, and are never drawn on the score. The app writes every note: no setting picks a part's sound or style.
+- **related:** `melody`, `harmony`, `chord`, `accompaniment-role`, `texture`, `voice`, `control-thirds`, `control-counter-melody`, `control-fills`, `control-drums`
+- **sources:** S124, S126, src/domain/backing/backing-renderer.ts, src/domain/backing/accompaniment-arranger.ts, specs/versions/v4/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md
 
 ### Accompaniment role
 
@@ -2541,9 +2541,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** role, foundation, highlighting, contrasting, responding
 - **popup:** The job an accompanying part does for the melody: support it, reinforce it, contrast with it or answer it.
 - **definition:** An accompaniment role is the job one part does, as opposed to the instrument that plays it: a saxophone can accompany and a piano can lead. Arrangers name roles by technique, such as doubling, counter-melody, pad, comping or fill. Grouped by how they relate to the melody, roles fall into four families: foundation (bass, chords, groove), highlighting (reinforcing the melody), contrasting (a second, independent line) and responding (answering the melody in its gaps).
-- **in_infinite_flow:** Planned for v4 (not built). The owner's three words, highlighting, contrasting and responding, are the v4 direction; the research adds a fourth family, foundation, for the bass, chords and drums (docs/music/arranging-and-roles.md).
-- **related:** `accompaniment`, `doubling`, `counter-melody`, `fill`, `comping`, `system-voice`, `functional-layer`
-- **sources:** S127, S128, docs/music/arranging-and-roles.md, docs/music/accompaniment-systems.md, specs/versions/v4/README.md
+- **in_infinite_flow:** Since v4.0 each family has a part, with a switch of its own: Thirds highlight (some of the phrase's notes doubled a third or a sixth below), Counter-melody contrasts (a slower tune in its own lane), Fills respond (short answers in the phrase's rests), and Drums join the backing's bass and chords in the foundation. The owner's three words, highlighting, contrasting and responding, name the first three; the research added the fourth (docs/music/arranging-and-roles.md). Every part follows the phrase as written, never the notes you play.
+- **related:** `accompaniment`, `doubling`, `counter-melody`, `fill`, `comping`, `system-voice`, `functional-layer`, `control-thirds`, `control-counter-melody`, `control-fills`, `control-drums`
+- **sources:** S127, S128, docs/music/arranging-and-roles.md, docs/music/accompaniment-systems.md, specs/versions/v4/master-spec.md
 
 ### Alberti bass
 
@@ -2621,9 +2621,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** countermelody, counterline, descant (when above the melody)
 - **popup:** A second melody played at the same time as the main one: less prominent, but a real tune of its own.
 - **definition:** A counter-melody is a second melody that plays against the main one. It is quieter or less prominent, but it has its own shape and rhythm, so the music gains a second line to follow. It sounds clearest when it moves while the main melody holds a note or rests, and holds while the main melody moves. Placed above the main melody it is called a descant. Marches often give one to the trombones or horns.
-- **in_infinite_flow:** Not built. It is the standard name for the owner's "contrasting" role, planned for v4, and the hardest role to generate well.
-- **related:** `melody`, `polyphony`, `accompaniment-role`, `types-of-motion`, `voice-leading`
-- **sources:** S130, S144, S150
+- **in_infinite_flow:** The Counter-melody switch plays one since v4.0, as the app's "contrasting" part: one note per chord, the chord's third, fifth or seventh nearest the note before, in a lane above or below the phrase's register window that never crosses it, each note starting where the phrase starts none if it can. It follows the phrase as written, never the notes you play, and is never drawn on the score.
+- **related:** `melody`, `polyphony`, `accompaniment-role`, `types-of-motion`, `voice-leading`, `control-counter-melody`
+- **sources:** S130, S144, S150, specs/versions/v4/master-spec.md, src/domain/backing/counter-melody-part.ts
 
 ### Doubling
 
@@ -2651,9 +2651,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** drum fill
 - **popup:** A short burst of music played in a gap, when the melody pauses, to keep things moving or to mark a phrase's end.
 - **definition:** A fill is a short passage played where the melody stops for a moment, between two phrases or at the end of a section. It keeps the music moving and often signals that something new is coming. Drummers play fills, but so do bass players, guitarists, keyboard players and horn sections. Unlike a riff, a fill is not repeated throughout: each one is a small one-off answer to its gap.
-- **in_infinite_flow:** Not built. Filling the generated phrase's rests is the cheapest form of the "responding" role studied for v4; the Silence density control would then set how much room fills get.
-- **related:** `rest`, `riff`, `call-and-response`, `accompaniment-role`, `phrase`
-- **sources:** S137
+- **in_infinite_flow:** The Fills switch plays them since v4.0, as the app's "responding" part: in every written rest of a beat or more, up to four quick notes (eighth notes) that lead into the phrase's next note. It answers the phrase as written, never the notes you play, so each fill is ready before its rest comes; more rests (see Silence density) give it more room. Its fills are melodic: the Drums part plays no drum fills. Never drawn on the score.
+- **related:** `rest`, `riff`, `call-and-response`, `accompaniment-role`, `phrase`, `control-fills`
+- **sources:** S137, specs/versions/v4/master-spec.md, src/domain/backing/fills-part.ts
 
 ### Functional layer
 
@@ -2771,9 +2771,9 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** parallel thirds, parallel sixths, harmony line
 - **popup:** A second line that follows the melody a third (or a sixth) away, like a harmony singer.
 - **definition:** In parallel thirds, a second line copies the melody's rhythm and shape a third below or above it: the sound of a harmony vocal, or of two horns playing together. Staying in the key, the thirds are sometimes major and sometimes minor. Sixths work the same way, since a sixth below is the same note as a third above, an octave lower. Thirds and sixths are consonant, so they can move in parallel freely.
-- **in_infinite_flow:** Not built. It is one form of the "highlighting" role studied for v4.
-- **related:** `interval`, `doubling`, `parallel-fifths-and-octaves`, `types-of-motion`, `accompaniment-role`
-- **sources:** S129, S145
+- **in_infinite_flow:** The Thirds switch plays them since v4.0, as the app's "highlighting" part. Only some notes are doubled: a phrase note that lasts a beat or more, or starts on beat 1 or 3, gets a note a third or a sixth below it in the phrase's scale, whichever belongs to the chord sounding then (the third when both or neither do). It follows the phrase as written, never the notes you play, and is never drawn on the score.
+- **related:** `interval`, `doubling`, `parallel-fifths-and-octaves`, `types-of-motion`, `accompaniment-role`, `control-thirds`
+- **sources:** S129, S145, specs/versions/v4/master-spec.md, src/domain/backing/thirds-part.ts
 
 ### Pedal point
 
@@ -3029,6 +3029,16 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **related:** `contour`, `control-register`, `control-leapiness`, `control-musical-profile-preset`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, docs/music/pitch-planner-validation.md
 
+### Counter-melody
+
+- **id:** `control-counter-melody`
+- **aliases:** contrasting part
+- **popup:** A second, slower tune above or below the phrase: it moves where the phrase holds a note and holds where the phrase moves.
+- **definition:** Counter-melody switches on one of the app's four accompaniment parts: a counter-melody, a second tune of its own played against the phrase. The app writes it from the phrase as written, one note per chord: the chord's third, fifth or seventh, whichever is nearest the note before, so the line moves mostly by small steps or holds a note across chords. Each note starts where the phrase starts none, when it can, which is what keeps the two tunes apart.
+- **in_infinite_flow:** **On** or **Off** (default), in the score toolbar's second row with the other parts, and saved; its level is `Counter-melody volume` in `Volume`, down to silence. It plays only in a running session, plain or Jam, from phrase 1's first beat: never in the count-in, at idle or in the Review. Off mid-session, it is silent at once; on, it joins at its next note. Its lane never crosses the phrase's register window: above it for a Low or Middle window, below it for High, never below concert C3; a chord with no note that fits gets none. From tablet landscape up, a light in its switch shows when it plays. It follows the phrase as written, never the notes you play, and is never drawn on the score. A kept session remembers whether it was on at the end, and the MIDI export's accompaniment option then gives it a track.
+- **related:** `counter-melody`, `accompaniment-role`, `accompaniment`, `guide-tone`, `register-window`, `control-thirds`, `control-fills`, `control-drums`
+- **sources:** specs/versions/v4/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md, src/domain/backing/counter-melody-part.ts
+
 ### Custom
 
 - **id:** `custom`
@@ -3059,6 +3069,16 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **related:** `doodle`, `jam`, `control-rhythm-lock`, `motivic-development`, `contour`
 - **sources:** S56, specs/versions/v3/master-spec.md, specs/versions/v3/jam-mode.md, specs/decisions.md, docs/music/mutation-catalogue.md
 
+### Drums
+
+- **id:** `control-drums`
+- **aliases:** drum part
+- **popup:** A simple drum beat under the music: kick drum, snare drum and hi-hat, the same in every measure.
+- **definition:** Drums switches on the app's drum part, the foundation of the accompaniment alongside the backing's bass and chords. It plays the most common pop and rock beat: the kick drum (the low, deep drum) on beats 1 and 3, the snare drum (the sharp, crackling one) on beats 2 and 4, and the closed hi-hat (a short metallic tick) on every eighth note. The beat never changes: no fills and no variation.
+- **in_infinite_flow:** **On** or **Off** (default), in the score toolbar's second row with the other parts, and saved; its level is `Drums volume` in `Volume`, down to silence. It plays only in a running session, plain or Jam, from phrase 1's first beat: never in the count-in, at idle or in the Review. Off mid-session, it is silent at once; on, it joins at its next note. It reads nothing from the phrase but its measures, and it never counts in: the count-in stays the click, which keeps its own switch. From tablet landscape up, a light in its switch stays lit while it plays. It is never drawn on the score. A kept session remembers whether it was on at the end, and the MIDI export's accompaniment option then gives it a track on channel 10, General MIDI's drum channel.
+- **related:** `groove`, `backbeat`, `accompaniment-role`, `accompaniment`, `control-thirds`, `control-counter-melody`, `control-fills`
+- **sources:** specs/versions/v4/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md, src/domain/backing/drums-part.ts
+
 ### Figure level
 
 - **id:** `control-figure-level`
@@ -3068,6 +3088,16 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **in_infinite_flow:** Set in the Embellishments group of the controls (spec decisions D210, D233, D235). Seven figures, each with its own level: passing tone, accented passing tone, neighbor tone, appoggiatura, diatonic enclosure, chromatic approach, chromatic enclosure. **Off**: never written as a free figure. **Rarely**: tried only after the chord tones, so it appears only when they lead nowhere, as the figures behaved before v3.1. **Often**: tried before the chord tones at about 1 in 4 of the notes where it could start. **Very often**: about 1 in 2. The spec's working names for the four are Off, As today, Favored and Strongly favored. A level cannot add notes, so the rhythm decides where a figure fits. Levels govern free figures only: Tension's scheduled figure is kept whatever the levels. The chromatic figures can be turned on from any preset. Every preset holds all seven levels; Neutral and Jazz keep their earlier sound (the newer figures Off, Jazz's chromatic figures Rarely). Set at Idle and saved like the controls; with a preset selected, changing a level makes the selection Custom. Vary settings can move one level one step.
 - **related:** `embellishment`, `passing-tone`, `accented-passing-tone`, `neighbor-tone`, `appoggiatura`, `enclosure`, `chromatic-approach`, `control-tension`, `built-in-preset`
 - **sources:** specs/archive/v3/embellishment-flags.md, specs/versions/v3/master-spec.md, specs/decisions.md, docs/music/embellishment-catalogue.md
+
+### Fills
+
+- **id:** `control-fills`
+- **aliases:** responding part
+- **popup:** Short answers in the phrase's written rests: where it rests for a beat or more, a few quick notes lead into its next note.
+- **definition:** Fills switches on the app's responding part: short fills played in the phrase's gaps, the way a band member answers a singer's pause. In every written rest of a beat or more, it plays up to four eighth notes, starting an eighth after the rest begins, in one of five shapes: a chord's notes going up or down, a scale going up or down, or a turn around one note. Each fill ends on a note of the chord that leads into the phrase's next note.
+- **in_infinite_flow:** **On** or **Off** (default), in the score toolbar's second row with the other parts, and saved; its level is `Fills volume` in `Volume`, down to silence. It plays only in a running session, plain or Jam, from phrase 1's first beat: never in the count-in, at idle or in the Review. Off mid-session, it is silent at once; on, it joins at its next note. Each fill's shape is drawn from the phrase's random seed, so the same phrase always gets the same fills. Its notes stay inside the phrase's register window, the shape turning the other way when it would leave it; a rest that ends the phrase leads to the chord's root instead. More rests (see Silence density) give it more room. From tablet landscape up, a light in its switch lights only in the phrase's rests. It answers the phrase as written, never the notes you play, and is never drawn on the score. A kept session remembers whether it was on at the end, and the MIDI export's accompaniment option then gives it a track.
+- **related:** `fill`, `accompaniment-role`, `accompaniment`, `rest`, `call-and-response`, `control-silence-density`, `control-thirds`, `control-counter-melody`, `control-drums`
+- **sources:** specs/versions/v4/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md, src/domain/backing/fills-part.ts
 
 ### Harmonic motion
 
@@ -3268,6 +3298,16 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **in_infinite_flow:** **Off** (default) or **On**, in the "During a session" group. While on, a session runs in groups of 4 phrases (16 measures), counted from the first phrase: the first is generated with your Tension, the second one step tenser, the third with your Tension again, the fourth one step calmer. Steps follow the order Settled, Lift, Build, Edge and never go past either end, so with Edge chosen the second phrase stays at Edge. The Tension control never shows these steps: it shows your own choice or, if Vary settings moves Tension, the new value, and the steps then go around that value. Only what each phrase is generated with changes. Changing the option never regenerates the phrase on screen; the choice lasts until you reload the page.
 - **related:** `control-tension`, `tension-and-resolution`, `phrase`, `control-vary-settings`
 - **sources:** specs/versions/v2/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md
+
+### Thirds
+
+- **id:** `control-thirds`
+- **aliases:** highlighting part
+- **popup:** A second voice plays along with some of the phrase's notes, a third or a sixth lower, so they sound fuller, like a harmony singer.
+- **definition:** Thirds switches on the app's highlighting part: parallel thirds and sixths under the phrase. A third spans three letter names (C down to A is a third, counting C, B, A); a sixth spans six. The part doubles a phrase note that lasts a beat or more, or starts on beat 1 or 3, with the note a third or a sixth below it in the phrase's scale, whichever belongs to the chord sounding then, and the third when both or neither do.
+- **in_infinite_flow:** **On** or **Off** (default), in the score toolbar's second row with the other parts, and saved; its level is `Thirds volume` in `Volume`, down to silence. It plays only in a running session, plain or Jam, from phrase 1's first beat: never in the count-in, at idle or in the Review. Off mid-session, it is silent at once; on, it joins at its next note. Each doubled note starts and ends with the phrase's note. A note outside the phrase's scale is not doubled, nor one whose third and sixth would both fall below concert C3. From tablet landscape up, a light in its switch shows when it plays. It follows the phrase as written, never the notes you play, and is never drawn on the score. A kept session remembers whether it was on at the end, and the MIDI export's accompaniment option then gives it a track.
+- **related:** `parallel-thirds-and-sixths`, `doubling`, `accompaniment-role`, `accompaniment`, `interval`, `control-counter-melody`, `control-fills`, `control-drums`
+- **sources:** specs/versions/v4/master-spec.md, ui_ux/screens/phrase-workspace/handoff.md, src/domain/backing/thirds-part.ts
 
 ### Vary settings
 
