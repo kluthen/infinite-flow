@@ -33,13 +33,15 @@ export interface FakeLibraryPartNote {
 }
 
 /**
- * A recording library instance: every note and part note played, every drum kit ended and every
- * reverb connection asked for. A part named in `failingParts` throws on its notes.
+ * A recording library instance: every note and part note played, every session's end and every
+ * reverb connection asked for, and the latest failure callback each part's notes came with. A part
+ * named in `failingParts` throws on its notes.
  */
 export interface FakeSoundLibraryInstance extends SoundLibraryInstance {
   readonly notes: FakeLibraryNote[]
   readonly partNotes: FakeLibraryPartNote[]
-  readonly drumEnds: (readonly [destination: WebAudioNodePort, at: number])[]
+  readonly sessionEnds: (readonly [drums: WebAudioNodePort, at: number])[]
+  readonly partFailures: Map<PartVoice, (error: unknown) => void>
   readonly failingParts: Set<PartVoice>
   readonly reverbConnections: (readonly [input: WebAudioNodePort, into: WebAudioNodePort])[]
 }
@@ -50,25 +52,28 @@ export function createFakeSoundLibraryInstance(
 ): FakeSoundLibraryInstance {
   const notes: FakeLibraryNote[] = []
   const partNotes: FakeLibraryPartNote[] = []
-  const drumEnds: (readonly [WebAudioNodePort, number])[] = []
+  const sessionEnds: (readonly [WebAudioNodePort, number])[] = []
+  const partFailures = new Map<PartVoice, (error: unknown) => void>()
   const failingParts = new Set<PartVoice>()
   const reverbConnections: (readonly [WebAudioNodePort, WebAudioNodePort])[] = []
   return {
     context,
     notes,
     partNotes,
-    drumEnds,
+    sessionEnds,
+    partFailures,
     failingParts,
     reverbConnections,
     playNote: (voice, note, dry, wet) => {
       notes.push({ voice, note: { ...note }, dry, wet })
     },
-    playPart: (note, dry, wet) => {
+    playPart: (note, dry, wet, onFailure) => {
       if (failingParts.has(note.voice)) throw new Error(`fake sound library: ${note.voice} failed`)
       partNotes.push({ note, dry, wet })
+      if (onFailure) partFailures.set(note.voice, onFailure)
     },
-    endDrums: (destination, at) => {
-      drumEnds.push([destination, at])
+    endSession: (drums, at) => {
+      sessionEnds.push([drums, at])
     },
     openDrumKit: () => {
       throw new Error('fake sound library: no test opens a drum kit on the fake instance')

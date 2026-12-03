@@ -436,10 +436,13 @@ the library was set up by phrase 1, and the four accompaniment parts on it alone
   posted with its audio time and started on that exact sample frame (`drum-kit-dsp.ts`, plain
   functions a unit test renders). It is built as its own JavaScript file through Vite's
   `?worker&url` import, loaded from `'self'` (no security-policy change) and precached; the
-  drum-kit node, `openDrumKit(destination)`, takes hits and an end, and is unhooked once its
-  processor has ended.
+  drum-kit node, `openDrumKit(destination, onFailure)`, takes hits and an end, and is unhooked
+  once its processor has ended, or once the processor fails (its `processorerror` event), when
+  `onFailure` is told.
 - **The reverb** is one convolver per context, its impulse 1.5 s of seeded white noise falling by
-  60 dB, fed by the chords, the counter-melody and the fills through their send levels.
+  60 dB, fed by the chords, the counter-melody and the fills through their send levels. Its output
+  reaches the reverb return through a gate of the library's own, which each session's end
+  (`endSession`) shuts for the impulse's length, so that session's tail is never heard in the next.
 
 ## The accompaniment parts
 
@@ -464,8 +467,9 @@ and the guides. Each is a mix channel of its own, with its switch and volume.
   loads, while its setup runs, and once it has failed, the note is dropped. A library ready
   mid-session therefore lets the parts join at the first phrase start after its setup, while the
   backing, latched at phrase 1, stays on its oscillators for the session.
-- **Failed parts.** A part whose note throws on the library is reported (`reportFailure`) and sent
-  nothing more in the session. The bus's `failedParts()` gives those parts, or all four while the
+- **Failed parts.** A part whose note throws on the library, or whose sound fails later (the drum
+  kit's processor failing, which the library tells through the callback that came with the part's
+  note), is reported (`reportFailure`) and sent nothing more in the session. The bus's `failedParts()` gives those parts, or all four while the
   library has failed; the transport's `failedParts()` reads it from the last session started,
   running or ended. At every end, the session controller records the parts on as the mix's
   switches less those failed parts (`accompanimentAtEnd` in
@@ -480,11 +484,14 @@ and the guides. Each is a mix channel of its own, with its switch and volume.
 Every session opens a fresh **session bus**: nine fade gains, one per click route, one for the
 backing, one per guide and one per part, and a wet fade for each reverb send (the backing's, the
 counter-melody's and the fills'). On stop the bus fades them all, and the reverb's return, to
-silence over `STOP_FADE_SECONDS` (0.1 s, the rule's "about 100 ms"), ends the parts' drum kit at
-the fade's end, and the scheduler halts, so the fade cuts every library voice and the reverb's
-tail with the rest. Sound already planned past the fade goes through the faded bus and stays
-silent, guide notes still ringing included, and the next session gets a fresh bus that the fade
-never touched; opening it sets the reverb return back to full level at that moment. `stop`
+silence over `STOP_FADE_SECONDS` (0.1 s, the rule's "about 100 ms"), ends the session on the
+library it used, if any, at the fade's end (`endSession`: the parts' drum kit ends, and the
+library's reverb gate shuts until the impulse's length has passed), and the scheduler halts, so
+the fade cuts every library voice and the reverb's tail with the rest. Sound already planned past
+the fade goes through the faded bus and stays silent, guide notes still ringing included, and the
+next session gets a fresh bus that the fade never touched; opening it sets the reverb return back
+to full level at that moment, while the library's gate keeps the previous session's tail out
+until it has died out (a session started within 1.5 s of a Stop has no reverb until then). `stop`
 returns `fadeEndsAt`, when the fade reaches silence.
 
 A hidden tab ends the session exactly like Stop. The session controller detects it through its

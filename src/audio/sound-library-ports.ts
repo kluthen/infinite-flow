@@ -51,10 +51,12 @@ export interface SoundLibraryConvolverNodePort extends SoundLibraryNodePort {
 }
 
 /**
- * The library's drum-kit worklet node: messages go to its processor through `port`, and the
- * processor's one message back says it has ended.
+ * The library's drum-kit worklet node: messages go to its processor through `port`, the
+ * processor's one message back says it has ended, and its `processorerror` event says the
+ * processor failed.
  */
 export interface SoundLibraryDrumNodePort extends WebAudioNodePort {
+  addEventListener(type: 'processorerror', listener: () => void): void
   readonly port: {
     postMessage(message: DrumKitMessage): void
     addEventListener(type: 'message', listener: (event: { readonly data: unknown }) => void): void
@@ -108,12 +110,15 @@ export interface SoundLibraryDrumKit {
  * The library set up on one audio context: the context, its voices and its shared reverb.
  * `playNote` sounds one note of a pitched voice, starting at the note's start and silent by its
  * end, into `dry`, and, for a voice with a reverb send, its send into `wet` (required then).
- * `openDrumKit` opens a drum-kit node into `destination`. `playPart` sounds one note of an
- * accompaniment part into `dry` (and `wet`, as `playNote`): a pitched part's on its own voice at
- * the voice's level, a drum hit at its velocity on the one drum kit it opens into `dry` at its
- * first hit (a closed hi-hat on the hi-hat). `endDrums` ends the drum kit opened into
- * `destination` at audio time `at`, if any. `connectReverb` routes `input` through the reverb into
- * `into`, once per input. Every method throws on an argument it cannot play.
+ * `openDrumKit` opens a drum-kit node into `destination`; `onFailure`, if given, is called once
+ * with an error when its processor fails. `playPart` sounds one note of an accompaniment part into
+ * `dry` (and `wet`, as `playNote`): a pitched part's on its own voice at the voice's level, a drum
+ * hit at its velocity on the one drum kit it opens into `dry` at its first hit (a closed hi-hat on
+ * the hi-hat), with that first hit's `onFailure`. `endSession` ends one session's use of the
+ * library at audio time `at`: the drum kit opened into `drums` ends, if any, and the reverb's
+ * return is shut from `at` for the impulse's length, so the tail of what was sent before `at` is
+ * never heard in a later session. `connectReverb` routes `input` through the reverb into `into`,
+ * once per input. Every method throws on an argument it cannot play.
  */
 // @spec-link [[module_sound_library_loading]]
 // @spec-link [[module_sound_library_voices]]
@@ -125,9 +130,17 @@ export interface SoundLibraryInstance {
     dry: WebAudioNodePort,
     wet?: WebAudioNodePort,
   ): void
-  openDrumKit(destination: WebAudioNodePort): SoundLibraryDrumKit
-  playPart(note: ScheduledPartNote<PartVoice>, dry: WebAudioNodePort, wet?: WebAudioNodePort): void
-  endDrums(destination: WebAudioNodePort, at: number): void
+  openDrumKit(
+    destination: WebAudioNodePort,
+    onFailure?: (error: unknown) => void,
+  ): SoundLibraryDrumKit
+  playPart(
+    note: ScheduledPartNote<PartVoice>,
+    dry: WebAudioNodePort,
+    wet?: WebAudioNodePort,
+    onFailure?: (error: unknown) => void,
+  ): void
+  endSession(drums: WebAudioNodePort, at: number): void
   connectReverb(input: WebAudioNodePort, into: WebAudioNodePort): void
 }
 

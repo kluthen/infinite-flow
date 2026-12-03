@@ -5,11 +5,11 @@
  * `setup-fails` (the chunk loads, every setup fails). With `?audio=real` the chunk that loads is
  * the real library (src/audio/sound-library.ts), each note it is asked to play recorded for
  * `soundLibrary.libraryNotes()`, each part's note for `soundLibrary.libraryPartNotes()` and each
- * end of its drum kit for `soundLibrary.drumKitEnds()`, a part named to `soundLibrary.failPart()`
- * throwing on its notes from then on; the real Web Audio output opens each session's view of the
- * library through this loader. The fake audio rig has no Web Audio context, so there the chunk is
- * a fake whose setups end at once and only the state is published. Failures the loader reports
- * are recorded for `soundLibrary.failures()`.
+ * session's end on it (its drum kit's end) for `soundLibrary.drumKitEnds()`, a part named to
+ * `soundLibrary.failPart()` throwing on its notes from then on; the real Web Audio output opens
+ * each session's view of the library through this loader. The fake audio rig has no Web Audio
+ * context, so there the chunk is a fake whose setups end at once and only the state is published.
+ * Failures the loader reports are recorded for `soundLibrary.failures()`.
  */
 import type { PartVoice } from '../../../src/domain/backing/accompaniment-part'
 import type { SoundLibraryModule } from '../../../src/audio/sound-library-ports'
@@ -47,7 +47,7 @@ interface RealLibraryRecord {
 }
 
 /**
- * The real library, each note and part note its instances are asked to play and each drum kit
+ * The real library, each note and part note its instances are asked to play and each session's
  * end recorded in `record`, a part note of a part in `record.failing` recorded, then thrown on.
  */
 function recordingRealLibrary(record: RealLibraryRecord): SoundLibraryModule {
@@ -60,17 +60,17 @@ function recordingRealLibrary(record: RealLibraryRecord): SoundLibraryModule {
           record.played.push({ voice, pitch: note.pitch, at: note.at, until: note.until })
           instance.playNote(voice, note, dry, wet)
         },
-        playPart: (note, dry, wet) => {
+        playPart: (note, dry, wet, onFailure) => {
           const { voice, at, until, phraseAt } = note
           record.playedParts.push({ voice, at, until, phraseAt })
           if (record.failing.has(voice)) {
             throw new Error(`Workspace harness: the ${voice} part's sounds fail (failPart)`)
           }
-          instance.playPart(note, dry, wet)
+          instance.playPart(note, dry, wet, onFailure)
         },
-        endDrums: (destination, at) => {
+        endSession: (drums, at) => {
           record.drumKitEnds.push(at)
-          instance.endDrums(destination, at)
+          instance.endSession(drums, at)
         },
       }
     },
