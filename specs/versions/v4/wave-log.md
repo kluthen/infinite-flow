@@ -452,3 +452,13 @@ state.
   a11y 90; notation 121 passed, 4 skipped; atd lint and check pass. **M1 400,844 B in 18 chunks**
   (+4,507 B on wave 2), entry 345,597 B. HT now only the light's readability (owner, tablet).
   **M5** with the lights: open, the owner's. Wave sync dispatched.
+- 2026-12-03: **wave 3 sync** (`documentalist` 13ffa622). Contract 20.0.0 → 21.0.0; C1 applied
+  (A2 `req_session_audio_mix`, A3, A4 STABLE; A6's settings half carried by A3/A4, no atom text);
+  chunk 9's and 10's atoms DRAFT → REVIEW, worded from the code; `module_sound_library_loading`
+  names the `SoundLibraryStatus` port. **For the owner (open, none blocking):** VISION's playing
+  light scoped to `bp-tablet-landscape` up (proposed wording in the sync report: "its own switch
+  and volume, and, on screens from the tablet-landscape layout up, its own playing light"); the
+  contract's version-history paragraph (drop it, or add 20.0/21.0); A2's signed text says the
+  switches are disabled when the library failed, built from the session's end (exact wording would
+  be another signed change); whether to split `req_session_audio_mix`; the MIDI-channel wording;
+  the arranger's "never fails"; STABLE promotions at the release sync.
