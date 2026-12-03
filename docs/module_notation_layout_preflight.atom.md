@@ -9,7 +9,8 @@ parents:
   - [[rule_notation_display_preserves_phrase]]
   - [[rule_session_layout_fixed_at_start]]
   - [[rule_staff_needs_room_notice]]
-dependents: []
+dependents:
+  - [[module_notation_font_loading]]
 type: MODULE
 human_name: Notation Layout Preflight
 version: 1.3

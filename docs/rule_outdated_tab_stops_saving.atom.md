@@ -6,6 +6,7 @@ parents:
   - [[req_on_device_storage]]
 dependents:
   - [[entity_my_instrument_record]]
+  - [[module_database_upgrade_step_loading]]
   - [[module_kept_session_changes]]
   - [[module_kept_session_reach]]
   - [[module_kept_session_save]]

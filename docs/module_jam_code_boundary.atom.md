@@ -9,7 +9,8 @@ human_name: Jam's Code Boundary
 tags: [v3, release-v3.2, jam, performance, workspace]
 parents:
   - [[rule_jam_code_loaded_on_demand]]
-dependents: []
+dependents:
+  - [[module_jam_host_seam]]
 ---
 
 # Jam's Code Boundary

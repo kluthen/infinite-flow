@@ -9,6 +9,7 @@ parents:
   - [[req_four_measure_phrase]]
 dependents:
   - [[module_notation_display_convention]]
+  - [[module_notation_font_loading]]
   - [[module_notation_layout_preflight]]
   - [[module_notation_stem_direction]]
 layer: BUSINESS
