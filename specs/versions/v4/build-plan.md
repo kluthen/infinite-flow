@@ -1,6 +1,9 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v12 (2026-12-03): wave 4 closes with 11a; 11b moved to wave 5 alone, behind HT, L1 and
+Status: v13 (2026-12-03): wave 5 and the release gate run from branch `release-v4.0`, cut from
+`main` b24f2316 (wave branch `v4.0-w5` cut from it), merged into `main` after the tag; `main`
+carries v4.1 (spec D632).
+v12 (2026-12-03): wave 4 closes with 11a; 11b moved to wave 5 alone, behind HT, L1 and
 gate P5; the release gate follows wave 5; M5 owed at the release gate (spec D620).
 v11 (2026-12-03): chunk 11 split into 11a, the lights' off-timing, run now, and 11b,
 tuning after HT and L1; gate P4 added; gate HT's device to be settled with the owner (spec D619).
@@ -187,6 +190,11 @@ The [build workflow](../v3/build-workflow.md) holds for v4.0 with release name `
 branches `v4.0-w<n>` in `/home/bastien/work/infinite_flow-v4.0-w<n>`, chunk branches
 `v4.0-c<id>-<slug>` in `/home/bastien/work/infinite_flow-v4.0-c<id>`. v4.0's own:
 
+- **Wave 5 and the release gate run from branch `release-v4.0`** (spec D632), cut from `main`
+  b24f2316 in `/home/bastien/work/infinite_flow-release-v4.0`: wave 5's branch `v4.0-w5` is cut
+  from it and merges back into it, the release gate (with HT, L1, M5, P5) runs on it, the
+  `v4.0.0` tag is set on it, and it merges into `main` after the tag. `main` carries v4.1 and
+  never merges into `release-v4.0`. A fix that matters to both is cherry-picked by decision.
 - **One chunk open at a time** (κ = 1, strict, spec D606; for v4.0 it replaces the build
   workflow's κ line, whose exception for a chunk waiting on a sign-off no longer holds). A chunk
   is open from its dispatch until it has merged into the wave branch, or has left the wave by a
@@ -788,7 +796,8 @@ Architecture capture: none
 
 ## Release gate
 
-After wave 5 (or wave 4, if chunk 11b is dropped by decision; spec D620), on the merged code, as the
+After wave 5 (or wave 4, if chunk 11b is dropped by decision; spec D620), on branch `release-v4.0`
+(spec D632), on the merged code, as the
 [build workflow](../v3/build-workflow.md#release-gate) says: `docs/release/v4.0-release-notes.md`
 with one row per item of [master spec §13](master-spec.md#13-definition-of-done) and its evidence,
 then M1 and M3 to M5 with their figures (M2 is absent); `npm run quality` on an idle machine and `npm run lint:links`;
