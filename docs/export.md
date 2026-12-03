@@ -592,17 +592,29 @@ started with.
 `review-export`, in the Review's header, is one group named "Export generated notes":
 
 - **Format**: a segmented control, `MusicXML` (checked at first) or `MIDI`.
-- **Backing track**: a toggle button, shown only while `MIDI` is checked, off at first. It is
-  independent of the audio mix's `Backing` toggle.
+- **Accompaniment tracks**: a toggle button (`btn toggle-button`, its state "on" or "off" in
+  `toggle-button-state`, `aria-pressed`; its accessible name is "Accompaniment tracks" alone),
+  shown only while `MIDI` is checked, off at first. When on, the MIDI file holds the Backing track
+  plus one track per part on at the session's end. It is independent of the audio mix's `Backing`
+  toggle. A `field-note` right after it, shown with it, names what its tracks hold for this
+  session, and the toggle names it by `aria-describedby`: "The backing only." when no part was on
+  at the session's end, or the session was kept before v4.0; otherwise "The backing, plus the
+  parts on when the session ended: {parts}.", the parts by their switch labels in the switches'
+  order, joined with commas and a final "and" ("Thirds, Fills and Drums"). The words come from
+  `accompanimentTracksNote` (`src/components/review/accompaniment-tracks-note.ts`), the parts from
+  `useReviewArea`'s `accompanimentParts`, read from the showing Review's history.
 - **Export generated notes**: builds exactly one file and starts its download. One activation,
   one file, one download.
 
 Both choices are saved settings since v3.0: `useReviewHost`
 (`src/components/workspace/use-review-host.ts`) starts them from the player's saved review
 preferences and saves each one when it changes, so they hold across Reviews, sessions and
-reloads (see [storage](storage.md)). The scope is the one export choice never saved. While the
-file is built, the button takes `is-loading` and is disabled; Format and Backing track stay
-live and apply to the next export. Success shows and announces nothing: the browser's download is
+reloads (see [storage](storage.md)). The accompaniment tracks' choice is saved under the key
+`review.backingTrack`, the name v3.4's `Backing track` toggle saved it under, so a choice saved
+for `Backing track` carries over as `Accompaniment tracks`; the code keeps the name `backingTrack`
+for it throughout. The scope is the one export choice never saved. While the file is built, the
+button takes `is-loading` and is disabled; Format and Accompaniment tracks stay live and apply to
+the next export. Success shows and announces nothing: the browser's download is
 the confirmation. Focus returns to the button.
 
 `exportGeneratedNotes(history, request, ports)` in `src/components/workspace/review-export.ts`
@@ -648,14 +660,14 @@ or `everyNoteVeryShort`); both read the scope through the files' own selection,
 
 `buildGeneratedNotesFile(history, request, scope)` builds the one file asked for, from the
 phrases `scope` picks (the whole session when it is left out). The request holds the format and
-`backingTrack`, which the Review sends as true only for MIDI with the toggle on.
+`backingTrack`, which the Review sends as true only for MIDI with `Accompaniment tracks` on.
 
 - **MusicXML**: `musicXmlInputFromHistory` then `encodeGeneratedNotesMusicXml`, as UTF-8 bytes,
   with the MIME type `application/vnd.recordare.musicxml+xml`, in the session instrument
   profile's [written pitch](music/lexicon.md#written-pitch).
 - **MIDI**: `midiInputFromHistory`, with `accompanimentForExport`'s backing and parts (the parts
-  on at the session's end, none for a session kept before the parts) when the backing track is
-  asked for, and `null` and no parts otherwise, then `encodeGeneratedNotesMidi`, with the MIME
+  on at the session's end, none for a session kept before the parts) when the accompaniment tracks
+  are asked for, and `null` and no parts otherwise, then `encodeGeneratedNotesMidi`, with the MIME
   type `audio/midi`, at [concert pitch](music/lexicon.md#concert-pitch).
 
 Nothing is regenerated: both read the stored phrases (see
@@ -721,10 +733,9 @@ download, started by the player's click, is the only way a session's data leaves
 The unit specs:
 
 - `tests/unit/export/generated-notes-file.spec.ts`: each format's bytes are the encoder's output
-  for the history's adapter; MusicXML ignores the backing-track choice; the MIDI backing track is
-  `renderBacking`'s notes (through the arranger's bass and chords parts), phrase by phrase, only
-  when asked for; the same bytes on a second
-  build; no played note in any format or backing setting; the file names, zero-padded, from the
+  for the history's adapter; MusicXML ignores the accompaniment tracks' choice; the MIDI backing
+  track is `renderBacking`'s notes (through the arranger's bass and chords parts), phrase by
+  phrase, only when asked for; the same bytes on a second build; no played note in any format or backing setting; the file names, zero-padded, from the
   recorded start in local time, not the time of the export, and refused for a start that is not a
   finite time.
 - `tests/unit/export/accompaniment-export-file.spec.ts`: with the backing option on, the Backing
@@ -739,9 +750,9 @@ The unit specs:
 - `tests/unit/export/browser-download.spec.ts`: one anchor named after the file on a blob URL of
   its bytes and type, the URL revoked and the anchor removed (also when the click throws), and a
   document with no window refused.
-- `tests/unit/components/workspace/review-export.spec.ts`: the backing track only when asked for,
-  a rejection with nothing downloaded when the code fails to load or the file fails to build, a
-  rejection when the browser can't take the download, and the file handed to the given document
+- `tests/unit/components/workspace/review-export.spec.ts`: the accompaniment tracks only when asked
+  for, a rejection with nothing downloaded when the code fails to load or the file fails to build,
+  a rejection when the browser can't take the download, and the file handed to the given document
   only.
 - `tests/unit/components/workspace/use-review-area.spec.ts` and
   `tests/unit/components/review/ReviewPanel-scope.spec.ts`: the export scope in the Review, its

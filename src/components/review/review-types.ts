@@ -15,7 +15,8 @@ export type ReviewExportScope = ExportScope['kind']
 
 /**
  * One generated-notes export the player asked for: the format, whether the MIDI file holds the
- * backing track (always false for MusicXML, which has none), and the scope it holds.
+ * accompaniment tracks (the backing track plus one track per part on at the session's end; always
+ * false for MusicXML, which has none), and the scope it holds.
  */
 // @spec-link [[req_session_export]]
 // @spec-link [[rule_favorites_only_export]]

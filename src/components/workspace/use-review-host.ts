@@ -2,8 +2,9 @@
  * The score panel's side of the Review: what it keeps for as long as the page lives, whatever
  * Review shows or closes. That is whether the Review shows and which one; the workspace staff's
  * viewport, which the staff reports whether or not a Review shows; the generated-notes export's
- * format and backing track, `Include very short notes` and the Played notes switch; and the
- * warm-up of the Review's code. The export's format and backing track and the Played notes switch
+ * format and accompaniment tracks (the backing track plus one track per part on at the session's
+ * end), `Include very short notes` and the Played notes switch; and the warm-up of the Review's
+ * code. The export's format and accompaniment tracks and the Played notes switch
  * start from the player's saved review preferences, loaded before the first draw, and are then
  * held here, kept across Reviews and sessions; each change of the player's goes through this
  * host's setters, which save it as it changes. `Include very short notes` starts off and is held
@@ -50,12 +51,15 @@ export interface ReviewHost {
   readonly viewport: Readonly<Ref<StaffViewport | null>>
   /** The generated-notes export's format; from the saved preference, changed by `setFormat`. */
   readonly format: Readonly<Ref<GeneratedNotesFormat>>
-  /** The export's backing track; from the saved preference, changed by `setBackingTrack`. */
+  /**
+   * Whether the MIDI export holds the accompaniment tracks (the backing track plus one track per
+   * part on at the session's end); from the saved preference, changed by `setBackingTrack`.
+   */
   readonly backingTrack: Readonly<Ref<boolean>>
   /** The player chose the export's format: set and save it. */
   // @spec-link [[rule_settings_saved_on_change]]
   readonly setFormat: (format: GeneratedNotesFormat) => void
-  /** The player chose whether the export holds the backing track: set and save it. */
+  /** The player chose whether the export holds the accompaniment tracks: set and save it. */
   // @spec-link [[rule_settings_saved_on_change]]
   readonly setBackingTrack: (on: boolean) => void
   /** `Include very short notes`: off at first, held for the page, never saved. */
@@ -130,7 +134,7 @@ export function useReviewHost(deps: ReviewHostDependencies): ReviewHost {
     deps.saveSettings({ 'review.format': chosen })
   }
 
-  /** The player chose whether the export holds the backing track: set it and save it. */
+  /** The player chose whether the export holds the accompaniment tracks: set it and save it. */
   function setBackingTrack(on: boolean): void {
     backingTrack.value = on
     deps.saveSettings({ 'review.backingTrack': on })

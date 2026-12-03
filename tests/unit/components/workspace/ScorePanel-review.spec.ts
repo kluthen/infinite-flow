@@ -15,6 +15,8 @@ import { nextTick, type Component } from 'vue'
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
 import type { ExportRequest } from '@/components/review/review-types'
+import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
+import type { SessionAccompaniment } from '@/session/session-history'
 import type { ReviewExportPorts } from '@/components/workspace/review-export'
 import type { ExportFile } from '@/export/generated-notes-file'
 import { loadGeneratedNotesExport } from '@/export/load-generated-notes-export'
@@ -222,7 +224,7 @@ describe('ScorePanel while the Review shows', () => {
 
   // @test-link [[req_session_export]]
   // @test-link [[rule_session_data_never_sent_or_stored]]
-  it('holds Format and Backing track for the page session, across a close and a reopening', async () => {
+  it('holds Format and Accompaniment tracks for the page session, across a close and a reopening', async () => {
     const fake = showingReview()
     const wrapper = mountPanel(fakeGenerationSession(readyState()).session, fake)
     await flushPromises()
@@ -239,6 +241,26 @@ describe('ScorePanel while the Review shows', () => {
     await flushPromises()
 
     expect(reviewPanel(wrapper).props()).toMatchObject({ format: 'midi', backingTrack: true })
+  })
+
+  // @test-link [[rule_accompaniment_export_parts]]
+  it('gives the Review the parts on at its session end, for the Accompaniment tracks note', async () => {
+    const history = {
+      ...fakeReviewHistory(recordedRecords(), 'eb-alto'),
+      accompaniment: (): SessionAccompaniment => ({
+        arrangerVersion: ARRANGER_VERSION,
+        partsOn: ['counter-melody', 'drums'],
+      }),
+    }
+    const fake = createFakeSessionController({
+      canStart: false,
+      startBlocker: 'review_showing',
+      ...showingWith(fakeReview(history, true)),
+    })
+    const wrapper = mountPanel(fakeGenerationSession(readyState()).session, fake)
+    await flushPromises()
+
+    expect(reviewPanel(wrapper).props('accompanimentParts')).toEqual(['counter-melody', 'drums'])
   })
 
   // @test-link [[req_played_notes_export]]

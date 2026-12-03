@@ -12,10 +12,11 @@ import { describe, expect, it, vi } from 'vitest'
 import { endedSession, openedReview } from '@/components/workspace/session-review-state'
 import { readKeptReviewedSession } from '@/components/workspace/workspace-kept-session-read'
 import type { SessionReview } from '@/components/workspace/workspace-session-controller-types'
+import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import { WHOLE_SESSION } from '@/export/export-file'
 import { loadGeneratedNotesExport, type ExportFile } from '@/export/load-generated-notes-export'
-import type { SessionHistoryRecord } from '@/session/session-history'
+import type { SessionAccompaniment, SessionHistoryRecord } from '@/session/session-history'
 import { encodeKeptSession } from '@/storage/records/kept-session-record'
 import { DISTINCTIVE_COMMENT, sevenPhraseRecords } from '../../export/favorites-fixtures'
 import { recordedRecords } from '../review/review-fixtures'
@@ -159,6 +160,35 @@ describe('useReviewArea', () => {
     expect(area.mostRecent.value).toBe(false)
     fake.controller.closeReview()
     expect([area.startedAt.value, area.keeping.value]).toEqual([null, null])
+    stop()
+  })
+
+  // @test-link [[rule_accompaniment_export_parts]]
+  it("gives the parts on at the showing Review's session end, none once it closes", () => {
+    const history = {
+      ...fakeReviewHistory(recordedRecords()),
+      accompaniment: (): SessionAccompaniment => ({
+        arrangerVersion: ARRANGER_VERSION,
+        partsOn: ['thirds', 'drums'],
+      }),
+    }
+    const fake = createFakeSessionController({ review: fakeReview(history, true) })
+    const { area, stop } = reviewAreaRig(fake)
+
+    expect(area.accompanimentParts.value).toEqual(['thirds', 'drums'])
+    fake.controller.closeReview()
+    expect(area.accompanimentParts.value).toEqual([])
+    stop()
+  })
+
+  // @test-link [[rule_earlier_kept_sessions_export_backing_only]]
+  it('gives no part for a session kept before v4.0, whose history holds no accompaniment', () => {
+    const fake = createFakeSessionController({
+      review: fakeReview(fakeReviewHistory(recordedRecords()), true),
+    })
+    const { area, stop } = reviewAreaRig(fake)
+
+    expect(area.accompanimentParts.value).toEqual([])
     stop()
   })
 })

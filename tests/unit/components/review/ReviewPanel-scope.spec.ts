@@ -219,7 +219,7 @@ describe("the exports in a Jam's Review", () => {
     })
     const group = wrapper.get('.review-export')
     const generated = group.get<HTMLButtonElement>('button.review-export-action')
-    const generatedNote = group.get('.field-note')
+    const generatedNote = group.get('button.review-export-action + .field-note')
 
     expect(generated.attributes('disabled')).toBeDefined()
     expect(generatedNote.element.tagName).toBe('P')
@@ -233,7 +233,7 @@ describe("the exports in a Jam's Review", () => {
     expect(button.attributes('aria-describedby')).toBe(note.attributes('id'))
     expect(note.attributes('id')).not.toBe(generatedNote.attributes('id'))
 
-    // Format, Backing track, the scope and Include very short notes stay live.
+    // Format, Accompaniment tracks, the scope and Include very short notes stay live.
     for (const radio of group.findAll('[role="radio"]')) {
       expect(radio.attributes('disabled')).toBeUndefined()
     }
@@ -250,6 +250,6 @@ describe("the exports in a Jam's Review", () => {
     await wrapper.setProps({ generatedNotesUnavailable: null })
     expect(generated.attributes('disabled')).toBeUndefined()
     expect(generated.attributes('aria-describedby')).toBeUndefined()
-    expect(wrapper.find('.review-export .field-note').exists()).toBe(false)
+    expect(group.find('.review-export-action + .field-note').exists()).toBe(false)
   })
 })
