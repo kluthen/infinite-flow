@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * What the session history hands the MusicXML and MIDI encoders: for every record, its phrase
  * number, the stored shown phrase (never a regenerated one) and its tempo, and nothing else, so

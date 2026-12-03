@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The cue row's two parts before a fresh Jam's phrase 1: `jam-capture` lights the doodle's
  * measure now and the ones before it, none before the doodle's first note, under its wide and

@@ -159,7 +159,7 @@ phrase 1 with a carry-in once pre-generation at Idle runs. Without pre-generatio
 so phrase 2 is always requested standalone first.
 
 **Method.** `tests/sweep/session-pregeneration-sweep.spec.ts`, part of the real-cost sweep
-(`npm run test:sweep`, `vitest.sweep.config.ts`, outside `test:unit` and `quality`), takes the
+(`npm run test:sweep`, Vitest project `sweep`, outside `test:unit` and `quality`), takes the
 deadline sweep's 568 cases (every supported rhythm setting with seeds 7 and 13, the other
 controls and both session flags assigned round-robin) at 240 BPM. For each case it first plays
 the Idle phase: the pre-generation plan (`src/session/session-pregeneration.ts`) run to
@@ -170,7 +170,7 @@ charged its measured `generatePhrase` time plus 100 ms. It counts the cases whos
 origin `carry-in`, the cases by number of ready phrases (0 to 4), the ready phrases the session
 refused, and every missed deadline or repeat, which fails the spec. Each note density prints one
 `SWEEP-M4` line and the total one more. To run M4 alone:
-`npx vitest run --config vitest.sweep.config.ts tests/sweep/session-pregeneration-sweep.spec.ts`.
+`npx vitest run --project sweep --reporter=default tests/sweep/session-pregeneration-sweep.spec.ts`.
 
 **Machine and date.** Run by Claude on 2026-10-12, 21:50 CEST, on branch
 `v3.0-c24-pre-generation` (`main` at `aebd29c` plus chunk 24's uncommitted work), on the
@@ -209,7 +209,7 @@ baseline on v3.0, before any figure level exists, so it is per profile (Neutral 
 v3.1 defaults are As today or Off: master spec B5.3). The chunks that add the levels add their
 rows here.
 
-**Method.** `npm run measure:figures` (`vitest.measure-sweep.config.ts`, outside `test:unit`,
+**Method.** `npm run measure:figures` (Vitest project `measure-sweep`, outside `test:unit`,
 `test:sweep` and `quality`) first runs the census's own tests, then
 `tests/sweep/figure-census.measure.ts`: one standalone phrase (no carry-in, tempo 120) for each of
 the deadline sweep's 568 cases (every supported rhythm setting with seeds 7 and 13, the other

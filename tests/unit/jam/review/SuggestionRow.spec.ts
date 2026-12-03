@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The key and mode suggestion in a Jam's review (`suggestion-row`, master spec C6.3 to C6.5; the
  * review's handoff, Components and Content, Focus and Keyboard): worked out from the quantized

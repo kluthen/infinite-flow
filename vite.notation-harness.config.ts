@@ -5,25 +5,21 @@
  * Tailwind runs as in the app, because the harness loads the app's own stylesheet: the notation
  * layout reads its height budget from `staff-frame`'s computed `max-block-size`.
  */
-import { fileURLToPath, URL } from 'node:url'
-
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vite'
+import { defineConfig, mergeConfig } from 'vite'
 
-import { appVersionDefine } from './scripts/app-version-define.mjs'
+import { sharedViteConfig } from './vite.shared.ts'
 
-export default defineConfig({
-  define: appVersionDefine(),
-  root: 'tests/e2e/notation-harness',
-  plugins: [vue(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+// The shared base without the lexicon's words plugin: the harness never shows the lexicon.
+export default mergeConfig(
+  sharedViteConfig({ lexiconWords: false }),
+  defineConfig({
+    root: 'tests/e2e/notation-harness',
+    plugins: [vue(), tailwindcss()],
+    build: {
+      outDir: '../../../dist-notation-harness',
+      emptyOutDir: true,
     },
-  },
-  build: {
-    outDir: '../../../dist-notation-harness',
-    emptyOutDir: true,
-  },
-})
+  }),
+)
