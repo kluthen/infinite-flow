@@ -219,3 +219,12 @@ After the owner's approval (gate A0, build plan v4), on wave branch `v4.0-w1`.
   "agreed" to v4.0's open asks (spec D601) covers the design as validated, Q90 still open for
   the look on the reference tablet. The `versions/v4.0/` copy is not taken yet (next in
   `todo.md`). Now in: `todo.md` (In Progress).
+
+## v4.0 wave 3: no playing lights on a phone, 2026-12-03
+
+- **D511 (2026-12-03): the playing lights are required from bp-tablet-landscape up only;
+  "Playing lights on a phone" now says none is required there.** Follows spec D617 (owner's
+  phone waiver, spec D607). Below it the shared switch renders as it does, unrequired and
+  unchecked, with no phone-only rule, style or token. Now in:
+  `screens/phrase-workspace/handoff.md` (Audio mix: The playing light; Cue row: Playing lights
+  on a phone; Responsive Behavior: Mix controls placement), both intents' phone paragraphs.

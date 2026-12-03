@@ -4,7 +4,8 @@
 >
 > - _New:_ the four parts and their lights in a session, and a session started before their
 >   sounds are ready ([The Audio Mix](#the-audio-mix))
-> - _Changed:_ on the phone, the parts' switches and lights stay in the toolbar
+> - _Changed:_ on the phone, the parts' switches stay in the toolbar, and no playing light is
+>   required there
 >   ([Starting](#starting))
 > - _Removed:_ nothing
 
@@ -46,7 +47,7 @@ The same care extends to every sheet: while the connection sheet, the My instrum
 
 On a phone the screen is too short for the header, the score toolbar, the cue row and both staff systems at once, and the phone is the third display, after the laptop or desktop and the tablet. There the session keeps what it cannot do without: when a session starts, the page settles, by the same single instant jump, so that the cue row and both staff systems are entirely on screen, and the header and the toolbar may sit above the visible area. Of what is up there, Stop and the volumes are what the player may still need, so for the length of the session a compact `Stop` and the `Volume` button also sit at the end of the cue row, on the phone only.
 
-**[v4.0 changed]** The eight switches, `Backing`, `Click`, the two guides and the four parts, stay in the toolbar with the parts' playing lights, a scroll away: still reachable, as the mix must always be, but not on screen. A guide may be wanted mid-session; on the phone that costs a scroll up, or turning it on before starting, accepted because the phone is a third-rate client. Desktop and tablet keep everything on screen and need neither.
+**[v4.0 changed]** The eight switches, `Backing`, `Click`, the two guides and the four parts, stay in the toolbar, a scroll away: still reachable, as the mix must always be, but not on screen. The parts' playing lights are required from tablet landscape up only; on the phone whatever the shared switches show is neither required nor checked. A guide may be wanted mid-session; on the phone that costs a scroll up, or turning it on before starting, accepted because the phone is a third-rate client. Desktop and tablet keep everything on screen and need neither.
 
 That settle only works if the cue row and both systems fit on the phone's screen at all, so on a phone the staff is sized to the screen's height as well as its width: it is drawn at the largest size at which the cue row and both systems fit together, never below the size at which it stops being readable. The reason is the phone's place in the session. It stands on a music stand with both of the player's hands on the instrument, so nothing can be scrolled once the music starts: a staff taller than the screen would push part of the second system out of view with no way to bring it back. The height it is fitted to is the screen's height with the browser's toolbars showing, the smallest the browser ever gives the page. Phone browsers hide and show their toolbars on their own, and a staff sized to whatever the browser shows at the moment would redraw every time they did, which is music moving under the eyes for a reason the player never chose. The size is the same between sessions and during one, so pressing Start still moves nothing. If a phone's screen is so short that even the smallest readable staff cannot fit beside the cue row, the staff has no room, exactly as in a window too narrow for it: the workspace shows the notice saying the screen is too small to show the staff, and no session starts. On a tablet or larger nothing changes: the screen is tall enough, and the staff keeps its fixed minimum height.
 
