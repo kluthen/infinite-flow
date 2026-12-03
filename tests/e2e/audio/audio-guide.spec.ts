@@ -14,12 +14,12 @@ import {
   BEAT_SECONDS,
   advanceAudio,
   advanceAudioTo,
-  audibleBacking,
   audibleGuide,
   audioEvents,
   audioMix,
   audioNow,
   backingNotes,
+  backingSnapshot,
   generateShownPhrase,
   gotoAudioHarness,
   guideNotes,
@@ -394,8 +394,9 @@ for (const tempo of [90, 240] as const) {
             expect(note.at - note.scheduledAt).toBeLessThanOrEqual(LOOK_AHEAD_SECONDS + 1e-9)
           }
         }
-        const backing = (await backingNotes(page)).filter((note) => note.bus === bus)
-        const heardBacking = (await audibleBacking(page)).filter((note) => note.bus === bus)
+        const snapshot = await backingSnapshot(page)
+        const backing = snapshot.scheduled.filter((note) => note.bus === bus)
+        const heardBacking = snapshot.heard.filter((note) => note.bus === bus)
         expect(backing.length).toBeGreaterThan(0)
         expect(heardBacking.length).toBe(backingOn ? backing.length : 0)
         expect((await audioMix(page)).backingOn).toBe(backingOn)
