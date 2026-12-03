@@ -87,11 +87,12 @@ Status: draft v0.106
   Composer. A shared [context of use](personas.md#context-of-use) covers all three: a laptop or
   desktop in Chrome first (the one supported browser, D399), at music-stand distance, no click
   while playing.
-- **Next: v4.1, review and refactoring** (D621, after v4.0's release): no player-facing feature,
-  behaviour kept; the [post-v4.0 review](../docs/review/post-v4.0-review.md)'s items, its six
-  decisions ruled by the owner (D622–D627). **[Master spec v1.0 draft](versions/v4/master-spec-v4.1.md)**
-  and **[build plan v4.1](versions/v4/build-plan-v4.1.md)** (four waves, fourteen chunks) await
-  the owner's approval; open: O323 (VexFlow 5.11), O324 (lexicon file paths). TypeScript 7 later.
+- **Now: v4.1, review and refactoring** (D621; started before v4.0's release, which finishes on
+  branch `release-v4.0`, D632): no player-facing feature, behaviour kept; the
+  [post-v4.0 review](../docs/review/post-v4.0-review.md)'s items (D622–D627). **[Master spec
+  v1.0](versions/v4/master-spec-v4.1.md)** and **[build plan v4.1](versions/v4/build-plan-v4.1.md)**
+  (four waves, fourteen chunks) approved (D628); VexFlow 5.11 in chunk 8b (D629), lexicon file
+  paths removed (D630); M0 at b24f2316 (D633). TypeScript 7 later.
 - **Now: v4.0's spec session** ([v4](versions/v4/README.md), opened 2026-11-24): Tone.js and
   accompaniment with roles, the other v4 items moved to v5 (D553); most probably this app's last
   update (D552, a direction; O314). The player plays the lead only (D580); today the other sounds

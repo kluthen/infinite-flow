@@ -1,11 +1,12 @@
 # Infinite Flow v4.1 — Master spec: review and refactoring
 
-Status: v1.0 draft (2026-12-03, spec D621–D627): written from the
-[post-v4.0 review](../../../docs/review/post-v4.0-review.md) and the owner's rulings on it; awaiting
-the owner's approval with the [build plan](build-plan-v4.1.md). Open: O323, O324.
+Status: v1.0 approved (2026-12-03, spec D628; rulings spec D621–D627, D629, D630, D632): written
+from the [post-v4.0 review](../../../docs/review/post-v4.0-review.md) and the owner's rulings on
+it, approved with the [build plan](build-plan-v4.1.md). Nothing open.
 
 v4.1 is the refactoring session the owner announced on 2026-12-03 ("once current milestone is
-concluded, we will have a major review, refactoring session"). It comes after v4.0's release and
+concluded, we will have a major review, refactoring session"). It starts beside v4.0's last wave,
+which finishes on its own branch so the `v4.0.0` tag carries none of it (spec D632), and it
 adds no player-facing feature. It makes the app lighter to load, the generation worker lighter to
 run, the test gates cheaper and steadier, and the code easier to change. Music terms: the
 [lexicon](../../../docs/music/lexicon.md).
@@ -27,7 +28,8 @@ Every item keeps what the player hears, sees and keeps, unless a decision below 
    (`tests/fixtures/replay-keys/`), the cold-generation goldens and the v3.2 backing and file
    corpus stay byte-identical. A cost that only a different phrase could remove stays (§5).
 2. **Notation.** The staff draws as in v4.0. Loading the fonts differently changes no glyph;
-   VexFlow's own upgrade is O323.
+   VexFlow's own upgrade to 5.11 (spec D629) may move baselines; each moved one goes to the owner
+   as images.
 3. **Offline.** Every asset is still precached and `runtimeCaching` stays empty; only the
    precache's size and the moment it starts change.
 4. **Stored data.** No data version changes; v4.0 settings, presets and kept sessions load
@@ -110,14 +112,12 @@ Each item names its review section, its expected gain and how the gain is measur
 
 - **No internal references in what the player reads** (spec D627): the decision, question and
   issue IDs in the lexicon's player-visible text are removed (47 entries by the plan's grounding
-  count; the review counted 45). Source-file paths in that text are O324.
+  count; the review counted 45), and so are the source-file paths (about 90 entries, spec D630).
 
 ## 4. Decisions
 
-The owner's rulings of 2026-12-03 (spec D621–D627) are stated above where they apply. Still open:
-
-- **O323** — VexFlow 5.0 → 5.11 with the font change, so the notation is re-baselined once.
-- **O324** — whether the source-file paths in the lexicon's player-visible text go too.
+The owner's rulings of 2026-12-03 (spec D621–D627, D629, D630, D632) are stated above where they
+apply. None is open.
 
 ## 5. Not in v4.1
 
@@ -143,7 +143,7 @@ The owner's rulings of 2026-12-03 (spec D621–D627) are stated above where they
 3. The start-up figure stays under 409,600 B and is at least 40,000 B below the baseline (the
    review estimates 45 to 65 kB for §3.4's two moves).
 4. The notation suite passes on baselines this release did not move, or on baselines moved under
-   O323's ruling; no symbol draws as an empty box.
+   VexFlow 5.11's upgrade (spec D629) and shown to the owner; no symbol draws as an empty box.
 5. The offline journey passes with every asset precached and `runtimeCaching` empty.
 6. With every setting visited, the worker's heap stays within the memo's cap plus the setting in
    use.

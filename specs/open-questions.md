@@ -1,6 +1,6 @@
 # Open Questions
 
-Status: draft v0.102
+Status: draft v0.103
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -51,7 +51,7 @@ this app's horizon and a lexicon backend,
 D551–D553, D561), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
-D579) and none of their questions is open; O323 and O324 are v4.1's (D621). O230 (a stale replay-key wording, numbered O177 on
+D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and D630. O230 (a stale replay-key wording, numbered O177 on
 branch `plan-migration`, D352) closed with D577. O270, O272–O289, O292–O305 and O307–O309 were never issued; the IDs
 reserved for v3.0's waves and left unused stay unused, and O177 stays unused. O311, reserved
 by `doc-ids` during the v3.3 archive, is unused. New IDs come from `doc-ids next spec O`.
@@ -278,16 +278,8 @@ AudioWorklet (D608). The [v4.0 master spec](versions/v4/master-spec.md) states t
 
 Opened 2026-12-03 by `spec-writer` with v4.1's [master spec](versions/v4/master-spec-v4.1.md)
 and [build plan](versions/v4/build-plan-v4.1.md) (D621). The review's six decisions were ruled
-the same day (D622–D627).
-
-- **O323 - VexFlow 5.11 with the font change** _(build plan v4.1, gates O323 and NB, chunk 8b)_:
-  the review advises upgrading VexFlow 5.0 → 5.11 with the font change so the notation is
-  re-baselined once; 5.11's layout fixes may change existing renderings, which §2 of the master
-  spec otherwise keeps. Proposed: yes, as chunk 8b, each moved baseline shown to the owner as
-  images before the merge. Needed before wave 3.
-- **O324 - Source-file paths in the lexicon's player-visible text** _(chunk 14)_: D627 removes
-  decision, question and issue IDs (47 entries); about 90 more entries show source-file paths
-  such as `src/....ts`. Proposed: remove them too, in chunk 14. Needed before wave 4.
+the same day (D622–D627); the owner ruled O323 and O324 yes the same day (D629, D630). None is
+open.
 
 ## v3.2 build (O267+)
 

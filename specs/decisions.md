@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.158
+Status: draft v2.159
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -483,3 +483,27 @@ archive notice lists.
   text.** The lexicon's owners (`documentalist`, `ux-writer`) rewrite the entries; a test keeps
   them out. Source-file paths are O324. Now in:
   [build plan v4.1 chunk 14](versions/v4/build-plan-v4.1.md#chunk-14--lexicon-text-without-internal-references).
+- **D628 (2026-12-03, the owner): v4.1's master spec v1.0 and build plan are approved** (gate AP):
+  "i approve the specs. ok for the rest. You may begin to work on v4.1". Now in:
+  [v4.1 master spec](versions/v4/master-spec-v4.1.md), [build plan v4.1](versions/v4/build-plan-v4.1.md#gates).
+- **D629 (2026-12-03, the owner): O323 yes: VexFlow 5.0 → 5.11 in chunk 8b, behind gate NB**, each
+  moved notation baseline shown to the owner as images before the merge. Resolves O323. Now in:
+  [build plan v4.1 chunk 8](versions/v4/build-plan-v4.1.md#chunk-8--notation-fonts-as-files).
+- **D630 (2026-12-03, the owner): O324 yes: the source-file paths leave the lexicon's
+  player-visible text too, in chunk 14.** Resolves O324. Now in:
+  [build plan v4.1 chunk 14](versions/v4/build-plan-v4.1.md#chunk-14--lexicon-text-without-internal-references).
+- **D631 (2026-12-03, the driver): gate DP done:** the dependency ranges pinned on
+  `deps-pin-ranges` (75f5a114), merged into `main` at 2c1b6131. Now in:
+  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates).
+- **D632 (2026-12-03, the owner; branch layout the driver's call): v4.1 starts before v4.0's
+  release; gate V40 is replaced.** To keep `v4.0.0` free of v4.1 changes, v4.0's remaining work
+  (wave 5 = chunk 11b, gates HT, L1, M5, P5, the release gate, the tag) runs on branch
+  `release-v4.0`, cut from `main` b24f2316 (wave branch `v4.0-w5` cut from it), merged into `main`
+  after the tag; v4.1's waves merge into `main`. A fix that matters to both sides is cherry-picked
+  by decision. Now in: [build plan v4.1](versions/v4/build-plan-v4.1.md#read-first),
+  [v4.0 build plan](versions/v4/build-plan.md#workflow-deltas).
+- **D633 (2026-12-03, the driver): M0 is taken at b24f2316, the `release-v4.0` branch point,
+  instead of the `v4.0.0` tag;** chunk 11b only moves sound values, so no M figure should move.
+  M1–M4 and M8 now; M5 (chunk 5's script), M6 and M7 (the production image) by chunks 5, 6 and 11
+  on their base before any change, logged as M0 rows. Now in:
+  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates).
