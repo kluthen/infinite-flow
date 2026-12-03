@@ -116,3 +116,23 @@ vulnerability is no longer detected. Delete ticked items whenever you like.
   When NGINX Plus or NGINX Open Source is configured to use the try_files and alias directives with a map variable, certain combinations of regular expression cap https://nvd.nist.gov/vuln/detail/CVE-2026-125283
   Triage (2026-11-22): not-reachable — buffer overflow with try_files plus alias and a map variable (0.9.6–1.30.6 vulnerable, so 1.28.2 too); every location uses `root` with `try_files $uri =404` or a fixed path, with no `alias`, no `map` and no regex captures. Closed by the image switch (see CVE-2026-113425).
   Triage (2026-11-22, post-change): fixed on main by 05828b30 (runtime FROM nginx/nginx-unprivileged:1.30-alpine, index digest 0c53a1f2..., nginx 1.30.7, outside every range per nginx.org; `cve-watch check .` clean). Not yet deployed: production keeps the old image until the owner runs `scripts/vps.sh update`. Left for the sweep to tick.
+
+- [x] **critical 9.2** GHSA-ghv9-86vm-4v8m (CVE-2026-137199) · npm `cross-spawn` 7.0.6 → fix 7.1.0 · `package-lock.json` · found 2026-12-01 · gone 2026-12-03 <!-- cve-watch:GHSA-ghv9-86vm-4v8m:npm/cross-spawn -->
+  cross-spawn: Command injection on Windows when spawning batch files https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m
+  Triage (2026-12-03): dev-only — devDependency via `eslint` 10.11 (^7.0.6), lint tooling on a Linux dev/CI machine, never in dist/; Windows-only path not reachable. Fix: `npm update cross-spawn` → 7.1.2 (in range, non-breaking; 7.1.0–7.1.2 clean).
+- [x] **medium 6.3** GHSA-qxr8-q827-836c (CVE-2026-137196) · npm `glob` 14.0.3 → fix 14.0.6 · `package-lock.json` · found 2026-12-01 · gone 2026-12-03 <!-- cve-watch:GHSA-qxr8-q827-836c:npm/glob -->
+  Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` https://osv.dev/vulnerability/GHSA-qxr8-q827-836c
+  Triage (2026-12-03): dev-only — build/dev tooling (workbox-build via vite-plugin-pwa, unified-engine via remark-validate-links, js-beautify via @vue/test-utils), forced by the package.json override `glob: ^14.0.3`; not bundled; ignore patterns are our own config, not attacker input. Fix: raise the override to `^14.0.7` (non-breaking).
+
+- [x] **high 8.7** GHSA-cf2h-pxjq-68xw (CVE-2026-140008) · npm `minimatch` 11.0.4 → fix 11.0.7 · `package-lock.json` · found 2026-12-02 · gone 2026-12-03 <!-- cve-watch:GHSA-cf2h-pxjq-68xw:npm/minimatch -->
+  minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`) https://osv.dev/vulnerability/GHSA-cf2h-pxjq-68xw
+  Triage (2026-12-03): dev-only — ReDoS-class on patterns; pulled by eslint, typescript-eslint, workbox-build, js-beautify, @npmcli/* and forced by the override `minimatch: ^11.0.4`; patterns come from our own configs, nothing bundled. Fix: raise the override to `^11.0.10` (non-breaking; closes all three minimatch items).
+- [x] **medium 5.9** GHSA-hqmv-qgp3-jx75 (CVE-2026-140007) · npm `minimatch` 11.0.4 → fix 11.0.8 · `package-lock.json` · found 2026-12-02 · gone 2026-12-03 <!-- cve-watch:GHSA-hqmv-qgp3-jx75:npm/minimatch -->
+  minimatch: Global pattern cache retains large expansions, enabling memory exhaustion https://osv.dev/vulnerability/GHSA-hqmv-qgp3-jx75
+  Triage (2026-12-03): dev-only — same paths as GHSA-cf2h-pxjq-68xw, short-lived build/lint processes; fix with the override `minimatch: ^11.0.10`.
+- [x] **medium 5.4** GHSA-c859-jr93-m5j4 (CVE-2026-140006) · npm `minimatch` 11.0.4 → fix 11.0.8 · `package-lock.json` · found 2026-12-02 · gone 2026-12-03 <!-- cve-watch:GHSA-c859-jr93-m5j4:npm/minimatch -->
+  minimatch: minimatch.escape() output matches more or less than the literal input https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4
+  Triage (2026-12-03): dev-only — build/lint tooling only, escape() not called by project code; fix with the override `minimatch: ^11.0.10`.
+- [x] **medium 5.3** GHSA-6jpm-p5cq-9q44 (CVE-2026-140012) · npm `terser` 5.51.2 → fix 5.51.3 · `package-lock.json` · found 2026-12-02 · gone 2026-12-03 <!-- cve-watch:GHSA-6jpm-p5cq-9q44:npm/terser -->
+  Terser: Input sourcemap sourcesContent leaks, revealing input source code https://osv.dev/vulnerability/GHSA-6jpm-p5cq-9q44
+  Triage (2026-12-03): not-reachable — build-time minifier (vite ^5.16 optional, @rollup/plugin-terser via workbox-build for sw.js), not in the bundle; no sourcemaps are emitted (no build.sourcemap, dist/ holds no .map) and the source is public anyway. Fix: `npm update terser` → 5.51.4 (in range, clean).
