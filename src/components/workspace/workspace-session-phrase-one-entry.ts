@@ -8,7 +8,7 @@
  * running session. Part of the session controller's chunk.
  */
 import type { InstrumentClef } from '@/domain/profile/instrument-clef'
-import { arrangerPhraseOf } from '@/session/session-history'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import { measureSeconds } from '@/session/session-timing'
 import type { SessionPhrase } from '@/session/session-types'
 import type { FitCandidate } from '@/session/session-runner'
@@ -80,7 +80,7 @@ export function phraseOneEntry(
     if (session.midi === null) throw new Error('session controller: no MIDI handling yet')
     const tempo = session.startingTempo
     const soundsAt = audio.phraseStartsAt(1)
-    audio.queuePhrase(1, arrangerPhraseOf(phrase), tempo)
+    audio.queuePhrase(1, phrasePartsOf(phrase), tempo)
     session.midi.phraseReady(1, phrase.outcome.result.timeline, tempo)
     const display = createSessionDisplay({
       audio,

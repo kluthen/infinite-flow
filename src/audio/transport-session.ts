@@ -7,8 +7,7 @@
  * session it is given, and throws, leaving it as it was, on a refused hand-over or phrase.
  */
 
-import { arrangeAccompaniment, ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
-import type { ArrangerPhrase, PartVoice } from '../domain/backing/accompaniment-part'
+import type { PartVoice, RenderedAccompaniment } from '../domain/backing/accompaniment-part'
 import type { AudioClock, AudioTime, ScheduledPartNote, SessionBus } from './audio-ports'
 import { phraseFirstBeat, phraseStartsAt, scheduleParts } from './backing-track'
 import { beatAt, clicksBetween, withTempoFrom, type ClickPlan } from './click-track'
@@ -185,7 +184,7 @@ function planWithPhraseTempo(
 }
 
 /**
- * Render phrase `phraseNumber`'s parts with the arranger, once, and queue every part's notes at
+ * Queue every part's notes of phrase `phraseNumber`, `parts` as the arranger rendered them, at
  * `tempo`, so the click runs at that tempo from the phrase's first beat and each note plays at its
  * exact position through the tempo map, from phrase 1's first beat. Every part is queued whatever
  * the switches say; planning sends only what `planWindow` sends. Phrases must come 1, 2, 3… in order,
@@ -193,7 +192,7 @@ function planWithPhraseTempo(
  * phrase was planned at the old tempo; otherwise, or on a refused tempo, this throws and the
  * queue and the tempo map are left as they were. A phrase never queued simply leaves silence: the
  * transport can't tell it is missing until the next call, which then throws (out of order, or
- * too late). The arranger's failures on a phrase it cannot render pass through.
+ * too late).
  */
 // @spec-link [[req_session_backing_track]]
 // @spec-link [[module_session_transport_tempo_map]]
@@ -203,7 +202,7 @@ function planWithPhraseTempo(
 export function queuePhrase(
   running: RunningSession,
   phraseNumber: number,
-  phrase: ArrangerPhrase,
+  parts: RenderedAccompaniment,
   tempo: number,
 ): void {
   if (phraseNumber !== running.nextPhrase) {
@@ -219,7 +218,6 @@ export function queuePhrase(
     )
   }
   const plan = planWithPhraseTempo(running, phraseNumber, tempo, phraseOneBeat)
-  const parts = arrangeAccompaniment(phrase, { arrangerVersion: ARRANGER_VERSION })
   const notes = scheduleParts(plan, phraseNumber, parts, phraseOneBeat)
   running.plan = plan
   running.pending = [...running.pending, ...notes]

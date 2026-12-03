@@ -16,6 +16,7 @@ import { arrangeAccompaniment, ARRANGER_VERSION } from '@/domain/backing/accompa
 import {
   PART_VOICES,
   type ArrangerPhrase,
+  type RenderedAccompaniment,
   type PartVoice,
 } from '@/domain/backing/accompaniment-part'
 import { addRational, type Rational } from '@/domain/time/rational'
@@ -39,6 +40,11 @@ function corpusPhrase(label: string): ArrangerPhrase {
 
 /** Two phrases of a C keyboard chain, each with notes in every part. */
 const PHRASES = [1, 2].map((p) => corpusPhrase(`c-keyboard-levels1-chain-p${p}`))
+
+/** The parts the transport queues for `phrase`: the arranger's, at the current version. */
+function partsOf(phrase: ArrangerPhrase): RenderedAccompaniment {
+  return arrangeAccompaniment(phrase, { arrangerVersion: ARRANGER_VERSION })
+}
 
 /** A part note as compared: its part, sound, velocity and audio times. */
 type PlacedPartNote = Omit<FakePartEvent, 'kind' | 'bus' | 'sounded' | 'scheduledAt'>
@@ -91,8 +97,8 @@ describe("a queued phrase's parts", () => {
   it('sends every note of each part switched on, at its time through the tempo map', () => {
     const { rig, transport } = rigWithParts(PART_VOICES)
     const { startAt } = transport.start({ tempo: 120 })
-    transport.queuePhrase(1, PHRASES[0]!, 120)
-    transport.queuePhrase(2, PHRASES[1]!, 90)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
+    transport.queuePhrase(2, partsOf(PHRASES[1]!), 90)
     rig.advanceTo(transport.phraseStartsAt(3) + 1)
 
     const plan = withTempoFrom(createClickPlan(startAt, 120), 20, 90)
@@ -109,7 +115,7 @@ describe("a queued phrase's parts", () => {
   it('sends each note within the look-ahead window before it starts', () => {
     const { rig, transport } = rigWithParts(PART_VOICES)
     transport.start({ tempo: 120 })
-    transport.queuePhrase(1, PHRASES[0]!, 120)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
     rig.advanceTo(transport.phraseStartsAt(2) + 1)
 
     for (const note of rig.partNotes()) {
@@ -121,7 +127,7 @@ describe("a queued phrase's parts", () => {
   it('sends nothing of a part switched off, and only the parts switched on', () => {
     const { rig, transport } = rigWithParts(['drums'])
     transport.start({ tempo: 120 })
-    transport.queuePhrase(1, PHRASES[0]!, 120)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
     rig.advanceTo(transport.phraseStartsAt(2) + 1)
 
     const voices = new Set(rig.partNotes().map((note) => note.voice))
@@ -132,7 +138,7 @@ describe("a queued phrase's parts", () => {
   it('sends a part switched on mid-session from its next planned note, never one started', () => {
     const { rig, transport } = rigWithParts([])
     const { startAt } = transport.start({ tempo: 120 })
-    transport.queuePhrase(1, PHRASES[0]!, 120)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
     const switchAt = transport.phraseStartsAt(1) + 3
     rig.advanceTo(switchAt)
     expect(rig.partNotes()).toEqual([])
@@ -152,7 +158,7 @@ describe("a queued phrase's parts", () => {
   it('stops sending a part switched off mid-session', () => {
     const { rig, transport } = rigWithParts(['fills', 'thirds'])
     transport.start({ tempo: 120 })
-    transport.queuePhrase(1, PHRASES[0]!, 120)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
     rig.advanceTo(transport.phraseStartsAt(1) + 2)
     transport.setPartOn('thirds', false)
     const offAt = rig.now()
@@ -177,7 +183,7 @@ describe("a queued phrase's parts", () => {
 
     const phraseOneAt = beatAt(createClickPlan(startAt, 120), 16)
     transport.startPhraseOneAt(phraseOneAt)
-    transport.queuePhrase(1, PHRASES[0]!, 120)
+    transport.queuePhrase(1, partsOf(PHRASES[0]!), 120)
     rig.advanceTo(transport.phraseStartsAt(2) + 1)
 
     expect(rig.partNotes().length).toBeGreaterThan(0)

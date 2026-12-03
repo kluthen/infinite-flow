@@ -25,10 +25,9 @@ import { fillsPart } from './fills-part'
 import { renderGuide } from './guide-renderer'
 import { leadFacts } from './lead-facts'
 import { thirdsPart } from './thirds-part'
+import { ARRANGER_VERSION } from './arranger-version'
 
-/** The version of the arranger's rules, kept with a session so a review renders the same parts. */
-// @spec-link [[module_accompaniment_arranger]]
-export const ARRANGER_VERSION = 1
+export { ARRANGER_VERSION }
 
 /**
  * The accompaniment settings a phrase's parts are rendered under: the arranger version whose

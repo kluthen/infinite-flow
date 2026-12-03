@@ -21,7 +21,7 @@ import {
 } from './audio-mix'
 import {
   PART_VOICES,
-  type ArrangerPhrase,
+  type RenderedAccompaniment,
   type PartVoice,
 } from '../domain/backing/accompaniment-part'
 import type { AudioOutput, AudioTime, ClockAnchor, MixGain, WakeTimer } from './audio-ports'
@@ -128,14 +128,14 @@ export interface AudioTransport {
    */
   readonly startPhraseOneAt: (soundsAt: AudioTime) => void
   /**
-   * Queue every part of the running session's phrase `phraseNumber` (1, 2, 3… in order), the
-   * arranger rendering them from `phrase` now, at `tempo` BPM, the phrase's tempo: the click runs
-   * at it from the phrase's first beat. Throws with no session running, before phrase 1's start is
-   * handed over in a session started without phrase 1, out of order, too late to play all of it,
-   * on phrase 1 at a tempo other than the starting tempo, on a later tempo that is not a whole
-   * 60..240 BPM, and on a phrase the arranger cannot render.
+   * Queue every part of the running session's phrase `phraseNumber` (1, 2, 3… in order), `parts`
+   * as the arranger rendered them for it just before the call, at `tempo` BPM, the phrase's tempo:
+   * the click runs at it from the phrase's first beat. Throws with no session running, before
+   * phrase 1's start is handed over in a session started without phrase 1, out of order, too late
+   * to play all of it, on phrase 1 at a tempo other than the starting tempo, and on a later tempo
+   * that is not a whole 60..240 BPM.
    */
-  readonly queuePhrase: (phraseNumber: number, phrase: ArrangerPhrase, tempo: number) => void
+  readonly queuePhrase: (phraseNumber: number, parts: RenderedAccompaniment, tempo: number) => void
   /**
    * When the running session's phrase `phraseNumber` (from 1) starts sounding, for any phrase up
    * to the one after the last queued: it depends only on phrase 1's start and the tempos of the
@@ -366,8 +366,8 @@ export function createAudioTransport(deps: AudioTransportDependencies): AudioTra
     outputLatency: () => unlockedOutput().outputLatency(),
     clockAnchor: () => unlockedOutput().anchor(),
     start,
-    queuePhrase: (phraseNumber, phrase, tempo) =>
-      queuePhrase(runningSession(), phraseNumber, phrase, tempo),
+    queuePhrase: (phraseNumber, parts, tempo) =>
+      queuePhrase(runningSession(), phraseNumber, parts, tempo),
     phraseStartsAt: (phraseNumber) => sessionPhraseStartsAt(runningSession(), phraseNumber),
     forceClickUntil: (until) => runningSession().bus.forceClickUntil(until),
     startPhraseOneAt: (soundsAt) => handOverPhraseOne(runningSession(), soundsAt),

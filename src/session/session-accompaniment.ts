@@ -4,7 +4,7 @@
  * accompaniment arranger renders its parts from it. Pure: no clock, no storage, no browser API.
  */
 
-import type { ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
+import type { ARRANGER_VERSION } from '../domain/backing/arranger-version'
 import {
   PART_VOICES,
   type ArrangerPhrase,

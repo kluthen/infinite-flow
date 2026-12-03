@@ -629,6 +629,25 @@ export function firstLoadLexiconViolations(graph) {
   )
 }
 
+/** The accompaniment arranger, as the module graph names it. */
+const arrangerModule = 'src/domain/backing/accompaniment-arranger.ts'
+
+/**
+ * The accompaniment arranger, if the first load holds it (see firstLoadChunks), with the chunk
+ * that holds it: the session's phrase steps call it right before queuing a phrase, and they load
+ * with the session controller, on demand, so the list is empty in a sound build.
+ *
+ * @param {ModuleGraph} graph
+ * @returns {{ chunk: string, module: string }[]}
+ */
+export function firstLoadArrangerViolations(graph) {
+  return firstLoadChunks(graph).flatMap((chunk) =>
+    chunk.modules
+      .filter((module) => module === arrangerModule)
+      .map((module) => ({ chunk: chunk.fileName, module })),
+  )
+}
+
 /**
  * The lexicon's words' file in the build, by file name, for the check's report of its size; an
  * empty list when the build has none.
@@ -865,6 +884,13 @@ async function verifyBoundaries() {
       `dist/${chunk} (the lexicon's first-load boundary: ${module} is in the first load)`,
     )
   }
+  // The arranger's boundary: it loads with the session controller, not in the first load.
+  for (const { chunk, module } of firstLoadArrangerViolations(moduleGraph)) {
+    violations.push(
+      `dist/${chunk} (the arranger's first-load boundary: ${module} is in the first load)`,
+    )
+  }
+
   const lexiconWordsFiles = lexiconWordsFileNames(moduleGraph)
   if (lexiconWordsFiles.length !== 1) {
     violations.push(
@@ -898,6 +924,9 @@ async function verifyBoundaries() {
   console.log(
     `The lexicon's first-load boundary passed: no src/lexicon/ or src/components/lexicon/ module, and not the lexicon's words, in the first load. ` +
       `The lexicon's words' file: ${await chunkSizes(distRoot, lexiconWordsFiles)} of ${lexiconWordsChunkByteBudget} B.`,
+  )
+  console.log(
+    `The arranger's first-load boundary passed: ${arrangerModule} is not in the first load.`,
   )
 }
 

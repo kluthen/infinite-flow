@@ -7,7 +7,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { UNSUPPORTED_RHYTHM_SETTINGS } from '@/domain/controls/unsupported-rhythm-settings'
-import { arrangerPhraseOf } from '@/session/session-accompaniment'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import type { SessionStartBlocker } from '@/session/session-start-conditions'
 import {
   controllerRig,
@@ -93,7 +93,7 @@ describe('session controller: start', () => {
     )
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(start).toHaveBeenCalledExactlyOnceWith({ tempo: 240 })
-    expect(queuePhrase).toHaveBeenCalledExactlyOnceWith(1, arrangerPhraseOf(rig.phraseOne), 240)
+    expect(queuePhrase).toHaveBeenCalledExactlyOnceWith(1, phrasePartsOf(rig.phraseOne), 240)
     expect(rig.controller.state.phase).toBe('count-in')
     expect(rig.controller.state.sessionTempo).toBe(240)
     expect(rig.controller.state.canStart).toBe(false)

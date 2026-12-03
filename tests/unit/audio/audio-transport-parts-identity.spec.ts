@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { AudioTransport } from '@/audio/audio-transport'
 import { beatAt, createClickPlan, withTempoFrom, type ClickPlan } from '@/audio/click-track'
+import { arrangeAccompaniment, ARRANGER_VERSION } from '@/domain/backing/accompaniment-arranger'
 import type { ArrangerPhrase } from '@/domain/backing/accompaniment-part'
 import { renderBacking } from '@/domain/backing/backing-renderer'
 import { renderGuide } from '@/domain/backing/guide-renderer'
@@ -46,9 +47,16 @@ function corpusPhrase(label: string): ArrangerPhrase {
   return corpusArrangerPhrase(corpusCase).phrase
 }
 
-/** Queue phrase `n` of the running session through the transport's queueing call. */
+/**
+ * Queue phrase `n` of the running session as a session's phrase steps do: the arranger renders
+ * its parts at the current version, then the transport queues them.
+ */
 function queue(transport: AudioTransport, n: number, phrase: ArrangerPhrase, tempo: number): void {
-  transport.queuePhrase(n, phrase, tempo)
+  transport.queuePhrase(
+    n,
+    arrangeAccompaniment(phrase, { arrangerVersion: ARRANGER_VERSION }),
+    tempo,
+  )
 }
 
 /** A whole-note position as quarter-note beats. */

@@ -50,7 +50,11 @@ as `WorkspaceSession.audio`.
 The notes of every part are decided outside `src/audio/`, by the pure accompaniment arranger
 `src/domain/backing/accompaniment-arranger.ts`, which renders a phrase's eight parts: the backing's
 bass and chords (from `backing-renderer.ts`, see [The backing](#the-backing)), the two guides and
-the four accompaniment parts. It lives in the domain so the MIDI export can reuse it.
+the four accompaniment parts. It lives in the domain so the MIDI export can reuse it. The
+transport never calls it: the session's phrase steps render a phrase's parts with it
+(`src/session/phrase-parts.ts`, `phrasePartsOf`) right before they queue the phrase, so the arranger
+loads with the session controller, on demand, not at start-up. Its version lives on its own in
+`arranger-version.ts`, for the code that only records it.
 
 ## The ports
 
@@ -201,13 +205,14 @@ arithmetic on audio time and reads no clock.
 
 ### The transport API
 
-- **`queuePhrase(phraseNumber, phrase, tempo)`** has the accompaniment arranger render the
-  phrase's eight parts once, at queue time, from `phrase` (an `ArrangerPhrase`: the phrase's
-  timeline, harmony, register window, scale and seed, which `arrangerPhraseOf` reads from a
-  session's phrase), queues every part's notes whatever the switches say, and puts the phrase at
+- **`queuePhrase(phraseNumber, parts, tempo)`** takes the phrase's eight parts as the accompaniment
+  arranger rendered them (a `RenderedAccompaniment`), which the caller renders synchronously right
+  before the call, at queue time, with `phrasePartsOf(phrase)` (the arranger at the current version
+  on what `arrangerPhraseOf` reads from a session's phrase: its timeline, harmony, register window,
+  scale and seed); it queues every part's notes whatever the switches say, and puts the phrase at
   `tempo` on the tempo map: from its first beat on, the clicks and every part run at that tempo
-  until a later phrase changes it. The arranger's failures on a phrase it cannot render pass
-  through. Phrases must come in order, 1, 2, 3 …, and each before planning has reached its start;
+  until a later phrase changes it. The arranger's failures on a phrase it cannot render throw from
+  the caller's render, before the transport is called. Phrases must come in order, 1, 2, 3 …, and each before planning has reached its start;
   phrase 1 must be at the starting tempo. It throws, leaving the queue and the map as they were,
   when no session is running, when the phrase is not the next one due, when phrase 1 is at another
   tempo, and when planning has already passed the phrase's start (queued too late).
@@ -252,11 +257,12 @@ follows it:
 
 **How the session controller wires it.** Right after `start`, the session controller (see
 [`docs/session-engine.md`](session-engine.md#the-session-controller)) queues phrase 1, the idle
-phrase as `arrangerPhraseOf` reads it, at the starting tempo. Then, on each `phrase-tempo` output
-of the session engine (see [`docs/session-engine.md`](session-engine.md)), it queues that phrase's
-number with the phrase its `phrase-ready` gave (a repeat included), read the same way, at the
-tempo the engine fixed for it. A fresh Jam's phrase 1 is queued the same way at the hand-over
-(`workspace-session-phrase-one-entry.ts`). The three calls are direct, with no helper between.
+phrase's parts as `phrasePartsOf` renders them, at the starting tempo. Then, on each `phrase-tempo`
+output of the session engine (see [`docs/session-engine.md`](session-engine.md)), it queues that
+phrase's number with the parts of the phrase its `phrase-ready` gave (a repeat included), rendered
+the same way, at the tempo the engine fixed for it. A fresh Jam's phrase 1 is queued the same way
+at the hand-over (`workspace-session-phrase-one-entry.ts`). The three calls render and queue
+directly, with only `phrasePartsOf` between.
 Phrase 1 gets neither output, which is why
 it is queued at start. The engine fixes each later phrase's tempo at its deadline, the start of the
 last measure of the phrase before, so it is queued a measure before it starts, well ahead of the
@@ -372,7 +378,8 @@ sound library replaces only the last:
 
 How the transport plays them:
 
-- **From the same call as the backing.** `queuePhrase` renders and places both guides' notes for
+- **From the same call as the backing.** `queuePhrase` places both guides' notes, rendered by the
+  arranger with the backing's right before the call, for
   every phrase, whatever the switches say, from phrase 1's first beat; nothing sounds before
   phrase 1 or outside a running session.
 - **Sent only while switched on.** Each look-ahead window sends the bus only the notes of a guide
@@ -449,8 +456,8 @@ the library was set up by phrase 1, and the four accompaniment parts on it alone
 The four **accompaniment parts**, Thirds, Counter-melody, Fills and Drums, play beside the backing
 and the guides. Each is a mix channel of its own, with its switch and volume.
 
-- **Queued with the phrase.** `queuePhrase` has the arranger render all eight parts of the phrase
-  once, at queue time, and queues every one, on or off, so a part switched on mid-session needs no
+- **Queued with the phrase.** The caller has the arranger render all eight parts of the phrase
+  once, at queue time, synchronously, and `queuePhrase` queues every one, on or off, so a part switched on mid-session needs no
   new render. None is queued before phrase 1, in a session started with phrase 1 or without it.
 - **Sent only while switched on.** Each look-ahead window sends the bus the backing's notes always
   (its on/off gain mutes them) and a guide's or a part's notes only while its switch is on.
