@@ -20,6 +20,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import {
   KEYS,
   connectThroughSheet,
@@ -352,7 +353,7 @@ test.describe('a sound change while my instrument has kept sessions', () => {
         'aria-valuenow',
         change.shown.value,
       )
-      await page.waitForTimeout(300)
+      await untilStorageIdle(page)
       expect(await instrumentRecords(page)).toEqual([instrumentBefore])
       expect(await storedKeys(page)).toEqual(allFive(seeded))
 
@@ -406,7 +407,7 @@ test('the check’s use for my instrument that changes its transposition names t
     { label: 'Back', primary: false },
   ])
   await expect(sheetActionButton(page, 'Use and erase')).toHaveClass(/btn-error/)
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await storedKeys(page)).toEqual(allFive(seeded))
 
   await sheetActionButton(page, 'Use and erase').click()
@@ -441,7 +442,7 @@ test('a name change saves with no warning and keeps every session', async ({ pag
     .poll(() => instrumentRecords(page))
     .toEqual([expect.objectContaining({ name: 'Tenor two', writtenRange: TENOR_RANGE })])
   await expect(radio(page, INSTRUMENT_GROUP, 'Tenor two')).toHaveAttribute('aria-checked', 'true')
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await storedKeys(page)).toEqual(allFive(seeded))
   expect(await recordsUnder(page, [...seeded.mine, ...seeded.tenor])).toEqual(before)
 })
@@ -484,7 +485,7 @@ test('a clef change saves with no warning and keeps the session; the kept bass-c
       expect.objectContaining({ clef: 'treble', writtenRange: LOW_KEYS_BASS.writtenRange }),
     ])
   await expect.poll(() => staffClefs(page)).toEqual([G_CLEF])
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await recordsUnder(page, [key])).toEqual(before)
 
   const date = await sessionDateOf(page, startAt(1))
@@ -560,7 +561,7 @@ test('with only the tenor’s kept sessions, a range change saves at once, with 
   await expect
     .poll(() => instrumentRecords(page))
     .toEqual([expect.objectContaining({ writtenRange: { minMidi: 59, maxMidi: 84 } })])
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await recordsUnder(page, [tenor])).toEqual(before)
   expect((await storedKeys(page)).sessionSummaries).toEqual([tenor])
 })
@@ -599,7 +600,7 @@ test('in an outdated tab, the sheet shows the reload line, its steppers disabled
 
   await sheetClose(page).click()
   await expect(mySheet(page)).toHaveCount(0)
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(changesBefore)
   expect(await databaseKeys(page)).toEqual(stored)
 })
@@ -649,7 +650,7 @@ test('a refused save-and-erase keeps the warning with its error line; the old ra
   await expect(sheetActionButton(page, 'Save and erase')).toBeEnabled()
   expect(await storedKeys(page)).toEqual(allFive(seeded))
   expect(await instrumentRecords(page)).toEqual([instrumentBefore])
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   await expect(page.locator('.app-notice-row')).toHaveCount(0)
 
   // Out of the sheet and back: my instrument keeps its old range.

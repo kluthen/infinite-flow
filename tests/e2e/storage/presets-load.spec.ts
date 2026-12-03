@@ -19,6 +19,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import {
   harnessSnapshot,
   queueSessionSeeds,
@@ -461,7 +462,7 @@ for (const read of ['fail', 'slow'] as const) {
 
     await choosePreset(page, 'Jazz')
     await expectSummary(page, 'C Ionian · Jazz · Lift · Shaped')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     expect(await portChanges(page)).toBe(0)
     expect(await databaseRecords(page)).toEqual(stored)
   })
@@ -485,7 +486,7 @@ test('an outdated tab lists the player presets it read, keeps their selection, a
 
   await choosePreset(page, 'Early morning')
   await expectSummary(page, 'C Ionian · Early morning · Lift · Shaped')
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(0)
   expect(await databaseRecords(page)).toEqual(stored)
 })

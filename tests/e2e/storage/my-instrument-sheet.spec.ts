@@ -8,6 +8,7 @@
 
 import { expect, test } from '@playwright/test'
 
+import { untilWorkspaceSettled } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { harnessSnapshot } from '../release/harness-helpers'
 import { readyToStart } from '../session/session-helpers'
@@ -263,7 +264,7 @@ test('a name change alone relabels the fourth segment and keeps the phrase; the 
   await expect
     .poll(() => instrumentRecords(page))
     .toEqual([expect.objectContaining({ name: 'Night tenor', template: 'bb-tenor' })])
-  await page.waitForTimeout(300)
+  await untilWorkspaceSettled(page)
   expect(await idleRequests(page)).toHaveLength(requestsBefore)
   const after = await harnessSnapshot(page)
   expect(after.timeline).toBe(before.timeline)

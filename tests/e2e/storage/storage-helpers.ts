@@ -8,6 +8,7 @@
 import { expect, type Page } from '@playwright/test'
 
 import { openHarness, reloadUntilReady } from '../harness-open'
+import { untilStorageIdle } from '../storage-idle'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 /** Every control's shown value at one moment, and the theme applied to the page. */
@@ -134,10 +135,12 @@ export function seedMyInstrument(
 }
 
 /**
- * Reload the page, so the load reads what is stored, and wait until it is ready, within the
- * open bound.
+ * Wait until the page's storage is idle (no transaction open, no port call in flight), so no
+ * write is cut off; then reload the page, so the load reads what is stored, and wait until it is
+ * ready, within the open bound.
  */
 export async function reloadHarness(page: Page): Promise<void> {
+  await untilStorageIdle(page)
   await reloadUntilReady(page, { ready: sessionLoaded })
 }
 

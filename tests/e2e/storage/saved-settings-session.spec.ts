@@ -20,6 +20,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import {
   queueSessionSeeds,
   sessionSeedsDrawn,
@@ -300,8 +301,9 @@ test("a write spy on IndexedDB sees no write from Start to the session's end, th
   await click.click()
   await expect(click).toHaveAttribute('aria-pressed', 'false')
   await clockTo(page, (await sessionTimeline(page)).countInEndsAt + 4)
-  // A write the hold failed to hold would land within a few milliseconds of its change.
-  await page.waitForTimeout(500)
+  // A write the hold failed to hold would start in its change's handler: once the storage is
+  // idle, it is done and the spy has seen it.
+  await untilStorageIdle(page)
   expect(await writesIn(page, 'session')).toEqual([])
 
   await setPhase(page, 'ended')

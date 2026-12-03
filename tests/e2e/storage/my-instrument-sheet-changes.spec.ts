@@ -6,6 +6,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilStorageIdle, untilWorkspaceSettled } from '../storage-idle'
 import {
   KEYS,
   clickControllerStatus,
@@ -145,7 +146,7 @@ test.describe('deleting my instrument', () => {
     )
     await expect(instrumentActions(page)).toHaveText('Create my instrument')
     await expect.poll(() => instrumentRecords(page)).toEqual([])
-    await page.waitForTimeout(300)
+    await untilWorkspaceSettled(page)
     expect(await idleRequests(page)).toHaveLength(requestsBefore)
     const after = await harnessSnapshot(page)
     expect(after.timeline).toBe(before.timeline)
@@ -182,7 +183,7 @@ test('a new one starts in treble clef; bass clef saved redraws the phrase withou
   await expect.poll(() => staffClefs(page)).toEqual([F_CLEF])
   await expect.poll(() => staffHeights(page)).toEqual([160])
   await untilIdleDrawn(page)
-  await page.waitForTimeout(300)
+  await untilWorkspaceSettled(page)
   expect(await idleRequests(page)).toHaveLength(requestsBefore)
   const after = await harnessSnapshot(page)
   expect(after.timeline).toBe(before.timeline)
@@ -264,7 +265,7 @@ test.describe('a clef change re-checks the phrases pre-generated at Idle', () =>
 
     // Every ready phrase was checked again, and none was discarded: nothing new is attempted.
     await expect.poll(() => fitChecks(page)).toBeGreaterThanOrEqual(checksBefore + 4)
-    await page.waitForTimeout(500)
+    await untilWorkspaceSettled(page)
     expect(await backgroundRecordsFrom(page, from)).toEqual([])
     expect(await playerOrSessionRecordsFrom(page, from)).toEqual([])
     await startSession(page)
@@ -290,6 +291,6 @@ test('the first save of my instrument asks for persistent storage once, a second
   await expect
     .poll(() => instrumentRecords(page))
     .toEqual([expect.objectContaining({ name: 'Tenor two' })])
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await persistCalls(page)).toBe(1)
 })

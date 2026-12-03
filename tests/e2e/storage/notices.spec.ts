@@ -27,6 +27,7 @@ import {
   toRunning,
 } from '../session/session-helpers'
 import { clockTo, phraseStartsAt } from '../session/session-midi-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import { radio } from '../workspace/helpers'
 import {
   gotoStorageHarness,
@@ -47,9 +48,6 @@ const STORAGE_FULL =
 const SAVE_FAILED =
   "Something couldn't be saved on this device. The app keeps working, but this change may be lost when the page closes."
 
-/** How long a save, or a notice it raises, takes at most to land on this harness. */
-const SETTLE_MS = 300
-
 /** The notice row's notices. */
 function notices(page: Page): Locator {
   return page.locator('.layout-workspace > .app-notice-row > .app-notice')
@@ -67,9 +65,9 @@ async function expectNotice(page: Page, text: string, buttons: readonly string[]
   await expect(notices(page).getByRole('button')).toHaveText([...buttons])
 }
 
-/** Expect no notice row at all, after giving a late save time to raise one. */
+/** Expect no notice row at all, once the storage is idle, so a late save has raised its notice. */
 async function expectNoNotice(page: Page): Promise<void> {
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   await expect(page.locator('.app-notice-row')).toHaveCount(0)
 }
 
@@ -113,7 +111,7 @@ async function changeTheme(page: Page): Promise<void> {
   const before = await portChanges(page)
   await pickTheme(page, dark === 'true' ? 'Light' : 'Dark')
   await expect.poll(() => portChanges(page)).toBe(before + 1)
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
 }
 
 /** Mark the notice's element, to tell later whether it changed in place. */
@@ -150,7 +148,7 @@ test('data written by a newer version: the outdated notice in its saved-data wor
   await expect(sessionAction(page)).toHaveText('Start session')
   await expect(noticeButton(page, 'Reload')).toBeEnabled()
 
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(0)
 })
 
@@ -211,7 +209,7 @@ test('the database deleted from a second page: the outdated notice in the newer 
   await expectNotice(page, OUTDATED_SAVED_DATA, ['Reload'])
   expect(await savingState(page)).toBe('off-outdated')
   await pickTheme(page, 'Dark')
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(0)
 })
 
@@ -232,7 +230,7 @@ for (const read of ['fail', 'slow'] as const) {
     expect(await savingState(page)).toBe('off-unreadable')
 
     await pickTheme(page, 'Light')
-    await page.waitForTimeout(SETTLE_MS)
+    await untilStorageIdle(page)
     expect(await portChanges(page)).toBe(0)
   })
 }

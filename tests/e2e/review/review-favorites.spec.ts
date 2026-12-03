@@ -15,6 +15,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { reviewLink, reviewPanel, reviewTitle } from './review-helpers'
 import {
@@ -224,7 +225,7 @@ test.describe('Pin and Unpin', () => {
     await sheetAction(page, 'Unpin').click()
     await pinButton(page).click()
     await expect(pinButton(page)).toHaveText('Unpin')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     expect(await persistCalls(page)).toBe(1)
   })
 })

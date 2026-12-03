@@ -8,6 +8,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { untilWorkspaceSettled } from '../storage-idle'
 import { radio } from '../workspace/helpers'
 import { KEYS, connectDevice } from '../session/session-midi-helpers'
 import {
@@ -98,8 +99,9 @@ test('every seeded setting loads, the workspace is first drawn with it, and no c
   await expect(page.getByLabel('Backing volume')).toHaveValue('0.3')
   await page.getByRole('button', { name: 'Volume' }).first().click()
 
-  // The controller, its own chunk, has loaded since the first draw; nothing moved.
-  await page.waitForTimeout(500)
+  // The controller, its own chunk, has loaded since the first draw (the reload waited for it);
+  // once generation and saving have settled, nothing moved.
+  await untilWorkspaceSettled(page)
   expect(await shownControls(page)).toEqual(drawn)
   expect(await loadReport(page)).toEqual({ outcome: 'saved-data-read', saving: 'on' })
 })

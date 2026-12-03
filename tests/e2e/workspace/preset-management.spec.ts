@@ -25,6 +25,7 @@
  */
 import { expect, test } from '@playwright/test'
 
+import { untilNextFrame } from '../storage-idle'
 import {
   KEYS,
   clickControllerStatus,
@@ -483,7 +484,7 @@ test('during a session every action is disabled, the row as it was at Start, and
   for (const label of PLAYER_ROW) await expect(actionButton(page, label)).toBeDisabled()
   await actionButton(page, 'Save as new preset').click({ force: true })
   await actionButton(page, 'Rename preset').click({ force: true })
-  await page.waitForTimeout(300)
+  await untilNextFrame(page)
   await expect(presetSheet(page)).toHaveCount(0)
 
   await sessionAction(page).click()
@@ -505,7 +506,7 @@ test('while a preset sheet is open the starting note starts nothing', async ({ p
 
   await openSheet(page, 'Save as new preset', 'Save as a new preset')
   await play(page, KEYS, startingNote)
-  await page.waitForTimeout(300)
+  await untilNextFrame(page)
   expect((await sessionState(page)).phase).toBe('idle')
   await sheetButton(page, 'Cancel').click()
   await expect(actionButton(page, 'Save as new preset')).toBeFocused()

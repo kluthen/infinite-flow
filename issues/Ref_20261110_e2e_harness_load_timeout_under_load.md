@@ -4,7 +4,7 @@
 **Ref:** `ISS-017`
 **Date:** 2026-11-10
 **Severity:** Low
-**Status:** Open
+**Status:** Resolved
 **Component:** `tests/e2e/audio/audio-harness-helpers.ts`
 **Affects:** `tests/e2e/controller/controller-helpers.ts`, `tests/e2e/audio/audio-guide.spec.ts`,
 `tests/e2e/audio/audio-transport-mix.spec.ts`, `tests/e2e/accessibility.spec.ts`, `npm run quality`,
@@ -78,6 +78,23 @@ Observed on `v3.3-w0` 78ce77c6:
 
 ---
 
+## Resolution
+
+- **Harness waits:** fixed by v4.1 chunk 2a (commit 6ddb6ece, review §4.6 P1): every harness open
+  goes through `openHarness` / `reloadUntilReady` (`tests/e2e/harness-open.ts`), bounded at 15 s,
+  logging the network and page errors on failure, and retrying once on
+  `net::ERR_NETWORK_CHANGED`, the main cause found by the review. Covered by
+  `tests/e2e/harness-open.spec.ts`.
+- **Real-time count:** fixed by 4491dfef (v4.0 wave 2 gate): `audio-guide.spec.ts` reads the
+  scheduled and heard backing notes in one page task (`backingSnapshot`), so the look-ahead cannot
+  schedule between the two reads (the 15 vs 19 was that gap). v4.1 chunk 2b (review §4.6 P4)
+  checked the other real-clock audio specs (`audio-backing`, `audio-transport-real`,
+  `parts-played`, `sound-library-real`; `audio-transport-mix` and `part-lights` run on the fake
+  clock): none counts notes across two reads of a running clock, so no range was needed; a
+  comment at the assertion says why the exact count holds.
+
+---
+
 ## Recommended Fix
 
 **Short term:** Run wave gates only on an idle machine (load under ~2.5 before starting). When a
@@ -109,3 +126,11 @@ pregeneration on).
 - `tests/e2e/audio/audio-transport-mix.spec.ts`
 - `tests/e2e/accessibility.spec.ts`
 - `specs/versions/v3/wave-log-v3.3.md` (wave 0 gate)
+
+---
+
+## Change Log
+
+- **2026-12-03**: Resolved: harness waits bounded by `openHarness` (6ddb6ece, v4.1 chunk 2a);
+  the real-time count by `backingSnapshot` (4491dfef), the other real-clock specs checked in v4.1
+  chunk 2b.

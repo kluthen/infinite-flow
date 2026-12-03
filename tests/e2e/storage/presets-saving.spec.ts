@@ -23,6 +23,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { harnessSnapshot } from '../release/harness-helpers'
 import { playSession, summaryOf, untilKept } from '../review/review-tools-helpers'
 import { gotoSessionHarness } from '../session/session-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import {
   collectDownloads,
   exportEach,
@@ -61,9 +62,6 @@ import {
 
 // The export file names are the session's start in the player's local time: fix the zone.
 test.use({ timezoneId: 'Europe/Paris' })
-
-/** How long a save, or a notice it raises, takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 const STORAGE_FULL =
   "This device has no room left for the app's data, so something couldn't be saved. Deleting sessions you no longer need frees space."
@@ -209,7 +207,7 @@ test("rename leaves a kept session's label as it was", async ({ page }) => {
   await expectPresetShown(page, 'Afterhours')
   await expect(reviewPanel(page).locator('.review-summary')).toContainText('Late night')
   await expect(reviewPanel(page).locator('.review-summary')).not.toContainText('Afterhours')
-  await page.waitForTimeout(300)
+  await untilStorageIdle(page)
   expect(await summaryOf(page, key ?? '')).toMatchObject({ presetLabel: 'Late night' })
 })
 
@@ -256,7 +254,7 @@ test('the first Save as new of a visit asks for persistent storage once, a renam
   await openSheet(page, 'Delete preset', 'Delete the preset “Afterhours”?')
   await sheetButton(page, 'Delete preset').click()
   await expectPresetShown(page, 'Custom')
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await persistCalls(page)).toBe(0)
 
   await saveAsNew(page, 'Night drive')
@@ -267,7 +265,7 @@ test('the first Save as new of a visit asks for persistent storage once, a renam
   await expect
     .poll(async () => (await presetRecordNamed(page, 'Night drive')).controls)
     .toMatchObject({ contour: 'Falling' })
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await persistCalls(page)).toBe(1)
 })
 
@@ -297,7 +295,7 @@ async function expectPresetsLastForThePage(page: Page): Promise<void> {
   await expectActions(page, ['Save as new preset', 'Rename preset'])
   await expect(actionButton(page, 'Delete preset')).toHaveCount(0)
 
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(changes)
   expect(await databaseRecords(page)).toEqual(stored)
 }

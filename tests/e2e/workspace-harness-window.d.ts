@@ -567,8 +567,9 @@ interface WorkspaceHarnessApi {
   backgroundGeneration: () => WorkspaceHarnessBackgroundGeneration
   /**
    * Arm forced generation failures using the given real orchestration failure code: the `count`
-   * (default 1) `generate` calls in a row after `skip` more (default 0) have passed through for
-   * real. Arming again replaces what is still armed.
+   * (default 1) foreground `generate` calls in a row after `skip` more (default 0) have passed
+   * through for real. A background attempt (`background` in its record) never takes an armed
+   * failure nor counts toward `skip`. Arming again replaces what is still armed.
    */
   failNextGeneration: (
     code: WorkspaceHarnessGenerationFailureCode,
@@ -954,7 +955,20 @@ interface WorkspaceHarnessHeldLoad {
   seedVersionFourPresets: (presets: readonly WorkspaceHarnessPresetInput[]) => Promise<void>
 }
 
+/**
+ * The workspace harness page's storage activity now (storage-activity.ts): IndexedDB
+ * transactions open, storage port calls in flight, and how many of both have started since the
+ * page loaded.
+ */
+interface WorkspaceHarnessStorageActivity {
+  readonly openTransactions: number
+  readonly portCallsInFlight: number
+  readonly started: number
+}
+
 interface Window {
   __workspaceHarness: WorkspaceHarnessApi
   __workspaceHarnessHeldLoad?: WorkspaceHarnessHeldLoad
+  /** Published before the load, on the workspace harness page only. */
+  __workspaceHarnessStorageActivity?: () => WorkspaceHarnessStorageActivity
 }

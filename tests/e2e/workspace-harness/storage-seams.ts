@@ -92,6 +92,7 @@ import {
   type StoreName,
 } from '../../../src/storage/storage-port'
 import { createEarlierVersionSeeds } from './earlier-version-seams'
+import { trackPortCall } from './storage-activity'
 
 /** How the harness runs the load: at once, or held until the spec releases it. */
 export type HarnessStorageLoadMode = 'immediate' | 'held'
@@ -138,7 +139,8 @@ interface PortInjections {
 /**
  * The app's port over `real`: each read failed or delayed per the read mode, a kept
  * session's body read refused while those reads are, each change (Delete everything included)
- * counted, then refused when a refusal is set.
+ * counted, then refused when a refusal is set; every call counted in flight for the storage
+ * activity (storage-activity.ts) until it settles.
  */
 function injectedPort(real: StoragePort, injections: PortInjections): StoragePort {
   const read = async <T>(operation: () => Promise<T>, store?: StoreName): Promise<T> => {
@@ -160,14 +162,18 @@ function injectedPort(real: StoragePort, injections: PortInjections): StoragePor
   }
   return {
     ...real,
-    read: (store, key) => read(() => real.read(store, key), store),
-    readAll: (store) => read(() => real.readAll(store)),
-    readKeyed: (store) => read(() => real.readKeyed(store)),
-    readKeys: (store) => read(() => real.readKeys(store)),
-    write: (store, key, record) => change(() => real.write(store, key, record)),
-    delete: (store, key) => change(() => real.delete(store, key)),
-    apply: (changes) => change(() => real.apply(changes)),
-    deleteEverything: () => change(() => real.deleteEverything()),
+    read: (store, key) => trackPortCall(() => read(() => real.read(store, key), store)),
+    readAll: (store) => trackPortCall(() => read(() => real.readAll(store))),
+    readKeyed: (store) => trackPortCall(() => read(() => real.readKeyed(store))),
+    readKeys: (store) => trackPortCall(() => read(() => real.readKeys(store))),
+    write: (store, key, record) =>
+      trackPortCall(() => change(() => real.write(store, key, record))),
+    delete: (store, key) => trackPortCall(() => change(() => real.delete(store, key))),
+    apply: (changes) => trackPortCall(() => change(() => real.apply(changes))),
+    deleteEverything: () => trackPortCall(() => change(() => real.deleteEverything())),
+    estimate: () => trackPortCall(() => real.estimate()),
+    persisted: () => trackPortCall(() => real.persisted()),
+    persist: () => trackPortCall(() => real.persist()),
   }
 }
 

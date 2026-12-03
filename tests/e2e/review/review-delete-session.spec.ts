@@ -12,6 +12,7 @@
  */
 import { expect, test } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { expectReviewShowing, playUntilPhrase, reviewLink, reviewPanel } from './review-helpers'
 import {
@@ -112,7 +113,7 @@ test.describe('Delete session', () => {
     await expect(star(page, 1)).toHaveAttribute('aria-pressed', 'true')
     await expect(pinButton(page)).toHaveText('Unpin')
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     expect(await portChanges(page)).toBe(0)
   })
 })
@@ -136,7 +137,7 @@ test.describe('a session whose own save failed', () => {
     // A failed retry changes nothing shown.
     await pinButton(page).click()
     await expect(pinButton(page)).toHaveText('Unpin')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
 
     await page.evaluate(() => window.__workspaceHarness.storage.refuseSaves(null))

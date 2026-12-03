@@ -41,6 +41,7 @@ import {
 import { gotoJamIdle, jamToRunning, startJamByClick } from '../session/jam-helpers'
 import { connectDevice } from '../session/session-midi-helpers'
 import { sessionAction } from '../session/session-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import { expectChecked, jamFrame, modeSegment } from '../workspace/jam-mode-helpers'
 import { reviewLink } from '../review/review-helpers'
 import {
@@ -60,9 +61,6 @@ test.beforeEach(({ page }) => {
 })
 
 test.afterEach(() => expectNoPageErrors())
-
-/** How long a save takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 /** What a kept Jam session's body holds of its Jam part. */
 interface StoredJamBody {
@@ -245,7 +243,7 @@ test.describe('a Jam in a visit that saves nothing', () => {
 
       await jamThenStop(page)
       await expect(keepLine(page)).toHaveText(NOT_SAVED)
-      await page.waitForTimeout(SETTLE_MS)
+      await untilStorageIdle(page)
 
       expect(await portChanges(page)).toBe(from)
       expect(await keyedRecords(page, 'sessionSummaries')).toEqual([])

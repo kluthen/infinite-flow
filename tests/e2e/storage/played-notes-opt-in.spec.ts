@@ -21,6 +21,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import {
   HELD_NOTE_SECONDS,
@@ -406,7 +407,7 @@ test.describe('while saving is off, or a change is refused', () => {
     await expect(deletePlayedNotesButton(page)).toHaveCount(0)
     await keepPlayedNotesToggle(page).click()
     await expect(keepPlayedNotesToggle(page)).toHaveAttribute('aria-pressed', 'false')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
 
     await expect(sheet(page)).toHaveCount(0)
     expect(await portChanges(page)).toBe(0)
