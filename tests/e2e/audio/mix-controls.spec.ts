@@ -1,13 +1,13 @@
 /**
  * The audio mix in the score toolbar, on the workspace harness's fake audio clock: the `Backing`
- * and `Click` toggles and the `Volume` popover's two sliders set the transport's mix at every
+ * and `Click` toggles and the `Volume` popover's sliders set the transport's mix at every
  * landscape breakpoint; the popover opens, closes and moves focus as the design sets; the click
  * volume at its lowest step still sounds; the levels survive closing and reopening the popover;
  * and the mix takes its own toolbar line below `bp-tablet-landscape`, the trailing end from it up.
  * From `bp-tablet-landscape` up, the mix shows two rows, the second opening with the four part
  * switches in their group "Accompaniment parts", off by default, each turning its part on and off;
  * the switches are saved as turned and come back after a reload. Their playing lights are covered
- * by part-lights.spec.ts.
+ * by part-lights.spec.ts, the Volume panel's parts' sliders and columns by mix-volume-panel.spec.ts.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
@@ -39,12 +39,16 @@ const GUIDES = [
   { name: 'Rhythm guide', on: 'rhythmGuideOn', volume: 'rhythmGuideVolume' },
 ] as const
 
-/** The popover's four sliders' names, in their order. */
+/** The popover's eight sliders' names, in their order. */
 const SLIDER_NAMES = [
   'Backing volume',
   'Click volume',
   'Melody guide volume',
   'Rhythm guide volume',
+  'Thirds volume',
+  'Counter-melody volume',
+  'Fills volume',
+  'Drums volume',
 ] as const
 
 /** The toolbar toggle named `name` (its accessible name is the name alone). */
@@ -198,14 +202,14 @@ for (const viewport of VIEWPORTS) {
     })
 
     // @test-link [[req_guide_playback]]
-    test('the guide sliders set the transport mix, down to silence, after the four sliders in order', async ({
+    test('the guide sliders set the transport mix, down to silence, among the eight sliders in order', async ({
       page,
     }) => {
       await gotoAt(page, viewport)
       const { range, defaults } = await mixDesign(page)
 
       await openPopover(page)
-      await expect(popover(page).getByRole('slider')).toHaveCount(4)
+      await expect(popover(page).getByRole('slider')).toHaveCount(8)
       for (const [index, name] of SLIDER_NAMES.entries()) {
         await expect(popover(page).getByRole('slider').nth(index)).toHaveAccessibleName(name)
       }

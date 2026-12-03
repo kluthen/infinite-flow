@@ -8,12 +8,15 @@
  * player's saved mix; each toggle the player turns is saved with the value the transport then
  * holds (during a session, written when it ends). While a session runs, the lights are read from
  * the transport's heard part notes once a frame; with none, the frame loop stops and they are dark.
+ * Once the sound library has failed, the part switches show the parts unavailable, from Idle on
+ * (a failure during a session shows as it ends): disabled, off, dark and described by a note.
  */
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, useId, watch } from 'vue'
 
 import { channelOn, type AudioMix, type DesignTokenSource } from '@/audio/audio-mix'
 import type { GuideRole } from '@/audio/sound-roles'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { SoundLibraryStatus } from '@/audio/sound-library-loader'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { SettingChanges } from '@/storage/settings-saver'
 import MixPartSwitch from './MixPartSwitch.vue'
@@ -36,11 +39,17 @@ const props = withDefaults(
     sessionTempo?: number | null
     /** The frame loop the lights are read in; the browser's animation frames by default. */
     frames?: FramePort
+    /**
+     * The state of the page's one sound-library loader; none (the default) in a test, where the
+     * parts are never shown unavailable.
+     */
+    soundLibrary?: SoundLibraryStatus | null
   }>(),
   {
     // The volume panel's own default (the page's computed style) when none is given.
     designTokens: undefined,
     sessionTempo: null,
+    soundLibrary: null,
     frames: () => ({
       request: (callback: () => void) => requestAnimationFrame(() => callback()),
       cancel: (handle: number) => cancelAnimationFrame(handle),
@@ -185,6 +194,41 @@ watch(
 )
 
 onBeforeUnmount(stopLights)
+
+/**
+ * Whether the parts are shown unavailable: the sound library had failed when last read at Idle.
+ * Display only: the transport's mix and the saved switches keep the player's choice.
+ */
+const partsUnavailable = ref(false)
+const partsNoteId = useId()
+
+/**
+ * Read the library's state into what the switches show, at Idle only: a failure during a session
+ * changes nothing on screen until the session ends, the toolbar keeping its size then.
+ */
+// @spec-link [[rule_parts_unavailable_without_sound_library]]
+function showLibraryState(): void {
+  if (props.sessionTempo !== null) return
+  partsUnavailable.value = props.soundLibrary?.state() === 'failed'
+}
+
+// Follow the loader's state while mounted; the listener stops with the component.
+watch(
+  () => props.soundLibrary,
+  (status, _previous, onCleanup) => {
+    showLibraryState()
+    if (status !== null) onCleanup(status.onStateChange(showLibraryState))
+  },
+  { immediate: true },
+)
+
+// A session's end shows a failure that landed during it.
+watch(
+  () => props.sessionTempo === null,
+  (idle) => {
+    if (idle) showLibraryState()
+  },
+)
 </script>
 
 <template>
@@ -230,8 +274,10 @@ onBeforeUnmount(stopLights)
           v-for="toggle in PART_SWITCHES"
           :key="toggle.part"
           :label="toggle.label"
-          :on="channelOn(mix, toggle.part)"
-          :lit="lights[toggle.part]"
+          :on="!partsUnavailable && channelOn(mix, toggle.part)"
+          :lit="!partsUnavailable && lights[toggle.part]"
+          :disabled="partsUnavailable"
+          :described-by="partsUnavailable ? partsNoteId : null"
           @toggle="togglePart(toggle)"
         />
       </div>
@@ -242,5 +288,8 @@ onBeforeUnmount(stopLights)
         :design-tokens="designTokens"
       />
     </div>
+    <p v-if="partsUnavailable" :id="partsNoteId" class="field-note mix-parts-note">
+      Their sounds didn't load. Check that you're online, then reload the page.
+    </p>
   </div>
 </template>

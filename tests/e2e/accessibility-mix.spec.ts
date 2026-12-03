@@ -4,6 +4,8 @@
  * fake audio clock at bp-tablet-landscape, two parts on and the Drums light lit. Beside the scan,
  * the group's and the switches' accessible names, their pressed state, the lights hidden from
  * assistive technology and no live region around them, so a light's change is never announced.
+ * Then at Idle with the sound library failed (`?soundLibrary=failed`): the four switches disabled
+ * and described by `mix-parts-note`.
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
@@ -65,6 +67,29 @@ for (const theme of ['Light', 'Dark'] as const) {
         ),
       )
     expect(announced).toBe(false)
+    await page.waitForFunction(() =>
+      document.getAnimations().every((animation) => !(animation instanceof CSSTransition)),
+    )
+
+    const results = await new AxeBuilder({ page }).analyze()
+    expect(results.violations, describeViolations(results.violations)).toEqual([])
+  })
+
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  test(`has no detectable axe violations with the parts' sounds unavailable, ${theme} theme`, async ({
+    page,
+  }) => {
+    await gotoSessionHarness(page, TABLET, '?soundLibrary=failed')
+    await radio(page, 'Presentation theme', theme).click()
+    const note = page.locator('.mix-controls > .mix-parts-note')
+    await expect(note).toBeVisible()
+    const group = page.getByRole('group', { name: 'Accompaniment parts', exact: true })
+    for (const name of ['Thirds', 'Counter-melody', 'Fills', 'Drums'] as const) {
+      const button = group.getByRole('button', { name, exact: true })
+      await expect(button).toBeDisabled()
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+      await expect(button).toHaveAccessibleDescription(await note.innerText())
+    }
     await page.waitForFunction(() =>
       document.getAnimations().every((animation) => !(animation instanceof CSSTransition)),
     )

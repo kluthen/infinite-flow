@@ -33,6 +33,7 @@ import {
   type FakeViewportWidth,
 } from '../../composables/fake-viewport-width'
 import { transportRig } from '../../audio/transport-rig'
+import { settableSoundLibraryStatus } from '../../audio/fake-sound-library'
 import {
   createFakeGenerationWorkerPort,
   type FakeGenerationWorkerPort,
@@ -56,12 +57,13 @@ beforeEach(() => {
 })
 
 /**
- * A locked transport on a fake audio rig, a MIDI controller on a fake MIDI access that
- * reads that transport's clock, and fake session browser ports; prewarm never touches any of them.
+ * A locked transport on a fake audio rig, a ready sound-library status, a MIDI controller on a
+ * fake MIDI access that reads that transport's clock, and fake session browser ports; prewarm
+ * never touches any of them.
  */
 function fakeAudioAndMidi(): Pick<
   WorkspaceSessionDependencies,
-  'audio' | 'midi' | 'browser' | 'sessionClock'
+  'audio' | 'soundLibrary' | 'midi' | 'browser' | 'sessionClock'
 > {
   const { rig, transport } = transportRig()
   const midi = createMidiController({
@@ -70,6 +72,7 @@ function fakeAudioAndMidi(): Pick<
   })
   return {
     audio: transport,
+    soundLibrary: settableSoundLibraryStatus().status,
     midi,
     browser: createFakeSessionBrowser(),
     sessionClock: {

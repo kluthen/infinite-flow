@@ -61,6 +61,7 @@ import type { NotationError } from '@/notation/notation-error'
 import type { JamStaffState, JamWorkspaceProps } from '@/jam/jam-view-types'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { SoundLibraryStatus } from '@/audio/sound-library-loader'
 import { loadReviewArea } from '@/components/review/load-review-panel'
 import {
   ROOM_NOTICE_NARROW,
@@ -140,6 +141,11 @@ const props = withDefaults(
     keptStartMarker?: ExpectedNoteIdentity | null
     /** The kept doodle's bar while a doodle is kept; null (the default) otherwise. */
     jamBar?: JamBarView | null
+    /**
+     * The state of the page's one sound-library loader, which the toolbar's audio mix reads; none
+     * (the default) in a test, where the parts are never shown unavailable.
+     */
+    soundLibrary?: SoundLibraryStatus | null
   }>(),
   {
     // Default: the notation layout's own width query (the split layout's), read from the window now.
@@ -154,6 +160,7 @@ const props = withDefaults(
     keptPhrase: null,
     keptStartMarker: null,
     jamBar: null,
+    soundLibrary: null,
   },
 )
 
@@ -503,6 +510,7 @@ const generationErrorAlertText = computed(() =>
         :audio="audio"
         :popover="mixPopover"
         :session-tempo="controller?.state.sessionTempo ?? null"
+        :sound-library="soundLibrary"
       />
       <p class="notation-status" role="status" aria-live="polite" aria-atomic="true">
         {{ notationStatusText }}

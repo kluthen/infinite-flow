@@ -62,10 +62,10 @@ a layer, a script, a harness seam, a fake or a fixture updates this document in 
 ### The `test:e2e` file list
 
 `test:e2e` names its specs one by one: `tests/e2e/startup.spec.ts`, seventeen files in
-`tests/e2e/workspace/`, the nine audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
+`tests/e2e/workspace/`, the eleven audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
 `audio-transport-mix.spec.ts`, `audio-transport-real.spec.ts`, `sound-library-real.spec.ts`,
-`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts`, `mix-controls.spec.ts`
-and `part-lights.spec.ts`),
+`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts`, `mix-controls.spec.ts`,
+`part-lights.spec.ts`, `mix-volume-panel.spec.ts` and `parts-unavailable.spec.ts`),
 `tests/e2e/midi/midi-input.spec.ts`, the six controller connection
 specs in `tests/e2e/controller/` (`controller-connection-states.spec.ts`,
 `controller-connection-check.spec.ts`, `controller-connection-devices.spec.ts`,
@@ -356,6 +356,11 @@ whose setups end at once and the loader's state is all a spec reads.
   page.
 - **Setup fails** (`?soundLibrary=setup-fails`): the chunk loads, and the first setup on a context
   (the first session started with `?audio=real`) fails, which leaves the loader failed.
+
+The harness hands this same loader to `composeWorkspaceSession` as its `soundLibrary`, as the app
+does, so the mix's part switches show the parts unavailable from it: `failed` shows them so at
+once, and `setup-fails` with `?audio=real` once the first session, during which the setup failed,
+ends (`tests/e2e/audio/parts-unavailable.spec.ts`).
 
 ### MIDI modes
 
@@ -1294,7 +1299,36 @@ The part switches and their playing lights in the toolbar's mix:
   required or checked below `bp-tablet-landscape`. `tests/e2e/accessibility-mix.spec.ts` (run by
   `test:a11y` beside `accessibility.spec.ts`, which is at its size limit) scans the mix
   mid-session with two parts on and a light lit, in both themes, and checks the switches' names,
-  `aria-pressed`, the lights `aria-hidden` and no live region around them.
+  `aria-pressed`, the lights `aria-hidden` and no live region around them; then at Idle with
+  `?soundLibrary=failed`, in both themes, the four switches disabled, off and described by
+  `mix-parts-note`.
+
+The Volume panel's eight sliders and the parts' sounds unavailable:
+
+- `tests/unit/components/workspace/MixVolumePanel-parts.spec.ts`: the panel is
+  `popover mix-volume-panel` whose own children are the eight `field-group`s in order (the
+  stylesheet's grid fills its two columns from them, so no wrapper); each part's slider's range
+  from its tokens, down to silence, setting its level live while the part is off and saving its
+  `mix.<part>Volume` key on release only; the click's minimum still its audible token.
+- `tests/unit/components/workspace/MixControls-unavailable.spec.ts`: on a status the test moves by
+  hand (`settableSoundLibraryStatus` in `tests/unit/audio/fake-sound-library.ts`), the switches
+  disabled, off, dark and described by the note, placed after the second row, once the loader has
+  failed at Idle; nothing while it loads; a failure while `sessionTempo` is set shown only once it
+  is null again; the listener stopped at unmount; and neither the transport's mix nor a save
+  touched by it, the parts' sliders live.
+- `tests/unit/components/workspace/create-workspace-session-production.spec.ts`: the production
+  session exposes its one loader's status, loading until the chunk has loaded.
+- `tests/e2e/audio/mix-volume-panel.spec.ts`: at 1600 × 900 and at `bp-tablet-landscape`
+  (1024 × 768) the field groups' boxes make two columns of four, side by side, and Tab goes
+  column by column then out; at 740 × 360 one column of eight; each part's slider sets its level
+  down to silence while the part is off; a part's volume saved on release and back after a reload.
+- `tests/e2e/audio/parts-unavailable.spec.ts`: with `?soundLibrary=failed`, the switches disabled,
+  off, dark, described by the note under the second row, the other four usable and the parts'
+  sliders live; part switches saved on, then a `failed` load showing them off while the transport's
+  mix and the stored keys keep them on, and a `ready` load showing them on again; with `loading`,
+  nothing shown and the switches usable; with `?audio=real&soundLibrary=setup-fails`, the setup
+  failing as the session starts changes nothing on screen through phrase 1, and the note shows as
+  the session ends, the session kept with no part on.
 
 ## Fake MIDI access
 
