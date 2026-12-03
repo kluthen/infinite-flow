@@ -446,3 +446,9 @@ archive notice lists.
   lead), so 11a needs no owner check and runs now; 11b waits on HT and L1, κ stays 1. The owner's
   only tablet is an iPad (WebKit, no Web MIDI), not at hand: the device is theirs to settle. Now
   in: [build plan](versions/v4/build-plan.md#waves), gate HT, chunks 11a and 11b.
+- **D620 (2026-12-03, the owner): chunk 11b leaves wave 4 and forms wave 5 alone; wave 4 closes
+  with 11a.** The build-plan model's blocked-chunk rule: 11b waits on HT (device still open, D619)
+  and L1, which the owner cannot do now. Wave 5 waits on HT, L1 and its own preflight P5 (P4's 11b
+  check, moved). The release gate follows wave 5, or wave 4 if 11b is dropped by decision; M5 on
+  the reference laptop stays open, owed at the release gate. Now in:
+  [build plan](versions/v4/build-plan.md#waves), gates P4, P5, chunk 11b.
