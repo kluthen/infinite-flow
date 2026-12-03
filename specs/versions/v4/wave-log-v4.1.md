@@ -50,3 +50,19 @@ last.
   `untilStorageIdle` uses expect's 5 s default under load; the idle signal relies on
   `requestAnimationFrame` in headless Chromium. Figures: 4 agents, 210 tool calls, 22.8M tokens
   in / 136k out, max context 197k, $10.65 at API prices. Chunk 3 next.
+- 2026-12-03: **chunk 3 merged** (2f6909a8; 5986cfbd). Done when met: the quality log shows **2
+  harness builds** (M0: 8); project `e2e` runs every spec under `tests/e2e` not excluded by name
+  (125 files, 824 tests), checked by `tests/unit/scripts/playwright-lanes.spec.ts` against
+  `--list` (a probe spec made it fail); project `pregeneration` runs the 113 specs that reach the
+  workspace harness (779 tests; skips the review's 11 and `harness-open.spec`) once, on port 4176
+  (`HARNESS_PREGENERATION=on vite preview` serving `pregeneration.html`; the lane's Chromium maps
+  127.0.0.1:4175 to 4176, so specs are unchanged); `VITE_HARNESS_PREGENERATION` removed. Wall
+  time: the four lanes in one Playwright run, 1,818 tests, 9.1 min (an earlier run 8.2 min), 0
+  flaky; whole quality 14.3 min (M0: 15–18.5 min; M0's four lanes summed 8.6–12.9 min plus 8
+  builds), loaded machine. Quality run 1 failed 14 notation tests (baseline names took the project
+  name; fixed with `snapshotPathTemplate` keeping `-chromium`); run 2 passed. Deviations: also
+  `vite.workspace-harness.config.ts`; a `@lint-ignore-atd` tooling header on
+  `harness-open.spec.ts` (lint:health failed on the wave branch after chunk 2); flaky tests shown
+  in the summary, not failing; `retries: 1`. For the sync: `module_idle_pregeneration_queue` names
+  `VITE_HARNESS_PREGENERATION` (gone) and "runs the suite". Risk: `test:e2e:lanes` serves whatever
+  harness build is already there. Figures: 2 agents, 91 tool calls, 8.7M tokens in / 65k out, max context 151k, $5.25 at API prices. Chunk 4 next.

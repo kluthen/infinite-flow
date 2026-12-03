@@ -258,7 +258,12 @@ Architecture capture: none
 
 ### Chunk 3 — Playwright lanes and one build per harness
 
-Status: in progress (w1)
+Status: merged (w1, 2f6909a8)
+Record: 5986cfbd, merged 2f6909a8. Projects `e2e` (125 files, 824 tests; a11y, notation and 5
+measure specs excluded by name), a11y, notation, `pregeneration` (113 harness-reaching specs, 779
+tests, port 4176 serving `pregeneration.html`, Chromium maps 4175 → 4176); `retries: 1`, flaky
+tests shown in the summary; `tests/unit/scripts/playwright-lanes.spec.ts` checks the folder against
+`--list`. Also touched `vite.workspace-harness.config.ts`; `VITE_HARNESS_PREGENERATION` removed.
 Wave: 1
 Depends on: M0
 Architecture capture: none
