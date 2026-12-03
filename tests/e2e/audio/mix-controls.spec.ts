@@ -4,6 +4,10 @@
  * landscape breakpoint; the popover opens, closes and moves focus as the design sets; the click
  * volume at its lowest step still sounds; the levels survive closing and reopening the popover;
  * and the mix takes its own toolbar line below `bp-tablet-landscape`, the trailing end from it up.
+ * From `bp-tablet-landscape` up, the mix shows two rows, the second opening with the four part
+ * switches in their group "Accompaniment parts", off by default, each turning its part on and off;
+ * the switches are saved as turned and come back after a reload. Their playing lights are covered
+ * by part-lights.spec.ts.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
@@ -16,6 +20,7 @@ import {
   scheduledClicks,
   startAudio,
 } from './audio-harness-helpers'
+import { gotoStorageHarness, reloadHarness, untilStored } from '../storage/storage-helpers'
 
 /** One viewport per landscape breakpoint the workspace supports. */
 const VIEWPORTS = [
@@ -145,7 +150,8 @@ for (const viewport of VIEWPORTS) {
     })
 
     // @test-link [[req_guide_playback]]
-    test('the four toggles show in order, the guides off by default, then Volume', async ({
+    // @test-link [[rule_parts_off_by_default]]
+    test('the four toggles show in order, the guides off by default, then the four parts off and Volume', async ({
       page,
     }) => {
       await gotoAt(page, viewport)
@@ -155,6 +161,10 @@ for (const viewport of VIEWPORTS) {
         'Click on',
         'Melody guide off',
         'Rhythm guide off',
+        'Thirds off',
+        'Counter-melody off',
+        'Fills off',
+        'Drums off',
         'Volume',
       ])
       for (const name of TOGGLE_NAMES) {
@@ -234,7 +244,7 @@ test("at the phone viewport the mix's controls keep their full labels and wrap i
     if (box === null) throw new Error('a mix control is not shown')
     boxes.push(box)
   }
-  expect(boxes).toHaveLength(5)
+  expect(boxes).toHaveLength(9)
   for (const name of ['Melody guide', 'Rhythm guide'] as const) {
     await expect(toggleButton(page, name)).toHaveText(`${name} off`)
   }
@@ -368,4 +378,111 @@ test('the guide toggles and sliders stay live while audio runs', async ({ page }
     await toggleButton(page, name).click()
     expect((await audioMix(page))[on]).toBe(false)
   }
+})
+
+/** The part switches' names, in their order, with their mix field and saved setting's key. */
+const PART_SWITCHES = [
+  { name: 'Thirds', on: 'thirdsOn', key: 'mix.thirdsOn' },
+  { name: 'Counter-melody', on: 'counterMelodyOn', key: 'mix.counterMelodyOn' },
+  { name: 'Fills', on: 'fillsOn', key: 'mix.fillsOn' },
+  { name: 'Drums', on: 'drumsOn', key: 'mix.drumsOn' },
+] as const
+
+/** The group of the four part switches. */
+function partsGroup(page: Page): Locator {
+  return page.locator('.score-toolbar').getByRole('group', { name: 'Accompaniment parts' })
+}
+
+/** The part switch named `name` (its accessible name is the name alone). */
+function partSwitch(page: Page, name: (typeof PART_SWITCHES)[number]['name']): Locator {
+  return partsGroup(page).getByRole('button', { name, exact: true })
+}
+
+for (const viewport of VIEWPORTS.filter((shown) => !shown.ownLine)) {
+  // @test-link [[req_session_audio_mix]]
+  // @test-link [[req_accompaniment_parts]]
+  test.describe(`the part switches at ${viewport.name} (${viewport.width}x${viewport.height})`, () => {
+    // @test-link [[rule_parts_off_by_default]]
+    test('the mix shows two rows, each on one line: the four toggles, then the four part switches in their group and Volume', async ({
+      page,
+    }) => {
+      await gotoAt(page, viewport)
+      const rows = page.locator('.mix-controls > .mix-row')
+      await expect(rows).toHaveCount(2)
+      await expect(rows.nth(0).getByRole('button')).toHaveText([
+        'Backing on',
+        'Click on',
+        'Melody guide off',
+        'Rhythm guide off',
+      ])
+      await expect(rows.nth(1).getByRole('button')).toHaveText([
+        'Thirds off',
+        'Counter-melody off',
+        'Fills off',
+        'Drums off',
+        'Volume',
+      ])
+      await expect(partsGroup(page).getByRole('button')).toHaveCount(4)
+      for (const [index, { name }] of PART_SWITCHES.entries()) {
+        const button = partsGroup(page).getByRole('button').nth(index)
+        await expect(button).toHaveAccessibleName(name)
+        await expect(button).toHaveAttribute('aria-pressed', 'false')
+        await expect(button.locator('.part-light')).toHaveAttribute('aria-hidden', 'true')
+        await expect(button.locator('.part-light')).not.toHaveClass(/is-lit/)
+      }
+      for (const row of await rows.all()) {
+        const tops = await row
+          .getByRole('button')
+          .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().top))
+        for (const top of tops) expect(Math.abs(top - tops[0]!)).toBeLessThanOrEqual(1)
+      }
+    })
+
+    // @test-link [[rule_part_switch_takes_effect]]
+    test('each part switch turns its part on and off in the transport mix, at idle', async ({
+      page,
+    }) => {
+      await gotoAt(page, viewport)
+      for (const { name, on } of PART_SWITCHES) {
+        const button = partSwitch(page, name)
+        await button.click()
+        await expect(button).toHaveAttribute('aria-pressed', 'true')
+        await expect(button).toHaveText(`${name} on`)
+        expect((await audioMix(page))[on]).toBe(true)
+
+        await button.click()
+        await expect(button).toHaveAttribute('aria-pressed', 'false')
+        await expect(button).toHaveText(`${name} off`)
+        expect((await audioMix(page))[on]).toBe(false)
+      }
+    })
+  })
+}
+
+// @test-link [[rule_settings_saved_on_change]]
+// @test-link [[rule_parts_off_by_default]]
+test('the part switches are saved as turned and come back after a reload', async ({ page }) => {
+  await gotoStorageHarness(page)
+  for (const { name } of PART_SWITCHES) {
+    await expect(partSwitch(page, name)).toHaveAttribute('aria-pressed', 'false')
+  }
+
+  await partSwitch(page, 'Thirds').click()
+  await partSwitch(page, 'Fills').click()
+  await partSwitch(page, 'Drums').click()
+  await partSwitch(page, 'Drums').click()
+  await untilStored(page, { 'mix.thirdsOn': true, 'mix.fillsOn': true, 'mix.drumsOn': false })
+
+  await reloadHarness(page)
+  await expect(partSwitch(page, 'Thirds')).toHaveAttribute('aria-pressed', 'true')
+  await expect(partSwitch(page, 'Counter-melody')).toHaveAttribute('aria-pressed', 'false')
+  await expect(partSwitch(page, 'Fills')).toHaveAttribute('aria-pressed', 'true')
+  await expect(partSwitch(page, 'Drums')).toHaveAttribute('aria-pressed', 'false')
+  const mix = await audioMix(page)
+  expect([mix.thirdsOn, mix.counterMelodyOn, mix.fillsOn, mix.drumsOn]).toEqual([
+    true,
+    false,
+    true,
+    false,
+  ])
 })

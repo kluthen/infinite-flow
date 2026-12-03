@@ -154,7 +154,7 @@ describe('MixControls guide toggles', () => {
   it('shows Backing, Click, Melody guide then Rhythm guide, the guides off by default and named alone', () => {
     const { wrapper, transport } = mountMix()
 
-    const toggles = wrapper.findAll('.mix-controls .toggle-button')
+    const toggles = wrapper.findAll('.mix-controls > .mix-row:first-child .toggle-button')
     expect(toggles.map((button) => button.text())).toEqual([
       'Backing on',
       'Click on',

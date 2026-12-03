@@ -62,9 +62,10 @@ a layer, a script, a harness seam, a fake or a fixture updates this document in 
 ### The `test:e2e` file list
 
 `test:e2e` names its specs one by one: `tests/e2e/startup.spec.ts`, seventeen files in
-`tests/e2e/workspace/`, the eight audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
+`tests/e2e/workspace/`, the nine audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
 `audio-transport-mix.spec.ts`, `audio-transport-real.spec.ts`, `sound-library-real.spec.ts`,
-`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts` and `mix-controls.spec.ts`),
+`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts`, `mix-controls.spec.ts`
+and `part-lights.spec.ts`),
 `tests/e2e/midi/midi-input.spec.ts`, the six controller connection
 specs in `tests/e2e/controller/` (`controller-connection-states.spec.ts`,
 `controller-connection-check.spec.ts`, `controller-connection-devices.spec.ts`,
@@ -87,8 +88,8 @@ storage specs in `tests/e2e/storage/`, and the whole `tests/e2e/release/` direct
 spec outside `tests/e2e/notation/` (which `test:notation` runs as a directory) and outside
 `tests/e2e/release/` must be added to that list in `package.json`, or it never runs in
 `npm run quality`. Measurement specs are left out on purpose; `review-long.spec.ts` is not one,
-since it only logs its figures. `accessibility.spec.ts` is not in the list either: `test:a11y`
-runs it.
+since it only logs its figures. `accessibility.spec.ts`, `accessibility-lexicon.spec.ts` and
+`accessibility-mix.spec.ts` are not in the list either: `test:a11y` runs them.
 
 ## Scripts
 
@@ -1265,6 +1266,35 @@ rig and the fake library, and by one harness spec:
   (`soundLibrary.failPart`), and a library ready mid-session (`?soundLibrary=loading` then
   `finishLoading()`) whose parts join at the next phrase start while the backing stays on its
   oscillators.
+
+The part switches and their playing lights in the toolbar's mix:
+
+- `tests/unit/components/workspace/part-lights.spec.ts`: the lights' tracker on hand-made heard
+  notes: lit while a note sounds (not before it starts), held across a silence shorter than one
+  beat at the reading's tempo and dark once it reaches one, dark at once and its hold forgotten for
+  a part switched off or with no session running.
+- `tests/unit/components/workspace/MixControls-parts.spec.ts`: the two rows, the four switches in
+  the group "Accompaniment parts" (order, `aria-pressed`, state word, name alone, the light
+  `aria-hidden`), each switch setting the transport's mix and saving its `mix.<part>On` key; and
+  the lights on a transport whose `isRunning` and `heardPartNotes` the test sets, read on a frame
+  loop run by hand (the `frames` prop): no loop with no session tempo, the loop stopped at a
+  session's end and at unmount.
+- `tests/e2e/audio/mix-controls.spec.ts`: from `bp-tablet-landscape` up, the two rows and the four
+  switches off in order, each turning its part on and off; the switches saved and back after a
+  reload.
+- `tests/e2e/audio/part-lights.spec.ts`, whole sessions through the session helpers at 1280 × 800
+  and at `bp-tablet-landscape` (1024 × 768), each light read after `settleFrames` at the fake
+  clock's time: dark at Idle, in the count-in, before a fresh Jam's phrase 1, after Stop and in the
+  Review; `Drums` lit every quarter beat through phrases 1 and 2; dark at once when switched off
+  mid-session; the lights matched, at readings around each of phrase 1's part notes (from
+  `audio.shownPhraseParts()`, placed through `audio.phraseStartsAt(1)` and the tempo, heard
+  `audio.outputLatency()` later), within the playhead's tolerance (`PAST_BARLINE` of
+  `tests/e2e/session/rolling-helpers.ts`, 30 ms) of each note's start and of one beat after its
+  end; and phrase 1's staff the same with every part on as with every part off. No light is
+  required or checked below `bp-tablet-landscape`. `tests/e2e/accessibility-mix.spec.ts` (run by
+  `test:a11y` beside `accessibility.spec.ts`, which is at its size limit) scans the mix
+  mid-session with two parts on and a light lit, in both themes, and checks the switches' names,
+  `aria-pressed`, the lights `aria-hidden` and no live region around them.
 
 ## Fake MIDI access
 

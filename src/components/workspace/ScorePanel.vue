@@ -499,7 +499,11 @@ const generationErrorAlertText = computed(() =>
       <p class="generation-status" role="status" aria-live="polite" aria-atomic="true">
         {{ statusText }}
       </p>
-      <MixControls :audio="audio" :popover="mixPopover" />
+      <MixControls
+        :audio="audio"
+        :popover="mixPopover"
+        :session-tempo="controller?.state.sessionTempo ?? null"
+      />
       <p class="notation-status" role="status" aria-live="polite" aria-atomic="true">
         {{ notationStatusText }}
       </p>
