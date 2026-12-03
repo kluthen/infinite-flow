@@ -8,7 +8,7 @@ dependents:
   - [[rule_playing_light_not_colour_alone]]
   - [[rule_playing_light_only_while_part_can_sound]]
   - [[rule_playing_light_steady]]
-version: 0.1
+version: 0.2
 human_name: Each Part Has a Playing Light
 parents:
   - [[req_accompaniment_parts]]
@@ -22,11 +22,12 @@ layer: BUSINESS
 Let the player tell which sound belongs to which part.
 
 ## THE RULE / LOGIC
-Each of the four parts has a small light that says the part is playing. It is lit while the part sounds as heard, steady rather than flickering, and only while the part can sound in a running session; its states never rest on colour alone. The backing, the click and the guides have no light. Where the lights sit, and how they show on a small screen, belong to the interface design.
+Each of the four parts has a small light that says the part is playing, on screens from the `bp-tablet-landscape` breakpoint up. Below that breakpoint, as on a phone, no light is required: the mix keeps its switches and volumes and nothing else changes. Where a light is shown, it is lit while the part sounds as heard, steady rather than flickering, and only while the part can sound in a running session; its states never rest on colour alone. The backing, the click and the guides have no light. Where the lights sit belongs to the interface design.
 
 ## TECHNICAL INTERFACE
-Each part's switch comes with its playing light.
+From `bp-tablet-landscape` up, each part's switch comes with its playing light; below it, none is required.
 
 ## EXPECTATION
-- Each part has its own playing light, and no other sound has one.
-- A part's light tells whether that part is playing.
+- From `bp-tablet-landscape` up, each part has its own playing light, and no other sound has one.
+- Where shown, a part's light tells whether that part is playing.
+- Below `bp-tablet-landscape`, as on a phone, no playing light is required or checked, and the part switches and volumes still work.
