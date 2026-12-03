@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.157
+Status: draft v2.158
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -452,3 +452,34 @@ archive notice lists.
   check, moved). The release gate follows wave 5, or wave 4 if 11b is dropped by decision; M5 on
   the reference laptop stays open, owed at the release gate. Now in:
   [build plan](versions/v4/build-plan.md#waves), gates P4, P5, chunk 11b.
+
+- **D621 (2026-12-03, the owner): v4.1, review and refactoring, opens after v4.0's release.**
+  Scope: the post-v4.0 review's ranked table except item 1 and its five other items; no
+  player-facing feature, behaviour kept. Item 1 (dependency ranges) is done before v4.0's release
+  on `deps-pin-ranges`. TypeScript 7 waits until vue-tsc (Vue Language Tools v4, expected with
+  TypeScript 7.1) and typescript-eslint support it: faster type checks only. Now in:
+  [v4.1 master spec §1](versions/v4/master-spec-v4.1.md#1-scope), [§5](versions/v4/master-spec-v4.1.md#5-not-in-v41).
+- **D622 (2026-12-03, the owner): the worker's rhythm memo is capped, a size-bounded LRU.** It
+  supersedes D442's premise that the domain memo never evicts: a doodle showing no rhythm may pay
+  a cold build if its prewarmed entry was evicted (latency only, same output). Why: 745 MiB of
+  worker heap with every setting visited. Now in:
+  [v4.1 master spec §3.3](versions/v4/master-spec-v4.1.md#33-generation-worker),
+  [build plan v4.1 chunk 5](versions/v4/build-plan-v4.1.md#chunk-5--the-rhythm-memo-bounded).
+- **D623 (2026-12-03, the owner): Jam's host wiring leaves the entry chunk regardless;
+  `documentalist` first rules whether today's first load breaks `rule_jam_code_loaded_on_demand`.**
+  The ruling decides chunk 10's revisions only. Now in:
+  [build plan v4.1 gate JD, chunk 10](versions/v4/build-plan-v4.1.md#chunk-10--jams-host-wiring-out-of-the-first-load).
+- **D624 (2026-12-03, the owner): branch `perf-investigation` is deleted once v4.1's memo chunk
+  confirms variant B is not adopted.** Its output-preserving parts are on `main`; variant B
+  changes what each seed gives. Now in: [build plan v4.1 gate PB](versions/v4/build-plan-v4.1.md#gates).
+- **D625 (2026-12-03, the owner): compression by precompressed `.br`/`.gz` files served by this
+  app's own nginx container, not by the shared Caddy; deployed only on the owner's go.** Rejected:
+  Caddy `encode` (it edits a proxy shared with another production site, for less gain). Now in:
+  [build plan v4.1 chunk 11](versions/v4/build-plan-v4.1.md#chunk-11--precompressed-assets), gate DEP.
+- **D626 (2026-12-03, the owner): the pregeneration end-to-end pass keeps its coverage as a
+  Playwright project, run once per gate,** instead of the whole list run a second time. Now in:
+  [build plan v4.1 chunk 3](versions/v4/build-plan-v4.1.md#chunk-3--playwright-lanes-and-one-build-per-harness).
+- **D627 (2026-12-03, the owner): internal spec references leave the lexicon's player-visible
+  text.** The lexicon's owners (`documentalist`, `ux-writer`) rewrite the entries; a test keeps
+  them out. Source-file paths are O324. Now in:
+  [build plan v4.1 chunk 14](versions/v4/build-plan-v4.1.md#chunk-14--lexicon-text-without-internal-references).

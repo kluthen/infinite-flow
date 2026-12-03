@@ -28,6 +28,8 @@ direction; [O314](../../open-questions.md#after-v34-the-split-and-this-apps-hori
   at a time, and wave 2 runs 8, 6, 7 (D606); chunk 6 builds plain Web Audio (D608).
 - Open questions: none; O322 closed with D608 and O317–O321 are ruled (D585–D589).
 - Foundations: [prerequisites](../prerequisites.md), revised for v4.0 (D583); K is the urgent one.
+- **v4.1, after v4.0's release** (D621): review and refactoring, its own
+  [master spec](master-spec-v4.1.md) and [build plan](build-plan-v4.1.md).
 
 ## Settled direction
 

@@ -1,0 +1,601 @@
+# Infinite Flow v4.1 — Build Plan
+
+Status: v1 (2026-12-03): first draft, written from the owner's rulings on the post-v4.0 review
+(spec D621–D627); not yet approved (gate AP).
+
+Written from the [v4.1 master spec](master-spec-v4.1.md) v1.0 draft and the
+[post-v4.0 review](../../../docs/review/post-v4.0-review.md) (main 3e3ca67f). No design set: no
+chunk changes an interface. Code facts: the review, checked again on 3e3ca67f for this plan by
+`codebase-explorer` (paths, lines, atom IDs). The plan follows the build-plan model
+(`~/.local/share/dev_team/references/build-plan-model.md`) through the project's
+[build workflow](../v3/build-workflow.md). No data register: no data preflight.
+
+## Owner confirmation
+
+Still open for the owner (the six review decisions are ruled, spec D622–D627):
+
+1. **AP** — approve the [master spec](master-spec-v4.1.md) and this plan.
+2. **O323** — VexFlow 5.0 → 5.11 inside chunk 8 (half 8b), so the notation is re-baselined once.
+   Proposed: yes, behind gate NB.
+3. **O324** — remove the source-file paths from the lexicon's player-visible text too (about 90
+   more entries). Proposed: yes, in chunk 14.
+
+## Read first
+
+- **Behaviour is kept** ([master spec §2](master-spec-v4.1.md#2-behaviour-kept)): every seed gives
+  the same phrase, the staff draws the same, every asset stays precached, no data version moves,
+  both byte budgets stay. A chunk that finds it cannot keep one of these stops and reports.
+- **v4.1 starts after v4.0's release** (gate V40). v4.0's wave 5 (chunk 11b) and release gate come
+  first; nothing here changes v4.0's records.
+- **The dependency ranges are already pinned** before v4.0's release, on branch
+  `deps-pin-ranges` (gate DP); chunk 1 upgrades from those ranges on purpose.
+- **TypeScript 7 is not in v4.1** (spec D621): later, once vue-tsc and typescript-eslint support it.
+- **`doc-get` picks this plan by default** once it is on `main` (it takes the highest release).
+  While v4.0's wave 5 runs, the driver reads v4.0's plan with `--plan specs/versions/v4/build-plan.md`.
+
+## Gates
+
+| Gate | What | Cleared by | Blocks | Status |
+| --- | --- | --- | --- | --- |
+| V40 | v4.0 released (tag `v4.0.0`) | the owner, v4.0's release gate | wave 1 | open |
+| DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact), merged before v4.0's release | the driver, branch `deps-pin-ranges` | chunk 1 | in progress |
+| AP | The owner approves the master spec and this plan | the owner | wave 1 | open |
+| M0 | The baseline figures (all of M1–M8) taken on `main` at the `v4.0.0` tag, in the wave log | the driver, at wave 1's start | every chunk's Done when | open |
+| SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 8b's VexFlow, chunk 11's nginx image | `security-advisor` | chunks 1, 8b, 11 | open |
+| O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | open (proposed: yes) |
+| NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
+| JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
+| PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | open |
+| O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | open (proposed: yes) |
+| DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
+
+## Waves
+
+| Wave | Chunks | Waits for | Status |
+| --- | --- | --- | --- |
+| 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | V40, AP, M0; P1 (wave 1's preflight) | planned |
+| 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; DP, SEC (1) | planned |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; O323, SEC (8b, 11); JD at the preflight | planned |
+| 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged; O324 (14) | planned |
+
+The [release gate](#release-gate) follows wave 4. κ = 1, strictly
+([workflow deltas](#workflow-deltas)). Order inside each wave is by number. Wave 1 comes first
+because it makes every later gate cheaper and steadier; chunk 1 waits for wave 2 because its
+formatter upgrade may touch files wave 1 changes; chunk 12 follows chunk 10, which moves the same
+Jam host files.
+
+```mermaid
+flowchart LR
+  V40{{V40: v4.0 released}}
+  AP{{AP: plan approved}}
+  M0{{M0: baselines}}
+  DP{{DP: ranges pinned}}
+  SEC{{SEC: dependency checks}}
+  O323{{O323: VexFlow 5.11}}
+  JD{{JD: Jam drift ruling}}
+  O324{{O324: lexicon paths}}
+  PB{{PB: perf-investigation deleted}}
+  subgraph W1[Wave 1]
+    K2[2 Harness open]
+    K3[3 Lanes, builds]
+    K4[4 One config per tool]
+  end
+  subgraph W2[Wave 2]
+    K1[1 Dependency batch]
+    K5[5 Memo bounded]
+    K6[6 Reply trimmed]
+    K7[7 Boot order]
+  end
+  subgraph W3[Wave 3]
+    K8[8 Fonts as files]
+    K9[9 Upgrade steps on demand]
+    K10[10 Jam wiring out]
+    K11[11 Precompressed]
+  end
+  subgraph W4[Wave 4]
+    K12[12 Application layer]
+    K13[13 Validation kit]
+    K14[14 Lexicon text]
+  end
+  V40 --> W1
+  AP --> W1
+  M0 --> W1
+  W1 --> W2
+  DP --> K1
+  SEC --> K1
+  K5 --> PB
+  W2 --> W3
+  O323 --> K8
+  SEC --> K8
+  SEC --> K11
+  JD --> K10
+  W3 --> W4
+  K10 --> K12
+  O324 --> K14
+```
+
+## Workflow deltas
+
+The [build workflow](../v3/build-workflow.md) holds for v4.1 with release name `v4.1`: wave
+branches `v4.1-w<n>` in `/home/bastien/work/infinite_flow-v4.1-w<n>`, chunk branches
+`v4.1-c<id>-<slug>` in `/home/bastien/work/infinite_flow-v4.1-c<id>`. v4.1's own:
+
+- **One chunk open at a time** (κ = 1, strict, as v4.0's spec D606): a chunk is open from its
+  dispatch until it has merged into the wave branch or left the wave by a recorded decision; a
+  built chunk waiting on a gate (NB, an owner check) still counts. Gate work that is not a chunk
+  may run beside it; a second chunk never does.
+- **Corpus guard** (chunk level) for chunks 5, 6, 12 and 13: the replay-key corpora
+  (`tests/fixtures/replay-keys/`), the cold-generation goldens and the v3.2 backing and file corpus
+  (`tests/fixtures/sessions/v3.2-backing-and-files/`) run unchanged.
+- **Every chunk's gain is measured** by the method its Done when names, against M0; figures go in
+  the wave log and the wave's merge commit. Byte and count figures gate; a time figure is recorded
+  with machine and date and never gates on its own (the machine is shared).
+- **The quality command changes in wave 1.** Chunk 3 rewrites `test:e2e`, the pregeneration lane
+  and the harness builds; from wave 1's gate on, `npm run quality` is the command chunk 3 leaves,
+  and `docs/testing.md` and the `README.md` quality-gate table say what it runs.
+- **Formatting.** Chunk 1's prettier upgrade lands with a `npm run format` pass in its own commit's
+  diff; a file it reformats that a later chunk of wave 2 changes is resolved at that chunk's merge,
+  like a shared list.
+- **Intent.** Every chunk that moves or splits code keeps each `@spec-link` and `@test-link`
+  directly above its function or test. Captures before code, at the wave preflight; Revisions at
+  the wave sync; CONTRACT bumps as `documentalist`'s sync decides. Tooling, test plumbing and
+  deployment chunks (2, 3, 4, 11) carry no atoms (ATD covers business behaviour only).
+- **Spec text the chunks move:** chunk 5 makes `spec-writer` reword
+  [generative-process.md](../../generative-process.md) §8 ("The memo never evicts") at wave 2's
+  sync (spec D622); chunk 5 rewords `docs/phrase-workspace.md` ("never evicts an entry") itself.
+- **Dependency changes** (chunks 1, 8b, 11) follow skill `dependency-gating-protocol`: gate SEC
+  before the change, `security-advisor` again after it, `.tech` updated for the nginx image.
+- **Area documents:** `docs/testing.md` (chunks 2, 3, 4), `docs/generation-latency.md` (chunks 5,
+  6), `docs/storage.md` (chunks 9, 13), `README.md` (chunks 3, 8, 11, 12: quality table, fonts,
+  serving, directory boundaries).
+- **Wave log:** `wave-log-v4.1.md` beside this plan, the wave driver's (created at wave 1's start).
+
+## Measurements and hand checks
+
+Every figure is taken at M0 (the `v4.0.0` tag) and again at the gate of the wave named.
+
+### M1 — The start-up figure
+
+All start-up JavaScript and the entry file (the existing start-up measurement), against the
+review's 401,018 B on 3e3ca67f and the 409,600 B budget. Every wave gate; wave 3 expects at least
+−40,000 B (chunks 9 and 10).
+
+### M2 — The path to the first staff
+
+The engraver chunk plus the font files it loads, raw, gz (level 6) and br (level 11), from the
+build output. Review: 735 kB raw, 392 kB gz. Wave 3's gate (chunk 8): about −200 to −225 kB gz.
+
+### M3 — The precache
+
+File count and total raw, gz and br size of the service-worker precache list, from the build
+output. Review: 75 files, 2.15 MB raw, 887 kB gz, 811 kB br. Every wave gate.
+
+### M4 — Gate cost
+
+From one `npm run quality` log: harness builds (count; 8 today, 2 after chunk 3), end-to-end tests
+run per lane (count), and wall times of the whole run, of each end-to-end lane and of the unit
+tests (248 s in the review's logs), on an idle machine. Waves 1 and 2.
+
+### M5 — The worker's heap
+
+Chunk 5's measurement script: the worker's rhythm memo with every one of the 324 settings visited
+in turn, its retained size (745 MiB today) and the largest entry. Wave 2's gate.
+
+### M6 — The worker's reply
+
+Bytes of the serialised reply for the heaviest setting (about 103 kB today) and for the median
+setting. Wave 2's gate.
+
+### M7 — The wire
+
+The first load's transferred bytes from a local container of the production image, by `curl` with
+`Accept-Encoding: br` and with `gzip` over the start-up files, the engraver and the fonts. Wave
+3's gate (chunk 11): about −14% on the first load.
+
+### M8 — Flakiness
+
+Over three `npm run quality` runs on the shared machine: tests that failed, tests the flaky report
+lists as passed on retry, and harness opens that hit their bound. Wave 1's gate, then every gate.
+
+### Hand checks
+
+- **HN** (chunk 8, the driver): the densest phrase and the notation sheet's symbols at the
+  reference laptop's size, compared with v4.0 side by side; no empty box. 8b's images go to the
+  owner (gate NB).
+
+## Chunks
+
+### Chunk 1 — The safe dependency batch
+
+Status: planned
+Wave: 2
+Depends on: wave 1, DP, SEC
+Architecture capture: none
+
+- **Goal:** the review's safe batch, with the toolchain's two security fixes.
+- **Scope:** vite 8.4, `@vitejs/plugin-vue` 6.1.1, vue-tsc 3.3.14, vue 3.5.47, vitest and
+  `@vitest/coverage-v8` 5.1, vite-plugin-pwa 2.0 (check `sw.js` once), prettier 3.10 with a
+  `format` pass, and the patch group (review §3.2). Out: `@vue/test-utils` 2.6, jsdom 31,
+  Playwright 1.65, VexFlow (chunk 8b), TypeScript 7, Vue 3.6.
+- **Files:** `package.json`, `package-lock.json`, `.tech`; any file prettier reformats; a config
+  line a deprecation forces (`css.devSourcemap`).
+- **Spec sections:** [§3.2](master-spec-v4.1.md#32-toolchain-and-configuration); items 1, 2.
+- **Atoms:** none.
+- **Revisions:** none.
+- **Done when:** `npm outdated` shows none of the batch behind; `security-advisor` finds no known
+  vulnerability in the resolved versions; the built `sw.js` precaches the same file list as
+  before (M3 count unchanged); M1 within ±1 KB of wave 1's figure.
+- **Verification:** chunk checks; the build and `verify:boundaries`; the full quality run is wave
+  2's gate.
+
+### Chunk 2 — The harness opens or fails fast
+
+Status: planned
+Wave: 1
+Depends on: V40, AP, M0
+Architecture capture: none
+
+- **Goal:** no end-to-end test hangs on a harness that never boots, and the known flaky causes
+  are fixed (review §4.6, P1–P6).
+- **Scope:** one `openHarness()` helper with a bound of about 15 s that dumps network and page
+  errors on timeout and reloads once on `net::ERR_NETWORK_CHANGED`, used by the four open helpers
+  and the 20 direct `goto(WORKSPACE_HARNESS_URL)` calls (P1); `failNextGeneration` holds background
+  attempts (P2, ISS-016); `reloadHarness` waits until no transaction is open, and ISS-018 closes
+  (P3); the real-time note counts tolerate a range or run serially (P4, ISS-017); positive idle
+  signals replace the 43 fixed 300 ms sleeps (P5); long timeouts only for the tests over 5 s (P6).
+  Out: Playwright's config (`retries`, the report: chunk 3); moving any spec.
+- **Files:** `tests/e2e/storage/storage-helpers.ts`, `tests/e2e/release/harness-helpers.ts`,
+  `tests/e2e/audio/audio-harness-helpers.ts`, `tests/e2e/controller/controller-helpers.ts`, a new
+  shared open helper under `tests/e2e/`, the specs that call them or sleep; the three issue files
+  `issues/Ref_20261104_e2e_injected_failure_flaky_under_load.md`,
+  `issues/Ref_20261110_e2e_harness_load_timeout_under_load.md`,
+  `issues/Ref_20261113_e2e_keep_mine_row_back_after_reload.md`, `issues/README.md`;
+  `docs/testing.md`.
+- **Spec sections:** [§3.1](master-spec-v4.1.md#31-test-reliability-and-gate-cost); items 1, 7.
+- **Atoms:** none (test plumbing; every `@test-link` stays above its test).
+- **Revisions:** none.
+- **Done when:** a test that points the harness at a dead URL fails within its bound with the
+  network log in its output; no fixed `waitForTimeout(300)` is left in the storage specs (grep);
+  `test.setTimeout` above 60 s remains only on tests measured over 5 s (grep against M4's
+  durations); ISS-016, ISS-017 and ISS-018 are closed with their fix named; M8 at wave 1's gate
+  shows no harness open past its bound.
+- **Verification:** chunk checks; the specs it changes, each run three times.
+- **Split rule:** 2a the open helper and its callers (P1, P6); 2b P2 to P5 and the issues.
+
+### Chunk 3 — Playwright lanes and one build per harness
+
+Status: planned
+Wave: 1
+Depends on: V40, AP, M0
+Architecture capture: none
+
+- **Goal:** the end-to-end suite runs from its folder with its lanes as Playwright projects, each
+  harness built once per quality run, and retries reported rather than hidden.
+- **Scope:** `test:e2e` from `tests/e2e` with `testIgnore` for the measure, accessibility and
+  notation specs, replacing the 108-path list (review §4.4); the accessibility and notation lanes
+  as projects; the pregeneration lane as a project on its own flagged harness port, run once per
+  gate, skipping the 11 specs that never reach the workspace harness (spec D626); both harnesses
+  built once in `quality`, the webServers only running `vite preview` (review §4.6); `retries: 1`
+  with a flaky-tests report that fails the run or is shown in the gate's output. Out: worker count
+  changes (a later measurement); any spec's content.
+- **Files:** `playwright.config.ts`, `package.json` (scripts), `tests/e2e/workspace-harness/main.ts`
+  (only if the flag needs a second entry point), `docs/testing.md`, `README.md` (quality-gate
+  table).
+- **Spec sections:** [§3.1](master-spec-v4.1.md#31-test-reliability-and-gate-cost); items 1, 7.
+- **Atoms:** none.
+- **Revisions:** none.
+- **Done when:** a quality run's log shows 2 harness builds (M4; 8 at M0); the default lane runs
+  every spec file under `tests/e2e` not excluded by name, checked by a test that lists the folder
+  against Playwright's `--list`; the pregeneration project runs the harness-reaching specs once
+  with the flag on; the end-to-end wall time for both lanes is recorded against M0's 7 to 8.5 min
+  (expected about −1 min).
+- **Verification:** chunk checks; one full `test:e2e` run with `--list` and one real run (this
+  chunk's point).
+
+### Chunk 4 — One config per tool
+
+Status: planned
+Wave: 1
+Depends on: V40, AP, M0
+Architecture capture: none
+
+- **Goal:** one prettier list, one Vitest config over one shared Vite base, and unit tests in
+  `node` unless they need the DOM.
+- **Scope:** `prettier . --check` with a `.prettierignore`; one `vitest.config.ts` with projects
+  (unit, perf, sweep, My instrument sweep, measure sweep) over a shared base carrying the `@`
+  alias, `appVersionDefine` and `lexiconWordsPlugin` for the three Vite configs; `node` as the
+  default environment with `jsdom` per folder (review §4.4, §4.6). Out: the replay-key recorders,
+  the boundary lists, stale files (master spec §5).
+- **Files:** `vitest.config.ts`, `vitest.perf.config.ts`, `vitest.sweep.config.ts`,
+  `vitest.my-instrument-sweep.config.ts`, `vitest.measure-sweep.config.ts`, `vite.config.ts`,
+  `vite.notation-harness.config.ts`, `vite.workspace-harness.config.ts`, a shared base module,
+  `.prettierignore`, `package.json` (scripts), `docs/testing.md`.
+- **Spec sections:** [§3.1](master-spec-v4.1.md#31-test-reliability-and-gate-cost),
+  [§3.2](master-spec-v4.1.md#32-toolchain-and-configuration); items 1, 2.
+- **Atoms:** none.
+- **Revisions:** none.
+- **Done when:** `format` and `format:check` name no file list; four Vitest config files are gone
+  and every former script runs its project with the same test count (M4 counts before and after);
+  the build output is byte-identical to before the chunk; unit-test wall time is recorded against
+  M0's 248 s (expected well under, the environment being 34% of it).
+- **Verification:** chunk checks; every Vitest project once.
+- **Split rule:** 4a prettier and the shared configs; 4b the `node` default environment.
+
+### Chunk 5 — The rhythm memo bounded
+
+Status: planned
+Wave: 2
+Depends on: wave 1
+Architecture capture: the memo's bound: how an entry's size is counted, the cap (the setting in
+use plus about 100 MiB), the eviction order, and what a prewarm or a revisit does after an
+eviction (spec D622).
+
+- **Goal:** the worker's memory stays bounded with every output unchanged (review §2.1).
+- **Scope:** a size-bounded LRU in the canonical rhythm-domain memo; the setting in use is never
+  evicted; a revisit rebuilds the entry identically; a measurement script for M5; the variant-B
+  check (review §2.0) restated in the wave log, which clears gate PB. Out: the tie key (master spec
+  §5), pre-warming the next Vary step.
+- **Files:** `src/domain/generation/orchestration/canonical-rhythm-domain.ts`, the worker's prewarm
+  call site under `src/generation-worker/`, their unit tests, a script under `scripts/` with its
+  `package.json` entry, `docs/generation-latency.md`, `docs/phrase-workspace.md`.
+- **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 6.
+- **Atoms:** `entity_rhythm_candidate_domain`, `module_generation_prewarm`,
+  `module_ranked_candidate_ordering` (kept true).
+- **Revisions:** `entity_rhythm_candidate_domain` and `module_generation_prewarm` wherever they
+  state the memo keeps every entry; spec D442's premise is superseded by spec D622.
+- **Done when:** M5 with every setting visited stays within the cap plus the largest entry (745 MiB
+  at M0); a unit test fills the memo past the cap and finds the setting in use kept and a rebuilt
+  entry identical to the evicted one; the corpus guard passes; warm generation time is recorded
+  against `docs/generation-latency.md`'s figures.
+- **Verification:** chunk checks; the corpus guard; M5.
+
+### Chunk 6 — The worker's reply trimmed
+
+Status: planned
+Wave: 2
+Depends on: wave 1
+Architecture capture: the worker reply's wire shape: what replaces the identity strings in
+`provenance` and `diagnostics.windows[i]` (an index or a hash), and what the page and the replay
+report read.
+
+- **Goal:** the worker stops sending what the page discards (review §2.2).
+- **Scope:** the reply carries a candidate index or hash instead of the two repeated identity
+  strings; the page's validation and freezing follow; the replay report gets what it needs. Out:
+  what the page keeps (`session-history.ts`, `kept-session-body.ts` keep the harmony provenance as
+  now).
+- **Files:** `src/generation-worker/generation-worker-protocol.ts`, the worker's reply builder under
+  `src/generation-worker/`, `src/generation-worker/phrase-replay-report.ts`, their unit tests,
+  `docs/generation-latency.md`.
+- **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 2.
+- **Atoms:** `entity_generation_diagnostics`.
+- **Revisions:** `entity_generation_diagnostics` if it states the identities travel in the reply.
+- **Done when:** M6 shows the heaviest setting's reply at about −65% (103 kB at M0) and no identity
+  string in it; `npm run replay:phrase` gives the same JSON as before for a recorded key; the
+  corpus guard passes.
+- **Verification:** chunk checks; the corpus guard; M6.
+
+### Chunk 7 — The boot order
+
+Status: planned
+Wave: 2
+Depends on: wave 1
+Architecture capture: none
+
+- **Goal:** on a first visit, the first staff stops competing with the precache download and
+  stops waiting on the mount (review §1.4, §1.5).
+- **Scope:** `registerSW` once the first staff is engraved or on idle, whichever comes first,
+  with a fallback timer; `loadVexflowEngraver()` started in `main.ts` beside the saved-data read,
+  the shell's call kept as a no-op re-entry. Out: what is precached.
+- **Files:** `src/main.ts`, `src/components/workspace/WorkspaceShell.vue`, the service-worker
+  registration's unit test, `tests/e2e/release/offline-and-fonts.spec.ts` (if it waits on the
+  registration).
+- **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 1, 5.
+- **Atoms:** none found by the review (the precache atoms require precaching, not its timing);
+  the wave preflight confirms.
+- **Revisions:** none.
+- **Done when:** the offline journey passes; a Playwright trace of a cold first visit shows the
+  engraver request starting before the shell mounts and the precache starting after the first
+  staff (recorded in the wave log, time to first staff against M0 on the same machine).
+- **Verification:** chunk checks; `offline-and-fonts.spec.ts`.
+
+### Chunk 8 — Notation fonts as files
+
+Status: planned
+Wave: 3
+Depends on: wave 2, SEC (8b), O323 (8b), NB
+Architecture capture: how the engraver loads its fonts: `vexflow/core`, the woff2 assets through
+`FontFace`, the music font's subset and how it is produced, and what "the fonts are loaded" means
+for the layout preflight.
+
+- **Goal:** the music font travels as a small woff2 subset instead of base64 inside the engraver
+  (review §1.1).
+- **Scope:** import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
+  list generated from the engraver's use, with the OFL licence checked), Academico as woff2 (the
+  grounding found no bold weight set in the notation code: drop the bold face if unused); fonts
+  hashed and precached; the engraving still waits for them. 8b, if O323 says yes: VexFlow 5.11
+  and the notation baselines redone. Out: the text fonts.
+- **Files:** `src/notation/vexflow-engraver.ts`, the font assets and the subset script under
+  `scripts/`, `vite.config.ts` (precache patterns, only if woff2 is not covered), the notation
+  unit tests, `tests/e2e/notation/` baselines (8b), `tests/e2e/release/offline-and-fonts.spec.ts`,
+  `package.json`/`package-lock.json` (8b), `README.md`.
+- **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 2, 4, 5.
+- **Atoms:** `module_notation_layout_preflight`, `module_session_display_fit`,
+  `module_idle_fit_round`, `module_session_staff_engraving_outcomes`.
+- **Revisions:** the four atoms wherever they name the embedded fonts or `vexflow/bravura`; the
+  800 KiB engraver budget's wording if an atom states the chunk's content.
+- **Done when:** M2 shows −200 kB gz or more against M0 (392 kB gz); M3's precache shrinks by the
+  same order; `verify:boundaries` passes with the 800 KiB budget; 8a moves no notation baseline;
+  hand check HN finds no empty box; the offline journey passes.
+- **Verification:** chunk checks; `npm run test:notation`; HN; M2.
+- **Split rule:** 8a the fonts and the subset on VexFlow 5.0; 8b VexFlow 5.11 and the re-baseline
+  (only on O323's yes).
+
+### Chunk 9 — Upgrade steps on demand
+
+Status: planned
+Wave: 3
+Depends on: wave 2
+Architecture capture: the database's upgrade-step loading: the stored version read first, the
+steps imported only below the current version, and how that holds against `versionchange` and
+the outdated-tab rules.
+
+- **Goal:** the kept-session readers leave the first load (review §1.2).
+- **Scope:** `database.ts` reads the stored version and `import()`s the four steps only when an
+  upgrade is due; a fresh install and a current database never load them. Out: any data version,
+  lazy per-body upgrades (master spec §5).
+- **Files:** `src/storage/database.ts`, `src/storage/migrations/kept-sessions-v2.ts`,
+  `kept-sessions-v4.ts`, `presets-and-kept-sessions-v5.ts`, `settings-v3.ts` (only if their export
+  shape changes), the storage unit tests, `docs/storage.md`.
+- **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 3, 10.
+- **Atoms:** `module_kept_session_codec`, `module_on_device_database`, `entity_kept_session_record`,
+  `rule_outdated_tab_reads_what_it_can`, `rule_outdated_tab_stops_saving`.
+- **Revisions:** `module_kept_session_codec` ("loads at start-up" becomes: loads when an upgrade is
+  due or a kept session is read); `module_on_device_database` if it names the steps' loading.
+- **Done when:** M1 drops by 25 kB or more against M0, the readers absent from the start-up files;
+  unit tests open a v2, v3, v4 and v5 database and a current one and find the same records as
+  before; the outdated-tab specs pass; startup read time with 500 sessions recorded against
+  `docs/storage.md`'s 23–37 ms.
+- **Verification:** chunk checks; the storage and outdated-tab end-to-end specs; M1.
+
+### Chunk 10 — Jam's host wiring out of the first load
+
+Status: planned
+Wave: 3
+Depends on: wave 2, JD (Revisions only)
+Architecture capture: the Jam host's seam: what the shell keeps (the mode switch) and what moves
+behind `loadJamMode`.
+
+- **Goal:** the first load holds the mode switch and nothing else of Jam's (review §1.3, spec
+  D623).
+- **Scope:** the host and doodle wiring (`use-jam-host`, `use-kept-doodle-phrase`,
+  `use-jam-idle-cue`, `use-fresh-jam`, `KeptDoodleStaff`, `use-jam-settings`, and the smaller
+  modules the review names) loaded behind `loadJamMode`; `quantized-doodle` out of the start-up
+  files. Out: moving the files to the application layer (chunk 12); the boundary check's extension
+  (chunk 12c).
+- **Files:** `src/components/workspace/load-jam-mode.ts`, `use-jam-host.ts`,
+  `use-kept-doodle-phrase.ts`, `use-jam-idle-cue.ts`, `use-fresh-jam.ts`, `use-jam-settings.ts`,
+  `KeptDoodleStaff.vue`, `WorkspaceShell.vue`, `src/components/review/ReviewArea.vue` (its
+  `loadJamMode` use), their unit tests.
+- **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load); items 3, 10.
+- **Atoms:** `rule_jam_code_loaded_on_demand`, `module_jam_code_boundary`.
+- **Revisions:** per gate JD: none if the wiring was drift (the chunk restores the atoms' truth),
+  else the two atoms' "nothing else of Jam's" made explicit about host wiring.
+- **Done when:** M1 drops by 18 kB or more against wave 2's figure; no module of the list is in the
+  start-up files (build manifest); the Jam end-to-end specs pass.
+- **Verification:** chunk checks; the Jam end-to-end specs; M1.
+- **Split rule:** 10a the host composables; 10b the kept doodle's staff and phrase.
+
+### Chunk 11 — Precompressed assets
+
+Status: planned
+Wave: 3
+Depends on: wave 2, SEC
+Architecture capture: none
+
+- **Goal:** the app's own container serves build-time `.br` and `.gz` files (review §1.6, spec
+  D625).
+- **Scope:** a build step writing `.gz` (level 9) and `.br` (level 11) beside each compressible
+  asset with Node's own zlib (no new package); nginx `gzip_static on` and `brotli_static on` in an
+  image with the brotli module (a vetted base image or module, gate SEC), on-the-fly gzip kept as
+  the fallback. Out: the shared Caddy (`deploy/vps/infinite-flow.caddy` unchanged); deploying (gate
+  DEP).
+- **Files:** `Dockerfile`, `docker/nginx.conf`, a script under `scripts/`, `package.json` (the
+  build script), `.tech`, `README.md` (serving), `docs/release/` checklist if it names the image.
+- **Spec sections:** [§3.5](master-spec-v4.1.md#35-serving); item 9.
+- **Atoms:** none.
+- **Revisions:** none.
+- **Done when:** M7 against a local container: `Content-Encoding: br` on the hashed assets with
+  `Accept-Encoding: br`, gzip otherwise, and the first load's transfer −12% or more against M0;
+  `security-advisor` finds the image clean; Caddy's file unchanged in the diff.
+- **Verification:** chunk checks; a local `docker build` and run with M7.
+
+### Chunk 12 — The application layer
+
+Status: planned
+Wave: 4
+Depends on: wave 3 (chunk 10)
+Architecture capture: the application layer: its directory, what moves there (session
+controller, session sides, pregeneration, Jam host), the neutral types module, and the import
+direction rule (storage, Jam, audio, MIDI and notation never import `src/components/`).
+
+- **Goal:** `src/components/workspace` holds components; the application code has its own home
+  and an enforced direction (review §4.2).
+- **Scope:** the shared types (`workspace-session-controller-types.ts`, `review-types`,
+  `control-options`) to a neutral module; the one value import from Jam into components removed;
+  the rule in `verify-boundaries`; then the moves, the lazy-load fences in `eslint.config.js`
+  following them. Out: splitting oversized files (master spec §5); any behaviour.
+- **Files:** `src/components/workspace/*.ts` (124 files, moved, not rewritten), the new directory,
+  `src/storage/records/setting-defaults.ts`, the Jam files importing components (21),
+  `scripts/verify-boundaries.mjs`, `eslint.config.js`, the moved files' tests, `README.md`
+  (directory boundaries).
+- **Spec sections:** [§3.6](master-spec-v4.1.md#36-structure); items 1, 10.
+- **Atoms:** `module_jam_code_boundary`, `module_lexicon_single_source`, `module_on_device_database`,
+  `rule_jam_code_loaded_on_demand`.
+- **Revisions:** the atoms' file references; every moved `@spec-link`/`@test-link` checked at the
+  sync.
+- **Done when:** `verify:boundaries` fails on a test fixture that imports `src/components/` from
+  `src/storage/`, and passes on the tree; no `.ts` file outside `use-*` composables bound to a
+  component stays in `src/components/workspace` (count recorded against 124); M1 within ±1 KB of
+  wave 3's figure; the corpus guard passes.
+- **Verification:** chunk checks; the corpus guard; `verify:boundaries`.
+- **Split rule:** three parts: 12a the neutral types and the rule; 12b the controller, session
+  sides and pregeneration; 12c the Jam host, with Jam's first-load check widened to it.
+
+### Chunk 13 — One validation kit
+
+Status: planned
+Wave: 4
+Depends on: wave 3
+Architecture capture: the validation kit: its place in the library set, its two modes (throw;
+per-field fallback) and its vocabulary.
+
+- **Goal:** one kit replaces the private copies of "plain object, exact keys, typed fields"
+  (review §4.3).
+- **Scope:** the kit, grown from `kept-record-shape.ts`'s; call sites migrated one by one
+  (`settings-record.ts`, `preset-record.ts`, `kept-record-shape.ts`, `jam/jam-settings.ts`,
+  `my-instrument-record-read.ts`, `request-rhythm-lock.ts`, `steering-block.ts`,
+  `midi-export-input.ts`, `musicxml-export-input.ts`, `generation-worker-protocol.ts`, and the
+  `isPlainObject` copies the grounding found). Every parser keeps its exact result. Out: changing
+  which parsers throw and which fall back.
+- **Files:** the kit's new module, the files above, their record specs.
+- **Spec sections:** [§3.6](master-spec-v4.1.md#36-structure); items 1, 10.
+- **Atoms:** `req_on_device_storage`, `entity_kept_session_record` and the record atoms the
+  preflight names.
+- **Revisions:** none expected (same behaviour); file references at the sync.
+- **Done when:** no private plain-object guard is left (grep); the record specs pass unchanged;
+  lines removed recorded against the review's −150 to −250; the corpus guard passes.
+- **Verification:** chunk checks; the corpus guard.
+- **Split rule:** 13a the kit and the storage records; 13b the Jam, worker, export and request
+  parsers.
+
+### Chunk 14 — Lexicon text without internal references
+
+Status: planned
+Wave: 4
+Depends on: wave 3, O324 (paths half)
+Architecture capture: none
+
+- **Goal:** the lexicon page shows the player no decision, question or issue ID (spec D627).
+- **Scope:** the entries' player-visible text (the `in_infinite_flow` field) rewritten by the
+  lexicon's owners (`documentalist`, `ux-writer`) on the chunk's branch; a unit test that fails on
+  an ID in any non-Internal entry's shown text; the source-file paths too if O324 says yes. Out:
+  Internal entries; the meaning of any entry.
+- **Files:** `docs/music/lexicon.md`, a unit test beside the lexicon parser
+  (`parse-lexicon.ts`/`shown-entries.ts`).
+- **Spec sections:** [§3.7](master-spec-v4.1.md#37-lexicon-text); item 8.
+- **Atoms:** `module_lexicon_single_source`, `req_lexicon_page`.
+- **Revisions:** none.
+- **Done when:** the test finds no match of `\b(?:[DOS]\d{2,4}|ISS-\d+)\b|[Ss]pec decision` in
+  shown text (47 entries at M0), nor of file paths if O324 says yes; the lexicon end-to-end specs
+  pass.
+- **Verification:** chunk checks; the lexicon specs.
+
+## Release gate
+
+After wave 4's gate, on the merged code, as the
+[build workflow](../v3/build-workflow.md#release-gate) says: `docs/release/v4.1-release-notes.md`
+with one row per item of [master spec §6](master-spec-v4.1.md#6-definition-of-done) and its
+evidence, and a figures table M1 to M8 against M0; `npm run quality` on an idle machine and
+`npm run lint:links`; the release sync; `package.json` at 4.1.0; the tag only on the owner's go.
+Gate PB is cleared by then. Deploying is gate DEP, on the owner's go. After the tag, `spec-writer`
+archives v4.1's working records.
