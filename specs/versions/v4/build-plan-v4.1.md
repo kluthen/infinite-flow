@@ -219,7 +219,7 @@ Architecture capture: none
 
 ### Chunk 2 — The harness opens or fails fast
 
-Status: planned
+Status: in progress (w1)
 Wave: 1
 Depends on: M0
 Architecture capture: none

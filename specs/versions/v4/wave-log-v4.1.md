@@ -25,3 +25,15 @@ last.
   `vite.config.ts`).
 - 2026-12-03: gate M0 running (`coding-executor`, detached worktree at b24f2316: M1–M4, M8 over
   three `npm run quality` runs). Chunk 2 waits for it (its test runs would skew M4 and M8).
+- 2026-12-03: **gate M0 taken** at b24f2316 (host armenelos, 12 CPUs, shared; load 10–12 most of
+  the time; the machine suspended ~34 min in run 3). M1 **401,018 B** in 18 chunks (entry
+  345,771 B). M2 engraver chunk 735,126 B raw / 392,902 gz / 372,906 br; no separate font file
+  (Bravura and Academico embedded). M3 precache 75 files, 2,147,020 raw / 887,265 gz / 810,517 br.
+  M4 / M8 over three runs of the 13 quality steps (run one by one, past failures; a real
+  `npm run quality` would have stopped at `test:e2e` in all three): harness builds 8 / 8 / 8;
+  whole run 1,039 / 900 / ~1,114 s (3,141 s with the suspend); unit 10,744 tests 233 / 220 /
+  303 s; e2e 818 tests 372 / 232 / 414 s; pregeneration lane 240 / 248 / 196 s; a11y 90 tests 70
+  / 70 / 52 s; notation 121 (4 skipped) 40 / 44 / 36 s. Failed tests 13 / 6 / 4: with
+  `ERR_NETWORK_CHANGED` 4 / 1 / 1, harness-open timeout only 8 / 4 / 3, other 1 / 1 / 0; no
+  failure repeated across runs; no flaky report (retries off). M5, M6, M7: by chunks 5, 6, 11
+  (D633). Chunk 2 dispatched.
