@@ -481,3 +481,24 @@ state.
   velocities, the chords' top, spec D605's corpus facts; also chunk 6's sound choices and the
   reverb muted 1.5 s after Stop); 4) wave 4 (chunk 11, tuning after the owner's checks), then the
   release gate. Older owner questions: the options-panel worktree, a v3.4.1 tag.
+
+## Wave 4
+
+- 2026-12-03: **wave 4 started** (owner: "work on the security advisor part, and start working on
+  wave 4"). Wave worktree /home/bastien/work/infinite_flow-v4.0-w4, branch `v4.0-w4` from main
+  6737f95e. The owner cannot run HT now (their only tablet is an iPad, which v4.0 does not
+  support, and it is not at hand); M5 on the laptop and L1 come later, L1 still due. Plan v11
+  (`spec-writer` 0254421e, spec D619): chunk 11 split into **11a, the lights' off-timing** (wave
+  3's headless M5 lights row 22.0 ms against 20 ms; cause in the code), runnable now, and **11b,
+  tuning after the owner's checks** (depends on 11a, HT, L1). HT left open, "device to be settled
+  with the owner" (options put to the owner: an Android tablet later, a laptop approximation, or
+  `ux-writer`'s call). New gate P4.
+- 2026-12-03: **gate P4 for 11a** (`documentalist`, no record change): proceed; governing
+  `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`, `rule_playing_light_steady`
+  (no rewording; the fix makes the code meet them), `module_accompaniment_part_playback` in the
+  blast radius. Plan correction (Files: `part-lights.spec.ts` e2e, the transport's heard-parts
+  unit spec) applied by `spec-writer` 9ee58df4.
+- 2026-12-03: beside the wave, not a chunk: the six dev-only advisories of 2026-12-01/02
+  (`cross-spawn`, `glob`, `minimatch` ×3, `terser`) triaged by `security-advisor` (none shipped,
+  none reachable) and patched on branch `deps-security-2026-12-03` (worktree
+  /home/bastien/work/infinite_flow-deps), merged into `main` only on the owner's word.
