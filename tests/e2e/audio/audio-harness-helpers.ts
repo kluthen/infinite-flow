@@ -166,6 +166,20 @@ export function audibleBacking(page: Page): Promise<readonly WorkspaceHarnessAud
   return page.evaluate(() => window.__workspaceHarness.audio.audibleBacking())
 }
 
+/**
+ * The scheduled backing notes and those that sound, read in one page task, so both come from
+ * the same recording: in real Chromium the look-ahead keeps scheduling between two reads.
+ */
+export function backingSnapshot(page: Page): Promise<{
+  readonly scheduled: readonly WorkspaceHarnessBackingNote[]
+  readonly heard: readonly WorkspaceHarnessAudibleBackingNote[]
+}> {
+  return page.evaluate(() => ({
+    scheduled: window.__workspaceHarness.audio.backingNotes(),
+    heard: window.__workspaceHarness.audio.audibleBacking(),
+  }))
+}
+
 /** Set the backing volume. */
 export function setBackingVolume(page: Page, level: number): Promise<void> {
   return page.evaluate((value) => window.__workspaceHarness.audio.setBackingVolume(value), level)
