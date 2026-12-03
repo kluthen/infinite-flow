@@ -20,7 +20,7 @@ import { watch } from 'vue'
 
 import type { PregenerationSlot } from '@/composables/generation-session-pregeneration'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import type { InstrumentClef } from '@/domain/profile/instrument-clef'
 import {
   GenerationWorkerCrashError,
@@ -49,7 +49,10 @@ import type { StaffFitPlanner } from './workspace-session-controller-seams'
 // @spec-link [[module_idle_pregeneration_queue]]
 export interface PregenerationWorkspaceSeams extends PregenerationSeams {
   /** The generation worker client's `generate`; each background attempt passes its signal. */
-  readonly generate: (intent: GenerationIntent, signal: AbortSignal) => Promise<GenerationOutcome>
+  readonly generate: (
+    intent: GenerationIntent,
+    signal: AbortSignal,
+  ) => Promise<GenerationReplyOutcome>
   readonly slot: PregenerationSlot
   readonly policy: WorkspacePregenerationPolicy
 }
@@ -244,7 +247,7 @@ export function createPregenerationQueue<TPhraseOne>(
     attempt: PregenerationAttempt,
   ): Promise<PregenerationResult | undefined> {
     const { signal } = current.controller
-    let outcome: GenerationOutcome
+    let outcome: GenerationReplyOutcome
     try {
       outcome = await deps.generate(attempt.intent, signal)
     } catch (error: unknown) {

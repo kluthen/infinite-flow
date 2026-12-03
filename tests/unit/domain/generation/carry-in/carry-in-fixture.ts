@@ -24,7 +24,10 @@ import {
 } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type {
+  GenerationOutcome,
+  GenerationReplyOutcome,
+} from '@/domain/generation/orchestration/orchestration-types'
 import { makeSeed } from '@/domain/random/seed'
 
 /** A successful generation outcome. */
@@ -87,7 +90,7 @@ export function generateSuccess(intent: GenerationIntent): SuccessOutcome {
 /** The carry-in a successful phrase hands forward as the given session ordinal. */
 export function carryInAfter(
   intent: GenerationIntent,
-  outcome: SuccessOutcome,
+  outcome: Extract<GenerationReplyOutcome, { kind: 'generation_success' }>,
   phraseNumber: number,
 ): PhraseCarryIn {
   return deriveCarryIn({ intent, outcome, phraseNumber })

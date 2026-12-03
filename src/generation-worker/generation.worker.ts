@@ -5,6 +5,7 @@
  * one `message` listener that posts back a response whenever the runtime returns one.
  */
 
+import { toGenerationWorkerReply } from './generation-worker-protocol'
 import { createGenerationWorkerRuntime } from './generation-worker-runtime'
 
 /**
@@ -42,9 +43,10 @@ const runtime = createGenerationWorkerRuntime({
   scheduleSlice: createMessageChannelScheduler(),
 })
 
-/** Hand every incoming message to the runtime and post back the response it returns. */
+/** Hand every incoming message to the runtime and post back the reply of the response it returns. */
 // @spec-link [[module_generation_worker_protocol]]
+// @spec-link [[api_generation_worker_reply]]
 self.addEventListener('message', (event: MessageEvent<unknown>) => {
   const response = runtime.handleMessage(event.data)
-  if (response !== undefined) self.postMessage(response)
+  if (response !== undefined) self.postMessage(toGenerationWorkerReply(response))
 })

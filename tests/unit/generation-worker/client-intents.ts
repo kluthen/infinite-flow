@@ -13,6 +13,9 @@ import {
   type GenerationIntent,
 } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
+import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import { toGenerationReplyOutcome } from '@/generation-worker/generation-worker-protocol'
 import { makeSeed } from '@/domain/random/seed'
 import { NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import type { RequestRhythmLock } from '@/domain/generation/request-rhythm-lock'
@@ -52,4 +55,9 @@ export function buildIntent(
     chordFamilies: OFF_CHORD_FAMILIES,
     ...groups,
   })
+}
+
+/** The outcome the client resolves with for `intent`: its direct generation, trimmed as the reply. */
+export function expectedReply(intent: GenerationIntent): GenerationReplyOutcome {
+  return toGenerationReplyOutcome(generatePhrase(intent))
 }

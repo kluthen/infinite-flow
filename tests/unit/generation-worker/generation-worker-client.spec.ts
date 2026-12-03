@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
 import {
   GenerationWorkerCrashError,
   GenerationWorkerTransportError,
@@ -10,7 +9,7 @@ import {
 } from '@/generation-worker/generation-worker-client'
 import { GenerationWorkerProtocolError } from '@/generation-worker/generation-worker-protocol'
 
-import { buildIntent } from './client-intents'
+import { buildIntent, expectedReply } from './client-intents'
 import { createFakeGenerationWorkerPort } from './fake-generation-worker-port'
 
 /** Recursively sample every reachable plain object/array from `value` and assert it is frozen. */
@@ -30,9 +29,9 @@ function clientOver(port: GenerationWorkerPort): GenerationWorkerClient {
 // @test-link [[service_workspace_session_runner_factory]]
 describe('createGenerationWorkerClient', () => {
   // @test-link [[rule_seeded_phrase_reproduction]]
-  it('resolves generate() with an outcome deep-equal to a direct generatePhrase call, fully frozen', async () => {
+  it('resolves generate() with the trimmed reply of a direct generatePhrase call, fully frozen', async () => {
     const intent = buildIntent('client-success', 11)
-    const expected = generatePhrase(intent)
+    const expected = expectedReply(intent)
     const client = clientOver(createFakeGenerationWorkerPort())
 
     const outcome = await client.generate(intent)
@@ -44,8 +43,8 @@ describe('createGenerationWorkerClient', () => {
   it('resolves two concurrent generate() calls to their own independently matching outcomes', async () => {
     const intentA = buildIntent('client-concurrent-a', 21)
     const intentB = buildIntent('client-concurrent-b', 22)
-    const expectedA = generatePhrase(intentA)
-    const expectedB = generatePhrase(intentB)
+    const expectedA = expectedReply(intentA)
+    const expectedB = expectedReply(intentB)
     const client = clientOver(createFakeGenerationWorkerPort())
 
     const [outcomeA, outcomeB] = await Promise.all([
@@ -155,7 +154,7 @@ describe('createGenerationWorkerClient: prewarm', () => {
       { type: 'prewarm', intent },
       { type: 'generate', id: 1, intent },
     ])
-    await expect(outcome).resolves.toEqual(generatePhrase(intent))
+    await expect(outcome).resolves.toEqual(expectedReply(intent))
   })
 
   it('gets no response for a prewarm, and its queued slice then completes quietly', async () => {

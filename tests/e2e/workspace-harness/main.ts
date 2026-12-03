@@ -126,7 +126,7 @@ import type { GenerationIntent } from '../../../src/domain/generation/generation
 import { makeRequestId, type RequestId } from '../../../src/domain/generation/generation-request'
 import type {
   GenerationDiagnostics,
-  GenerationOutcome,
+  GenerationReplyOutcome,
 } from '../../../src/domain/generation/orchestration/orchestration-types'
 import { makeSeed, type Seed } from '../../../src/domain/random/seed'
 import * as seedPlan from '../../../src/session/session-seed-plan'
@@ -397,7 +397,7 @@ function rhythmLockOf(intent: GenerationIntent): WorkspaceHarnessGenerationReque
 async function harnessGenerate(
   intent: GenerationIntent,
   signal?: AbortSignal,
-): Promise<GenerationOutcome> {
+): Promise<GenerationReplyOutcome> {
   const record: GenerationRecord = {
     writtenTonalCenter: intent.writtenTonalCenter,
     controls: { ...intent.controls },
@@ -440,7 +440,7 @@ async function gatedGenerate(
   intent: GenerationIntent,
   signal: AbortSignal | undefined,
   background: boolean,
-): Promise<GenerationOutcome> {
+): Promise<GenerationReplyOutcome> {
   await gate.wait()
   if (background && signal !== undefined) {
     await backgroundGate.wait(signal).catch((error: unknown) => {

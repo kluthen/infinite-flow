@@ -20,7 +20,7 @@ import { deepFreeze } from '../domain/events/deep-freeze'
 import type { GenerationIntent } from '../domain/generation/generation-intent'
 import type { GenerationRequest } from '../domain/generation/generation-request'
 import type { GenerationResult } from '../domain/generation/generation-result'
-import type { GenerationProvenance } from '../domain/generation/orchestration/orchestration-types'
+import type { ReplyGenerationProvenance } from '../domain/generation/orchestration/orchestration-types'
 import type { PresetSelection } from '../domain/presets/preset-selection'
 import {
   BUILT_IN_INSTRUMENT_CLEF,
@@ -75,7 +75,7 @@ export interface RecordedPlayedNote {
 // @spec-link [[module_kept_session_codec]]
 export interface ReviewedOutcome {
   readonly result: GenerationResult
-  readonly provenance: Pick<GenerationProvenance, 'harmony'>
+  readonly provenance: Pick<ReplyGenerationProvenance, 'harmony'>
   readonly request: Pick<GenerationRequest, 'register' | 'registerWindow'>
 }
 

@@ -27,6 +27,7 @@
     "measure:sevenths": "vitest run --project measure-sweep --reporter=default seventh-census",
     "measure:arranger": "vitest run --project measure-sweep --reporter=default arranger-cost",
     "measure:memo-heap": "node --expose-gc scripts/measure-memo-heap.mjs",
+    "measure:worker-reply": "node scripts/measure-worker-reply.mjs",
     "build": "npm run typecheck && vite build",
     "build:notation-harness": "vite build --config vite.notation-harness.config.ts",
     "build:workspace-harness": "vite build --config vite.workspace-harness.config.ts",

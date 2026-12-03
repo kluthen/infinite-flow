@@ -148,3 +148,45 @@ export type GenerationOutcome =
       readonly code: GenerationFailureCode
       readonly diagnostics: GenerationDiagnostics
     }
+
+/**
+ * The provenance the page receives from the generation worker: the domain provenance without the
+ * rhythm candidate's and the tension binding's identities. The harmony keeps its identity.
+ */
+export interface ReplyGenerationProvenance extends Omit<
+  GenerationProvenance,
+  'rhythm' | 'tensionBinding'
+> {
+  readonly rhythm: Omit<RhythmCandidate, 'identity'>
+  readonly tensionBinding: Omit<ConcreteTensionBinding, 'identity'>
+}
+
+/** One window's diagnostics as the page receives them from the worker: without any identity. */
+export type ReplyWindowDiagnostics = Omit<
+  WindowDiagnostics,
+  'harmonyIdentity' | 'rhythmIdentity' | 'bindingIdentity'
+>
+
+/** The diagnostics the page receives from the worker: every window without its identities. */
+export interface ReplyGenerationDiagnostics extends Omit<GenerationDiagnostics, 'windows'> {
+  readonly windows: readonly ReplyWindowDiagnostics[]
+}
+
+/**
+ * The outcome the page receives from the generation worker: the domain outcome with its reply
+ * provenance and diagnostics. A full GenerationOutcome is also one.
+ */
+// @spec-link [[api_generation_worker_reply]]
+export type GenerationReplyOutcome =
+  | {
+      readonly kind: 'generation_success'
+      readonly request: GenerationRequest
+      readonly result: GenerationResult
+      readonly provenance: ReplyGenerationProvenance
+      readonly diagnostics: ReplyGenerationDiagnostics
+    }
+  | {
+      readonly kind: 'generation_failure'
+      readonly code: GenerationFailureCode
+      readonly diagnostics: ReplyGenerationDiagnostics
+    }

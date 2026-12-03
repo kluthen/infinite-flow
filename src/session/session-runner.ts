@@ -12,7 +12,7 @@
 
 import type { ViewportWidthProvider } from './viewport-width'
 import type { GenerationIntent } from '../domain/generation/generation-intent'
-import type { GenerationOutcome } from '../domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '../domain/generation/orchestration/orchestration-types'
 import {
   GenerationWorkerCrashError,
   GenerationWorkerTransportError,
@@ -49,7 +49,10 @@ export interface FitCandidate {
  */
 // @spec-link [[service_session_runner]]
 export interface SessionRunnerDependencies {
-  readonly generate: (intent: GenerationIntent, signal?: AbortSignal) => Promise<GenerationOutcome>
+  readonly generate: (
+    intent: GenerationIntent,
+    signal?: AbortSignal,
+  ) => Promise<GenerationReplyOutcome>
   readonly checkFit: (candidate: FitCandidate, phraseNumber: number) => Promise<boolean>
   readonly now: () => AudioTime
   readonly providers: SessionEngineDependencies['providers']

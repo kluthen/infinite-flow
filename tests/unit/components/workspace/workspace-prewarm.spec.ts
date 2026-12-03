@@ -24,7 +24,7 @@ import {
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { createCanonicalRhythmDomainMemo } from '@/domain/generation/orchestration/canonical-rhythm-domain'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import { JAZZ_FIGURE_LEVELS, NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import { makeSeed } from '@/domain/random/seed'
 import { createGenerationWorkerClient } from '@/generation-worker/generation-worker-client'
@@ -404,7 +404,7 @@ async function chooseComparisonSetting(rig: WorkerRig, slicesBetween: number): P
 }
 
 /** Generate once on `rig` and return the outcome it produced. */
-async function generatedOutcome(rig: WorkerRig): Promise<GenerationOutcome> {
+async function generatedOutcome(rig: WorkerRig): Promise<GenerationReplyOutcome> {
   expect(await generateAndEngrave(rig.workspace)).toBe(true)
   return rig.workspace.session.state.result!.outcome
 }
