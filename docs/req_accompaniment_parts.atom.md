@@ -1,6 +1,6 @@
 ---
 id: req_accompaniment_parts
-status: DRAFT
+status: REVIEW
 type: REQUIREMENT
 layer: BUSINESS
 version: 0.2

@@ -1,6 +1,6 @@
 ---
 id: rule_playing_light_not_colour_alone
-status: DRAFT
+status: REVIEW
 type: RULE
 layer: BUSINESS
 version: 0.1

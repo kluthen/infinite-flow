@@ -1,6 +1,6 @@
 ---
 id: req_part_playing_lights
-status: DRAFT
+status: REVIEW
 priority: 1
 tags: [v4, release-v4.0, session, audio, accompaniment, playing-lights]
 dependents:
