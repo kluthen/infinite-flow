@@ -130,3 +130,17 @@ last.
   chunk owner to settle and capture before code. Plan correction to `spec-writer`: plan v3
   fbd752c9 (chunk 6's Atoms, Files, Revisions, constraint; both capture lines; chunk 5's
   Revisions quoted). Chunk 1 dispatched.
+- 2026-12-03: **chunk 1 merged** (a7ff7d81; b1255b31 bump, a409307d `.tech`). Every batch package
+  at its SEC pin, carets and both overrides kept; `npm outdated` leaves only out-of-scope packages
+  (@playwright/test, @vue/test-utils, jsdom, typescript, vexflow); post-change `security-advisor`
+  CLEAR (0 findings, rolldown 1.3.4 included), `.tech` tooling updated. Prettier 3.10.2's format
+  pass changed no file (no format commit). Checks: build with typecheck, `verify:boundaries`,
+  format:check, lint, lint:links, lint:health, unit (10,745 passed). **Stopped** on its Done when:
+  Vite 8.4 brings Rolldown 1.2.15 → 1.3.4, which folds 17 small start-up chunks into the entry, so
+  M3 is 75 → **58** files (none missing) and M1 **399,972 B** in 1 chunk (−1,046 B, 22 B outside
+  "±1 KB"); no config restores the split. Ruled by the driver as minor (owner's standing
+  delegation), reported to the owner: accepted, spec **D634** (235f0162, plan v4): every emitted
+  asset precached and M1 not above wave 1's; baselines M1 399,972 B, M3 58 files. Note from
+  `security-advisor`: the deepmerge `[[ignore]]` in `.tech` looks dead (advisory no longer matches
+  4.3.1), owner's call at the next triage. Figures: 4 agents, 53 tool calls, 2.8M tokens in / 22k
+  out, max context 79k, $1.87 at API prices. Chunk 5 next.

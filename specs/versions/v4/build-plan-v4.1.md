@@ -201,7 +201,10 @@ lists as passed on retry, and harness opens that hit their bound. Wave 1's gate,
 
 ### Chunk 1 — The safe dependency batch
 
-Status: in progress (w2)
+Status: merged (w2, a7ff7d81)
+Record: b1255b31 (bump), a409307d (`.tech`), merged a7ff7d81. SEC pins exactly; overrides kept;
+the format pass changed no file. Rolldown 1.3.4 folds 17 start-up chunks into the entry: M1
+399,972 B in 1 chunk, M3 58 files, every asset precached (spec D634).
 Wave: 2
 Depends on: wave 1, SEC
 Architecture capture: none
@@ -333,7 +336,7 @@ Architecture capture: none
 
 ### Chunk 5 — The rhythm memo bounded
 
-Status: planned
+Status: in progress (w2)
 Wave: 2
 Depends on: wave 1
 Architecture capture: DRAFT atom `module_rhythm_domain_memo_bound`: the memo's bound: how an
