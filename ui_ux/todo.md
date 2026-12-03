@@ -116,7 +116,10 @@ Written and self-checked (D500-D505):
 Validation: `ux-critic`, DRIFT with four findings, settled (D506); a re-check passed them and
 rejected D506's widened tablet jump, withdrawn (D507), the tablet fit now open as Q90. The owner
 approved the design (gate D0, spec D601, D510). Token-source pass, gate T0, done on branch
-`v4.0-t0-tokens` (D508, D509). Next: the `versions/v4.0/` copy.
+`v4.0-t0-tokens` (D508, D509). Wave 3: Q90 failed by measurement at the gate and is closed by
+D512 (a lower cue row from bp-tablet-landscape up, the frame's smaller block padding
+everywhere; token source changed on `v4.0-w3`, tests and `docs/notation-engraving.md` follow in
+chunk 11); the shorter-viewport residue is Q91. Next: the `versions/v4.0/` copy.
 
 The side work below is paused.
 
@@ -143,11 +146,10 @@ v4.0, after the owner approves the design:
   by whoever keeps the lexicon, from the popup lines in `screens/phrase-workspace/handoff.md`.
 - **The listening check** (master spec §13 item 11) retunes D503's starting levels; a change is
   a token value only.
-- **Two looks on the reference tablet on its stand**: the light's size, `--part-light-size`
-  (is a filled disc and a hollow ring told apart at 70 to 100 cm?), and Q90, both staff systems
-  in view under the two-row toolbar (to measure before the owner's approval if a build of the
-  toolbar exists, at the latest at the token-source pass). A failure changes a token or comes
-  back here.
+- **One look on the reference tablet on its stand**: the light's size, `--part-light-size`
+  (is a filled disc and a hollow ring told apart at 70 to 100 cm?). A failure changes a token
+  or comes back here. Q90, the staff in view under the two-row toolbar, was settled by
+  measurement (D512).
 
 Carried forward from v3.2:
 
@@ -208,9 +210,9 @@ Side work, not part of a version (paused):
 
 ## Next Unit
 
-v4.0: validated by `ux-critic`, its findings settled (D506, D507), Q90 open (the tablet fit,
-by measurement). Next: the owner's approval (gate), then the `versions/v4.0/` copy and the
-token-source pass (Remaining).
+v4.0: validated, approved (D510), token-source pass done; Q90 closed by D512 in wave 3. Next:
+the `versions/v4.0/` copy, then the light's look on the reference tablet (Remaining); Q91
+waits.
 
 v3.4: released as version 3.4.0 and archived (`archive/v3.4/`). Next here is any design finding
 of H1, the owner's look at the lexicon page (Remaining, Carried forward from v3.4).

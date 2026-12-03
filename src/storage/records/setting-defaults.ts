@@ -12,7 +12,8 @@
  * three "During a session" options from the session controller's flags, all off, and session
  * mode's rhythm lock, its allowed rhythm changes and Vary settings' allowed groups from the
  * session's settings before v3.2 (the lock off, no change allowed, all six groups on);
- * the review's preferences from the review host (MusicXML, no backing track, Played notes hidden);
+ * the review's preferences from the review host (MusicXML, no accompaniment tracks, Played notes
+ * hidden);
  * `Keep my played notes` is off, as the player's played notes are kept only after they opt in.
  */
 
@@ -45,7 +46,13 @@ export interface SessionOptionChoices {
   readonly allowedGroups: AllowedGroups
 }
 
-/** The review's preferences: the generated-notes format, its backing track, the Played notes lane. */
+/**
+ * The review's preferences: the generated-notes format, its accompaniment tracks (the backing
+ * track plus one track per part on at the session's end), the Played notes lane. The accompaniment
+ * tracks' field keeps its v3.4 name `backingTrack`, which names its saved key
+ * `review.backingTrack`, so a choice saved for `Backing track` carries over as `Accompaniment
+ * tracks`.
+ */
 // @spec-link [[rule_settings_saved_on_change]]
 export interface ReviewPreferences {
   readonly format: GeneratedNotesFormat
@@ -125,7 +132,11 @@ export const DEFAULT_SESSION_OPTIONS: SessionOptionChoices = deepFreeze({
   },
 })
 
-/** The review's preferences on a first visit: MusicXML, no backing track, Played notes hidden. */
+/**
+ * The review's preferences on a first visit: MusicXML, no accompaniment tracks (under the v3.4 name
+ * `backingTrack`, so a choice saved for `Backing track` carries over as `Accompaniment tracks`),
+ * Played notes hidden.
+ */
 // @spec-link [[rule_saved_settings_load_tolerantly]]
 export const DEFAULT_REVIEW_PREFERENCES: ReviewPreferences = deepFreeze({
   format: 'musicxml',

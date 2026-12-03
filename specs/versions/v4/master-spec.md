@@ -1,6 +1,6 @@
 # v4.0 — Master Spec: Accompaniment with Roles and a Sound Library
 
-Status: v1.0.5 (2026-12-03), consolidated from the v4.0 drafts after the owner's rulings of the same
+Status: v1.0.6 (2026-12-03), consolidated from the v4.0 drafts after the owner's rulings of the same
 day. **Approved by the owner on 2026-11-24** (v1.0). v1.0.1, the same day, after the intent
 ingestion: the fill's chord named, the turn made four notes, the P1.G2 row's wording (§3, §6.5);
 the intent record's values and wording (§11, §14); no behaviour the owner approved changes.
@@ -11,7 +11,8 @@ AudioWorklet, its setup at Start read (§2, §9.1, §9.2, §9.4, §10.2, §10.6,
 spec D607–D609). v1.0.4 (2026-12-03), during wave 2: a v3.4 tab left open beside v4.0 and the
 sessions v4.0 keeps, an accepted exception to the outdated-tab rules (§10.4; spec D612). v1.0.5
 (2026-12-03), during wave 2: where the arranger is called, the session's code rather than the
-transport, so it stays out of the first load (§10.2, §10.6; spec D616). Its
+transport, so it stays out of the first load (§10.2, §10.6; spec D616). v1.0.6 (2026-12-03),
+before wave 3: no playing lights on a phone (§7, §12 item 2, §13 item 6; spec D617). Its
 build plan waits for the design set (§12). Where it differs from the drafts
 ([accompaniment roles](accompaniment-roles.md), [arranger](arranger.md),
 [sound library](sound-library.md)) or from the [prerequisites](../prerequisites.md), this document
@@ -232,6 +233,9 @@ Each part has a small light that says it is playing, so the player can tell whic
   count-in and in the Review, and dark for a part switched off.
 - **State not by colour alone,** and no animation beyond the change of state.
 - The backing, the click and the guides have no light.
+- **Not on a phone** (spec D617): the lights are required from `bp-tablet-landscape` up. Below it a
+  phone keeps what the shared mix gives, with no light required or checked, no phone-only rule,
+  style or test, and nothing broken.
 
 ## 8. Controls
 
@@ -446,8 +450,8 @@ The interface is `ux-writer`'s. What it designs, within this spec:
    `Volume` panel, with the toolbar's no-colour-alone state words; eight switches may not fit one
    line.
 2. **The four playing lights** (§7): where they sit (on or beside each switch, or a row), their
-   unlit and lit states without colour alone, at music-stand distance, and whether a phone keeps
-   them (reducing them on a phone is acceptable).
+   unlit and lit states without colour alone, at music-stand distance; none on a phone (§7,
+   spec D617).
 3. **The parts' player-facing labels**, one lexicon term each with its popup.
 4. **The disabled state** of the four switches when the library is unavailable, with its short
    reason.
@@ -464,7 +468,8 @@ The interface is `ux-writer`'s. What it designs, within this spec:
 4. At most two relation parts sound at once on the whole corpus.
 5. Switches, sliders, defaults, mid-session behaviour and saving follow §8; v3.4 settings and kept
    sessions load unchanged.
-6. The lights follow §7, within the playhead's tolerance of the audio.
+6. The lights follow §7, within the playhead's tolerance of the audio, from `bp-tablet-landscape`
+   up; a phone is not checked for them (spec D617).
 7. The built library passes the spike's measures (§9.1) on the reference laptop. Phones gate
    nothing (spec D607).
 8. Exactly one audio context exists in a Playwright run; the library chunk is absent from the first

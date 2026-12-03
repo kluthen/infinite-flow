@@ -390,3 +390,94 @@ state.
   muted 1.5 s after Stop; the three sound choices of chunk 6); owner's small questions: the
   contract's "Version 20.0" paragraph, the MIDI-channel wording, the arranger's "never fails";
   propose cutting chunk 9's phone lights (D607); options-panel worktree and v3.4.1 tag questions.
+
+## Wave 3
+
+- 2026-12-03: **wave 3 started** (owner: "push and continue"; main pushed 4b018a98). Wave worktree
+  /home/bastien/work/infinite_flow-v4.0-w3, branch `v4.0-w3` from 4b018a98. Chunks 9, 10 (κ = 1,
+  order 9, 10). Before P3: chunk 9's phone lights dropped by the driver under the owner's phone
+  waiver (D607) and design delegation: `spec-writer` 091b0907 (spec D617, master spec v1.0.6, plan
+  v8), `ux-writer` 42c88551 (ux D511). P3 dispatched (`documentalist`), with the D617 rewordings of
+  `req_part_playing_lights` and `req_accompaniment_parts`.
+- 2026-12-03: **gate P3 done** (`documentalist` 24b4615d). Verdicts: chunk 9 proceed, sign-off
+  pending (A2–A4, A6's settings half under C1, applied at the sync with 21.0.0; keep
+  `rule_click_volume_never_silent` true in the two columns; "switches disabled, reading off" must
+  not overwrite saved choices, `rule_saved_setting_is_players_choice`); chunk 10 proceed. D617
+  rewordings: `req_part_playing_lights`, `req_accompaniment_parts` 0.2 DRAFT. For the owner later:
+  `vision_infinite_flow_first_release` still promises a playing light unconditionally (proposed
+  scoping at the sync's VISION amendment). Plan corrections sent to `spec-writer`: chunk 9 Atoms
+  (+ `req_accompaniment_parts`, `rule_part_switch_takes_effect`,
+  `rule_session_start_never_waits_for_sound_library`); chunk 10 Atoms (+
+  `rule_accompaniment_export_parts`, `rule_earlier_kept_sessions_export_backing_only`,
+  `module_review_export_pipeline`); chunk 10 Scope (the saved preference key keeps its name).
+- 2026-12-03: `spec-writer` dcf8a2aa: P3's corrections and watch points written in (plan v9).
+  Chunk 9 dispatched (`coding-leader`, branch `v4.0-c9-part-controls`).
+- 2026-12-03: **chunk 9 merged** (c1858313; lexicon 86a6789d by `ux-writer`, 9a b454e6bf, 9b
+  44f4230e). Done when met: the handoff's pieces in the harness at 1280×800 and 1024×768
+  (`mix-controls`, `part-lights`, `mix-volume-panel`, `parts-unavailable` specs); below the
+  breakpoint the nine controls work; lights read 30 ms after a note starts and ±30 ms of the
+  one-beat hold; phrase 1's staff identical with all parts on and off. Checks: typecheck, lint,
+  format, link lint, health 0 errors; vitest related 447; Playwright 49 + 94 (a11y in a new
+  `accessibility-mix.spec.ts`, in `test:a11y`). Start-up 400,844 B (+4,507 B; 8,756 B left). For
+  the sync: `module_sound_library_loading` may name the `SoundLibraryStatus` port;
+  `rule_saved_setting_is_players_choice` covered by test links only in `MixControls.vue`. Risk:
+  loading-then-failed is unit-covered only. Figures: 4 agents, 268 tool calls, 32.5M tokens in /
+  176k out, max context 220k, $13.71 at API prices. Hand check HT asked of the owner (tablet).
+  Chunk 10 dispatched (branch `v4.0-c10-tracks-option`).
+- 2026-12-03: **chunk 10 merged** (c312df76; becb9073). Done when met: "The backing only." for a
+  backing-only or pre-v4.0 session (unit, `review-export` e2e as the toggle's description); the
+  parts' line ("The backing, plus the parts on when the session ended: …") by unit tests; a saved
+  `review.backingTrack: true` reloads as `Accompaniment tracks` pressed (`saved-settings-session`
+  e2e). No lexicon entry due (ux D501 lists none). Checks: vitest related 2,269; typecheck, lint,
+  format, link lint; touched Playwright specs passed. Start-up 400,844 B (unchanged). Risk: the
+  note's part labels duplicate `PART_SWITCHES`' (typed by part). Figures: 2 agents, 91 tool calls,
+  6.9M tokens in / 45k out, max context 110k, $4.02 at API prices. Every wave 3 chunk merged: wave
+  gate starts. HT build for the owner: detached worktree `../infinite_flow-ht` at c1858313.
+- 2026-12-03: **wave 3 gate** (this machine). Run 1 stopped at lint:health: `ReviewPanel.vue` 12
+  atom ids (limit 10) from chunk 10; fix 9e3646c5 (`use-accompaniment-tracks-note.ts`). Run 2:
+  699 files / 10,741 unit tests passed; build; `verify:boundaries` passed; **M1 400,844 B in 18
+  chunks** (+4,507 B on wave 2's 396,337 B), entry 345,597 B (+4,507 B); e2e 815 passed, 1
+  skipped, 2 failed: `jam-fresh.spec.ts:306` (both starts), "Jam's staff in view" false,
+  deterministic, passed at wave 2. Likely chunk 9's two-row toolbar (Q90's question, in the
+  harness). Sent to a `coding-executor` to diagnose (fix only if the jump's code is wrong; a
+  space question goes to `ux-writer`).
+- 2026-12-03: Q90 answered by the gate's measurement: chunk 9's two-row toolbar (+52 px) pushed
+  the staff's bottom 33 px off 1024×768, 1 px off 1280×800 (the start's jump correct). Remedy by
+  `ux-writer` under the design delegation, built in wave 3 (driver's call, spec D618, f8d85282):
+  ux D512 d1665bc8 (cue row 4rem from `bp-tablet-landscape` up, frame block padding 8 px
+  everywhere; 48 px won; staff ends 15 px above 768). New Q91 (viewports under ~760 px tall,
+  predates v4.0, not a blocker). Tests aligned 714bbaed (frame 402 px; one visual baseline
+  regenerated after a pixel check: only the 8 px shift and the rounded corners). **Wave 3 gate
+  passed** (run 3 + notation rerun): unit 699 files / 10,741 tests; e2e 817 passed, 1 skipped;
+  a11y 90; notation 121 passed, 4 skipped; atd lint and check pass. **M1 400,844 B in 18 chunks**
+  (+4,507 B on wave 2), entry 345,597 B. HT now only the light's readability (owner, tablet).
+  **M5** with the lights: open, the owner's. Wave sync dispatched.
+- 2026-12-03: **wave 3 sync** (`documentalist` 13ffa622). Contract 20.0.0 → 21.0.0; C1 applied
+  (A2 `req_session_audio_mix`, A3, A4 STABLE; A6's settings half carried by A3/A4, no atom text);
+  chunk 9's and 10's atoms DRAFT → REVIEW, worded from the code; `module_sound_library_loading`
+  names the `SoundLibraryStatus` port. **For the owner (open, none blocking):** VISION's playing
+  light scoped to `bp-tablet-landscape` up (proposed wording in the sync report: "its own switch
+  and volume, and, on screens from the tablet-landscape layout up, its own playing light"); the
+  contract's version-history paragraph (drop it, or add 20.0/21.0); A2's signed text says the
+  switches are disabled when the library failed, built from the session's end (exact wording would
+  be another signed change); whether to split `req_session_audio_mix`; the MIDI-channel wording;
+  the arranger's "never fails"; STABLE promotions at the release sync.
+- 2026-12-03: M5 measurement page in the workspace harness (34ff78dd, merged d15c6159;
+  `docs/testing.md`, "The M5 measurement page": build the harness, preview on port 4181, open
+  `http://localhost:4181/?audio=real&m5` on the laptop in Chrome, window ≥ 1024 px, one click, ~5
+  min, Copy results). Headless trial (VM figure, never gates): playhead max 13.1 ms, barline 18.3
+  ms, audio tasks 0, underruns 0, but lights max 22.0 ms (turning off up to a frame early:
+  `part-lights.ts` keeps the last sounding frame, plus the playhead clock's lead). If the laptop run
+  fails the lights row, chunk 11 takes it. **Wave 3 merged into `main` on the owner's word**
+  ("commit merge cleanup push when done"), with HT and M5 still open. Wave figures: 19 agents, 769
+  tool calls, 85.0M tokens in / 491k out, max context 301k (chunk 9's owner session), $39.54 at
+  API prices.
+  **Next session (fresh):** 1) the owner's checks: HT (the light's readability at 70–100 cm on the
+  tablet; preview from `main`, `localhost` via `adb reverse` or port forwarding, not 4173–4175) and
+  M5 on the laptop (the page above), results into this log; 2) the owner's open wording items (the
+  sync entries above: VISION's light scope, the contract's history paragraph, A2's timing, the
+  `req_session_audio_mix` split, the MIDI-channel wording, the arranger's "never fails"); 3) the
+  listening check L1 (gate L1, after wave 3: every timbre, default volumes, lanes, floor,
+  velocities, the chords' top, spec D605's corpus facts; also chunk 6's sound choices and the
+  reverb muted 1.5 s after Stop); 4) wave 4 (chunk 11, tuning after the owner's checks), then the
+  release gate. Older owner questions: the options-panel worktree, a v3.4.1 tag.

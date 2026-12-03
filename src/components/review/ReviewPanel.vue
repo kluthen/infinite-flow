@@ -8,9 +8,10 @@
  * export scope (./ReviewScope.vue, `review-scope`: `Whole session` or `Favorites only`, the page's
  * for this Review, `Favorites only` disabled with its reason while the session has no favorite),
  * which both
- * exports hold, the generated-notes export (Format, Backing track for MIDI, and the export
- * button), and, when the session holds a played note, the played-notes export (`Include very
- * short notes`, the page's for the visit, and the export button, disabled with the page's reason
+ * exports hold, the generated-notes export (Format; for MIDI, Accompaniment tracks, the backing
+ * track plus one track per part on at the session's end, with the note naming what they hold for
+ * this session; and the export button), and, when the session holds a played note, the
+ * played-notes export (`Include very short notes`, the page's for the visit, and the export button, disabled with the page's reason
  * while its file would hold no note) and the Played notes switch (its
  * state held by the page; while on, each phrase draws its played-notes lanes on one session-wide
  * pitch scale), `Keep my played notes` (the page's setting) and, only when this session's played
@@ -41,6 +42,7 @@ import {
   type StaffViewport,
 } from '@/domain/notation/staff-layout'
 import { loadVexflowEngraver } from '@/notation/vexflow-engraver-loader'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { ReviewedPhrase, SessionDoodle } from '@/session/session-history'
 import type { SessionKeeping } from '@/components/workspace/workspace-session-controller-types'
 import ReviewComment from './ReviewComment.vue'
@@ -58,6 +60,7 @@ import {
 } from './review-engraving-window'
 import { reviewSystemPositionUnits } from './review-system-size'
 import { distanceFromVisibleArea, observeReviewList } from './review-list-observers'
+import { useAccompanimentTracksNote } from './use-accompaniment-tracks-note'
 import { useReviewExportAction } from './use-review-export-action'
 import {
   DOODLE_NOT_LOADED_SENTENCE,
@@ -104,8 +107,16 @@ const props = withDefaults(
     noRoom: boolean
     /** The export's format, held by the page for its session. */
     format: GeneratedNotesFormat
-    /** Whether the MIDI export holds the backing track, held by the page for its session. */
+    /**
+     * Whether the MIDI export holds the accompaniment tracks (the backing track plus one track per
+     * part on at the session's end), held by the page for its session.
+     */
     backingTrack: boolean
+    /**
+     * The accompaniment parts on at the session's end, which the accompaniment tracks hold beside
+     * the backing; none when no part was on or the session was kept before v4.0.
+     */
+    accompanimentParts?: readonly PartVoice[]
     /** The export scope both exports hold, the page's for this Review. */
     scope: ReviewExportScope
     /** Build one file from the session history and hand it to the browser; rejects on failure. */
@@ -154,6 +165,7 @@ const props = withDefaults(
     doodle: null,
     jamCode: () => ({ state: 'loading' }),
     generatedNotesUnavailable: null,
+    accompanimentParts: () => [],
   },
 )
 
@@ -352,6 +364,9 @@ const exportButtonEl = ref<HTMLButtonElement | null>(null)
 const playedExportButtonEl = ref<HTMLButtonElement | null>(null)
 const playedExportNoteId = useId()
 const generatedExportNoteId = useId()
+const accompanimentNoteId = useId()
+/** What the accompaniment tracks hold for this session, said in the note after their toggle. */
+const accompanimentNote = useAccompanimentTracksNote(() => props.accompanimentParts)
 /** The words of the reason `Export generated notes` is disabled. */
 const GENERATED_NOTES_UNAVAILABLE: Readonly<Record<GeneratedNotesUnavailable, string>> = {
   doodleNotLoaded: DOODLE_NOT_LOADED_SENTENCE,
@@ -381,15 +396,16 @@ function selectFormat(value: string): void {
   emit('update:format', value)
 }
 
-/** Ask the page to turn the MIDI export's backing track on or off. */
+/** Ask the page to turn the MIDI export's accompaniment tracks on or off. */
 // @spec-link [[req_session_export]]
 function toggleBackingTrack(): void {
   emit('update:backingTrack', !props.backingTrack)
 }
 
 /**
- * Build one generated-notes file in the chosen format (the backing track applying to MIDI
- * only) under the scope, Format, Backing track and the scope staying live while it is built.
+ * Build one generated-notes file in the chosen format (the accompaniment tracks applying to MIDI
+ * only) under the scope, Format, Accompaniment tracks and the scope staying live while it is
+ * built.
  */
 // @spec-link [[req_session_export]]
 const { running: exporting, start: startExport } = useReviewExportAction({
@@ -660,13 +676,17 @@ onBeforeUnmount(stopEngraving)
           type="button"
           class="btn toggle-button"
           :aria-pressed="backingTrack ? 'true' : 'false'"
+          :aria-describedby="accompanimentNoteId"
           @click="toggleBackingTrack"
         >
-          Backing track
+          Accompaniment tracks
           <span class="toggle-button-state" aria-hidden="true">{{
             backingTrack ? 'on' : 'off'
           }}</span>
         </button>
+        <p v-if="format === 'midi'" :id="accompanimentNoteId" class="field-note">
+          {{ accompanimentNote }}
+        </p>
         <button
           ref="exportButtonEl"
           type="button"

@@ -427,3 +427,15 @@ archive notice lists.
   no raise, D571 untouched. Built on the wave branch before wave 2 merges, not in wave 3. Closes
   B3 (D614). Now in: [§10.2](versions/v4/master-spec.md#102-one-pure-arranger-on-the-library-side),
   [build plan](versions/v4/build-plan.md#read-first).
+- **D617 (2026-12-03, the wave driver, under the owner's design delegation): no playing lights
+  on a phone in v4.0.** D607 stopped phones gating anything but chunk 9 still built the lights
+  below `bp-tablet-landscape`. Why: the owner waived phones on 2026-12-01 ("too troublesome and
+  small to be realistically used") and delegates reducing phone scope; it also spares start-up
+  bytes (~0.5–1 KB, gate B3's study). Phones keep what the shared mix gives, nothing breaks, no
+  phone-only work. Now in: [§7](versions/v4/master-spec.md#7-the-playing-lights), chunk 9.
+- **D618 (2026-12-03, the wave driver, under the owner's design delegation): Q90 settled by
+  measurement; its remedy built in wave 3; hand check HT checks only the playing light.** Wave
+  3's gate measured chunk 9's two-row toolbar pushing the staff's bottom off the reference tablet
+  (33 px at 1024×768, 1 px at 1280×800); `ux-writer` chose token values (ux D512, d1665bc8).
+  Why in wave 3: a regression chunk 9 caused, needed for the wave gate. Chunk 11 keeps tuning and
+  the light's remedy. Now in: [build plan](versions/v4/build-plan.md#gates) gate HT, chunks 9, 11.

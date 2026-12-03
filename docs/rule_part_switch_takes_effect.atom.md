@@ -1,6 +1,6 @@
 ---
 id: rule_part_switch_takes_effect
-status: DRAFT
+status: REVIEW
 type: RULE
 human_name: A Part's Switch and Volume Take Effect at Once
 tags: [v4, release-v4.0, session, audio, accompaniment]

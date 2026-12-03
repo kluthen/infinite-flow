@@ -12,7 +12,7 @@ import { watchPageErrors } from '../controller/controller-helpers'
 import { PHONE, gotoSessionHarness, sessionAction } from '../session/session-helpers'
 import {
   STEM,
-  backingTrackToggle,
+  accompanimentTracksToggle,
   collectDownloads,
   exportButton,
   exportOnce,
@@ -98,8 +98,8 @@ test.describe('the Review on a landscape phone', () => {
     expect(musicXml.fileName).toBe(`${STEM}-generated.musicxml`)
 
     await pickFormat(page, 'MIDI')
-    await backingTrackToggle(page).click()
-    await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+    await accompanimentTracksToggle(page).click()
+    await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
     await expectNoHorizontalOverflow(page)
     const midi = await exportOnce(page, downloads)
     expect(midi.fileName).toBe(`${STEM}-generated.mid`)

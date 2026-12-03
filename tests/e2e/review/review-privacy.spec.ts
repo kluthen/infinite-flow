@@ -96,7 +96,7 @@ import {
   HELD_NOTE_SECONDS,
   REVIEW_TITLE,
   STEM,
-  backingTrackToggle,
+  accompanimentTracksToggle,
   collectDownloads,
   exportEach,
   exportOnce,
@@ -558,8 +558,8 @@ test.describe('a session under a network and storage spy', () => {
     })
     // Keep my played notes is off, as at a first visit.
     await expect(keepPlayedNotesToggle(page)).toHaveAttribute('aria-pressed', 'false')
-    // Every export: MusicXML, MIDI and MIDI with the backing track, each twice, then the played
-    // notes once; and the Played notes switch on, then off.
+    // Every export: MusicXML, MIDI and MIDI with the accompaniment tracks, each twice, then the
+    // played notes once; and the Played notes switch on, then off.
     const played = await exportEach(page, downloads)
     const playedFile = await exportOnce(page, downloads, exportPlayedButton(page))
     expect(playedFile.fileName).toBe(`${STEM}-played.mid`)
@@ -574,7 +574,7 @@ test.describe('a session under a network and storage spy', () => {
     ).toHaveLength(3)
     // The export's choices are saved preferences: put them back to their first-load values, and
     // wait until they are stored, so the silent session's Review starts from them as this one did.
-    await backingTrackToggle(page).click()
+    await accompanimentTracksToggle(page).click()
     await pickFormat(page, 'MusicXML')
     await untilStored(page, { 'review.format': 'musicxml', 'review.backingTrack': false })
 
@@ -867,9 +867,9 @@ test.describe('a session under a network and storage spy', () => {
     await expect(reviewPanel(page).locator('.played-note')).toHaveCount(1)
     await expect(comment.locator('p')).toHaveText(COMMENT)
     await expect(formatOption(page, 'MIDI')).toHaveAttribute('aria-checked', 'true')
-    await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+    await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
     const kept: string[] = [await exportAs()]
-    await backingTrackToggle(page).click()
+    await accompanimentTracksToggle(page).click()
     kept.push(await exportAs())
     await pickFormat(page, 'MusicXML')
     kept.push(await exportAs(), await exportAs(exportPlayedButton(page)))

@@ -15,6 +15,7 @@ import type { ViewportWidthProvider } from '@/session/viewport-width'
 import type { SessionRunner, SessionRunnerDependencies } from '@/session/session-runner'
 import type { SessionBrowserPorts } from '@/session/session-browser-ports'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { SoundLibraryStatus } from '@/audio/sound-library-loader'
 import type { MidiController } from '@/midi/midi-controller'
 import type { WorkspacePregenerationPolicy, WorkspacePrewarmPolicy } from './prewarm-policy'
 import type {
@@ -92,6 +93,11 @@ export interface WorkspaceSessionDependencies {
   // @spec-link [[req_session_audio_mix]]
   // @spec-link [[rule_audio_unlocked_by_player_click]]
   readonly audio: AudioTransport
+  /**
+   * The state of the page's one sound-library loader, the one `audio` plays its library sounds
+   * through, read-only; passed through unchanged as `WorkspaceSession.soundLibrary`.
+   */
+  readonly soundLibrary: SoundLibraryStatus
   /**
    * The MIDI controller, reading the clock of `audio`, passed through unchanged as
    * `WorkspaceSession.midi`. Building the session never requests MIDI access.

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 /**
  * The one volume popover of the audio mix: the `Backing volume`, `Click volume`, `Melody guide
- * volume` and `Rhythm guide volume` sliders, which set the audio transport's mix live as they move
- * and save the level once released. Rendered by the
+ * volume` and `Rhythm guide volume` sliders, then the four parts' (`Thirds volume`,
+ * `Counter-melody volume`, `Fills volume`, `Drums volume`), which set the audio transport's mix
+ * live as they move and save the level once released. Its eight field groups are its own
+ * children, in that order: the stylesheet's `mix-volume-panel` lays them in two columns of four
+ * from the tablet-landscape layout up, one column below. Rendered by the
  * `Volume` button that holds it (see `MixVolumeButton`), hidden while closed. It opens and closes
  * instantly, with no animation; opening focuses the first slider, and Escape, a pointer press
  * outside, and Tab out of it close it through the shared `popover` controller.
@@ -17,6 +20,8 @@ import {
 } from '@/audio/audio-mix'
 import type { GuideRole } from '@/audio/sound-roles'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
+import type { SettingChanges } from '@/storage/settings-saver'
 import type { MixVolumePopover } from './mix-volume-popover'
 import { injectSaveSettings } from './save-settings-injection'
 
@@ -50,6 +55,10 @@ interface SliderRanges {
   readonly click: SliderRange
   readonly 'melody-guide': SliderRange
   readonly 'rhythm-guide': SliderRange
+  readonly thirds: SliderRange
+  readonly 'counter-melody': SliderRange
+  readonly fills: SliderRange
+  readonly drums: SliderRange
 }
 
 /** The guides' sliders, after the backing's and the click's: each guide, its label, its level. */
@@ -58,13 +67,24 @@ const GUIDE_SLIDERS = [
   { guide: 'rhythm-guide', label: 'Rhythm guide volume', volume: 'rhythmGuideVolume' },
 ] as const satisfies readonly { guide: GuideRole; label: string; volume: keyof AudioMix }[]
 
+/**
+ * The parts' sliders, after the guides', in the part switches' order: each part, its label, its
+ * level in the mix.
+ */
+const PART_SLIDERS = [
+  { part: 'thirds', label: 'Thirds volume', volume: 'thirdsVolume' },
+  { part: 'counter-melody', label: 'Counter-melody volume', volume: 'counterMelodyVolume' },
+  { part: 'fills', label: 'Fills volume', volume: 'fillsVolume' },
+  { part: 'drums', label: 'Drums volume', volume: 'drumsVolume' },
+] as const satisfies readonly { part: PartVoice; label: string; volume: keyof AudioMix }[]
+
 /** The sliders' ranges, read from the tokens the first time the popover opens. */
 const sliders = shallowRef<SliderRanges | null>(null)
 
 /**
  * The sliders' ranges from each channel's `--mix-*` tokens, the maximum and step shared:
- * the click slider starts at its audible minimum, never at silence; the backing's and the guides'
- * sliders may reach silence.
+ * the click slider starts at its audible minimum, never at silence; the backing's, the guides' and
+ * the parts' sliders may reach silence.
  */
 // @spec-link [[req_session_audio_mix]]
 // @spec-link [[rule_click_volume_never_silent]]
@@ -77,6 +97,10 @@ function readSliders(): SliderRanges {
     click: { min: range.clickVolumeMin, max: range.volumeMax, step },
     'melody-guide': { min: range.melodyGuideVolumeMin, max: range.volumeMax, step },
     'rhythm-guide': { min: range.rhythmGuideVolumeMin, max: range.volumeMax, step },
+    thirds: { min: range.thirdsVolumeMin, max: range.volumeMax, step },
+    'counter-melody': { min: range.counterMelodyVolumeMin, max: range.volumeMax, step },
+    fills: { min: range.fillsVolumeMin, max: range.volumeMax, step },
+    drums: { min: range.drumsVolumeMin, max: range.volumeMax, step },
   }
 }
 
@@ -135,6 +159,38 @@ function saveGuideVolume(guide: GuideRole): void {
       ? { 'mix.melodyGuideVolume': mixNow.melodyGuideVolume }
       : { 'mix.rhythmGuideVolume': mixNow.rhythmGuideVolume },
   )
+}
+
+/**
+ * Set one part's volume from its slider; the level applies even while the part is off or its
+ * sounds are unavailable, and is heard once it plays.
+ */
+// @spec-link [[req_session_audio_mix]]
+// @spec-link [[req_accompaniment_parts]]
+function setPartVolume(part: PartVoice, event: Event): void {
+  props.audio.setPartVolume(part, sliderLevel(event))
+  mix.value = props.audio.mix()
+}
+
+/** The saved setting of `part`'s volume, at the level the transport holds. */
+// @spec-link [[rule_settings_saved_on_change]]
+function partVolumeSetting(part: PartVoice, mixNow: AudioMix): SettingChanges {
+  switch (part) {
+    case 'thirds':
+      return { 'mix.thirdsVolume': mixNow.thirdsVolume }
+    case 'counter-melody':
+      return { 'mix.counterMelodyVolume': mixNow.counterMelodyVolume }
+    case 'fills':
+      return { 'mix.fillsVolume': mixNow.fillsVolume }
+    case 'drums':
+      return { 'mix.drumsVolume': mixNow.drumsVolume }
+  }
+}
+
+/** Save one part's volume the transport holds once its slider is released. */
+// @spec-link [[rule_settings_saved_on_change]]
+function savePartVolume(part: PartVoice): void {
+  saveSettings(partVolumeSetting(part, props.audio.mix()))
 }
 
 /** Escape inside the popover closes it and returns focus to its `Volume`. */
@@ -197,7 +253,7 @@ onBeforeUnmount(() => {
   <div
     :id="popover.id"
     ref="panel"
-    class="popover"
+    class="popover mix-volume-panel"
     :hidden="!open"
     @keydown="handleKeydown"
     @focusout="handleFocusout"
@@ -244,6 +300,20 @@ onBeforeUnmount(() => {
           :value="mix[slider.volume]"
           @input="setGuideVolume(slider.guide, $event)"
           @change="saveGuideVolume(slider.guide)"
+        />
+      </div>
+      <div v-for="slider in PART_SLIDERS" :key="slider.part" class="field-group">
+        <label class="field-label" :for="`${popover.id}-${slider.part}`">{{ slider.label }}</label>
+        <input
+          :id="`${popover.id}-${slider.part}`"
+          class="range-input"
+          type="range"
+          :min="sliders[slider.part].min"
+          :max="sliders[slider.part].max"
+          :step="sliders[slider.part].step"
+          :value="mix[slider.volume]"
+          @input="setPartVolume(slider.part, $event)"
+          @change="savePartVolume(slider.part)"
         />
       </div>
     </template>

@@ -1,6 +1,6 @@
 ---
 id: rule_playing_light_follows_heard_sound
-status: DRAFT
+status: REVIEW
 type: RULE
 human_name: A Playing Light Follows the Sound as Heard
 tags: [v4, release-v4.0, session, audio, accompaniment, playing-lights]
@@ -9,7 +9,7 @@ parents:
 dependents:
   - [[module_accompaniment_part_playback]]
 layer: BUSINESS
-version: 0.1
+version: 0.2
 priority: 1
 ---
 
@@ -22,7 +22,7 @@ Light the part at the moment the player hears it.
 A part's light is lit while the part has a note sounding as heard: timed on the audio clock and corrected for the output latency, the way the playhead is.
 
 ## TECHNICAL INTERFACE
-The light reads the part's notes against the audio clock, with the playhead's latency correction.
+Once each animation frame while a session runs, the light reads the part's notes as heard: on the audio clock, less the output latency, as the playhead reads them.
 
 ## EXPECTATION
 - A part's light turns on and off within the playhead's tolerance of the part's sound.

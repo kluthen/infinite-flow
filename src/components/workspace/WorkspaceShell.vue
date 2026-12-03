@@ -72,6 +72,7 @@ import type { WrittenPhrase } from '@/domain/notation/written-phrase-types'
 import type { NotationError } from '@/notation/notation-error'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { SoundLibraryStatus } from '@/audio/sound-library-loader'
 import type { SavedDataLoad } from '@/storage-bootstrap'
 import { selectedInstrumentProfile } from '@/domain/generation/generation-intent'
 import { instrumentClefOf } from '@/domain/profile/instrument-clef'
@@ -172,6 +173,11 @@ const props = withDefaults(
     keptDoodleGeneration?: KeptDoodleGeneration | null
     /** How Jam's own pre-generation queue is loaded; none (the default) in a test. */
     jamPregeneration?: JamPregenerationLoader | null
+    /**
+     * The state of the page's one sound-library loader, which the mix reads; none (the default)
+     * in a test, where the parts are never shown unavailable.
+     */
+    soundLibrary?: SoundLibraryStatus | null
   }>(),
   {
     // Default: the window's own instant scroll, measured against the layout viewport's height.
@@ -191,6 +197,7 @@ const props = withDefaults(
     jamSettingsRecords: () => [],
     keptDoodleGeneration: null,
     jamPregeneration: null,
+    soundLibrary: null,
   },
 )
 
@@ -605,6 +612,7 @@ const controlPanelActions = useControlPanelActions(props.session)
         :handle-session-staff-failed="handleSessionStaffFailed"
         :handle-layout-inputs="handleLayoutInputs"
         :audio="audio"
+        :sound-library="soundLibrary"
         :mix-popover="mixPopover"
         :controller="controller"
         :system-position-units="systemPositionUnits"

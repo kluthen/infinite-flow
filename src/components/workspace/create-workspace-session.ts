@@ -228,6 +228,7 @@ export function composeWorkspaceSession(deps: WorkspaceSessionDependencies): Wor
     handleLayoutInputs: staffReports.layoutInputs,
     loadSessionRunner,
     audio: deps.audio,
+    soundLibrary: deps.soundLibrary,
     midi: deps.midi,
     connectionSheetOpen,
     sessionModeHeld,
@@ -412,7 +413,7 @@ export interface ProductionWorkspaceSessionOptions {
  * seed provider (for phrase seeds and, drawn separately, session seeds), the browser's random UUIDs
  * for new player presets' ids, a monotonic request-id provider, the window's own `matchMedia` width provider, the Web Audio transport, still locked: no
  * audio context exists until a player click unlocks it, with the page's one sound-library loader,
- * whose chunk is imported once the page is idle, the Web MIDI controller on that transport's
+ * whose chunk is imported once the page is idle and whose state the mix reads, the Web MIDI controller on that transport's
  * clock, which requests no MIDI access until `connect()`, and the browser adapters of the session's
  * wake lock, orientation lock, page visibility and window shape, none of which asks or listens for
  * anything until used (loaded on demand, with the page leaving, before the session controller is
@@ -437,9 +438,10 @@ export function createWorkspaceSession(
         }),
     ),
   )
+  const soundLibrary = createBrowserSoundLibraryLoader()
   const audio = createBrowserAudioTransport({
     loadedMix: () => options.savedData.settings.mix,
-    soundLibrary: createBrowserSoundLibraryLoader(),
+    soundLibrary,
   })
   const midi = createMidiController({
     provider: createWebMidiAccessProvider(navigator),
@@ -461,6 +463,7 @@ export function createWorkspaceSession(
     pregenerationPolicy: options.pregenerationPolicy,
     prewarm: client.prewarm,
     audio,
+    soundLibrary,
     midi,
     browser: import('./browser-session-ports').then(({ createBrowserSessionPorts }) =>
       createBrowserSessionPorts(pageActivation),

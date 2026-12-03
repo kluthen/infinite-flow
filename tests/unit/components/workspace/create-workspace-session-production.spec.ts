@@ -5,7 +5,7 @@
  * posting a prewarm to its generation worker only when prewarm is enabled; the worker is created
  * once the client's module, loaded on demand, has loaded. No real browser `Worker` is ever
  * constructed. The sound library's chunk (a stand-in here) is imported only from the idle callback
- * the session asks for.
+ * the session asks for, by the page's one loader, whose state the session exposes to the mix.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -92,6 +92,25 @@ describe('createWorkspaceSession', () => {
     expect(soundLibraryImports.count).toBe(0)
     idleCallbacks[0]!()
     await vi.waitFor(() => expect(soundLibraryImports.count).toBe(1))
+    workspace.dispose()
+  })
+
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  it("exposes the page's one loader's state, loading until its chunk has loaded", async () => {
+    stubMatchMedia(false)
+    const workspace = createWorkspaceSession({
+      prewarmPolicy: 'disabled',
+      pregenerationPolicy: 'disabled',
+      savedData: fakeSavedData(),
+    })
+    const states: string[] = []
+    const stop = workspace.soundLibrary.onStateChange((state) => states.push(state))
+
+    expect(workspace.soundLibrary.state()).toBe('loading')
+    idleCallbacks[0]!()
+    await vi.waitFor(() => expect(workspace.soundLibrary.state()).toBe('ready'))
+    expect(states).toEqual(['ready'])
+    stop()
     workspace.dispose()
   })
 

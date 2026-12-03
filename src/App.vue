@@ -138,6 +138,7 @@ onUnmounted(() => {
     :handle-session-staff-failed="workspace.handleSessionStaffFailed"
     :handle-layout-inputs="workspace.handleLayoutInputs"
     :audio="workspace.audio"
+    :sound-library="workspace.soundLibrary"
     :midi="workspace.midi"
     :controller="sessionController"
     :saved-data="savedData"

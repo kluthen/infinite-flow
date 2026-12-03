@@ -95,6 +95,10 @@
  *   never prewarms, and `replay.reEncodeKey` gives the key's `ifk5.` re-encoding.
  * - the in-browser key and mode suggestion (key-suggestion-seams.ts): `keySuggestion.describe`
  *   computes the suggestion's golden cases in the page with the app's own functions.
+ * - the M5 measurement page (m5-page.ts, v4.0 measurement M5): with `?m5` (and `?audio=real`),
+ *   recorders installed before the app mounts (m5-probes.ts: the transport's audio work timed
+ *   through the audio seams, long tasks and frames observed, the AudioContext kept) and, once it
+ *   has mounted, a panel that readies and runs a timed session and shows its result.
  *
  * The lazy VexFlow engraver, the real generation Worker, real notation, the real `matchMedia`
  * window-width provider and the real window-shape probe all run for real (a spec moves the window
@@ -152,6 +156,8 @@ import {
 import { armNextExportFailure, exportsBuilt } from './export-loader-seam'
 import { createHarnessReplay } from './replay-seams'
 import { createHarnessKeySuggestion } from './key-suggestion-seams'
+import { installM5Probes, m5PageRequested } from './m5-probes'
+import { mountM5Page } from './m5-page'
 import {
   armNextNotationFailure,
   engravingCount,
@@ -328,6 +334,9 @@ function loadedMix(): SavedDataLoad['settings']['mix'] {
   return savedData.settings.mix
 }
 
+/** The M5 page's recorders, installed before anything can open audio; null without `?m5`. */
+const m5Probes = m5PageRequested(window.location.search) ? installM5Probes() : null
+
 const harnessSoundLibrary = createHarnessSoundLibrary(
   harnessSoundLibraryMode(window.location.search),
   harnessAudioMode(window.location.search) === 'real',
@@ -337,6 +346,7 @@ const harnessAudio = createHarnessAudio(
   shownPhrase,
   loadedMix,
   harnessSoundLibrary.loader,
+  m5Probes?.audioWork,
 )
 bindHarnessAudioStart(document, harnessAudio.startFromClick)
 const harnessMidi = createHarnessMidi(harnessMidiMode(window.location.search), harnessAudio)
@@ -645,6 +655,7 @@ function mountHarness(loaded: SavedDataLoad): void {
   app.provide(WORKSPACE_SESSION_FACTORY, (saved) => composeHarnessWorkspace(saved))
   app.mount('#app')
   window.__workspaceHarness = harnessApi
+  if (m5Probes !== null) mountM5Page(harnessApi, m5Probes)
 }
 
 /** The workspace session on the harness's seams, from the loaded saved data. */
@@ -660,6 +671,8 @@ function composeHarnessWorkspace(saved: SavedDataLoad): WorkspaceSession {
     pregenerationPolicy,
     prewarm: harnessPrewarm,
     audio: harnessAudio.transport,
+    // The page's one loader, the one the transport plays through, as in the app.
+    soundLibrary: harnessSoundLibrary.loader,
     midi: harnessMidi.controller,
     browser: harnessBrowser.ports,
     sessionClock: {

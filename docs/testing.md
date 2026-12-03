@@ -62,9 +62,10 @@ a layer, a script, a harness seam, a fake or a fixture updates this document in 
 ### The `test:e2e` file list
 
 `test:e2e` names its specs one by one: `tests/e2e/startup.spec.ts`, seventeen files in
-`tests/e2e/workspace/`, the eight audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
+`tests/e2e/workspace/`, the eleven audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
 `audio-transport-mix.spec.ts`, `audio-transport-real.spec.ts`, `sound-library-real.spec.ts`,
-`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts` and `mix-controls.spec.ts`),
+`audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts`, `mix-controls.spec.ts`,
+`part-lights.spec.ts`, `mix-volume-panel.spec.ts` and `parts-unavailable.spec.ts`),
 `tests/e2e/midi/midi-input.spec.ts`, the six controller connection
 specs in `tests/e2e/controller/` (`controller-connection-states.spec.ts`,
 `controller-connection-check.spec.ts`, `controller-connection-devices.spec.ts`,
@@ -87,8 +88,8 @@ storage specs in `tests/e2e/storage/`, and the whole `tests/e2e/release/` direct
 spec outside `tests/e2e/notation/` (which `test:notation` runs as a directory) and outside
 `tests/e2e/release/` must be added to that list in `package.json`, or it never runs in
 `npm run quality`. Measurement specs are left out on purpose; `review-long.spec.ts` is not one,
-since it only logs its figures. `accessibility.spec.ts` is not in the list either: `test:a11y`
-runs it.
+since it only logs its figures. `accessibility.spec.ts`, `accessibility-lexicon.spec.ts` and
+`accessibility-mix.spec.ts` are not in the list either: `test:a11y` runs them.
 
 ## Scripts
 
@@ -160,7 +161,9 @@ ports makes the run fail.
 `tests/e2e/workspace-harness/session-runner-seam.ts`, the export seam
 `tests/e2e/workspace-harness/export-loader-seam.ts`, the saved-data seams
 `tests/e2e/workspace-harness/storage-seams.ts`, the key and mode suggestion seam
-`tests/e2e/workspace-harness/key-suggestion-seams.ts`, the typed API
+`tests/e2e/workspace-harness/key-suggestion-seams.ts`, the M5 measurement page
+`tests/e2e/workspace-harness/m5-page.ts` with `m5-probes.ts`, `m5-recorders.ts`, `m5-results.ts`
+and `m5-analysis.ts` (see [The M5 measurement page](#the-m5-measurement-page)), the typed API
 `tests/e2e/workspace-harness-window.d.ts` (its audio and sound-library types in
 `tests/e2e/workspace-harness-audio-window.d.ts`), and the build config
 `vite.workspace-harness.config.ts`.
@@ -355,6 +358,11 @@ whose setups end at once and the loader's state is all a spec reads.
   page.
 - **Setup fails** (`?soundLibrary=setup-fails`): the chunk loads, and the first setup on a context
   (the first session started with `?audio=real`) fails, which leaves the loader failed.
+
+The harness hands this same loader to `composeWorkspaceSession` as its `soundLibrary`, as the app
+does, so the mix's part switches show the parts unavailable from it: `failed` shows them so at
+once, and `setup-fails` with `?audio=real` once the first session, during which the setup failed,
+ends (`tests/e2e/audio/parts-unavailable.spec.ts`).
 
 ### MIDI modes
 
@@ -921,6 +929,54 @@ action): `workspace-session-controller-ends`, `workspace-session-controller`,
 `SessionCueRow` (`review-link`) and `session-start-conditions` (`review_showing` first after a
 running session).
 
+### The M5 measurement page
+
+v4.0 measurement M5 (build plan, "M5 — Timing with every part on"; master spec §13 items 6 and 7):
+the built app at 240 BPM with the four parts and the reverb on, on the reference laptop. It is the
+workspace harness opened with `?audio=real&m5`: the real Web Audio output, the real sound library
+(`?soundLibrary=ready`, the default) and the real app, with a measurement panel at the bottom left.
+Not part of any test run; the owner runs it by hand.
+
+**Run it** on the reference laptop, from the repository, on port 4181 (clear of Playwright's
+4173–4175):
+
+```sh
+npm run build:workspace-harness
+npx vite preview --config vite.workspace-harness.config.ts --port 4181 --strictPort
+```
+
+Then open `http://localhost:4181/?audio=real&m5` in the laptop's browser (Chrome for the underrun
+figure). The audio needs a secure context: `localhost` on the same machine is one. When the
+server runs on another machine than the laptop's browser (a development container or a desktop),
+forward the port from the laptop first (`ssh -L 4181:localhost:4181 <that machine>`, or the
+editor's port forwarding) and open the same `localhost` URL on the laptop; a plain
+`http://<machine-ip>:4181` is not a secure context and has no audio worklet. Measure with the
+browser running on the laptop itself. The browser window must be at least 1024 px wide
+(`bp-tablet-landscape`) for the lights to show.
+
+The panel readies the session on the app's own controls (tempo 240 BPM, rising tempo off, the four
+part switches on, phrase 1 generated from seed 7) and enables `Run M5`. One click on it starts the
+session with the app's `Start session` (the click's gesture unlocks the audio). The session runs
+5 minutes from phrase 1's start, plus about 3 s of readying and count-in; `&minutes=1` (any positive
+number, `0.25` included) shortens a trial. Keep the tab in front and the laptop awake: a background
+tab throttles its frames. At the end the page stops recording, ends the session with `Stop`, and
+shows the result table with the browser, the date and `Copy results`, which copies the table as
+Markdown. Reload the page to run again.
+
+**What each row measures** (heard time is the audio clock less the output latency, the time the
+playhead reads; the audio actually heard at a given `performance.now()` moment comes from a fresh
+clock anchor, the output timestamp):
+
+| Row                                     | What it measures                                                                                                                                                                                                                                                      | Verdict                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Playhead vs audio, each frame           | In every animation frame from phrase 1 on, the heard time the playhead reads (`now() - outputLatency()`) minus the audio heard at that moment. Max and p95 of the magnitude, signed mean.                                                                             | Pass at max ≤ 20 ms                          |
+| Playhead band move vs heard barline     | Each move of the playhead band to a new measure (a MutationObserver, as `measure:rolling` reads it) against that barline's heard time. Positive is late.                                                                                                              | Pass at max ≤ 20 ms                          |
+| Playing lights vs heard notes           | Each light turning on or off against its part's notes as heard: on at a note's start, off one beat after its end, held across a shorter silence (master spec §7). Also counts expected changes no light change came within 100 ms of.                                 | Pass at max ≤ 20 ms and none missed          |
+| Main-thread tasks attributable to audio | Long tasks (`longtask`, 50 ms and more; `long-animation-frame` where long tasks are not observable) that contain the transport's main-thread audio work, which the page times: each scheduler wake-up and each phrase queued (`queuePhrase`). Their longest is shown. | Pass at 0 such tasks and every piece < 50 ms |
+| All long main-thread work               | Every long task and long animation frame of the run, any cause, with the longest frame's top script. Information only.                                                                                                                                                | None                                         |
+| Audio underruns                         | `AudioContext.playbackStats` (Chrome): underrun events and duration over the run. Where the browser has no `playbackStats`, the row says "not measurable in this browser".                                                                                            | Pass at 0 events; n/a when not measurable    |
+| Scheduler look-ahead lateness (proxy)   | Each scheduled sound's lead (its time less the audio clock's time when it was scheduled), and the gaps between scheduler wake-ups against the 200 ms look-ahead. A proxy for late sound, not an underrun measure.                                                     | Pass at no sound late and no gap > 200 ms    |
+
 ## The notation harness
 
 **Files.** `tests/e2e/notation-harness/index.html`, `main.ts` and `fixtures.ts`, the typed state
@@ -1265,6 +1321,64 @@ rig and the fake library, and by one harness spec:
   (`soundLibrary.failPart`), and a library ready mid-session (`?soundLibrary=loading` then
   `finishLoading()`) whose parts join at the next phrase start while the backing stays on its
   oscillators.
+
+The part switches and their playing lights in the toolbar's mix:
+
+- `tests/unit/components/workspace/part-lights.spec.ts`: the lights' tracker on hand-made heard
+  notes: lit while a note sounds (not before it starts), held across a silence shorter than one
+  beat at the reading's tempo and dark once it reaches one, dark at once and its hold forgotten for
+  a part switched off or with no session running.
+- `tests/unit/components/workspace/MixControls-parts.spec.ts`: the two rows, the four switches in
+  the group "Accompaniment parts" (order, `aria-pressed`, state word, name alone, the light
+  `aria-hidden`), each switch setting the transport's mix and saving its `mix.<part>On` key; and
+  the lights on a transport whose `isRunning` and `heardPartNotes` the test sets, read on a frame
+  loop run by hand (the `frames` prop): no loop with no session tempo, the loop stopped at a
+  session's end and at unmount.
+- `tests/e2e/audio/mix-controls.spec.ts`: from `bp-tablet-landscape` up, the two rows and the four
+  switches off in order, each turning its part on and off; the switches saved and back after a
+  reload.
+- `tests/e2e/audio/part-lights.spec.ts`, whole sessions through the session helpers at 1280 × 800
+  and at `bp-tablet-landscape` (1024 × 768), each light read after `settleFrames` at the fake
+  clock's time: dark at Idle, in the count-in, before a fresh Jam's phrase 1, after Stop and in the
+  Review; `Drums` lit every quarter beat through phrases 1 and 2; dark at once when switched off
+  mid-session; the lights matched, at readings around each of phrase 1's part notes (from
+  `audio.shownPhraseParts()`, placed through `audio.phraseStartsAt(1)` and the tempo, heard
+  `audio.outputLatency()` later), within the playhead's tolerance (`PAST_BARLINE` of
+  `tests/e2e/session/rolling-helpers.ts`, 30 ms) of each note's start and of one beat after its
+  end; and phrase 1's staff the same with every part on as with every part off. No light is
+  required or checked below `bp-tablet-landscape`. `tests/e2e/accessibility-mix.spec.ts` (run by
+  `test:a11y` beside `accessibility.spec.ts`, which is at its size limit) scans the mix
+  mid-session with two parts on and a light lit, in both themes, and checks the switches' names,
+  `aria-pressed`, the lights `aria-hidden` and no live region around them; then at Idle with
+  `?soundLibrary=failed`, in both themes, the four switches disabled, off and described by
+  `mix-parts-note`.
+
+The Volume panel's eight sliders and the parts' sounds unavailable:
+
+- `tests/unit/components/workspace/MixVolumePanel-parts.spec.ts`: the panel is
+  `popover mix-volume-panel` whose own children are the eight `field-group`s in order (the
+  stylesheet's grid fills its two columns from them, so no wrapper); each part's slider's range
+  from its tokens, down to silence, setting its level live while the part is off and saving its
+  `mix.<part>Volume` key on release only; the click's minimum still its audible token.
+- `tests/unit/components/workspace/MixControls-unavailable.spec.ts`: on a status the test moves by
+  hand (`settableSoundLibraryStatus` in `tests/unit/audio/fake-sound-library.ts`), the switches
+  disabled, off, dark and described by the note, placed after the second row, once the loader has
+  failed at Idle; nothing while it loads; a failure while `sessionTempo` is set shown only once it
+  is null again; the listener stopped at unmount; and neither the transport's mix nor a save
+  touched by it, the parts' sliders live.
+- `tests/unit/components/workspace/create-workspace-session-production.spec.ts`: the production
+  session exposes its one loader's status, loading until the chunk has loaded.
+- `tests/e2e/audio/mix-volume-panel.spec.ts`: at 1600 × 900 and at `bp-tablet-landscape`
+  (1024 × 768) the field groups' boxes make two columns of four, side by side, and Tab goes
+  column by column then out; at 740 × 360 one column of eight; each part's slider sets its level
+  down to silence while the part is off; a part's volume saved on release and back after a reload.
+- `tests/e2e/audio/parts-unavailable.spec.ts`: with `?soundLibrary=failed`, the switches disabled,
+  off, dark, described by the note under the second row, the other four usable and the parts'
+  sliders live; part switches saved on, then a `failed` load showing them off while the transport's
+  mix and the stored keys keep them on, and a `ready` load showing them on again; with `loading`,
+  nothing shown and the switches usable; with `?audio=real&soundLibrary=setup-fails`, the setup
+  failing as the session starts changes nothing on screen through phrase 1, and the note shows as
+  the session ends, the session kept with no part on.
 
 ## Fake MIDI access
 

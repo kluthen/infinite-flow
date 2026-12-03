@@ -1,6 +1,6 @@
 ---
 id: rule_playing_light_only_while_part_can_sound
-status: DRAFT
+status: REVIEW
 version: 0.1
 human_name: A Playing Light Is Dark Wherever Its Part Cannot Sound
 type: RULE

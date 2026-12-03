@@ -114,9 +114,14 @@ export function formatOption(page: Page, label: 'MusicXML' | 'MIDI'): Locator {
     .getByRole('radio', { name: label, exact: true })
 }
 
-/** The export's `Backing track` toggle (rendered only while MIDI is picked). */
-export function backingTrackToggle(page: Page): Locator {
-  return reviewPanel(page).getByRole('button', { name: 'Backing track', exact: true })
+/** The export's `Accompaniment tracks` toggle (rendered only while MIDI is picked). */
+export function accompanimentTracksToggle(page: Page): Locator {
+  return reviewPanel(page).getByRole('button', { name: 'Accompaniment tracks', exact: true })
+}
+
+/** The note right after the `Accompaniment tracks` toggle, naming what its tracks hold. */
+export function accompanimentTracksNote(page: Page): Locator {
+  return accompanimentTracksToggle(page).locator('xpath=following-sibling::p[1]')
 }
 
 /**
@@ -299,7 +304,7 @@ export async function reviewOfSession(
   expect(played.length).toBe(playNotes ? 3 : 0)
 }
 
-/** The three files a Review exports: MusicXML, MIDI, and MIDI with the backing track. */
+/** The three files a Review exports: MusicXML, MIDI, and MIDI with the accompaniment tracks. */
 export interface ExportedFiles {
   readonly musicXml: Buffer
   readonly midi: Buffer
@@ -314,11 +319,12 @@ export async function pickFormat(page: Page, label: 'MusicXML' | 'MIDI'): Promis
 
 /**
  * From a Review at the first-load export settings, export MusicXML, then MIDI, then MIDI
- * with the backing track, each twice, checking each pair is byte-identical and named from `STEM`.
+ * with the accompaniment tracks, each twice, checking each pair is byte-identical and named from
+ * `STEM`.
  */
 export async function exportEach(page: Page, downloads: Downloads): Promise<ExportedFiles> {
   await expect(formatOption(page, 'MusicXML')).toHaveAttribute('aria-checked', 'true')
-  await expect(backingTrackToggle(page)).toHaveCount(0)
+  await expect(accompanimentTracksToggle(page)).toHaveCount(0)
   const twice = async (fileName: string): Promise<Buffer> => {
     const first = await exportOnce(page, downloads)
     const second = await exportOnce(page, downloads)
@@ -330,11 +336,11 @@ export async function exportEach(page: Page, downloads: Downloads): Promise<Expo
   const musicXml = await twice(`${STEM}-generated.musicxml`)
 
   await pickFormat(page, 'MIDI')
-  await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'false')
+  await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'false')
   const midi = await twice(`${STEM}-generated.mid`)
 
-  await backingTrackToggle(page).click()
-  await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+  await accompanimentTracksToggle(page).click()
+  await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
   const midiWithBacking = await twice(`${STEM}-generated.mid`)
   return { musicXml, midi, midiWithBacking }
 }

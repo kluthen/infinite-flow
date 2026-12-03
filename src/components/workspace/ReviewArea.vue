@@ -305,6 +305,7 @@ defineExpose({ focusReviewTitle: focus.title })
     :no-room="noRoom"
     :format="host.format.value"
     :backing-track="host.backingTrack.value"
+    :accompaniment-parts="review.accompanimentParts.value"
     :scope="review.scope.value"
     :export-file="review.exportFile"
     :holds-played-note="review.holdsPlayedNote.value"

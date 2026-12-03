@@ -11,7 +11,12 @@ import type {
   SoundLibraryModule,
   SoundLibraryNote,
 } from '@/audio/sound-library-ports'
-import { createSoundLibraryLoader, type SoundLibraryLoader } from '@/audio/sound-library-loader'
+import {
+  createSoundLibraryLoader,
+  type SoundLibraryLoader,
+  type SoundLibraryState,
+  type SoundLibraryStatus,
+} from '@/audio/sound-library-loader'
 import type { ScheduledPartNote } from '@/audio/audio-ports'
 import type { LibraryVoiceName } from '@/audio/sound-roles'
 import type { WebAudioNodePort } from '@/audio/web-audio-voices'
@@ -238,5 +243,38 @@ export function createFakeSoundLibrary(
       }
       chunk.resolve(readyModule)
     },
+  }
+}
+
+/** A loader's read-only status a test moves by hand, and how many listen to it now. */
+export interface SettableSoundLibraryStatus {
+  readonly status: SoundLibraryStatus
+  /** Move to `state` and tell every listener, as the loader does (no listener on no change). */
+  readonly enter: (state: SoundLibraryState) => void
+  readonly listenerCount: () => number
+}
+
+/** A sound-library status at `initial` (ready by default), moved by the test's `enter`. */
+export function settableSoundLibraryStatus(
+  initial: SoundLibraryState = 'ready',
+): SettableSoundLibraryStatus {
+  let state = initial
+  const listeners = new Set<(state: SoundLibraryState) => void>()
+  return {
+    status: {
+      state: () => state,
+      onStateChange: (listener) => {
+        listeners.add(listener)
+        return () => {
+          listeners.delete(listener)
+        }
+      },
+    },
+    enter: (next) => {
+      if (next === state) return
+      state = next
+      listeners.forEach((listener) => listener(next))
+    },
+    listenerCount: () => listeners.size,
   }
 }

@@ -1,6 +1,6 @@
 ---
 id: rule_parts_off_by_default
-status: DRAFT
+status: REVIEW
 dependents: []
 version: 0.1
 priority: 1

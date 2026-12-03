@@ -3,8 +3,9 @@
  * its fake audio clock and fake MIDI access, over the browser's real IndexedDB; each test starts
  * from an empty browser context and changes settings through the controls as the player does:
  *
- * - the review's preferences (the format, the backing track, the `Played notes` switch) come back
- *   in the next session's Review after a reload;
+ * - the review's preferences (the format, the accompaniment tracks, the `Played notes` switch)
+ *   come back in the next session's Review after a reload, the accompaniment tracks under the key
+ *   `review.backingTrack` that v3.4's `Backing track` saved;
  * - a Rising-tempo session's reached tempo is not saved: after a reload the tempo control shows
  *   the player's tempo and no "Last session reached" note;
  * - after a session in which `Vary settings` changed a setting and `Rising tempo` raised the tempo,
@@ -25,7 +26,7 @@ import {
   settingsMutationSeed,
 } from '../release/harness-helpers'
 import {
-  backingTrackToggle,
+  accompanimentTracksToggle,
   formatOption,
   pickFormat,
   playedNotesToggle,
@@ -111,15 +112,15 @@ function comparedControls(shown: ShownControls) {
 }
 
 // @test-link [[rule_settings_saved_on_change]]
-test("the review's format, backing track and Played notes switch come back in the next session's Review after a reload", async ({
+test("the review's format, accompaniment tracks and Played notes switch come back in the next session's Review after a reload", async ({
   page,
 }) => {
   test.setTimeout(120_000)
   await reviewOfSession(page, true)
   await expect(formatOption(page, 'MusicXML')).toHaveAttribute('aria-checked', 'true')
   await pickFormat(page, 'MIDI')
-  await backingTrackToggle(page).click()
-  await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+  await accompanimentTracksToggle(page).click()
+  await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
   await playedNotesToggle(page).click()
   await expect(playedNotesToggle(page)).toHaveAttribute('aria-pressed', 'true')
   await untilStored(page, {
@@ -131,7 +132,7 @@ test("the review's format, backing track and Played notes switch come back in th
   // The same session again on a freshly loaded page (the helper navigates to the harness again).
   await reviewOfSession(page, true)
   await expect(formatOption(page, 'MIDI')).toHaveAttribute('aria-checked', 'true')
-  await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+  await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
   await expect(playedNotesToggle(page)).toHaveAttribute('aria-pressed', 'true')
 })
 

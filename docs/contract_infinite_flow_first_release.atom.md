@@ -4,7 +4,7 @@ status: STABLE
 human_name: Infinite Flow First-Release Contract
 type: CONTRACT
 layer: BUSINESS
-version: 20.0.0
+version: 21.0.0
 priority: 1
 tags: contract,first-release
 parents: []

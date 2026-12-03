@@ -381,12 +381,12 @@ test('a landscape phone with its toolbar showing draws the staff above the floor
 })
 
 // @test-link [[module_notation_layout_preflight]]
-test('from the breakpoint up the frame holds both 192 px positions, 418 px in all', async ({
+test('from the breakpoint up the frame holds both 192 px positions, 402 px in all', async ({
   page,
 }) => {
   await engraveFixture(page, DESKTOP_VIEWPORT, 'simple', 1200)
   const frame = await readFrame(page)
-  expect(frame.paddingBlockStart).toBe(16)
+  expect(frame.paddingBlockStart).toBe(8)
   for (const position of frame.positions) expect(position).toBeCloseTo(192, 1)
-  expect(frame.height).toBeCloseTo(2 * 192 + 2 * 16 + 2 * 1, 0)
+  expect(frame.height).toBeCloseTo(2 * 192 + 2 * 8 + 2 * 1, 0)
 })

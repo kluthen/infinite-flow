@@ -1,6 +1,6 @@
 ---
 id: rule_session_start_never_waits_for_sound_library
-status: DRAFT
+status: REVIEW
 priority: 1
 human_name: Starting a Session Never Waits for the Sound Library
 tags: [v4, release-v4.0, session, audio, accompaniment]
@@ -10,7 +10,7 @@ dependents:
   - [[module_sound_library_loading]]
 type: RULE
 layer: BUSINESS
-version: 0.2
+version: 0.3
 ---
 
 # Starting a Session Never Waits for the Sound Library
@@ -19,7 +19,7 @@ version: 0.2
 Keep Start instant, whatever the state of the sound library.
 
 ## THE RULE / LOGIC
-A session starts at once whether or not the sound library has finished loading. The library is ready at Start when it has loaded; its setup for the session runs as the session starts, without delaying the count-in, and ends before phrase 1. When the library is ready at Start and its setup has ended when phrase 1 starts, the session uses it. When it is still loading at Start, or its setup has not ended when phrase 1 starts, the backing plays its fallback sound, made from the browser's oscillators, for the whole session, and the parts switched on join at the first phrase start after the library is ready.
+A session starts at once whether or not the sound library has finished loading. The library is ready at Start when it has loaded; its setup for the session runs as the session starts, without delaying the count-in, and ends before phrase 1. When the library is ready at Start and its setup has ended when phrase 1 starts, the session uses it. When it is still loading at Start, or its setup has not ended when phrase 1 starts, the backing plays its fallback sound, made from the browser's oscillators, for the whole session, and the parts switched on join at the first phrase start after the library is ready. While the library is still loading, the mix shows nothing about it, and the part switches work as usual.
 
 ## TECHNICAL INTERFACE
 Start never waits on the sound library.

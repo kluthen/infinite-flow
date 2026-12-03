@@ -1,9 +1,9 @@
 ---
 id: req_accompaniment_parts
-status: DRAFT
+status: REVIEW
 type: REQUIREMENT
 layer: BUSINESS
-version: 0.1
+version: 0.2
 human_name: Accompaniment Parts Beside the Lead
 tags: [v4, release-v4.0, session, audio, accompaniment]
 parents:
@@ -50,10 +50,10 @@ During a session the app can play up to four optional accompaniment parts beside
 - the contrasting part plays a second, slower tune on the chords' guide tones;
 - the responding part answers the lead with short fills in its rests;
 - the drum part keeps one simple groove, beside the backing as the foundation.
-Each part has its own on/off switch, its own volume and its own playing light. The app writes every note of every part; the parts are heard only. They are listening aids: nothing compares the player's playing with a part, and nothing grades or scores. A part's label is the interface's, and these rules hold under any label.
+Each part has its own on/off switch, its own volume and, from the `bp-tablet-landscape` breakpoint up, its own playing light. The app writes every note of every part; the parts are heard only. They are listening aids: nothing compares the player's playing with a part, and nothing grades or scores. A part's label is the interface's, and these rules hold under any label.
 
 ## TECHNICAL INTERFACE
-The audio mix holds, for each of the four parts, an on/off switch and a volume, beside the backing's, the click's and the guides'; each part has a playing light.
+The audio mix holds, for each of the four parts, an on/off switch and a volume, beside the backing's, the click's and the guides'; from `bp-tablet-landscape` up each part also has a playing light, and below it none is required.
 
 ## EXPECTATION
 - A session can sound any combination of the four parts beside the backing, from none to all four.

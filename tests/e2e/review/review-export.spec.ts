@@ -1,8 +1,9 @@
 /**
  * v2.0 chunk 20, the Review's generated-notes export on the workspace harness's fake audio clock
  * and fake MIDI access, with the session's wall clock fixed so the file names are known: the
- * player picks MusicXML (the default) or MIDI, with the backing track for MIDI only and off by
- * default; each export downloads exactly one file, named from the session's start in local time;
+ * player picks MusicXML (the default) or MIDI, with the accompaniment tracks for MIDI only and off
+ * by default, the note after their toggle saying they hold the backing only for a session played
+ * with every part off (the parts' default); each export downloads exactly one file, named from the session's start in local time;
  * exporting twice gives identical bytes; neither file holds a played note (a session with played
  * notes exports the very bytes of the same session played silently); and any failure, the export
  * code's chunk failing to load or the file failing to build, shows the export error with nothing
@@ -19,7 +20,8 @@ import { gotoSessionHarness, sessionAction, sessionState } from '../session/sess
 import { untilStored } from '../storage/storage-helpers'
 import {
   STEM,
-  backingTrackToggle,
+  accompanimentTracksNote,
+  accompanimentTracksToggle,
   collectDownloads,
   exportButton,
   exportEach,
@@ -90,14 +92,17 @@ test.describe('exporting the generated notes', () => {
     expect(played.midiWithBacking.subarray(0, 4).toString('latin1')).toBe('MThd')
     expect(played.midiWithBacking.length).toBeGreaterThan(played.midi.length)
 
-    // The format and the backing track hold across leaving the Review.
+    // The format and the accompaniment tracks hold across leaving the Review.
     await sessionAction(page).click()
     await reviewLink(page).click()
     await expect(formatOption(page, 'MIDI')).toHaveAttribute('aria-checked', 'true')
-    await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+    await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
+    // The session played with every part off, as the parts start: the tracks hold the backing only.
+    await expect(accompanimentTracksNote(page)).toHaveText('The backing only.')
+    await expect(accompanimentTracksToggle(page)).toHaveAccessibleDescription('The backing only.')
     // Since v3.0 they are saved preferences: put them back to their first-load values, and wait
     // until they are stored, so the silent session's Review starts from them as this one did.
-    await backingTrackToggle(page).click()
+    await accompanimentTracksToggle(page).click()
     await pickFormat(page, 'MusicXML')
     await untilStored(page, { 'review.format': 'musicxml', 'review.backingTrack': false })
 
