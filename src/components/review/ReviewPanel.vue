@@ -45,7 +45,6 @@ import { loadVexflowEngraver } from '@/notation/vexflow-engraver-loader'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { ReviewedPhrase, SessionDoodle } from '@/session/session-history'
 import type { SessionKeeping } from '@/components/workspace/workspace-session-controller-types'
-import { accompanimentTracksNote } from './accompaniment-tracks-note'
 import ReviewComment from './ReviewComment.vue'
 import ReviewDoodleSection from './ReviewDoodleSection.vue'
 import ReviewPhrase from './ReviewPhrase.vue'
@@ -61,6 +60,7 @@ import {
 } from './review-engraving-window'
 import { reviewSystemPositionUnits } from './review-system-size'
 import { distanceFromVisibleArea, observeReviewList } from './review-list-observers'
+import { useAccompanimentTracksNote } from './use-accompaniment-tracks-note'
 import { useReviewExportAction } from './use-review-export-action'
 import {
   DOODLE_NOT_LOADED_SENTENCE,
@@ -366,9 +366,7 @@ const playedExportNoteId = useId()
 const generatedExportNoteId = useId()
 const accompanimentNoteId = useId()
 /** What the accompaniment tracks hold for this session, said in the note after their toggle. */
-// @spec-link [[rule_accompaniment_export_parts]]
-// @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
-const accompanimentNote = computed(() => accompanimentTracksNote(props.accompanimentParts))
+const accompanimentNote = useAccompanimentTracksNote(() => props.accompanimentParts)
 /** The words of the reason `Export generated notes` is disabled. */
 const GENERATED_NOTES_UNAVAILABLE: Readonly<Record<GeneratedNotesUnavailable, string>> = {
   doodleNotLoaded: DOODLE_NOT_LOADED_SENTENCE,
