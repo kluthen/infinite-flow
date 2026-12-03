@@ -412,3 +412,15 @@ state.
   `module_review_export_pipeline`); chunk 10 Scope (the saved preference key keeps its name).
 - 2026-12-03: `spec-writer` dcf8a2aa: P3's corrections and watch points written in (plan v9).
   Chunk 9 dispatched (`coding-leader`, branch `v4.0-c9-part-controls`).
+- 2026-12-03: **chunk 9 merged** (c1858313; lexicon 86a6789d by `ux-writer`, 9a b454e6bf, 9b
+  44f4230e). Done when met: the handoff's pieces in the harness at 1280×800 and 1024×768
+  (`mix-controls`, `part-lights`, `mix-volume-panel`, `parts-unavailable` specs); below the
+  breakpoint the nine controls work; lights read 30 ms after a note starts and ±30 ms of the
+  one-beat hold; phrase 1's staff identical with all parts on and off. Checks: typecheck, lint,
+  format, link lint, health 0 errors; vitest related 447; Playwright 49 + 94 (a11y in a new
+  `accessibility-mix.spec.ts`, in `test:a11y`). Start-up 400,844 B (+4,507 B; 8,756 B left). For
+  the sync: `module_sound_library_loading` may name the `SoundLibraryStatus` port;
+  `rule_saved_setting_is_players_choice` covered by test links only in `MixControls.vue`. Risk:
+  loading-then-failed is unit-covered only. Figures: 4 agents, 268 tool calls, 32.5M tokens in /
+  176k out, max context 220k, $13.71 at API prices. Hand check HT asked of the owner (tablet).
+  Chunk 10 dispatched (branch `v4.0-c10-tracks-option`).

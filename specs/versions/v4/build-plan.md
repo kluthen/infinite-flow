@@ -627,7 +627,12 @@ from the built code at the sync (A6). Captured by P2 as `module_session_end_part
 
 ### Chunk 9 — The part switches, lights and volumes
 
-Status: in progress
+Status: merged (w3, c1858313)
+Record: 86a6789d (lexicon, `ux-writer`), b454e6bf (9a), 44f4230e (9b), merged c1858313. No
+deviation. Choices inside the chunk: the one-beat hold in `part-lights.ts` (lit while the last
+heard note is under one beat at the sounding tempo); the loader's read-only `SoundLibraryStatus`
+port passed down to the mix (built once in `create-workspace-session.ts`); the unavailable state
+updated only between sessions. Start-up 400,844 B.
 Wave: 3
 Depends on: wave 2 (with lever E, spec D616), T0, P3, C1 (merge, A2–A4 and A6's settings half)
 Architecture capture: none
@@ -675,7 +680,7 @@ Architecture capture: none
 
 ### Chunk 10 — The accompaniment tracks option
 
-Status: planned
+Status: in progress
 Wave: 3
 Depends on: 8, P3
 Architecture capture: none
