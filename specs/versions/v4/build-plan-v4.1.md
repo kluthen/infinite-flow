@@ -293,7 +293,7 @@ Architecture capture: none
 
 ### Chunk 4 — One config per tool
 
-Status: planned
+Status: in progress (w1)
 Wave: 1
 Depends on: M0
 Architecture capture: none
