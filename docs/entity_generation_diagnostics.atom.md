@@ -6,7 +6,8 @@ tags: generation
 parents:
   - [[user_story_controlled_phrase_generation]]
 version: 1.2
-dependents: []
+dependents:
+  - [[api_generation_worker_reply]]
 human_name: Generation Diagnostics
 type: ENTITY
 priority: 2

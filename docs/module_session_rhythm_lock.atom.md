@@ -10,7 +10,8 @@ parents:
   - [[rule_rhythm_change_share]]
   - [[rule_rhythm_changes_never_shown]]
   - [[rule_rhythm_lock_relocks_after_step_down]]
-dependents: []
+dependents:
+  - [[api_generation_worker_reply]]
 human_name: The Rhythm Lock in a Session
 layer: ARCHITECTURE
 version: 0.2

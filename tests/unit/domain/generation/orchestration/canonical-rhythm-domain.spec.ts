@@ -5,7 +5,11 @@
  * and that the memo's materialized candidate order matches `materializeRankedRhythmCache(
  * makeRhythmCandidateDomain(...), seed)`'s ranked order for a seed; a build step that throws (in a
  * prewarm slice, or in a lookup finishing the pending job) stores nothing, fails the job for good
- * and frees the pending slot; and `discardPendingBuild` cancels the unfinished job.
+ * and frees the pending slot; and `discardPendingBuild` cancels the unfinished job. The size bound:
+ * a memo filled past its budget keeps the setting in use and evicts the least recently used entry
+ * (a lookup hit or a `beginBuild` of a stored setting refreshes recency), by lookup and by
+ * completed build job alike; an evicted setting rebuilds an identical entry; generation with
+ * evictions forced gives the same outcomes as with the default memo; and the entry size estimate.
  */
 
 import { OFF_CHORD_FAMILIES } from '@/domain/chords/chord-families'
@@ -17,6 +21,7 @@ import { makeRequestId } from '@/domain/generation/generation-request'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
 import {
   createCanonicalRhythmDomainMemo,
+  estimateCanonicalRhythmDomainBytes,
   type CanonicalRhythmDomain,
   type CanonicalRhythmDomainBuildJob,
   type RhythmDomainBuilderFactory,
@@ -244,5 +249,137 @@ describe('canonical rhythm domain memo: failing builds and discarded jobs', () =
     memo.discardPendingBuild()
     expect(memo.size()).toBe(1)
     expect(memo.beginBuild(CHEAP_RHYTHM_INPUT)).toBeUndefined()
+  })
+})
+
+/** Three distinct cheap rhythm settings with a materialized domain each. */
+const SETTING_A: RhythmExpansionInput = CHEAP_RHYTHM_INPUT
+const SETTING_B: RhythmExpansionInput = { ...CHEAP_RHYTHM_INPUT, tensionArc: 'Build' }
+const SETTING_C: RhythmExpansionInput = { ...CHEAP_RHYTHM_INPUT, tensionArc: 'Lift' }
+
+/** The estimated sizes of the three settings' entries, from real builds. */
+const SETTING_BYTES = (() => {
+  const memo = createCanonicalRhythmDomainMemo()
+  return [SETTING_A, SETTING_B, SETTING_C].map((setting) =>
+    estimateCanonicalRhythmDomainBytes(expectDomain(memo.lookup(setting))),
+  )
+})()
+
+/**
+ * A budget that holds any one of the three settings' entries beside the setting in use, but never
+ * two of them together.
+ */
+const ONE_OTHER_BUDGET = Math.max(...SETTING_BYTES)
+
+/** The candidate identities of a materialized domain, in canonical order. */
+function identitiesOf(domain: CanonicalRhythmDomain): readonly string[] {
+  return expectDomain(domain).candidates.map((candidate) => candidate.identity)
+}
+
+// @test-link [[api_rhythm_domain_expansion]]
+describe('canonical rhythm domain memo: size bound', () => {
+  // @test-link [[module_rhythm_domain_memo_bound]]
+  it('keeps the setting in use, evicts the least recently used entry, and a hit refreshes recency', () => {
+    const pairSums = SETTING_BYTES.flatMap((left, i) =>
+      SETTING_BYTES.slice(i + 1).map((right) => left + right),
+    )
+    expect(Math.min(...pairSums)).toBeGreaterThan(ONE_OTHER_BUDGET)
+
+    const zero = createCanonicalRhythmDomainMemo(undefined, { otherEntriesBudgetBytes: 0 })
+    zero.lookup(SETTING_A)
+    const inUse = zero.lookup(SETTING_B)
+    expect(zero.size()).toBe(1)
+    expect(zero.lookup(SETTING_B)).toBe(inUse)
+
+    const memo = createCanonicalRhythmDomainMemo(undefined, {
+      otherEntriesBudgetBytes: ONE_OTHER_BUDGET,
+    })
+    const a = memo.lookup(SETTING_A)
+    const b = memo.lookup(SETTING_B)
+    expect(memo.size()).toBe(2)
+    expect(memo.lookup(SETTING_A)).toBe(a)
+    const c = memo.lookup(SETTING_C)
+    expect(memo.size()).toBe(2)
+    expect(memo.lookup(SETTING_C)).toBe(c)
+    expect(memo.lookup(SETTING_A)).toBe(a)
+    const rebuiltB = memo.lookup(SETTING_B)
+    expect(rebuiltB).not.toBe(b)
+    expect(memo.size()).toBe(2)
+  })
+
+  // @test-link [[module_rhythm_domain_memo_bound]]
+  it('rebuilds an evicted entry identical to the evicted one', () => {
+    const memo = createCanonicalRhythmDomainMemo(undefined, { otherEntriesBudgetBytes: 0 })
+    const evicted = memo.lookup(SETTING_A)
+    memo.lookup(SETTING_B)
+    const rebuilt = memo.lookup(SETTING_A)
+    expect(rebuilt).not.toBe(evicted)
+    expect(rebuilt).toStrictEqual(evicted)
+    expect(identitiesOf(rebuilt)).toEqual(identitiesOf(evicted))
+  })
+
+  // @test-link [[module_rhythm_domain_memo_bound]]
+  it('a completed build job stores and evicts the same way, and beginBuild refreshes or rebuilds', () => {
+    const zero = createCanonicalRhythmDomainMemo(undefined, { otherEntriesBudgetBytes: 0 })
+    const a = zero.lookup(SETTING_A)
+    expect(begun(zero.beginBuild(SETTING_B)).runSlice(() => false)).toBe(true)
+    expect(zero.size()).toBe(1)
+    const rebuildA = begun(zero.beginBuild(SETTING_A))
+    expect(rebuildA.runSlice(() => false)).toBe(true)
+    expect(zero.size()).toBe(1)
+    expect(zero.lookup(SETTING_A)).toStrictEqual(a)
+
+    const memo = createCanonicalRhythmDomainMemo(undefined, {
+      otherEntriesBudgetBytes: ONE_OTHER_BUDGET,
+    })
+    const kept = memo.lookup(SETTING_A)
+    const b = memo.lookup(SETTING_B)
+    expect(memo.beginBuild(SETTING_A)).toBeUndefined()
+    expect(begun(memo.beginBuild(SETTING_C)).runSlice(() => false)).toBe(true)
+    expect(memo.size()).toBe(2)
+    expect(memo.lookup(SETTING_A)).toBe(kept)
+    expect(memo.lookup(SETTING_B)).not.toBe(b)
+  })
+
+  // @test-link [[module_rhythm_domain_memo_bound]]
+  it('gives the same generatePhrase outcomes with evictions as with the default memo', () => {
+    const tensions = ['Settled', 'Build', 'Lift'] as const
+    const intents = [3, 17].flatMap((seed) =>
+      tensions.map((tension) =>
+        createGenerationIntent({
+          requestId: makeRequestId(`memo-bound-${tension}-${seed}`),
+          seed: makeSeed(seed),
+          controls: makeGenerationControls({ ...CHEAP_CONTROLS, tension }),
+          figureLevels: NEUTRAL_FIGURE_LEVELS,
+          chordFamilies: OFF_CHORD_FAMILIES,
+        }),
+      ),
+    )
+    const bounded = createCanonicalRhythmDomainMemo(undefined, { otherEntriesBudgetBytes: 0 })
+    const unbounded = createCanonicalRhythmDomainMemo()
+    for (const intent of intents) {
+      const expected = generatePhrase(intent, { rhythmDomainMemo: unbounded })
+      expect(generatePhrase(intent, { rhythmDomainMemo: bounded })).toStrictEqual(expected)
+    }
+    expect(bounded.size()).toBe(1)
+    expect(unbounded.size()).toBe(tensions.length)
+  })
+
+  // @test-link [[module_rhythm_domain_memo_bound]]
+  it('estimates 0 bytes for no plan and 1.5 per identity character, rounded up, for a domain', () => {
+    const memo = createCanonicalRhythmDomainMemo()
+    const noPlan = memo.lookup({
+      noteDensity: 'Quarter',
+      rhythmicVariety: 'Strict',
+      silenceDensity: 'Sparse',
+      syncopation: 'Active displacement',
+      tensionArc: 'Settled',
+    })
+    expect(noPlan.kind).toBe('no_legal_rhythm_plan')
+    expect(estimateCanonicalRhythmDomainBytes(noPlan)).toBe(0)
+    const domain = memo.lookup(SETTING_A)
+    const characters = identitiesOf(domain).reduce((sum, identity) => sum + identity.length, 0)
+    expect(characters).toBeGreaterThan(0)
+    expect(estimateCanonicalRhythmDomainBytes(domain)).toBe(Math.ceil(1.5 * characters))
   })
 })

@@ -22,7 +22,7 @@ import type {
   GenerationIntentProviders,
 } from '@/domain/generation/generation-intent'
 import { selectedInstrumentProfile } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import type { SteeringBlock } from '@/domain/generation/steering-block'
 import type { PitchClassNumber } from '@/domain/harmony/harmony-types'
 import { spellWrittenKey } from '@/domain/notation/pitch-spelling'
@@ -56,7 +56,7 @@ import type { JamModeModule } from './load-jam-mode'
  */
 // @spec-link [[rule_held_doodle_phrase_one_at_idle]]
 export interface KeptDoodleGeneration {
-  readonly generate: (intent: GenerationIntent) => Promise<GenerationOutcome>
+  readonly generate: (intent: GenerationIntent) => Promise<GenerationReplyOutcome>
   readonly providers: GenerationIntentProviders
   readonly nextSessionSeed: () => Seed
   readonly viewport: Pick<ViewportWidthProvider, 'isBelowTabletLandscape'>

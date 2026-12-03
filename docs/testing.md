@@ -181,7 +181,8 @@ lane or spec it runs. Each only runs `vite preview` on what is already built: no
 | 4176 | The same workspace harness build, with pre-generation on by default (`HARNESS_PREGENERATION=on`), for the `pregeneration` lane. | Same as 4175.                                                                                       |
 
 None of the four reuses a running server, so a dev server or preview already bound to one of these
-ports makes the run fail.
+ports makes the run fail. Vite's preview lock refuses a second preview with the same root, config
+and mode, so the 4176 preview runs with `--mode pregeneration` (no `.env` file or config reads it).
 
 ## The workspace harness
 

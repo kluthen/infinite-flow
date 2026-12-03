@@ -8,7 +8,6 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
 import {
   GenerationCancelledError,
   GenerationWorkerCrashError,
@@ -20,7 +19,7 @@ import {
 import { parseGenerationWorkerInboundMessage } from '@/generation-worker/generation-worker-inbound'
 
 import { SAMPLE_RHYTHM_LOCK, SAMPLE_STEERING } from '../domain/generation/request-inputs-fixture'
-import { buildIntent } from './client-intents'
+import { buildIntent, expectedReply } from './client-intents'
 import {
   createFakeGenerationWorkerPort,
   type FakeGenerationWorkerPort,
@@ -79,8 +78,8 @@ describe('createGenerationWorkerClient: cancellation', () => {
       { type: 'generate', id: 3, intent: intentC },
       { type: 'prewarm', intent: intentB },
     ])
-    await expect(first).resolves.toEqual(generatePhrase(intentA))
-    await expect(third).resolves.toEqual(generatePhrase(intentC))
+    await expect(first).resolves.toEqual(expectedReply(intentA))
+    await expect(third).resolves.toEqual(expectedReply(intentC))
   })
 
   // @test-link [[entity_request_rhythm_lock]]
@@ -106,7 +105,7 @@ describe('createGenerationWorkerClient: cancellation', () => {
     ])
     for (const message of reposted)
       expect(parseGenerationWorkerInboundMessage(structuredClone(message))).toEqual(message)
-    await expect(first).resolves.toEqual(generatePhrase(kept))
+    await expect(first).resolves.toEqual(expectedReply(kept))
   })
 
   // @test-link [[module_generation_worker_cancellation]]
@@ -122,7 +121,7 @@ describe('createGenerationWorkerClient: cancellation', () => {
 
     await expect(cancelled).rejects.toBeInstanceOf(GenerationCancelledError)
     expect(ports[1]!.postedMessages()).toEqual([{ type: 'generate', id: 1, intent: intentA }])
-    await expect(kept).resolves.toEqual(generatePhrase(intentA))
+    await expect(kept).resolves.toEqual(expectedReply(intentA))
   })
 
   // @test-link [[module_generation_worker_cancellation]]
@@ -137,7 +136,7 @@ describe('createGenerationWorkerClient: cancellation', () => {
     expect(ports[1]!.postedMessages()).toEqual([])
 
     const later = buildIntent('cancel-later', 77)
-    await expect(client.generate(later)).resolves.toEqual(generatePhrase(later))
+    await expect(client.generate(later)).resolves.toEqual(expectedReply(later))
     expect(ports[1]!.postedMessages()).toEqual([{ type: 'generate', id: 2, intent: later }])
   })
 
@@ -155,9 +154,9 @@ describe('createGenerationWorkerClient: cancellation', () => {
     stale.emitError()
     stale.emitMessageError()
 
-    await expect(kept).resolves.toEqual(generatePhrase(intentA))
+    await expect(kept).resolves.toEqual(expectedReply(intentA))
     const next = buildIntent('cancel-stale-next', 80)
-    await expect(client.generate(next)).resolves.toEqual(generatePhrase(next))
+    await expect(client.generate(next)).resolves.toEqual(expectedReply(next))
   })
 
   // @test-link [[module_generation_worker_cancellation]]
@@ -173,9 +172,7 @@ describe('createGenerationWorkerClient: cancellation', () => {
     )
     const intent = buildIntent('cancel-settled', 81)
     const controller = new AbortController()
-    await expect(client.generate(intent, controller.signal)).resolves.toEqual(
-      generatePhrase(intent),
-    )
+    await expect(client.generate(intent, controller.signal)).resolves.toEqual(expectedReply(intent))
 
     controller.abort()
 

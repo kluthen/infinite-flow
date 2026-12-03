@@ -11,6 +11,7 @@ import {
   RHYTHM_CHANGE_KINDS,
   type LockedRhythmMeasure,
 } from '@/domain/generation/request-rhythm-lock'
+import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
 import type { GenerationProvenance } from '@/domain/generation/orchestration/orchestration-types'
 import {
   barsUseSixteenthNotes,
@@ -21,6 +22,10 @@ import {
   rhythmLockAfterDecision,
   sessionRhythmLockAtStart,
 } from '@/session/rhythm-lock-session'
+import {
+  parseGenerationWorkerResponse,
+  toGenerationWorkerReply,
+} from '@/generation-worker/generation-worker-protocol'
 import {
   SessionEngineError,
   type SessionPhrase,
@@ -132,6 +137,19 @@ describe('the session lock state and the groups of a phrase', () => {
     expect(lockedBarsOfOutcome(PHRASE_ONE.outcome)).toEqual(barsOf(PHRASE_ONE.outcome))
     expect(Object.isFrozen(lock?.bars[0]?.[0])).toBe(true)
     expect(phraseRhythmLock(undefined, place(2))).toBeUndefined()
+  })
+
+  // @test-link [[api_generation_worker_reply]]
+  it("takes the same locked bars from the worker's reply as from the full domain outcome", () => {
+    const outcome = generatePhrase(PHRASE_ONE.intent)
+    if (outcome.kind !== 'generation_success') throw new Error('expected a success')
+    const reply = parseGenerationWorkerResponse(
+      structuredClone(toGenerationWorkerReply({ type: 'outcome', id: 1, outcome })),
+    )
+    if (reply.type !== 'outcome' || reply.outcome.kind !== 'generation_success')
+      throw new Error('expected a success reply')
+    expect(lockedBarsOfOutcome(reply.outcome)).toEqual(lockedBarsOfOutcome(outcome))
+    expect(lockedBarsOfOutcome(reply.outcome).length).toBeGreaterThan(0)
   })
 
   // @test-link [[entity_request_rhythm_lock]]

@@ -12,6 +12,10 @@ import { describe, expect, it } from 'vitest'
 
 import { TENSION_ARCS, type TensionArc } from '@/domain/controls/generation-controls'
 import { carriedHarmonyFits } from '@/domain/generation/carry-in/carry-in-fit'
+import type {
+  GenerationProvenance,
+  ReplyGenerationProvenance,
+} from '@/domain/generation/orchestration/orchestration-types'
 import { makeSeed } from '@/domain/random/seed'
 import { validateGenerationResult } from '@/domain/validation/generation-result-validator'
 import { replayPhraseKey } from '@/generation-worker/phrase-replay'
@@ -23,6 +27,25 @@ import { SETTINGS_MUTATION_OFF, type SettingsMutationFlag } from '@/session/sett
 import { steppedTensionArc } from '@/session/tension-arc-cycle'
 import { SessionDriver, phraseOneFor, queuedProviders, sessionSettings } from './session-harness'
 import { FAST_TEMPO, driveSession, settingsChanges, settingsFor } from './scripted-session'
+
+/**
+ * The provenance as the domain wrote it, identities included: the session harness answers with
+ * the domain's own outcomes, which the validator needs. Throws on a worker reply's provenance.
+ */
+function domainProvenance(provenance: ReplyGenerationProvenance): GenerationProvenance {
+  if (!isDomainProvenance(provenance)) throw new Error('Expected a domain provenance.')
+  return provenance
+}
+
+/** Whether `provenance` still holds the rhythm candidate's and the tension binding's identities. */
+function isDomainProvenance(
+  provenance: ReplyGenerationProvenance,
+): provenance is GenerationProvenance {
+  return (
+    Object.hasOwn(provenance.rhythm, 'identity') &&
+    Object.hasOwn(provenance.tensionBinding, 'identity')
+  )
+}
 
 /** How many phrases each session sounds; phrases 2 to `SOUNDED + 1` are requested. */
 const SOUNDED = 12
@@ -237,7 +260,12 @@ function checkJoins(driver: SessionDriver, counts: JoinCounts, label: string): v
     counts.carriedIn += 1
     const where = `${label}, phrase ${phrase.phraseNumber}`
     const { request, result, provenance } = phrase.outcome
-    const verdict = validateGenerationResult({ intent: phrase.intent, request, result, provenance })
+    const verdict = validateGenerationResult({
+      intent: phrase.intent,
+      request,
+      result,
+      provenance: domainProvenance(provenance),
+    })
     expect(verdict, where).toEqual({ kind: 'valid_generation_result' })
     const previous = decided.get(phrase.phraseNumber - 1)
     if (previous === undefined) throw new Error(`${where} has no decided phrase before it.`)

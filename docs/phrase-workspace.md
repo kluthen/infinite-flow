@@ -567,14 +567,25 @@ regeneration against an already-seen rhythm setting skips the expensive Step 6 e
 - **Lifetime and bound.** `SHARED_CANONICAL_RHYTHM_DOMAIN_MEMO` is the module-level instance
   `generatePhrase` defaults to (`options.rhythmDomainMemo` can override it, which the perf harness
   and golden tests use to get a fresh, empty memo per measurement). It lives for the worker's whole
-  lifetime — the worker module never reconstructs it — and never evicts an entry. The number of
-  entries is bounded: the finite v2 control catalog carries only 3 note densities × 3 rhythmic
-  varieties × 3 silence densities × 3 syncopations × 4 tension arcs = 324 distinct rhythm settings
-  per grammar version. Their bytes are not small, though. Measured as retained heap, the slowest
-  setting to generate (Sixteenth / Heavily varied / Sparse / Active displacement / Build, 1,797
-  candidates) holds about 37.1 MiB, and the largest domain (Sixteenth / Heavily varied / Sparse /
-  Straight / Build, 2,932 candidates) about 49.4 MiB, down from 38.5 MiB and 58.5 MiB before the
-  cold-generation speed-up. A long session that visits many large settings keeps them all resident.
+  lifetime — the worker module never reconstructs it. The finite v2 control catalog carries only
+  3 note densities × 3 rhythmic varieties × 3 silence densities × 3 syncopations × 4 tension arcs =
+  324 distinct rhythm settings per grammar version, but their bytes are not small. Measured as
+  retained heap, the slowest setting to generate (Sixteenth / Heavily varied / Sparse / Active
+  displacement / Build, 1,797 candidates) holds about 37.1 MiB, and the largest domain
+  (Sixteenth / Heavily varied / Sparse / Straight / Build, 2,932 candidates) about 49.4 MiB, down
+  from 38.5 MiB and 58.5 MiB before the cold-generation speed-up. So the memo is a size-bounded
+  least-recently-used cache: it keeps the entry of the setting in use (the one last looked up or
+  last stored by a completed pre-warm) plus 100 MiB
+  (`RHYTHM_DOMAIN_MEMO_OTHER_ENTRIES_BUDGET_BYTES`) of estimated size for all other entries
+  together. An entry's size is estimated when it is stored, at 1.5 bytes per character of its
+  candidates' identity strings (`estimateCanonicalRhythmDomainBytes`; 0 for a no-plan result), a
+  factor calibrated against the worker's retained heap measured by M5, `npm run measure:memo-heap`
+  (`scripts/measure-memo-heap.mjs`), which visits every rhythm setting through `generatePhrase`.
+  A lookup hit, or a pre-warm of an already-stored setting, refreshes that entry's recency; a
+  lookup miss or a completed pre-warm stores its entry as the most recent, then evicts the least
+  recently used others until they fit the budget. An evicted setting is rebuilt identically on its
+  next lookup or pre-warm: eviction costs time only, never output. A domain already handed to a
+  caller stays valid after its entry is evicted.
 - **Byte-identical proof.** `tests/unit/domain/generation/orchestration/generation-outcome-golden.spec.ts`
   replays a golden fixture of 8 intents — `GENERATION_OUTCOME_GOLDEN_V2`, recorded from the
   pre-memo baseline orchestrator and re-recorded (v1 → v2) for the signed-off tension-binding
@@ -628,8 +639,9 @@ to one on a cold memo.
   consumed, nothing is awaited, and it does nothing once the worker is unusable (the next
   `generate` reports that failure). The runtime calls `beginRhythmDomainPrewarm`
   (`rhythm-domain-prewarm.ts`), which starts the memo's build job for the intent's rhythm input.
-  It starts nothing when the entry is already memoized, or when the intent's harmony has no legal
-  plan (`generatePhrase` would never reach the rhythm domain). A newer pre-warm of another
+  It starts nothing when the entry is already memoized (it only refreshes that entry's recency),
+  or when the intent's harmony has no legal plan (`generatePhrase` would never reach the rhythm
+  domain); a setting whose entry was evicted is built again. A newer pre-warm of another
   setting cancels the unfinished one. An exception inside a slice cancels the job and is rethrown,
   so the worker fails loudly.
 - **Slices and preemption.** The runtime runs the current job in slices of about 8 ms

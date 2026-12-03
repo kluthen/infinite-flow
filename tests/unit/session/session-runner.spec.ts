@@ -9,7 +9,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import {
   GenerationWorkerCrashError,
   GenerationWorkerTransportError,
@@ -38,7 +38,7 @@ import {
 /** One generate call the test has not answered yet. */
 interface PendingGeneration {
   readonly intent: GenerationIntent
-  readonly resolve: (outcome: GenerationOutcome) => void
+  readonly resolve: (outcome: GenerationReplyOutcome) => void
   readonly reject: (error: unknown) => void
 }
 
@@ -92,7 +92,7 @@ function rig(tempo = 240): Rig {
   const fits: PendingFit[] = []
   const generate = vi.fn(
     (intent: GenerationIntent) =>
-      new Promise<GenerationOutcome>((resolve, reject) => {
+      new Promise<GenerationReplyOutcome>((resolve, reject) => {
         generations.push({ intent, resolve, reject })
       }),
   )

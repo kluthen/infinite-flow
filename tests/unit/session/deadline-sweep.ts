@@ -19,7 +19,10 @@ import { deepFreeze } from '@/domain/events/deep-freeze'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
 import { PHRASE_MEASURE_COUNT } from '@/domain/generation/generation-request'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type {
+  GenerationOutcome,
+  GenerationReplyOutcome,
+} from '@/domain/generation/orchestration/orchestration-types'
 import { notationInputFromOutcome } from '@/domain/notation/notation-input'
 import { BUILT_IN_INSTRUMENT_CLEF } from '@/domain/profile/instrument-clef'
 import { transformToWrittenPhrase } from '@/domain/notation/written-phrase'
@@ -98,7 +101,7 @@ export const SWEEP_PHRASE_COUNT = 6
  * session sees exactly the outcome an unclocked call gives.
  */
 export interface TimedOutcome {
-  readonly outcome: GenerationOutcome
+  readonly outcome: GenerationReplyOutcome
   readonly seconds: number
   readonly orderingSeconds: number
 }
@@ -213,7 +216,7 @@ interface GeneratorJob {
   readonly answer: AttemptAnswer
   readonly generated: TimedOutcome | undefined
   readonly cost: number
-  readonly resolve: (outcome: GenerationOutcome) => void
+  readonly resolve: (outcome: GenerationReplyOutcome) => void
   readonly reject: (error: Error) => void
   readonly record: OpenGeneratorRecord
 }
@@ -513,7 +516,10 @@ export async function runTimedSession(
    * Hand one attempt to the serial generator, answered as the script says once the
    * generator has spent its cost on it, unless its signal cancels it first.
    */
-  function generate(intent: GenerationIntent, signal?: AbortSignal): Promise<GenerationOutcome> {
+  function generate(
+    intent: GenerationIntent,
+    signal?: AbortSignal,
+  ): Promise<GenerationReplyOutcome> {
     const request = latestRequest!
     const jamPhraseOne = jam !== undefined && request.phraseNumber === 1
     const answer = jamPhraseOne ? 'generate' : script(request)

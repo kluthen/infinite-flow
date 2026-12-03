@@ -110,3 +110,140 @@ last.
   beforehand (PROCEED WITH PINS, cve-watch clear; versions in chunk 1's brief). Open for later:
   gate M0's M5–M7 (chunks 5, 6, 11); PB after chunk 5; ISS-022. Next: wave 2 (chunks 1, 5, 6, 7),
   branched from main after this merge.
+
+## Wave 2
+
+- 2026-12-03: **wave 2 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w2`, branch
+  `v4.1-w2` from main a0e2e6b9 (wave 1 merged). Chunks 1, 5, 6, 7, in that order (κ = 1).
+  **SEC before chunk 1** (`security-advisor`, read-only): PROCEED WITH PINS, cve-watch clear;
+  vite 8.4.1, `@vitejs/plugin-vue` 6.1.1, vue-tsc 3.3.14, vue 3.5.47, vitest and
+  `@vitest/coverage-v8` 5.1.2, vite-plugin-pwa 2.0.0, prettier 3.10.2; patch group
+  `@axe-core/playwright` 4.14.1, `@fontsource-variable/source-sans-3` 5.3.1, `@tailwindcss/vite`
+  4.3.5, `@types/node` 26.6.11, eslint 10.16.0, eslint-plugin-vue 10.13.0, eslint-config-prettier
+  10.1.9, typescript-eslint 8.74.0, fake-indexeddb 6.2.8, globals 17.15.0. The "two security
+  fixes" are upstream hardening (plugin-vue 6.1.1 `server.fs` check; vue-tsc ≥ 3.3.12), no
+  advisories; `SECURITY_TODO.md` has 0 open items. Overrides `glob` and `minimatch` both stay.
+  **Preflight** (`documentalist`, 518e9e69): chunk 1 PROCEED; 5 PROCEED WITH NOTES; 6 PROCEED
+  WITH NOTES (Atoms line incomplete; `rhythm-lock-session.ts:81` reads `provenance.rhythm.bars`,
+  which must keep travelling); 7 PROCEED. Captures: DRAFT `module_rhythm_domain_memo_bound`
+  (chunk 5) and DRAFT `api_generation_worker_reply` (chunk 6), each with open points for its
+  chunk owner to settle and capture before code. Plan correction to `spec-writer`: plan v3
+  fbd752c9 (chunk 6's Atoms, Files, Revisions, constraint; both capture lines; chunk 5's
+  Revisions quoted). Chunk 1 dispatched.
+- 2026-12-03: **chunk 1 merged** (a7ff7d81; b1255b31 bump, a409307d `.tech`). Every batch package
+  at its SEC pin, carets and both overrides kept; `npm outdated` leaves only out-of-scope packages
+  (@playwright/test, @vue/test-utils, jsdom, typescript, vexflow); post-change `security-advisor`
+  CLEAR (0 findings, rolldown 1.3.4 included), `.tech` tooling updated. Prettier 3.10.2's format
+  pass changed no file (no format commit). Checks: build with typecheck, `verify:boundaries`,
+  format:check, lint, lint:links, lint:health, unit (10,745 passed). **Stopped** on its Done when:
+  Vite 8.4 brings Rolldown 1.2.15 → 1.3.4, which folds 17 small start-up chunks into the entry, so
+  M3 is 75 → **58** files (none missing) and M1 **399,972 B** in 1 chunk (−1,046 B, 22 B outside
+  "±1 KB"); no config restores the split. Ruled by the driver as minor (owner's standing
+  delegation), reported to the owner: accepted, spec **D634** (235f0162, plan v4): every emitted
+  asset precached and M1 not above wave 1's; baselines M1 399,972 B, M3 58 files. Note from
+  `security-advisor`: the deepmerge `[[ignore]]` in `.tech` looks dead (advisory no longer matches
+  4.3.1), owner's call at the next triage. Figures: 4 agents, 53 tool calls, 2.8M tokens in / 22k
+  out, max context 79k, $1.87 at API prices. Chunk 5 next.
+- 2026-12-03: **chunk 5 merged** (77ad82a7; 669ce19b capture, 455e97d9). Capture
+  `module_rhythm_domain_memo_bound` (DRAFT) settled by the chunk owner: entry size estimated at
+  store time, 1.5 B per character of the candidates' identity strings (no-plan entry 0; the
+  bars-keyed domain and tie-key plan live in WeakMaps keyed by the candidate list and leave with
+  it; factor calibrated: 1,078 MiB estimated against 916 MiB measured); cap = the entry in use +
+  104,857,600 B, LRU eviction after each store; "in use" = last returned by a lookup or last stored
+  by a completed prewarm; a hit and `beginBuild` on a stored setting refresh recency. **M5**
+  (every setting visited): M0 **916.4 MiB** retained by this method (the review's 745 MiB used
+  another); after **75.2 MiB** at the end, **145.9 MiB** peak, within the cap plus the largest
+  entry (215.8 MiB; largest entry 57.9 MiB, Sixteenth / Heavily varied / Sparse / Straight /
+  Edge). New unit tests: setting in use kept, LRU evicted, rebuilt entry strictly equal; a 0-byte
+  budget gives the unbounded memo's outcomes. Corpus guard: 70 + 401 tests pass. Warm generation
+  median 2.2 / p90 11.4 / max 50.3 ms against the doc's 1.6 / 9.3 / 42.2 (one run, loaded machine,
+  2026-12-03; recorded in `docs/generation-latency.md`). Unit 10,750 passed. Risk: a revisit after
+  eviction pays a cold rebuild (≤ about 0.5 s; prewarm hides it). **Variant B** (review §2.0): the
+  bound changes no output and keeps the full ranked list, so variant B stays not adopted; **gate
+  PB cleared**: branch `perf-investigation` (11e94120, local only) deleted. For the sync: the
+  Revisions to `module_generation_prewarm` and `entity_rhythm_candidate_domain`; `spec-writer`
+  rewords generative-process.md §8 and D442's premise (D622). Figures: 4 agents, 86 tool calls,
+  6.8M tokens in / 54k out, max context 135k, $3.68 at API prices. Chunk 6 next.
+- 2026-12-03: **chunk 6 merged** (82ece29d; d73a93e4 capture, 09d20340). Capture
+  `api_generation_worker_reply` (DRAFT 0.2) settled: an **index**, not a hash (the indices already
+  travel: candidateIndex, bindingIndex, the windows' *Index fields); dropped from the wire:
+  `provenance.rhythm.identity`, `provenance.tensionBinding.identity`, each window's harmony,
+  rhythm and binding identities; kept: `provenance.harmony.identity` (the kept-session parser
+  needs it), the rhythm's bars, `rhythmLockOutcome`, `rhythmChange`; trim at the worker boundary
+  only (`toGenerationWorkerReply` when generation.worker.ts posts; domain types unchanged, derived
+  type `GenerationReplyOutcome`); the page's parser refuses the old shape; replay reads the
+  untrimmed runtime response. **M6** (new `npm run measure:worker-reply`, 324 settings, seed 1;
+  M0 by this script, the review's 103 kB was another setting and seed): heaviest (Sixteenth /
+  Strict / Sparse / Occasional offbeats / Settled) **130,214 → 30,385 B (−76.7%)**; median
+  63,911 → 15,498 B (−75.8%); identity characters 87,920 → 505 (the kept harmony identity).
+  Rhythm lock reads the same bars (new unit test); replay JSON byte-identical for four v3.2 keys;
+  corpus guard 127/127; unit 10,760; M1 399,972 B, M3 58 unchanged; e2e rhythm-lock-controls,
+  kept-session, deterministic-replay, generate-flow ×3: 87 passed, 3 skipped (env-gated). Also
+  fixed chunk 5's implicit any in `scripts/measure-memo-heap.mjs:154` (typecheck). **Found on the
+  wave branch, from chunk 1:** Vite 8.4's preview lock ("Found another Vite preview process")
+  stops Playwright's sibling preview servers; the e2e lane cannot start; fix dispatched before
+  chunk 7. Revisions for the sync: likely `module_generation_worker_protocol` (the entry posts
+  the reply; the parser refuses the old shape); `entity_generation_diagnostics` to check;
+  `service_headless_phrase_replay` and `service_generation_window_search` not triggered.
+  Figures: 3 agents, 143 tool calls, 15.6M tokens in / 88k out, max context 175k, $7.05 at API
+  prices.
+- 2026-12-03: **fix on the wave branch** (`coding-executor`, 1d2c9b69): Vite 8.4's preview lock (a
+  file in `<cacheDir>/lock/`, matching command, root, config and mode) made the 4175 and 4176
+  servers, both previewing `vite.workspace-harness.config.ts`, clash. The 4176 server now runs
+  with `--mode pregeneration` (no `.env*`, nothing reads the mode); the lock still blocks a real
+  duplicate; one line in `docs/testing.md`. Four lanes, 1,818 tests: 1,810 passed, 6 skipped, 0
+  failed, 2 flaky (`controller-connection-states` "MIDI permission denied",
+  `jam-ends-before-phrase-one` "too narrow"; both passed on retry; watch at the gate). Chunk 7
+  dispatched.
+- 2026-12-04: **chunk 7 merged** (6e6c399a; 2f1a77da). `main.ts` starts the engraver import
+  before the saved-data read (the shell's call is a no-op re-entry); the service worker registers
+  on the first of: first staff drawn (`PhraseScore` → `reportStaffDrawn()`, new
+  `src/notation/first-staff-drawn.ts`), idle (window loaded, engraver load settled, then
+  `requestIdleCallback`, 1 s timer where missing), or a 10 s fallback; scheduler in
+  `src/service-worker-registration.ts` with unit tests. Offline journey: `offline-and-fonts`,
+  `persistence-absence`, `startup`, `jam-mode-switch` ×3: 63 passed, 0 flaky. Trace (preview,
+  Chromium, armenelos, load about 2.5, 5 runs each): engraver request ~80 ms after mount → ~27 ms
+  before mount (~90 ms); `sw.js` ~31 → ~170 ms; first precache request ~48 → ~185 ms; first
+  staff with Generate clicked at mount 224–257 → 235–256 ms (unchanged on localhost). Note on the
+  Done when: a cold first visit draws no staff until Generate is pressed, so with an automated
+  click the page goes idle first and the precache starts (~185 ms) before the staff (~245 ms),
+  though after the engraver; a human-paced click gets the staff first. This is the spec's
+  "whichever comes first" (§3.4). **M1 400,663 B (+691 B)**: the new boot code (~450 B scheduler,
+  ~240 B signal and warm-up); under the 409,600 B budget and wave 1's 401,018 B. The driver's
+  brief had said byte figures must not move; the plan's rule is that both budgets stay, so
+  accepted by the driver, no ruling needed. M3 58 files. Checks pass; unit 10,772. Figures: 2
+  agents, 52 tool calls, 3.8M tokens in / 35k out, max context 109k, $2.09 at API prices. Every
+  wave 2 chunk merged; gate next.
+- 2026-12-04: **wave 2 gate passed** at e064c8c3 (armenelos, shared; another project's database
+  job running, 1-min load 6.6 / 12.0 / 11.9 at the starts, 13.0 at the end). Three runs, every
+  step rc 0. M4: whole run 768 / 744 / 800 s (wave 1 694–727); unit 186 / 174 / 194 s, 10,772
+  tests, 703 files; harness builds 2; lanes 500 / 492 / 513 s. **M8: 0 failed; flaky 0 / 1 / 2**,
+  all `ERR_NETWORK_CHANGED` on 127.0.0.1:4175, passed on retry (run 2 e2e
+  `deterministic-replay.spec.ts:48`, harness open failed fast in 645 ms after its retry; run 3 e2e
+  `kept-session.spec.ts:224`, a mid-test dynamic import of `ReviewPanel-*.js` failed and
+  `expectNoPageErrors` caught it; run 3 pregeneration `review-doodle.spec.ts:201`, same pattern);
+  none traces to a wave 2 chunk; the two tests flaky once in the fix run passed first time in all
+  runs. No harness open past its bound. **M1 400,663 B** (1 chunk); M2 734,873 / 392,808 /
+  372,787 B (Vite 8.4); **M3 58 files**, 2,142,163 / 879,946 / 803,061 B (wave 1 2,147,020 /
+  887,183 / 810,601). **M5** 75.3 MiB at the end, 145.9 MiB highest retained (bound 215.8);
+  the memo-heap script's own "peak" line (257.5 / 254.4 MiB) counts readings before garbage
+  collection and is not the gated figure — easy to misread, worth relabelling in a later chunk
+  (wave 4's tooling work or the post-v4.1 list). **M6** heaviest 30,385 B, median 15,498 B.
+  Figures: /tmp/claude-1001/s/188198475201/scratchpad/w2gate/figures.md (volatile).
+- 2026-12-04: **wave 2 sync**: `spec-writer` 2e0f98e2 (generative-process.md §8: size-bounded LRU
+  replaces "the memo never evicts"; D442 left unmarked, D622 records the supersession, as D44,
+  D45, D60 do); `documentalist` 25188208: `module_generation_prewarm` 0.5,
+  `entity_rhythm_candidate_domain` 0.5, `module_rhythm_domain_memo_bound` DRAFT→REVIEW,
+  `api_generation_worker_reply` 0.3 DRAFT→REVIEW, `module_generation_worker_protocol` 0.16,
+  `service_session_runner` 0.9 (type name); unchanged and true: `entity_generation_diagnostics`,
+  `service_headless_phrase_replay`, `service_generation_window_search`, `module_saved_data_loader`,
+  the precache atoms. **For the owner:** STABLE `module_generation_worker_cancellation` still says
+  `generate(...): Promise<GenerationOutcome>`; the code returns `GenerationReplyOutcome` (type
+  rename only); a STABLE atom changes only with the owner's OK. Security: chunk 1's post-change
+  check already covered the wave's only dependency change (clear). `doc-ids compare`: 0
+  collisions.
+- 2026-12-04: **wave 2 merged into main** (owner's standing word; not pushed). Wave figures: 19
+  agents, 502 tool calls, 43.3M tokens in / 282k out, max context 175k, $21.52 at API prices; by
+  chunk 1 $1.52, 5 $3.68, 6 $7.05, 7 $2.09, outside chunks $7.18; no agent over 300k. Rulings:
+  D634. Open: the STABLE atom OK above; ISS-022; gates SEC (8b, 11), NB, JD, M7 (chunk 11), DEP.
+  Next: wave 3 (chunks 8a/8b, 9, 10, 11) from main after this merge.

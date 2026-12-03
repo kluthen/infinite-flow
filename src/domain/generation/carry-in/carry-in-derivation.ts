@@ -12,13 +12,13 @@ import { LEAPINESS_LIMITS, advanceMotion, type MotionState } from '../../pitch/p
 import { harmonyEventIndexAt, soundingSpans } from '../../pitch/pitch-harmony'
 import { carriedMotionState } from '../../pitch/pitch-carry-in'
 import type { GenerationIntent } from '../generation-intent'
-import type { GenerationOutcome } from '../orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '../orchestration/orchestration-types'
 import { CarryInError, makeCarryIn, type CarriedRecovery, type PhraseCarryIn } from './carry-in'
 
 /** One successful phrase, the intent it was generated from, and its ordinal in the session. */
 export interface CarryInSource {
   readonly intent: GenerationIntent
-  readonly outcome: Extract<GenerationOutcome, { kind: 'generation_success' }>
+  readonly outcome: Extract<GenerationReplyOutcome, { kind: 'generation_success' }>
   readonly phraseNumber: number
 }
 

@@ -8,7 +8,7 @@ import type {
   GenerationIntent,
   GenerationIntentProviders,
 } from '@/domain/generation/generation-intent'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import type { PresetIdSource } from '@/domain/presets/preset-save-choices'
 import type { Seed } from '@/domain/random/seed'
 import type { ViewportWidthProvider } from '@/session/viewport-width'
@@ -78,7 +78,10 @@ export interface WorkspaceSessionDependencies {
    * The one generation seam; a session runner and the Idle pre-generation queue pass each
    * attempt's abort signal, the Idle flow's player requests none.
    */
-  readonly generate: (intent: GenerationIntent, signal?: AbortSignal) => Promise<GenerationOutcome>
+  readonly generate: (
+    intent: GenerationIntent,
+    signal?: AbortSignal,
+  ) => Promise<GenerationReplyOutcome>
   /** Whether `prewarm` is ever called; `disabled` posts nothing at all. */
   readonly prewarmPolicy: WorkspacePrewarmPolicy
   /** The same worker's fire-and-forget rhythm-domain prewarm (the client's `prewarm`). */

@@ -447,9 +447,15 @@ endpoint validation by returning a trivially "solved" empty plan.
   density, rhythmic variety, silence density, syncopation, tension arc), and runs generation in a
   Web Worker (`src/generation-worker/`) so the UI stays responsive. An entry is filled either by a
   lookup miss or by a completed prewarm build job, which the Worker runs in the background for the
-  setting in use and which stores an entry identical to an on-demand build. The memo never evicts:
-  its entries are bounded by the 324-setting catalog per grammar version, but not small (the
-  slowest setting's entry retains about 37 MiB, the largest about 49 MiB). The later enumeration speed
+  setting in use and which stores an entry identical to an on-demand build. The memo is a
+  size-bounded least-recently-used cache: each entry's size is estimated when it is stored, at
+  1.5 bytes per character of its candidates' identity strings, and the entries other than the one
+  in use (the entry last returned by a lookup or last stored by a completed prewarm) share a
+  budget of 100 MiB (104,857,600 bytes). A lookup hit refreshes an entry's recency; storing an
+  entry evicts the least recently used others until they fit. A setting revisited after its entry
+  was evicted is rebuilt identically, so eviction costs latency only, never output (see
+  [docs/phrase-workspace.md](../docs/phrase-workspace.md)). With every setting visited, the
+  worker's peak heap measures about 146 MiB. The later enumeration speed
   package then optimized the Step 6 enumeration and the pitch search themselves, with
   byte-identical output (see [section 4](#4-rhythm-stage) and
   [docs/generation-latency.md](../docs/generation-latency.md)): the measured cold worst case fell

@@ -18,10 +18,11 @@ import { RHYTHM_CHANGE_KINDS } from '../domain/generation/request-rhythm-lock'
 import { makeGenerationResult } from '../domain/generation/generation-result'
 import { parseConcertEventTimeline } from '../domain/events/timeline-parser'
 import type {
-  GenerationDiagnostics,
   GenerationFailureCode,
   GenerationOutcome,
-  GenerationProvenance,
+  GenerationReplyOutcome,
+  ReplyGenerationDiagnostics,
+  ReplyGenerationProvenance,
 } from '../domain/generation/orchestration/orchestration-types'
 
 /** Typed failure for a malformed generation-worker protocol envelope on either side of the wire. */
@@ -57,11 +58,74 @@ export interface GenerationWorkerPrewarm {
 // @spec-link [[module_generation_worker_protocol]]
 export type GenerationWorkerInboundMessage = GenerationWorkerRequest | GenerationWorkerPrewarm
 
-/** One correlated response posted from the worker back to the session. */
+/**
+ * One correlated response inside the worker, holding the full domain outcome: what the worker's
+ * handler and runtime return and the replay report reads.
+ */
 // @spec-link [[module_generation_worker_protocol]]
 export type GenerationWorkerResponse =
   | { readonly type: 'outcome'; readonly id: number; readonly outcome: GenerationOutcome }
   | { readonly type: 'crash'; readonly id: number; readonly name: string; readonly message: string }
+
+/**
+ * One correlated reply posted from the worker back to the session: a response whose outcome no
+ * longer holds the long candidate identities.
+ */
+// @spec-link [[api_generation_worker_reply]]
+export type GenerationWorkerReply =
+  | { readonly type: 'outcome'; readonly id: number; readonly outcome: GenerationReplyOutcome }
+  | { readonly type: 'crash'; readonly id: number; readonly name: string; readonly message: string }
+
+/** The window diagnostics keys the reply drops. */
+const WINDOW_IDENTITY_KEYS = ['harmonyIdentity', 'rhythmIdentity', 'bindingIdentity'] as const
+
+/** A copy of `record` without the `dropped` keys, the others in their own order. */
+function withoutKeys<T extends object, K extends keyof T>(
+  record: T,
+  dropped: readonly K[],
+): Omit<T, K> {
+  const copy: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(record))
+    if (!(dropped as readonly PropertyKey[]).includes(key)) copy[key] = value
+  return copy as Omit<T, K>
+}
+
+/** The diagnostics of a reply: every window without its harmony, rhythm and binding identities. */
+function toReplyDiagnostics(
+  diagnostics: GenerationOutcome['diagnostics'],
+): ReplyGenerationDiagnostics {
+  return {
+    ...diagnostics,
+    windows: diagnostics.windows.map((window) => withoutKeys(window, WINDOW_IDENTITY_KEYS)),
+  }
+}
+
+/**
+ * The outcome of a reply: the domain outcome without the rhythm candidate's and the tension
+ * binding's identities in its provenance, and without any window's identities in its diagnostics.
+ * Builds new objects and never mutates `outcome`.
+ */
+// @spec-link [[api_generation_worker_reply]]
+export function toGenerationReplyOutcome(outcome: GenerationOutcome): GenerationReplyOutcome {
+  const diagnostics = toReplyDiagnostics(outcome.diagnostics)
+  if (outcome.kind === 'generation_failure') return { ...outcome, diagnostics }
+  const provenance: ReplyGenerationProvenance = {
+    ...outcome.provenance,
+    rhythm: withoutKeys(outcome.provenance.rhythm, ['identity']),
+    tensionBinding: withoutKeys(outcome.provenance.tensionBinding, ['identity']),
+  }
+  return { ...outcome, provenance, diagnostics }
+}
+
+/**
+ * The reply the worker posts for `response`: an outcome response with its outcome trimmed by
+ * `toGenerationReplyOutcome`, a crash unchanged. Never mutates `response`.
+ */
+// @spec-link [[api_generation_worker_reply]]
+export function toGenerationWorkerReply(response: GenerationWorkerResponse): GenerationWorkerReply {
+  if (response.type === 'crash') return response
+  return { ...response, outcome: toGenerationReplyOutcome(response.outcome) }
+}
 
 const GENERATION_FAILURE_CODES: readonly GenerationFailureCode[] = [
   'no_legal_harmony_plan',
@@ -122,23 +186,47 @@ const RHYTHM_LOCK_OUTCOMES: readonly unknown[] = ['rhythm_change', 'locked_bars'
 /** The rhythm change records a provenance may carry: a change's kind, or no change available. */
 const RHYTHM_CHANGE_RECORDS: readonly unknown[] = [...RHYTHM_CHANGE_KINDS, 'no_change_available']
 
+/** Refuse a record of the old reply shape: one still holding any of the `dropped` keys. */
+function refuseDroppedKeys(
+  record: Record<string, unknown>,
+  dropped: readonly string[],
+  context: string,
+): void {
+  for (const key of dropped)
+    if (Object.hasOwn(record, key))
+      throw new GenerationWorkerProtocolError(
+        `${context} must not carry "${key}": the worker's reply drops it.`,
+      )
+}
+
 /**
- * Minimally validate an untrusted wire GenerationProvenance. No existing boundary parser
+ * Minimally validate an untrusted wire reply provenance. No existing boundary parser
  * covers HarmonyCandidate/RhythmCandidate/ConcreteTensionBinding (nothing upstream ever accepted
  * them as untrusted input before this worker boundary), so this checks only that the three
- * expected fields are present as plain objects, that the rhythm lock's outcome, when present, is
- * one of its three values, that the rhythm change's record, when present, is a change kind or
- * `no_change_available`, and rejects any other shape.
+ * expected fields are present as plain objects, that the rhythm and the tension binding carry no
+ * identity (the old shape) and the rhythm's bars are an array, that the rhythm lock's outcome,
+ * when present, is one of its three values, that the rhythm change's record, when present, is a
+ * change kind or `no_change_available`, and rejects any other shape.
  */
 // @spec-link [[module_generation_worker_protocol]]
 // @spec-link [[module_rhythm_lock_order]]
 // @spec-link [[module_rhythm_change_draw]]
-function parseGenerationProvenance(input: unknown): GenerationProvenance {
+// @spec-link [[api_generation_worker_reply]]
+function parseGenerationProvenance(input: unknown): ReplyGenerationProvenance {
   const record = asPlainRecord(input, 'GenerationOutcome.provenance')
   requireAllowedKeys(record, PROVENANCE_ALLOWED_KEYS, 'GenerationOutcome.provenance')
   asPlainRecord(record.harmony, 'GenerationOutcome.provenance.harmony')
-  asPlainRecord(record.rhythm, 'GenerationOutcome.provenance.rhythm')
-  asPlainRecord(record.tensionBinding, 'GenerationOutcome.provenance.tensionBinding')
+  const rhythm = asPlainRecord(record.rhythm, 'GenerationOutcome.provenance.rhythm')
+  refuseDroppedKeys(rhythm, ['identity'], 'GenerationOutcome.provenance.rhythm')
+  if (!Array.isArray(rhythm.bars))
+    throw new GenerationWorkerProtocolError(
+      'GenerationOutcome.provenance.rhythm.bars must be an array.',
+    )
+  const binding = asPlainRecord(
+    record.tensionBinding,
+    'GenerationOutcome.provenance.tensionBinding',
+  )
+  refuseDroppedKeys(binding, ['identity'], 'GenerationOutcome.provenance.tensionBinding')
   if (
     Object.hasOwn(record, 'rhythmLockOutcome') &&
     !RHYTHM_LOCK_OUTCOMES.includes(record.rhythmLockOutcome)
@@ -150,7 +238,7 @@ function parseGenerationProvenance(input: unknown): GenerationProvenance {
     throw new GenerationWorkerProtocolError(
       `GenerationOutcome.provenance.rhythmChange must be one of ${RHYTHM_CHANGE_KINDS.join(', ')} or no_change_available.`,
     )
-  return record as unknown as GenerationProvenance
+  return record as unknown as ReplyGenerationProvenance
 }
 
 const DIAGNOSTICS_ALLOWED_KEYS = new Set([
@@ -163,11 +251,13 @@ const DIAGNOSTICS_ALLOWED_KEYS = new Set([
 ])
 
 /**
- * Minimally validate an untrusted wire GenerationDiagnostics. No existing boundary parser
- * covers this internal-only diagnostics shape; this checks the versioned tag and the top-level
- * field types/arity and rejects any other shape.
+ * Minimally validate an untrusted wire reply diagnostics. No existing boundary parser
+ * covers this internal-only diagnostics shape; this checks the versioned tag, the top-level
+ * field types/arity and that every window is a plain record carrying no identity (the old shape),
+ * and rejects any other shape.
  */
-function parseGenerationDiagnostics(input: unknown): GenerationDiagnostics {
+// @spec-link [[api_generation_worker_reply]]
+function parseGenerationDiagnostics(input: unknown): ReplyGenerationDiagnostics {
   const record = asPlainRecord(input, 'GenerationOutcome.diagnostics')
   requireAllowedKeys(record, DIAGNOSTICS_ALLOWED_KEYS, 'GenerationOutcome.diagnostics')
   if (record.version !== 'generation-diagnostics-v1') {
@@ -185,7 +275,11 @@ function parseGenerationDiagnostics(input: unknown): GenerationDiagnostics {
       'GenerationOutcome.diagnostics.windows/successfulRegisters must be arrays.',
     )
   }
-  return record as unknown as GenerationDiagnostics
+  for (const [index, window] of record.windows.entries()) {
+    const context = `GenerationOutcome.diagnostics.windows[${index}]`
+    refuseDroppedKeys(asPlainRecord(window, context), WINDOW_IDENTITY_KEYS, context)
+  }
+  return record as unknown as ReplyGenerationDiagnostics
 }
 
 const OUTCOME_SUCCESS_ALLOWED_KEYS = new Set([
@@ -199,7 +293,9 @@ const OUTCOME_FAILURE_ALLOWED_KEYS = new Set(['kind', 'code', 'diagnostics'])
 const GENERATION_RESULT_ALLOWED_KEYS = new Set(['requestId', 'seed', 'timeline'])
 
 /**
- * Parse an untrusted wire GenerationOutcome. A success outcome re-validates its retained
+ * Parse an untrusted wire reply outcome, refusing the old shape that still holds the candidate
+ * identities (see `parseGenerationProvenance` and `parseGenerationDiagnostics`). A success outcome
+ * re-validates its retained
  * `request` through `parseGenerationRequestTakingSeventh` (its carry-in's carried chord may hold
  * its same-degree seventh, which the worker's messages carry unchanged) and its `result.timeline`
  * through `parseConcertEventTimeline` — the two existing boundary parsers that cover
@@ -209,7 +305,8 @@ const GENERATION_RESULT_ALLOWED_KEYS = new Set(['requestId', 'seed', 'timeline']
  * `structuredClone` strips the freezing generatePhrase itself applied.
  */
 // @spec-link [[module_generation_worker_protocol]]
-export function parseGenerationOutcome(input: unknown): GenerationOutcome {
+// @spec-link [[api_generation_worker_reply]]
+export function parseGenerationOutcome(input: unknown): GenerationReplyOutcome {
   const record = asPlainRecord(input, 'GenerationOutcome')
 
   if (record.kind === 'generation_success') {
@@ -265,12 +362,13 @@ export function parseGenerationOutcome(input: unknown): GenerationOutcome {
 }
 
 /**
- * Parse an untrusted response envelope received back from the worker. An `outcome`
- * response re-validates its outcome via `parseGenerationOutcome`; a `crash` response requires a
+ * Parse an untrusted reply envelope received back from the worker. An `outcome`
+ * reply re-validates its outcome via `parseGenerationOutcome`; a `crash` reply requires a
  * string `name`/`message`. Any other shape is a typed GenerationWorkerProtocolError.
  */
 // @spec-link [[module_generation_worker_protocol]]
-export function parseGenerationWorkerResponse(input: unknown): GenerationWorkerResponse {
+// @spec-link [[api_generation_worker_reply]]
+export function parseGenerationWorkerResponse(input: unknown): GenerationWorkerReply {
   const record = asPlainRecord(input, 'GenerationWorkerResponse')
 
   if (record.type === 'outcome') {

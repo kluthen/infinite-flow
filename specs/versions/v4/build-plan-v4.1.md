@@ -1,6 +1,9 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
+Status: approved, v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
+weight, not file counts; new M1 and M3 baselines after chunk 1 (spec D634). v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
+and revisions, names chunks 5 and 6's architecture-capture atoms and tightens chunk 5's revisions.
+v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
 (spec D629, D630); DP done (spec D631); gate V40 replaced: v4.1 starts before v4.0's release,
 which finishes on branch `release-v4.0` (spec D632); M0 at b24f2316, M5–M7 by their chunks
 (spec D633). v1 (2026-12-03): first draft, from the owner's rulings on the post-v4.0 review
@@ -42,7 +45,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
 | NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
 | JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
-| PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | open |
+| PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
 
@@ -51,7 +54,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
 | 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
-| 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | planned |
+| 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | merged (2026-12-04) |
 | 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | planned |
 | 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
 
@@ -157,7 +160,9 @@ build output. Review: 735 kB raw, 392 kB gz. Wave 3's gate (chunk 8): about −2
 ### M3 — The precache
 
 File count and total raw, gz and br size of the service-worker precache list, from the build
-output. Review: 75 files, 2.15 MB raw, 887 kB gz, 811 kB br. Every wave gate.
+output. Review: 75 files, 2.15 MB raw, 887 kB gz, 811 kB br. Every wave gate. From chunk 1 on,
+count comparisons use chunk 1's 58 files (Rolldown merges the entry's shared chunks, spec D634);
+M0's 75 stays the record.
 
 ### M4 — Gate cost
 
@@ -196,7 +201,10 @@ lists as passed on retry, and harness opens that hit their bound. Wave 1's gate,
 
 ### Chunk 1 — The safe dependency batch
 
-Status: planned
+Status: merged (w2, a7ff7d81)
+Record: b1255b31 (bump), a409307d (`.tech`), merged a7ff7d81. SEC pins exactly; overrides kept;
+the format pass changed no file. Rolldown 1.3.4 folds 17 start-up chunks into the entry: M1
+399,972 B in 1 chunk, M3 58 files, every asset precached (spec D634).
 Wave: 2
 Depends on: wave 1, SEC
 Architecture capture: none
@@ -212,8 +220,9 @@ Architecture capture: none
 - **Atoms:** none.
 - **Revisions:** none.
 - **Done when:** `npm outdated` shows none of the batch behind; `security-advisor` finds no known
-  vulnerability in the resolved versions; the built `sw.js` precaches the same file list as
-  before (M3 count unchanged); M1 within ±1 KB of wave 1's figure.
+  vulnerability in the resolved versions; the built `sw.js` precaches every emitted asset (the
+  file count may drop where chunks merge); M1 not above wave 1's figure (spec D634). Chunk 1's
+  figures are the new baselines: M1 399,972 B in 1 start-up chunk, M3 58 files.
 - **Verification:** chunk checks; the build and `verify:boundaries`; the full quality run is wave
   2's gate.
 
@@ -327,12 +336,17 @@ Architecture capture: none
 
 ### Chunk 5 — The rhythm memo bounded
 
-Status: planned
+Status: merged (w2, 77ad82a7)
+Record: 669ce19b (capture), 455e97d9, merged 77ad82a7. Size-estimated LRU, cap = the entry in use
+plus 104,857,600 B; M5 916.4 MiB before (this method's M0) → 75.2 MiB at the end, 145.9 MiB peak
+(bound 215.8 MiB); outputs identical (corpus guard passes). Gate PB cleared.
 Wave: 2
 Depends on: wave 1
-Architecture capture: the memo's bound: how an entry's size is counted, the cap (the setting in
-use plus about 100 MiB), the eviction order, and what a prewarm or a revisit does after an
-eviction (spec D622).
+Architecture capture: DRAFT atom `module_rhythm_domain_memo_bound`: the memo's bound: how an
+entry's size is counted, the exact cap (the setting in use plus about 100 MiB), what "the setting
+in use" means, the eviction order and whether a hit refreshes recency, and what a prewarm or a
+revisit does after an eviction (spec D622). The chunk owner settles its open points and captures
+it before code.
 
 - **Goal:** the worker's memory stays bounded with every output unchanged (review §2.1).
 - **Scope:** a size-bounded LRU in the canonical rhythm-domain memo; the setting in use is never
@@ -345,8 +359,11 @@ eviction (spec D622).
 - **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 6.
 - **Atoms:** `entity_rhythm_candidate_domain`, `module_generation_prewarm`,
   `module_ranked_candidate_ordering` (kept true).
-- **Revisions:** `entity_rhythm_candidate_domain` and `module_generation_prewarm` wherever they
-  state the memo keeps every entry; spec D442's premise is superseded by spec D622.
+- **Revisions:** `module_generation_prewarm` drops "The worker's memo keeps every domain it
+  builds" (and what it concludes from it about session mode's prewarm);
+  `entity_rhythm_candidate_domain`'s "built once per canonical domain" becomes built once per
+  canonical domain while that domain stays in the memo; spec D442's premise is superseded by spec
+  D622.
 - **Done when:** M5 with every setting visited stays within the cap plus the largest entry (745 MiB
   at M0); a unit test fills the memo past the cap and finds the setting in use kept and a rebuilt
   entry identical to the evicted one; the corpus guard passes; warm generation time is recorded
@@ -355,32 +372,47 @@ eviction (spec D622).
 
 ### Chunk 6 — The worker's reply trimmed
 
-Status: planned
+Status: merged (w2, 82ece29d)
+Record: d73a93e4 (capture), 09d20340, merged 82ece29d. Index, not hash; trim at the worker
+boundary only (`toGenerationWorkerReply`); harmony identity and the rhythm's bars kept. M6
+heaviest 130,214 → 30,385 B (−76.7%), median 63,911 → 15,498 B; replay JSON byte-identical.
 Wave: 2
 Depends on: wave 1
-Architecture capture: the worker reply's wire shape: what replaces the identity strings in
-`provenance` and `diagnostics.windows[i]` (an index or a hash), and what the page and the replay
-report read.
+Architecture capture: DRAFT atom `api_generation_worker_reply`: the worker reply's wire shape:
+what replaces the identity strings in `provenance` and `diagnostics.windows[i]` (an index or a
+hash), which identities go, whether the trim happens at the worker boundary only or in the domain
+types, and how the replay report keeps its JSON. The chunk owner settles these open points and
+captures it before code.
 
 - **Goal:** the worker stops sending what the page discards (review §2.2).
 - **Scope:** the reply carries a candidate index or hash instead of the two repeated identity
   strings; the page's validation and freezing follow; the replay report gets what it needs. Out:
   what the page keeps (`session-history.ts`, `kept-session-body.ts` keep the harmony provenance as
-  now).
+  now). Constraint: the selected rhythm's bars (`provenance.rhythm.bars`) keep travelling in the
+  reply, since the rhythm lock reads them (`src/session/rhythm-lock-session.ts`,
+  `lockedBarsOfOutcome`).
 - **Files:** `src/generation-worker/generation-worker-protocol.ts`, the worker's reply builder under
-  `src/generation-worker/`, `src/generation-worker/phrase-replay-report.ts`, their unit tests,
+  `src/generation-worker/`, `src/generation-worker/phrase-replay-report.ts`,
+  `src/session/rhythm-lock-session.ts` (reader of the rhythm's bars), their unit tests,
   `docs/generation-latency.md`.
 - **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 2.
-- **Atoms:** `entity_generation_diagnostics`.
-- **Revisions:** `entity_generation_diagnostics` if it states the identities travel in the reply.
+- **Atoms:** `entity_generation_diagnostics`, `module_generation_worker_protocol`,
+  `service_headless_phrase_replay`, `module_session_rhythm_lock`.
+- **Revisions:** `entity_generation_diagnostics` if it states the identities travel in the reply;
+  `service_headless_phrase_replay`'s "raw outcome verbatim" wording if replay's JSON changes;
+  `service_generation_window_search` only if the domain diagnostics drop identities.
 - **Done when:** M6 shows the heaviest setting's reply at about −65% (103 kB at M0) and no identity
-  string in it; `npm run replay:phrase` gives the same JSON as before for a recorded key; the
-  corpus guard passes.
+  string in it; the selected rhythm's bars still reach the page and the rhythm lock reads them
+  unchanged; `npm run replay:phrase` gives the same JSON as before for a recorded key; the corpus
+  guard passes.
 - **Verification:** chunk checks; the corpus guard; M6.
 
 ### Chunk 7 — The boot order
 
-Status: planned
+Status: merged (w2, 6e6c399a)
+Record: 2f1a77da, merged 6e6c399a. Engraver import in `main.ts` before the saved-data read;
+`registerSW` on the first staff, idle or a 10 s fallback (`src/service-worker-registration.ts`,
+`src/notation/first-staff-drawn.ts`). M1 400,663 B (+691 B of boot code), M3 58 files.
 Wave: 2
 Depends on: wave 1
 Architecture capture: none

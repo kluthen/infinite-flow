@@ -18,7 +18,9 @@ import {
 import {
   GenerationWorkerProtocolError,
   parseGenerationWorkerResponse,
+  toGenerationWorkerReply,
 } from '@/generation-worker/generation-worker-protocol'
+import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import { NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import type { RequestRhythmLock } from '@/domain/generation/request-rhythm-lock'
 import type { SteeringBlock } from '@/domain/generation/steering-block'
@@ -82,6 +84,17 @@ function successOutcome(rhythmLock?: RequestRhythmLock) {
   return outcome
 }
 
+/** The structured clone of the reply the worker posts for `outcome`, as the page receives it. */
+function wireReply(
+  id: number,
+  outcome: Extract<GenerationOutcome, { kind: 'generation_success' }>,
+) {
+  const reply = toGenerationWorkerReply({ type: 'outcome', id, outcome })
+  if (reply.type !== 'outcome' || reply.outcome.kind !== 'generation_success')
+    throw new Error('expected a success reply')
+  return structuredClone({ ...reply, outcome: reply.outcome })
+}
+
 // @test-link [[module_generation_worker_protocol]]
 describe('parseGenerationWorkerResponse: retained request round trip', () => {
   it('re-parses a structured-cloned success outcome whose request keeps its kind tags', () => {
@@ -89,7 +102,7 @@ describe('parseGenerationWorkerResponse: retained request round trip', () => {
     expect(outcome.request.activeConcertRange.kind).toBe('ActiveConcertRange')
     expect(outcome.request.registerWindow.kind).toBe('RegisterWindow')
 
-    const wire = structuredClone({ type: 'outcome', id: 7, outcome })
+    const wire = wireReply(7, outcome)
     const parsed = parseGenerationWorkerResponse(wire)
 
     expect(parsed.type).toBe('outcome')
@@ -98,7 +111,7 @@ describe('parseGenerationWorkerResponse: retained request round trip', () => {
   })
 
   it('rejects a wire outcome whose retained request carries a wrong kind tag', () => {
-    const wire = structuredClone({ type: 'outcome', id: 8, outcome: successOutcome() })
+    const wire = wireReply(8, successOutcome())
     const tampered = {
       ...wire,
       outcome: {
@@ -334,16 +347,14 @@ describe("parseGenerationWorkerResponse: the rhythm lock's outcome in the proven
   it('keeps the outcome of a phrase generated under locked bars', () => {
     const outcome = lockedSuccessOutcome()
     expect(outcome.provenance.rhythmLockOutcome).toBe('locked_bars')
-    const parsed = parseGenerationWorkerResponse(
-      structuredClone({ type: 'outcome', id: 9, outcome }),
-    )
+    const parsed = parseGenerationWorkerResponse(wireReply(9, outcome))
     if (parsed.type !== 'outcome' || parsed.outcome.kind !== 'generation_success')
       throw new Error('expected a success')
     expect(parsed.outcome.provenance.rhythmLockOutcome).toBe('locked_bars')
   })
 
   it('refuses an unknown outcome with the typed protocol error', () => {
-    const wire = structuredClone({ type: 'outcome', id: 10, outcome: lockedSuccessOutcome() })
+    const wire = wireReply(10, lockedSuccessOutcome())
     const tampered = {
       ...wire,
       outcome: {
@@ -357,7 +368,7 @@ describe("parseGenerationWorkerResponse: the rhythm lock's outcome in the proven
 
 /** A locked phrase's wire outcome with its provenance's lock fields replaced. */
 function withLockFields(id: number, fields: Record<string, unknown>) {
-  const wire = structuredClone({ type: 'outcome', id, outcome: lockedSuccessOutcome() })
+  const wire = wireReply(id, lockedSuccessOutcome())
   return {
     ...wire,
     outcome: { ...wire.outcome, provenance: { ...wire.outcome.provenance, ...fields } },

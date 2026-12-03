@@ -42,7 +42,9 @@ export function seededOrder(
 }
 
 /** A candidate's bars as the request's locked bars. */
-export function lockedBarsOf(candidate: RhythmCandidate): readonly LockedRhythmMeasure[] {
+export function lockedBarsOf(
+  candidate: Pick<RhythmCandidate, 'bars'>,
+): readonly LockedRhythmMeasure[] {
   return candidate.bars.map((bar) =>
     bar.events.map((event) => ({
       kind: event.kind,

@@ -44,7 +44,7 @@ import type { MutableGenerationSessionState } from '@/composables/use-generation
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
 import type { PageGoingAway, SessionChanges, SessionSaveOutcome } from '@/storage/save-policy'
-import type { GenerationOutcome } from '@/domain/generation/orchestration/orchestration-types'
+import type { GenerationReplyOutcome } from '@/domain/generation/orchestration/orchestration-types'
 import { makeSeed, type Seed } from '@/domain/random/seed'
 import {
   DEFAULT_SESSION_OPTIONS,
@@ -141,7 +141,7 @@ export const disabledPregeneration: WorkspacePregenerationFactory = (seams) =>
   })
 
 /** The generate seam a spec scripts: from a request's intent to its outcome. */
-export type GenerateScript = (intent: GenerationIntent) => GenerationOutcome
+export type GenerateScript = (intent: GenerationIntent) => GenerationReplyOutcome
 
 /** A script answering every request with the real seeded success of its intent. */
 export const alwaysSucceed: GenerateScript = (intent) => successFor(intent)
@@ -405,7 +405,7 @@ export function controllerRig(
         generate: (intent) =>
           held === null
             ? Promise.resolve(current(intent))
-            : new Promise<GenerationOutcome>((resolve) => {
+            : new Promise<GenerationReplyOutcome>((resolve) => {
                 held?.push(() => resolve(current(intent)))
               }),
         checkFit: input.checkFit,
