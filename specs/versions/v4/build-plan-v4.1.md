@@ -1,6 +1,8 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
+Status: approved, v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
+and revisions, names chunks 5 and 6's architecture-capture atoms and tightens chunk 5's revisions.
+v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
 (spec D629, D630); DP done (spec D631); gate V40 replaced: v4.1 starts before v4.0's release,
 which finishes on branch `release-v4.0` (spec D632); M0 at b24f2316, M5–M7 by their chunks
 (spec D633). v1 (2026-12-03): first draft, from the owner's rulings on the post-v4.0 review
@@ -330,9 +332,11 @@ Architecture capture: none
 Status: planned
 Wave: 2
 Depends on: wave 1
-Architecture capture: the memo's bound: how an entry's size is counted, the cap (the setting in
-use plus about 100 MiB), the eviction order, and what a prewarm or a revisit does after an
-eviction (spec D622).
+Architecture capture: DRAFT atom `module_rhythm_domain_memo_bound`: the memo's bound: how an
+entry's size is counted, the exact cap (the setting in use plus about 100 MiB), what "the setting
+in use" means, the eviction order and whether a hit refreshes recency, and what a prewarm or a
+revisit does after an eviction (spec D622). The chunk owner settles its open points and captures
+it before code.
 
 - **Goal:** the worker's memory stays bounded with every output unchanged (review §2.1).
 - **Scope:** a size-bounded LRU in the canonical rhythm-domain memo; the setting in use is never
@@ -345,8 +349,11 @@ eviction (spec D622).
 - **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 6.
 - **Atoms:** `entity_rhythm_candidate_domain`, `module_generation_prewarm`,
   `module_ranked_candidate_ordering` (kept true).
-- **Revisions:** `entity_rhythm_candidate_domain` and `module_generation_prewarm` wherever they
-  state the memo keeps every entry; spec D442's premise is superseded by spec D622.
+- **Revisions:** `module_generation_prewarm` drops "The worker's memo keeps every domain it
+  builds" (and what it concludes from it about session mode's prewarm);
+  `entity_rhythm_candidate_domain`'s "built once per canonical domain" becomes built once per
+  canonical domain while that domain stays in the memo; spec D442's premise is superseded by spec
+  D622.
 - **Done when:** M5 with every setting visited stays within the cap plus the largest entry (745 MiB
   at M0); a unit test fills the memo past the cap and finds the setting in use kept and a rebuilt
   entry identical to the evicted one; the corpus guard passes; warm generation time is recorded
@@ -358,24 +365,33 @@ eviction (spec D622).
 Status: planned
 Wave: 2
 Depends on: wave 1
-Architecture capture: the worker reply's wire shape: what replaces the identity strings in
-`provenance` and `diagnostics.windows[i]` (an index or a hash), and what the page and the replay
-report read.
+Architecture capture: DRAFT atom `api_generation_worker_reply`: the worker reply's wire shape:
+what replaces the identity strings in `provenance` and `diagnostics.windows[i]` (an index or a
+hash), which identities go, whether the trim happens at the worker boundary only or in the domain
+types, and how the replay report keeps its JSON. The chunk owner settles these open points and
+captures it before code.
 
 - **Goal:** the worker stops sending what the page discards (review §2.2).
 - **Scope:** the reply carries a candidate index or hash instead of the two repeated identity
   strings; the page's validation and freezing follow; the replay report gets what it needs. Out:
   what the page keeps (`session-history.ts`, `kept-session-body.ts` keep the harmony provenance as
-  now).
+  now). Constraint: the selected rhythm's bars (`provenance.rhythm.bars`) keep travelling in the
+  reply, since the rhythm lock reads them (`src/session/rhythm-lock-session.ts`,
+  `lockedBarsOfOutcome`).
 - **Files:** `src/generation-worker/generation-worker-protocol.ts`, the worker's reply builder under
-  `src/generation-worker/`, `src/generation-worker/phrase-replay-report.ts`, their unit tests,
+  `src/generation-worker/`, `src/generation-worker/phrase-replay-report.ts`,
+  `src/session/rhythm-lock-session.ts` (reader of the rhythm's bars), their unit tests,
   `docs/generation-latency.md`.
 - **Spec sections:** [§3.3](master-spec-v4.1.md#33-generation-worker); items 1, 2.
-- **Atoms:** `entity_generation_diagnostics`.
-- **Revisions:** `entity_generation_diagnostics` if it states the identities travel in the reply.
+- **Atoms:** `entity_generation_diagnostics`, `module_generation_worker_protocol`,
+  `service_headless_phrase_replay`, `module_session_rhythm_lock`.
+- **Revisions:** `entity_generation_diagnostics` if it states the identities travel in the reply;
+  `service_headless_phrase_replay`'s "raw outcome verbatim" wording if replay's JSON changes;
+  `service_generation_window_search` only if the domain diagnostics drop identities.
 - **Done when:** M6 shows the heaviest setting's reply at about −65% (103 kB at M0) and no identity
-  string in it; `npm run replay:phrase` gives the same JSON as before for a recorded key; the
-  corpus guard passes.
+  string in it; the selected rhythm's bars still reach the page and the rhythm lock reads them
+  unchanged; `npm run replay:phrase` gives the same JSON as before for a recorded key; the corpus
+  guard passes.
 - **Verification:** chunk checks; the corpus guard; M6.
 
 ### Chunk 7 — The boot order
