@@ -275,19 +275,17 @@ function createBackgroundGate(): BackgroundGate {
 
 /**
  * The harness's pre-generation policy: production's own parser reads the page URL's value
- * when it names one; with none, it is off, so a spec meets no background attempt, unless the
- * harness is built with `VITE_HARNESS_PREGENERATION=on`, as the e2e lane that runs the suite with
- * pre-generation on builds it. Any other build value is a wiring defect and throws.
+ * when it names one; with none, it is off, so a spec meets no background attempt, unless the page
+ * is the build's `pregeneration.html` (`<html data-harness-pregeneration="on">`), which the
+ * pregeneration lane's server serves for `/`. Any other page value is a wiring defect and throws.
  */
 function harnessPregenerationPolicy(search: string): WorkspacePregenerationPolicy {
   if (new URLSearchParams(search).get('pregeneration') !== null)
     return pregenerationPolicyFromSearch(search)
-  const built: unknown = import.meta.env.VITE_HARNESS_PREGENERATION
-  if (built === undefined || built === 'off') return 'disabled'
-  if (built === 'on') return 'enabled'
-  throw new Error(
-    `workspace harness: VITE_HARNESS_PREGENERATION must be on or off, not ${String(built)}`,
-  )
+  const page = document.documentElement.dataset.harnessPregeneration
+  if (page === undefined || page === 'off') return 'disabled'
+  if (page === 'on') return 'enabled'
+  throw new Error(`workspace harness: data-harness-pregeneration must be on or off, not ${page}`)
 }
 
 /** One `generate` call's record, settled in place as the call settles. */

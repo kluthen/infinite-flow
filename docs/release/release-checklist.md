@@ -19,8 +19,11 @@ assumes the previous ones passed.
       the local Ollama server, and that CPU contention has caused timing-sensitive specs — for
       example `rhythm-variety-value-sets.spec.ts` — to time out under load rather than fail
       on their own merits. Run `npm run quality` alone, not alongside such a job.
-- [ ] `npm run quality` — runs, in order: `format:check`, `lint`, `test:unit`, `build`,
-      `verify:boundaries`, `test:e2e`, `test:a11y`, `test:notation`, `atd:lint`, `atd:check`. See
+- [ ] `npm run quality` — runs, in order: `format:check`, `lint`, `lint:links`, `lint:health`,
+      `test:unit`, `build`, `build:harnesses`, `verify:boundaries`, `test:e2e:lanes` (the `e2e`,
+      `pregeneration`, `a11y` and `notation` lanes in one Playwright run), `atd:lint`,
+      `atd:check`. A test that passes only on its retry does not fail the gate; the Playwright
+      summary names it as flaky. See
       the [First-Release Verification Matrix](../../README.md#first-release-verification-matrix)
       in the README for what each gate proves.
 - [ ] If any gate fails, stop and fix it before continuing; do not skip ahead on a red gate.
