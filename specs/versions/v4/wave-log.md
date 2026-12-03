@@ -379,3 +379,14 @@ state.
   1 failed: `audio-guide.spec.ts:359` (240 BPM, backing on then off; 19 backing notes heard for 15
   expected), the flake chunk 7 saw once; under `--workers=8 --repeat-each=3` it fails 2 in 177. Sent
   to a `coding-executor` (new in wave 2 or not, root cause, fix) before the merge.
+- 2026-12-03: gate failure traced: `audio-guide.spec.ts:359` read the scheduled and the heard
+  backing in two page tasks while the look-ahead kept scheduling (the 4 extra notes were the next
+  beat's chord); present on `main` too (1 in 50 under stress), from chunk 40b. Test fix 4491dfef,
+  merged 217da9ee: one snapshot; tests/e2e/audio `--repeat-each=10 --workers=8` 590 passed. **Wave
+  2 gate passed.** Wave 2 merged into `main` on the owner's word (given with lever E, 2026-12-03).
+  Wave figures: 24 agents, 1,434 tool calls, 186.8M tokens in / 1.1M out, max context 336k (chunk
+  7's owner), $84.57 at API prices. Open for wave 3 (fresh session): P3 preflight for chunks 9, 10;
+  M5 with the lights at wave 3's gate (D613); L1 notes (every timbre, reverb sends, drums; reverb
+  muted 1.5 s after Stop; the three sound choices of chunk 6); owner's small questions: the
+  contract's "Version 20.0" paragraph, the MIDI-channel wording, the arranger's "never fails";
+  propose cutting chunk 9's phone lights (D607); options-panel worktree and v3.4.1 tag questions.
