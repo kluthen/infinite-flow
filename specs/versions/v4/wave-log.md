@@ -462,3 +462,22 @@ state.
   switches are disabled when the library failed, built from the session's end (exact wording would
   be another signed change); whether to split `req_session_audio_mix`; the MIDI-channel wording;
   the arranger's "never fails"; STABLE promotions at the release sync.
+- 2026-12-03: M5 measurement page in the workspace harness (34ff78dd, merged d15c6159;
+  `docs/testing.md`, "The M5 measurement page": build the harness, preview on port 4181, open
+  `http://localhost:4181/?audio=real&m5` on the laptop in Chrome, window ≥ 1024 px, one click, ~5
+  min, Copy results). Headless trial (VM figure, never gates): playhead max 13.1 ms, barline 18.3
+  ms, audio tasks 0, underruns 0, but lights max 22.0 ms (turning off up to a frame early:
+  `part-lights.ts` keeps the last sounding frame, plus the playhead clock's lead). If the laptop run
+  fails the lights row, chunk 11 takes it. **Wave 3 merged into `main` on the owner's word**
+  ("commit merge cleanup push when done"), with HT and M5 still open. Wave figures: 19 agents, 769
+  tool calls, 85.0M tokens in / 491k out, max context 301k (chunk 9's owner session), $39.54 at
+  API prices.
+  **Next session (fresh):** 1) the owner's checks: HT (the light's readability at 70–100 cm on the
+  tablet; preview from `main`, `localhost` via `adb reverse` or port forwarding, not 4173–4175) and
+  M5 on the laptop (the page above), results into this log; 2) the owner's open wording items (the
+  sync entries above: VISION's light scope, the contract's history paragraph, A2's timing, the
+  `req_session_audio_mix` split, the MIDI-channel wording, the arranger's "never fails"); 3) the
+  listening check L1 (gate L1, after wave 3: every timbre, default volumes, lanes, floor,
+  velocities, the chords' top, spec D605's corpus facts; also chunk 6's sound choices and the
+  reverb muted 1.5 s after Stop); 4) wave 4 (chunk 11, tuning after the owner's checks), then the
+  release gate. Older owner questions: the options-panel worktree, a v3.4.1 tag.
