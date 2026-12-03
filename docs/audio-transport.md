@@ -552,7 +552,12 @@ next. A part is lit while one of its notes has `at <= heardAt <= until`.
 - **The notes over are forgotten** at each reading, so the list stays short.
 
 The hold that keeps a light from flickering between notes close together belongs to the lights,
-not to the transport: it reads the notes, never a single on/off answer.
+not to the transport: it reads the notes, never a single on/off answer. It counts one beat at the
+reading's tempo from the end of the part's last heard note (its `until`), not from the last frame
+that saw the note sounding, so a light goes dark as late as it comes on: by up to one frame after
+the heard moment, never before it. The lights remember the notes seen ahead and not started yet,
+so a note that starts and ends between two frames still counts its end once a frame passes its
+start.
 
 How close the band lands in practice is measured in real Chromium, on the real `AudioContext`
 through the workspace harness: the moment the band moves at each barline is compared with that
@@ -620,6 +625,8 @@ backing and the parts on the real `AudioContext` and the real library. See
   notes for the playing lights (see [The parts' heard notes](#the-parts-heard-notes)).
 - **v4.0 chunk 9:** the parts' playing lights, drawn from `heardPartNotes()`, with their hold
   against flicker.
+- **v4.0 chunk 11a:** the lights' hold counted from the end of the last heard note, not the last
+  frame that saw it (a light went dark up to a frame early).
 
 ## Choices made while building it
 

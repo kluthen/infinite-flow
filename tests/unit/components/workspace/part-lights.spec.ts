@@ -11,6 +11,15 @@ import type { PartVoice } from '@/domain/backing/accompaniment-part'
 /** 120 BPM: a beat of half a second. */
 const TEMPO = 120
 
+/** 240 BPM: a beat of a quarter of a second. */
+const FAST_TEMPO = 240
+
+/** A frame's period at 60 frames a second, in seconds. */
+const FRAME_SECONDS = 1 / 60
+
+/** The playhead's tolerance on what is heard, in seconds. */
+const TOLERANCE_SECONDS = 0.02
+
 /** Every part switched on. */
 const allOn = () => true
 
@@ -110,5 +119,52 @@ describe('the part lights tracker', () => {
     expect(tracker.idle()).toEqual(DARK_PART_LIGHTS)
     // A next session's first reading, within a beat of the last one: nothing held over.
     expect(tracker.read(heard(1.1, []), allOn, TEMPO)).toEqual(DARK_PART_LIGHTS)
+  })
+
+  // @test-link [[rule_playing_light_follows_heard_sound]]
+  // @test-link [[rule_playing_light_steady]]
+  it('goes dark one beat after the end of the last heard note, never a frame early', () => {
+    const tracker = createPartLightTracker()
+    const drums = note('drums', 1, 1.1)
+    const beatSeconds = 60 / FAST_TEMPO
+
+    let firstDarkAt: number | undefined
+    for (let frame = 0; firstDarkAt === undefined && frame < 100; frame += 1) {
+      const heardAt = 1.005 + frame * FRAME_SECONDS
+      // The transport hands a note while it is not over.
+      const notes = drums.until >= heardAt ? [drums] : []
+      if (!tracker.read(heard(heardAt, notes), allOn, FAST_TEMPO).drums) firstDarkAt = heardAt
+    }
+
+    expect(firstDarkAt).toBeDefined()
+    expect(firstDarkAt).toBeGreaterThanOrEqual(drums.until + beatSeconds)
+    expect(firstDarkAt).toBeLessThan(drums.until + beatSeconds + TOLERANCE_SECONDS)
+  })
+
+  // @test-link [[rule_playing_light_follows_heard_sound]]
+  // @test-link [[rule_playing_light_steady]]
+  it('counts a note shorter than a frame, seen only ahead, from its end', () => {
+    const tracker = createPartLightTracker()
+    const fills = note('fills', 1.01, 1.02)
+
+    expect(tracker.read(heard(1, [fills]), allOn, TEMPO)).toEqual(DARK_PART_LIGHTS)
+    // The next reading is after its end: the transport no longer hands it.
+    expect(tracker.read(heard(1.03, []), allOn, TEMPO)).toEqual(litOnly('fills'))
+    expect(tracker.read(heard(1.51, []), allOn, TEMPO)).toEqual(litOnly('fills'))
+    expect(tracker.read(heard(1.52, []), allOn, TEMPO)).toEqual(DARK_PART_LIGHTS)
+  })
+
+  // @test-link [[rule_playing_light_follows_heard_sound]]
+  // @test-link [[rule_playing_light_steady]]
+  it('forgets the notes heard ahead of a part switched off', () => {
+    const tracker = createPartLightTracker()
+    const thirds = note('thirds', 1.01, 1.02)
+
+    expect(tracker.read(heard(1, [thirds]), allOn, TEMPO)).toEqual(DARK_PART_LIGHTS)
+    /** Every part on but Thirds. */
+    const thirdsOff = (part: PartVoice) => part !== 'thirds'
+    expect(tracker.read(heard(1.005, []), thirdsOff, TEMPO)).toEqual(DARK_PART_LIGHTS)
+    // Switched on again after the note's whole span, the note no longer handed: nothing counts.
+    expect(tracker.read(heard(1.03, []), allOn, TEMPO)).toEqual(DARK_PART_LIGHTS)
   })
 })
