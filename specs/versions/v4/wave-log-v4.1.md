@@ -84,3 +84,29 @@ last.
   `vitest run` now runs every project, sweeps included (documented). Figures: 1 agent, 72 tool
   calls, 7.4M tokens in / 43k out, max context 136k, $3.54 at API prices. Every wave 1 chunk merged;
   wave gate next.
+- 2026-12-03: **wave 1 gate passed** at e1e947a2 (host armenelos, 12 CPUs, shared; 1-min load
+  1.05 → 12.65; after `npm ci`). Three runs of the quality steps, each step rc 0 in every run
+  (M0: `test:e2e` failed in all three). M4: whole run 694 / 720 / 727 s (M0 1,039 / 900 / ~1,114
+  s); unit 157 / 162 / 168 s, 10,745 tests, 700 files (M0 233 / 220 / 303 s); harness builds **2**
+  per run (M0 8); the four Playwright lanes in one call 7.7 / 8.1 / 8.1 min, 1,818 tests (e2e 823
+  passed + 1 skipped; pregeneration 778 + 1 skipped, M0 818 — it now leaves out the harness-free
+  specs; a11y 90; notation 121 + 4 skipped). **M8: 0 failed, 0 flaky** in each run (M0 13 / 6 /
+  4 failed); no harness open past its 15 s bound; no `ERR_NETWORK_CHANGED`. M1 **401,018 B**
+  (entry 345,771, 18 chunks), equal to M0; M2 735,126 raw / 392,901 gz / 373,139 br; M3 75 files,
+  2,147,020 / 887,183 / 810,601 B. The gz/br differences (−1 to +233 B) come only from the entry
+  chunk's hashed name (it embeds the commit id): with M0's name put back, the engraver gives M0's
+  exact figures. Issue **ISS-022** (14b8920d): the my-instrument sweep's ranges predate the clef
+  bound (D294), so 5 of its 7 cases are rejected; test input, not data. Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w1gate/figures.md (volatile).
+- 2026-12-03: **wave 1 sync** (`documentalist`, 76e06e85): `module_lexicon_single_source` 0.3
+  (plugin registered only in `vite.shared.ts`), `module_idle_pregeneration_queue` 0.14 (lane
+  `pregeneration` on port 4176, `VITE_HARNESS_PREGENERATION` gone); `module_jam_code_boundary`
+  unchanged; no link moved, nothing dangling (553 atoms); nothing for the owner. No dependency
+  changed, so no post-change security check. `doc-ids compare main v4.1-w1`: 0 collisions.
+- 2026-12-03: **wave 1 merged into main** on the owner's standing word ("you may merge whenever
+  appropriate"; not pushed). Wave figures: 14 agents, 553 tool calls, 58.1M tokens in / 346k
+  out, max context 258k (the driver), $29.51 at API prices; by chunk 2 $10.65, 3 $5.25, 4 $3.54,
+  outside chunks $9.73 (M0, gate, preflight, sync); no agent over 300k. SEC for chunk 1 done
+  beforehand (PROCEED WITH PINS, cve-watch clear; versions in chunk 1's brief). Open for later:
+  gate M0's M5–M7 (chunks 5, 6, 11); PB after chunk 5; ISS-022. Next: wave 2 (chunks 1, 5, 6, 7),
+  branched from main after this merge.
