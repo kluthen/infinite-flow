@@ -7,10 +7,12 @@
  * can therefore reuse one already-materialized candidate list instead of re-running the expensive
  * Step 6 enumeration. An entry is built either synchronously by a lookup miss or as a resumable,
  * cancellable build job (the Worker's prewarm of the setting in use); both run the same steps and
- * store an identical entry. The memo never evicts: its entry count is bounded by that finite
- * catalog, but its bytes are not small (the largest entries weigh tens of MiB each: about 37 MiB
- * for the slowest setting and 49 MiB for the largest), so a long session that visits many large
- * settings keeps them all resident.
+ * store an identical entry. The entry count is bounded by that finite catalog, but the bytes are
+ * not small (the largest entries weigh tens of MiB each: about 37 MiB for the slowest setting and
+ * 49 MiB for the largest), so the memo is bounded by size as a least-recently-used cache: it keeps
+ * the entry of the setting in use plus, for all other entries together, an estimated 100 MiB
+ * (1.5 bytes per character of the candidates' identity strings). Eviction changes only time,
+ * never output: an evicted setting is rebuilt, identically, by its next lookup or build job.
  */
 
 import { deepFreeze } from '../../events/deep-freeze'
@@ -42,6 +44,26 @@ export type CanonicalRhythmDomain =
       readonly input: NormalizedRhythmExpansionInput
       readonly candidates: readonly RhythmCandidate[]
     }
+
+/**
+ * The default budget, in estimated bytes, for every memo entry other than the one of the setting
+ * in use: 100 MiB.
+ */
+// @spec-link [[module_rhythm_domain_memo_bound]]
+export const RHYTHM_DOMAIN_MEMO_OTHER_ENTRIES_BUDGET_BYTES = 104_857_600
+
+/**
+ * The estimated retained size of one memo entry, in bytes: 1.5 per character of the candidates'
+ * identity strings, summed and rounded up (the factor covers the derived per-domain structures
+ * kept beside the entry); 0 for the typed no-plan result.
+ */
+// @spec-link [[module_rhythm_domain_memo_bound]]
+export function estimateCanonicalRhythmDomainBytes(domain: CanonicalRhythmDomain): number {
+  if (domain.kind !== 'canonical_rhythm_domain') return 0
+  let characters = 0
+  for (const candidate of domain.candidates) characters += candidate.identity.length
+  return Math.ceil(1.5 * characters)
+}
 
 /** Build the memo key string from a normalized rhythm-expansion input's identity fields. */
 // @spec-link [[module_rhythm_variety_grammar]]
@@ -172,6 +194,12 @@ function createBuildJob(
   return { key, runSlice, cancel }
 }
 
+/** One stored memo entry with its estimated size, counted once when it is stored. */
+interface StoredEntry {
+  readonly domain: CanonicalRhythmDomain
+  readonly bytes: number
+}
+
 /**
  * One memo instance's public interface: a keyed lookup, the start of a resumable build job for one
  * setting, the discard of the unfinished job, and the number of settings it has filled.
@@ -192,16 +220,50 @@ export interface CanonicalRhythmDomainMemo {
  * touching the grammar again. `beginBuild` starts (or returns) the one unfinished resumable job,
  * cancelling an unfinished job of another setting; `discardPendingBuild` cancels it outright. A
  * build that throws stores nothing and releases the unfinished-job slot. Every build runs on a
- * builder from `createBuilder` (the planner's stepped builder by default). Entries are only ever
- * added by a lookup or a completed build job, never evicted; their count is bounded by the finite
- * 324-setting-per-grammar-version control catalog, their bytes are not (see the file header).
+ * builder from `createBuilder` (the planner's stepped builder by default).
+ *
+ * The memo is a size-bounded least-recently-used cache. The setting in use is the one whose entry
+ * was used last: returned by a lookup (hit or miss) or stored by a completed build job. A lookup
+ * hit, and a `beginBuild` of an already-stored setting, refresh that entry's recency. A lookup miss
+ * or a completed build job stores its entry as the most recent one, then evicts least-recently-used
+ * entries, never the one just stored, until the other entries' estimated size
+ * (`estimateCanonicalRhythmDomainBytes`) totals at most `options.otherEntriesBudgetBytes`
+ * (`RHYTHM_DOMAIN_MEMO_OTHER_ENTRIES_BUDGET_BYTES` by default). An evicted setting is rebuilt,
+ * identically, by its next lookup or build job; a domain already returned stays valid.
  */
 // @spec-link [[api_rhythm_domain_expansion]]
+// @spec-link [[module_rhythm_domain_memo_bound]]
 export function createCanonicalRhythmDomainMemo(
   createBuilder: RhythmDomainBuilderFactory = createRhythmDomainBuilder,
+  options: { readonly otherEntriesBudgetBytes?: number } = {},
 ): CanonicalRhythmDomainMemo {
-  const store = new Map<string, CanonicalRhythmDomain>()
+  const budget = options.otherEntriesBudgetBytes ?? RHYTHM_DOMAIN_MEMO_OTHER_ENTRIES_BUDGET_BYTES
+  /** Insertion order is recency: the first entry is the least recently used, the last the most. */
+  const store = new Map<string, StoredEntry>()
+  /** The estimated size of every stored entry together, kept in step with `store`. */
+  let totalBytes = 0
   let pending: CanonicalRhythmDomainBuildJob | undefined
+
+  /** Make a stored entry the most recently used one. */
+  function refresh(key: string, entry: StoredEntry): void {
+    store.delete(key)
+    store.set(key, entry)
+  }
+
+  /**
+   * Store a new entry as the most recent one, then evict least-recently-used entries until the
+   * others' estimated total fits the budget; the new entry itself is never evicted.
+   */
+  function storeAndEvict(key: string, domain: CanonicalRhythmDomain): void {
+    const entry: StoredEntry = { domain, bytes: estimateCanonicalRhythmDomainBytes(domain) }
+    store.set(key, entry)
+    totalBytes += entry.bytes
+    for (const [oldestKey, oldest] of store) {
+      if (oldestKey === key || totalBytes - entry.bytes <= budget) break
+      store.delete(oldestKey)
+      totalBytes -= oldest.bytes
+    }
+  }
 
   /** A build job for one setting whose end stores the entry and releases `pending`. */
   function newJob(
@@ -211,7 +273,7 @@ export function createCanonicalRhythmDomainMemo(
     const job = createBuildJob(key, input, createBuilder, {
       onComplete: (domain) => {
         if (store.has(key)) throw new Error(`Canonical rhythm domain ${key} was built twice.`)
-        store.set(key, domain)
+        storeAndEvict(key, domain)
         if (pending === job) pending = undefined
       },
       onDiscard: () => {
@@ -223,16 +285,19 @@ export function createCanonicalRhythmDomainMemo(
 
   /** The stored entry of one key, which a just-completed build must have written. */
   function stored(key: string): CanonicalRhythmDomain {
-    const domain = store.get(key)
-    if (domain === undefined) throw new Error(`Canonical rhythm domain ${key} was not stored.`)
-    return domain
+    const entry = store.get(key)
+    if (entry === undefined) throw new Error(`Canonical rhythm domain ${key} was not stored.`)
+    return entry.domain
   }
 
   function lookup(input: RhythmExpansionInput): CanonicalRhythmDomain {
     const normalized = normalizeRhythmExpansionInput(input)
     const key = memoKey(normalized)
     const existing = store.get(key)
-    if (existing !== undefined) return existing
+    if (existing !== undefined) {
+      refresh(key, existing)
+      return existing.domain
+    }
     const job = pending?.key === key ? pending : newJob(key, normalized)
     job.runSlice(() => false)
     return stored(key)
@@ -243,7 +308,11 @@ export function createCanonicalRhythmDomainMemo(
     const key = memoKey(normalized)
     if (pending?.key === key) return pending
     pending?.cancel()
-    if (store.has(key)) return undefined
+    const existing = store.get(key)
+    if (existing !== undefined) {
+      refresh(key, existing)
+      return undefined
+    }
     pending = newJob(key, normalized)
     return pending
   }
@@ -262,7 +331,7 @@ export function createCanonicalRhythmDomainMemo(
 /**
  * The shared, module-level canonical-rhythm-domain memo instance `generatePhrase` reuses
  * by default across every call in one process, so repeated generations/regenerations against the
- * same rhythm setting skip the expensive Step 6 enumeration.
+ * same rhythm setting skip the expensive Step 6 enumeration. It uses the default size budget.
  */
 // @spec-link [[api_rhythm_domain_expansion]]
 export const SHARED_CANONICAL_RHYTHM_DOMAIN_MEMO: CanonicalRhythmDomainMemo =

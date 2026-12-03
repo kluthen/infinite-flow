@@ -3,8 +3,10 @@
  * the controls Jam last took from a doodle, so a Jam's phrase 1 does not wait for it. No doodle
  * is kept yet, so it always warms the first-visit rhythm values with Jam's own tension. It
  * posts through the same prewarm port and policy as session mode (none while the policy is off),
- * under the same fixed seed and request id; the worker's memo keeps every domain it builds, so
- * this costs session mode nothing. Nothing else is generated or prepared at Jam mode's Idle.
+ * under the same fixed seed and request id; the worker's size-bounded memo keeps the domain it
+ * builds beside session mode's recent ones, and a session setting it evicts is rebuilt
+ * identically, so this never changes session mode's output. Nothing else is generated or prepared
+ * at Jam mode's Idle.
  * Part of Jam's code (src/jam/), loaded on demand.
  */
 import {
