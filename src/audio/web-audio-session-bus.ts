@@ -122,7 +122,8 @@ function routeOf(click: ScheduledClick, forcedUntil: AudioTime): ClickRoute {
  * to ./web-audio-part-sound.ts with its route's fade and its wet fade, if any; the reverb input is
  * routed once, by whichever of the backing and the parts first uses the instance.
  * Fading the bus out fades every route, every wet fade and the reverb's return, guide notes still
- * ringing included, ends the parts' drum kit at the fade's end, and leaves every other bus's fades
+ * ringing included, ends the session on the library it used, if any, at the fade's end (the parts'
+ * drum kit, and the reverb's tail kept from the next session), and leaves every other bus's fades
  * alone.
  */
 // @spec-link [[rule_count_in_always_clicks]]
@@ -147,8 +148,8 @@ export function createWebAudioSessionBus(
   ) as Partial<Record<SessionBusRoute, WebAudioGainNodePort>>
   /** The session's library, read at its first backing note; unread until then. */
   let library: { readonly instance: SoundLibraryInstance | undefined } | undefined
-  /** Whether the reverb input was routed through the library's reverb. */
-  let reverbRouted = false
+  /** The library instance the session used, once the backing or a part did. */
+  let used: SoundLibraryInstance | undefined
   const parts = createSessionPartSound(soundLibrary, fades, wetFades, routed)
   /** Click-track clicks before this time go around the gate; none before a force. */
   let forcedUntil: AudioTime = Number.NEGATIVE_INFINITY
@@ -175,9 +176,8 @@ export function createWebAudioSessionBus(
 
   /** `instance`, the reverb input routed through its reverb the first time. */
   function routed(instance: SoundLibraryInstance): SoundLibraryInstance {
-    if (!reverbRouted) instance.connectReverb(reverb.input, reverb.returnGain)
-    reverbRouted = true
-    return instance
+    if (!used) instance.connectReverb(reverb.input, reverb.returnGain)
+    return (used = instance)
   }
 
   /**
@@ -220,7 +220,7 @@ export function createWebAudioSessionBus(
       for (const fade of [...Object.values(fades), ...Object.values(wetFades), reverb.returnGain]) {
         fadeToSilence(fade, at, durationSeconds)
       }
-      parts.endDrums(at + durationSeconds)
+      used?.endSession(fades.drums, at + durationSeconds)
     },
   }
 }

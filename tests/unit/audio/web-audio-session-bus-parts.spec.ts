@@ -137,6 +137,23 @@ describe("an accompaniment part's note on the bus", () => {
     expect(instance.partNotes.map(({ note }) => note.voice)).toEqual(['thirds'])
     expect(view.reportFailure).toHaveBeenCalledTimes(1)
   })
+
+  // @test-link [[module_accompaniment_part_playback]]
+  // @test-link [[module_session_end_parts]]
+  it('reports a part whose sound fails after its note was taken, and sends it nothing more', () => {
+    const { instance, view, output } = setUp((library) => ({ instance: library, since: 1 }))
+    const bus = output.openSessionBus()
+    bus.schedulePartNote(partNote('drums'))
+    const error = new Error('the drum kit processor failed')
+
+    instance.partFailures.get('drums')!(error)
+
+    expect(view.reportFailure).toHaveBeenCalledWith(error)
+    expect(bus.failedParts()).toEqual(['drums'])
+    expect(bus.schedulePartNote(partNote('drums'))).toBe(false)
+    bus.schedulePartNote(partNote('thirds'))
+    expect(instance.partNotes.map(({ note }) => note.voice)).toEqual(['drums', 'thirds'])
+  })
 })
 
 // @test-link [[rule_stop_ends_session]]
@@ -160,7 +177,29 @@ describe('fading a session out with its parts', () => {
       ])
     }
     const drums = fadeInto(fake, mixNode(output, fake, 'drums-enable'))
-    expect(instance.drumEnds).toEqual([[drums, 5.1]])
+    expect(instance.sessionEnds).toEqual([[drums, 5.1]])
+  })
+
+  // @test-link [[rule_stop_ends_session]]
+  // @test-link [[module_sound_library_voices]]
+  it("ends the session on the library at the fade's end when only the backing used it", () => {
+    const { fake, instance, output } = setUp(() => undefined)
+    const bus = output.openSessionBus()
+    bus.scheduleBackingNote({ voice: 'chord', pitch: 60, at: 2, until: 2.5 })
+
+    bus.fadeOut(5, 0.1)
+
+    const drums = fadeInto(fake, mixNode(output, fake, 'drums-enable'))
+    expect(instance.sessionEnds).toEqual([[drums, 5.1]])
+  })
+
+  // @test-link [[rule_stop_ends_session]]
+  it('ends nothing on the library when the session never used it', () => {
+    const { instance, output } = setUp(() => undefined)
+    const bus = output.openSessionBus()
+    bus.schedulePartNote(partNote('fills'))
+    bus.fadeOut(5, 0.1)
+    expect(instance.sessionEnds).toEqual([])
   })
 })
 

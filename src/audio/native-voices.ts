@@ -1,7 +1,8 @@
 /**
  * The sound library's voices on the browser's native audio nodes, inside the library's lazy chunk:
  * each pitched voice built per note from oscillators, gains and biquad filters to its data entry
- * (./sound-roles.ts), the drums through a drum-kit worklet node, and the shared reverb's routing.
+ * (./sound-roles.ts), the drums through a drum-kit worklet node, and the shared reverb's routing,
+ * its return shut after each session's end until that session's tail has died out.
  * Every node a note creates is started at the note's start, stopped by its end and unhooked once
  * it has ended, so a session's node count does not grow.
  */
@@ -124,10 +125,12 @@ interface NoteGraph {
 }
 
 /**
- * The library's voices on `context`, its reverb `convolver` (impulse already set), its drum
- * nodes made by `createDrumNode`: the set-up library's instance.
+ * The library's voices on `context`, its reverb `convolver` (impulse already set) feeding the
+ * return through a gate of its own, its drum nodes made by `createDrumNode`: the set-up library's
+ * instance.
  */
 // @spec-link [[module_sound_library_voices]]
+// @spec-link [[rule_stop_ends_session]]
 // @spec-link [[rule_voices_keep_lead_clear]]
 // @spec-link [[rule_voice_sounds_not_chosen]]
 // @spec-link [[rule_no_recorded_sound]]
@@ -139,6 +142,9 @@ export function createNativeVoices(
   const sounding = new Map<LibraryVoiceName, Sounding[]>()
   const reverbInputs = new WeakSet<WebAudioNodePort>()
   const drumKits = new WeakMap<WebAudioNodePort, SoundLibraryDrumKit>()
+  /** The reverb's return gate: open, but shut from a session's end until its tail has died out. */
+  const reverbGate = context.createGain()
+  reverbGate.gain.value = 1
 
   /** An oscillator of `type` at `hz` from `at`. */
   function oscillator(type: OscillatorType, hz: number, at: number) {
@@ -238,8 +244,15 @@ export function createNativeVoices(
     notes.push({ until, amp, sources: graph.sources })
   }
 
-  /** Open a drum-kit node into `destination`, unhooked once its processor says it has ended. */
-  function openDrumKit(destination: WebAudioNodePort): SoundLibraryDrumKit {
+  /**
+   * Open a drum-kit node into `destination`, unhooked once its processor says it has ended, or
+   * once it fails, `onFailure` then told.
+   */
+  // @spec-link [[module_accompaniment_part_playback]]
+  function openDrumKit(
+    destination: WebAudioNodePort,
+    onFailure?: (error: unknown) => void,
+  ): SoundLibraryDrumKit {
     const node = createDrumNode(context, {
       numberOfInputs: 0,
       numberOfOutputs: 1,
@@ -248,6 +261,10 @@ export function createNativeVoices(
     })
     node.port.addEventListener('message', ({ data }) => {
       if (data === DRUM_KIT_ENDED) node.disconnect()
+    })
+    node.addEventListener('processorerror', () => {
+      node.disconnect()
+      onFailure?.(new Error("The drum kit's processor failed"))
     })
     node.port.start()
     node.connect(destination)
@@ -265,13 +282,14 @@ export function createNativeVoices(
   /**
    * Sound one accompaniment part's note into `dry` (and `wet`): a pitched note on its part's
    * voice, a drum note as a hit at its velocity over 127 on the kit opened into `dry` at its first
-   * hit, the closed hi-hat on the hi-hat.
+   * hit, `onFailure` told if its processor fails, the closed hi-hat on the hi-hat.
    */
   // @spec-link [[module_accompaniment_part_playback]]
   function playPart(
     { voice, sound, velocity, at, until }: ScheduledPartNote<PartVoice>,
     dry: WebAudioNodePort,
     wet?: WebAudioNodePort,
+    onFailure?: (error: unknown) => void,
   ): void {
     if (voice !== 'drums') {
       if (sound.kind !== 'pitch') throw new Error(`A ${voice} note must have a pitch`)
@@ -280,10 +298,24 @@ export function createNativeVoices(
     if (sound.kind !== 'drum') throw new Error('A drums note must be a drum sound')
     let kit = drumKits.get(dry)
     if (kit === undefined) {
-      kit = openDrumKit(dry)
+      kit = openDrumKit(dry, onFailure)
       drumKits.set(dry, kit)
     }
     kit.hit(sound.drum === 'closed-hi-hat' ? 'hi-hat' : sound.drum, at, velocity / MAX_VELOCITY)
+  }
+
+  /**
+   * End one session at `at`: its drum kit, opened into `drums`, ends, and the reverb's return is
+   * shut from `at` for the impulse's length, a later session's end replacing the reopening.
+   */
+  // @spec-link [[rule_stop_ends_session]]
+  // @spec-link [[module_sound_library_voices]]
+  function endSession(drums: WebAudioNodePort, at: number): void {
+    drumKits.get(drums)?.end(at)
+    const tailSeconds = (convolver.buffer?.length ?? 0) / context.sampleRate
+    reverbGate.gain.cancelScheduledValues(at)
+    reverbGate.gain.setValueAtTime(0, at)
+    reverbGate.gain.setValueAtTime(1, at + tailSeconds)
   }
 
   return {
@@ -291,12 +323,13 @@ export function createNativeVoices(
     playNote,
     openDrumKit,
     playPart,
-    endDrums: (destination, at) => drumKits.get(destination)?.end(at),
+    endSession,
     connectReverb: (input, into) => {
       if (reverbInputs.has(input)) return
       reverbInputs.add(input)
       input.connect(convolver)
-      convolver.connect(into)
+      convolver.connect(reverbGate)
+      reverbGate.connect(into)
     },
   }
 }

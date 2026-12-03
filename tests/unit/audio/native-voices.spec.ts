@@ -5,7 +5,7 @@
  * node's messages.
  */
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { createNativeVoices, envelopeEvents, type CreateDrumNode } from '@/audio/native-voices'
 import type { SoundLibraryDrumNodePort } from '@/audio/sound-library-ports'
@@ -17,19 +17,24 @@ import { createFakeWebAudioContext, type FakeNode } from './fake-web-audio-conte
 /** Middle C's frequency in equal temperament. */
 const MIDDLE_C_HZ = 440 * 2 ** ((60 - 69) / 12)
 
-/** A fake drum-kit node: the messages posted to it and a way to post one back. */
+/**
+ * A fake drum-kit node: the messages posted to it, a way to post one back, and a way to fire its
+ * `processorerror` event.
+ */
 function fakeDrumNodes() {
   const made: {
     readonly options: Parameters<CreateDrumNode>[1]
     readonly posted: DrumKitMessage[]
     readonly node: SoundLibraryDrumNodePort & FakeNode
     readonly reply: (data: unknown) => void
+    readonly fail: () => void
     readonly started: () => boolean
   }[] = []
   /** Make a fake drum-kit node on `options`, recorded in `made`. */
   const create: CreateDrumNode = (_context, options) => {
     const posted: DrumKitMessage[] = []
     const listeners: ((event: { readonly data: unknown }) => void)[] = []
+    const errorListeners: (() => void)[] = []
     let started = false
     const outputs: FakeNode[] = []
     let disconnected = false
@@ -42,6 +47,7 @@ function fakeDrumNodes() {
       disconnect: () => {
         disconnected = true
       },
+      addEventListener: (_type, listener) => errorListeners.push(listener),
       port: {
         postMessage: (message) => posted.push(message),
         addEventListener: (_type, listener) => listeners.push(listener),
@@ -55,6 +61,7 @@ function fakeDrumNodes() {
       posted,
       node,
       reply: (data) => listeners.forEach((listener) => listener({ data })),
+      fail: () => errorListeners.forEach((listener) => listener()),
       started: () => started,
     })
     return node
@@ -275,7 +282,32 @@ describe("the library's reverb and drums", () => {
     voices.connectReverb(input, into)
 
     expect(inputNode!.outputs).toEqual([convolver])
-    expect(convolver!.outputs).toEqual([intoNode])
+    expect(convolver!.outputs).toHaveLength(1)
+    expect(convolver!.outputs[0]!.outputs).toEqual([intoNode])
+  })
+
+  // @test-link [[rule_stop_ends_session]]
+  // @test-link [[module_sound_library_voices]]
+  it("keeps the reverb's return shut from a session's end until the impulse's length has passed", () => {
+    const { fake, voices, dry: input, wet: into } = setUp()
+    const [convolver] = fake.convolvers
+    convolver!.buffer = fake.port.createBuffer(2, 72_000, 48_000)
+    voices.connectReverb(input, into)
+    const gate = fake.gains.find((gain) => convolver!.outputs.includes(gain))!
+
+    voices.endSession(fake.port.createGain(), 5.1)
+    expect(gate.gain.calls).toEqual([
+      ['cancelScheduledValues', 5.1],
+      ['setValueAtTime', 0, 5.1],
+      ['setValueAtTime', 1, 6.6],
+    ])
+
+    voices.endSession(fake.port.createGain(), 6)
+    expect(gate.gain.calls.slice(3)).toEqual([
+      ['cancelScheduledValues', 6],
+      ['setValueAtTime', 0, 6],
+      ['setValueAtTime', 1, 7.5],
+    ])
   })
 
   // @test-link [[module_sound_library_voices]]
@@ -306,6 +338,34 @@ describe("the library's reverb and drums", () => {
     expect(() => kit.hit('kick', Number.NaN, 1)).toThrow(/finite/)
     expect(() => kit.hit('kick', 1, 0)).toThrow(/velocity/)
     expect(() => kit.hit('kick', 1, 1.5)).toThrow(/velocity/)
+  })
+
+  // @test-link [[module_accompaniment_part_playback]]
+  // @test-link [[rule_parts_unavailable_without_sound_library]]
+  it('reports a drum kit whose processor fails, once, and unhooks it', () => {
+    const { voices, drums, dry } = setUp()
+    const onFailure = vi.fn<(error: unknown) => void>()
+    voices.playPart(
+      {
+        voice: 'drums',
+        sound: { kind: 'drum', drum: 'kick' },
+        velocity: 64,
+        at: 2,
+        until: 2.5,
+        phraseAt: 1,
+      },
+      dry,
+      undefined,
+      onFailure,
+    )
+    const [made] = drums.made
+    expect(onFailure).not.toHaveBeenCalled()
+
+    made!.fail()
+
+    expect(onFailure).toHaveBeenCalledTimes(1)
+    expect(onFailure.mock.calls[0]![0]).toBeInstanceOf(Error)
+    expect(made!.node.disconnected()).toBe(true)
   })
 })
 
@@ -360,11 +420,11 @@ describe("an accompaniment part's note on the library", () => {
   // @test-link [[rule_stop_ends_session]]
   it("ends the kit opened into a destination, and only that one's", () => {
     const { voices, drums, dry, wet } = setUp()
-    voices.endDrums(dry, 3)
+    voices.endSession(dry, 3)
     expect(drums.made).toEqual([])
     voices.playPart({ ...note, voice: 'drums', sound: { kind: 'drum', drum: 'snare' } }, dry)
     voices.playPart({ ...note, voice: 'drums', sound: { kind: 'drum', drum: 'snare' } }, wet)
-    voices.endDrums(dry, 4)
+    voices.endSession(dry, 4)
     expect(drums.made[0]!.posted.at(-1)).toEqual({ type: 'end', at: 4 })
     expect(drums.made[1]!.posted.some((message) => message.type === 'end')).toBe(false)
   })
