@@ -131,6 +131,25 @@ function realModeParts(soundLibrary: SoundLibrarySessions): AudioModeParts {
   }
 }
 
+/** The transport's main-thread audio work a probe can time: a scheduler wake-up, a phrase queued. */
+export type HarnessAudioWorkKind = 'wake' | 'queue-phrase'
+
+/**
+ * A probe that times the transport's main-thread audio work (the M5 page's, m5-probes.ts):
+ * `timed` wraps one piece of work so each call is timed, and returns what it returned.
+ */
+export interface HarnessAudioWorkProbe {
+  readonly timed: <A extends unknown[]>(
+    kind: HarnessAudioWorkKind,
+    work: (...args: A) => void,
+  ) => (...args: A) => void
+}
+
+/** `timer` with each wake-up's work timed by `probe`. */
+function probedWakeTimer(timer: WakeTimer, probe: HarnessAudioWorkProbe): WakeTimer {
+  return { start: (onWake) => timer.start(probe.timed('wake', onWake)), stop: timer.stop }
+}
+
 /** The mix design, read from the harness page's production stylesheet tokens. */
 function pageMixDesign(): AudioMixDesign {
   return readAudioMixDesign(getComputedStyle(document.documentElement))
@@ -158,6 +177,7 @@ function queuedHarmonyView(harmony: readonly HarmonyEvent[]): WorkspaceHarnessQu
  * started at. `loadedMix` reads the mix the saved-data load gave, on the
  * transport's first use, as the app's transport does. `soundLibrary` opens each session's view of
  * the sound library in the real mode; the fake rig has no Web Audio context and never calls it.
+ * `probe`, when given (the M5 page's), times every scheduler wake-up and every phrase queued.
  */
 // @test-link [[rule_audio_unlocked_by_player_click]]
 // @test-link [[rule_playhead_follows_audio_clock]]
@@ -167,14 +187,22 @@ export function createHarnessAudio(
   shownPhrase: () => HarnessShownPhrase,
   loadedMix: () => AudioMix,
   soundLibrary: SoundLibrarySessions,
+  probe?: HarnessAudioWorkProbe,
 ): HarnessAudio {
   const parts = mode === 'real' ? realModeParts(soundLibrary) : fakeModeParts()
-  const transport = createAudioTransport({
+  const created = createAudioTransport({
     openOutput: parts.openOutput,
-    createWakeTimer: parts.createWakeTimer,
+    createWakeTimer:
+      probe === undefined
+        ? parts.createWakeTimer
+        : () => probedWakeTimer(parts.createWakeTimer(), probe),
     readMixDesign: pageMixDesign,
     loadedMix,
   })
+  const transport: AudioTransport =
+    probe === undefined
+      ? created
+      : { ...created, queuePhrase: probe.timed('queue-phrase', created.queuePhrase) }
   let armedTempo: number | null = null
   let startedTempo: number | null = null
   let timeline: TransportTimeline | null = null

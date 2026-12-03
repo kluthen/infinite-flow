@@ -161,7 +161,9 @@ ports makes the run fail.
 `tests/e2e/workspace-harness/session-runner-seam.ts`, the export seam
 `tests/e2e/workspace-harness/export-loader-seam.ts`, the saved-data seams
 `tests/e2e/workspace-harness/storage-seams.ts`, the key and mode suggestion seam
-`tests/e2e/workspace-harness/key-suggestion-seams.ts`, the typed API
+`tests/e2e/workspace-harness/key-suggestion-seams.ts`, the M5 measurement page
+`tests/e2e/workspace-harness/m5-page.ts` with `m5-probes.ts`, `m5-recorders.ts`, `m5-results.ts`
+and `m5-analysis.ts` (see [The M5 measurement page](#the-m5-measurement-page)), the typed API
 `tests/e2e/workspace-harness-window.d.ts` (its audio and sound-library types in
 `tests/e2e/workspace-harness-audio-window.d.ts`), and the build config
 `vite.workspace-harness.config.ts`.
@@ -926,6 +928,54 @@ action): `workspace-session-controller-ends`, `workspace-session-controller`,
 `session-action-policy` (with `phraseActionDisabled`), `WorkspaceShell`, `WorkspaceHeader`,
 `SessionCueRow` (`review-link`) and `session-start-conditions` (`review_showing` first after a
 running session).
+
+### The M5 measurement page
+
+v4.0 measurement M5 (build plan, "M5 — Timing with every part on"; master spec §13 items 6 and 7):
+the built app at 240 BPM with the four parts and the reverb on, on the reference laptop. It is the
+workspace harness opened with `?audio=real&m5`: the real Web Audio output, the real sound library
+(`?soundLibrary=ready`, the default) and the real app, with a measurement panel at the bottom left.
+Not part of any test run; the owner runs it by hand.
+
+**Run it** on the reference laptop, from the repository, on port 4181 (clear of Playwright's
+4173–4175):
+
+```sh
+npm run build:workspace-harness
+npx vite preview --config vite.workspace-harness.config.ts --port 4181 --strictPort
+```
+
+Then open `http://localhost:4181/?audio=real&m5` in the laptop's browser (Chrome for the underrun
+figure). The audio needs a secure context: `localhost` on the same machine is one. When the
+server runs on another machine than the laptop's browser (a development container or a desktop),
+forward the port from the laptop first (`ssh -L 4181:localhost:4181 <that machine>`, or the
+editor's port forwarding) and open the same `localhost` URL on the laptop; a plain
+`http://<machine-ip>:4181` is not a secure context and has no audio worklet. Measure with the
+browser running on the laptop itself. The browser window must be at least 1024 px wide
+(`bp-tablet-landscape`) for the lights to show.
+
+The panel readies the session on the app's own controls (tempo 240 BPM, rising tempo off, the four
+part switches on, phrase 1 generated from seed 7) and enables `Run M5`. One click on it starts the
+session with the app's `Start session` (the click's gesture unlocks the audio). The session runs
+5 minutes from phrase 1's start, plus about 3 s of readying and count-in; `&minutes=1` (any positive
+number, `0.25` included) shortens a trial. Keep the tab in front and the laptop awake: a background
+tab throttles its frames. At the end the page stops recording, ends the session with `Stop`, and
+shows the result table with the browser, the date and `Copy results`, which copies the table as
+Markdown. Reload the page to run again.
+
+**What each row measures** (heard time is the audio clock less the output latency, the time the
+playhead reads; the audio actually heard at a given `performance.now()` moment comes from a fresh
+clock anchor, the output timestamp):
+
+| Row                                     | What it measures                                                                                                                                                                                                                                                      | Verdict                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Playhead vs audio, each frame           | In every animation frame from phrase 1 on, the heard time the playhead reads (`now() - outputLatency()`) minus the audio heard at that moment. Max and p95 of the magnitude, signed mean.                                                                             | Pass at max ≤ 20 ms                          |
+| Playhead band move vs heard barline     | Each move of the playhead band to a new measure (a MutationObserver, as `measure:rolling` reads it) against that barline's heard time. Positive is late.                                                                                                              | Pass at max ≤ 20 ms                          |
+| Playing lights vs heard notes           | Each light turning on or off against its part's notes as heard: on at a note's start, off one beat after its end, held across a shorter silence (master spec §7). Also counts expected changes no light change came within 100 ms of.                                 | Pass at max ≤ 20 ms and none missed          |
+| Main-thread tasks attributable to audio | Long tasks (`longtask`, 50 ms and more; `long-animation-frame` where long tasks are not observable) that contain the transport's main-thread audio work, which the page times: each scheduler wake-up and each phrase queued (`queuePhrase`). Their longest is shown. | Pass at 0 such tasks and every piece < 50 ms |
+| All long main-thread work               | Every long task and long animation frame of the run, any cause, with the longest frame's top script. Information only.                                                                                                                                                | None                                         |
+| Audio underruns                         | `AudioContext.playbackStats` (Chrome): underrun events and duration over the run. Where the browser has no `playbackStats`, the row says "not measurable in this browser".                                                                                            | Pass at 0 events; n/a when not measurable    |
+| Scheduler look-ahead lateness (proxy)   | Each scheduled sound's lead (its time less the audio clock's time when it was scheduled), and the gaps between scheduler wake-ups against the 200 ms look-ahead. A proxy for late sound, not an underrun measure.                                                     | Pass at no sound late and no gap > 200 ms    |
 
 ## The notation harness
 
