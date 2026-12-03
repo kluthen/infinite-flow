@@ -507,3 +507,9 @@ archive notice lists.
   M1–M4 and M8 now; M5 (chunk 5's script), M6 and M7 (the production image) by chunks 5, 6 and 11
   on their base before any change, logged as M0 rows. Now in:
   [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates).
+- **D634 (2026-12-03, the driver, under the owner's delegation of minor matters; reported to the
+  owner): chunk 1's merged chunks are accepted.** Rolldown 1.3.4 (vite 8.4.1) folds 17 shared
+  chunks into the entry: M3 75 → 58 files, every emitted asset still precached; M1 401,018 B → 399,972
+  B in 1 chunk; no config restores the split. "Same file list" and "±1 KB" were proxies for "drops
+  nothing, adds no start-up weight". Now in:
+  [build plan v4.1 chunk 1](versions/v4/build-plan-v4.1.md#chunk-1--the-safe-dependency-batch), [M3](versions/v4/build-plan-v4.1.md#m3--the-precache).

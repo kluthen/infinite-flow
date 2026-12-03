@@ -1,6 +1,7 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
+Status: approved, v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
+weight, not file counts; new M1 and M3 baselines after chunk 1 (spec D634). v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
 and revisions, names chunks 5 and 6's architecture-capture atoms and tightens chunk 5's revisions.
 v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
 (spec D629, D630); DP done (spec D631); gate V40 replaced: v4.1 starts before v4.0's release,
@@ -159,7 +160,9 @@ build output. Review: 735 kB raw, 392 kB gz. Wave 3's gate (chunk 8): about −2
 ### M3 — The precache
 
 File count and total raw, gz and br size of the service-worker precache list, from the build
-output. Review: 75 files, 2.15 MB raw, 887 kB gz, 811 kB br. Every wave gate.
+output. Review: 75 files, 2.15 MB raw, 887 kB gz, 811 kB br. Every wave gate. From chunk 1 on,
+count comparisons use chunk 1's 58 files (Rolldown merges the entry's shared chunks, spec D634);
+M0's 75 stays the record.
 
 ### M4 — Gate cost
 
@@ -214,8 +217,9 @@ Architecture capture: none
 - **Atoms:** none.
 - **Revisions:** none.
 - **Done when:** `npm outdated` shows none of the batch behind; `security-advisor` finds no known
-  vulnerability in the resolved versions; the built `sw.js` precaches the same file list as
-  before (M3 count unchanged); M1 within ±1 KB of wave 1's figure.
+  vulnerability in the resolved versions; the built `sw.js` precaches every emitted asset (the
+  file count may drop where chunks merge); M1 not above wave 1's figure (spec D634). Chunk 1's
+  figures are the new baselines: M1 399,972 B in 1 start-up chunk, M3 58 files.
 - **Verification:** chunk checks; the build and `verify:boundaries`; the full quality run is wave
   2's gate.
 
