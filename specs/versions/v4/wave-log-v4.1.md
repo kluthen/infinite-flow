@@ -247,3 +247,25 @@ last.
   chunk 1 $1.52, 5 $3.68, 6 $7.05, 7 $2.09, outside chunks $7.18; no agent over 300k. Rulings:
   D634. Open: the STABLE atom OK above; ISS-022; gates SEC (8b, 11), NB, JD, M7 (chunk 11), DEP.
   Next: wave 3 (chunks 8a/8b, 9, 10, 11) from main after this merge.
+
+## Wave 3
+
+- 2026-12-04: **wave 3 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w3`, branch
+  `v4.1-w3` from main 628fb4f0 (wave 2 merged). Chunks 8 (8a, 8b), 9, 10 (10a, 10b), 11.
+  **SEC before 8b and 11** (`security-advisor`, read-only): both PROCEED WITH PINS. 8b: `vexflow`
+  5.11.0 exact (MIT; exports `./core`, `./bravura`), new transitive `structured-clone-es` 1.0.0
+  (ISC); `@vexflow-fonts/bravura` 1.0.2 and `@vexflow-fonts/academico` 1.0.1 (OFL-1.1, no deps);
+  0 known vulnerabilities. 11: multi-stage build per nginx's docker-nginx modules recipe
+  (`ENABLED_MODULES=brotli`, pkg-oss 1.30.8-1); builder `nginx:1.30.8-alpine@sha256:8eb04fe3…`,
+  runtime `nginx/nginx-unprivileged:1.30.8-alpine@sha256:00dd7b9d…` (same nginx version in both);
+  load only `ngx_http_brotli_static_module.so` (no libbrotli link, so CVE-2026-111497
+  unreachable); nginx 1.30.7 today has CVE-2026-132779 (needs `ssl_early_data`, unused), fixed by
+  the bump; ngx_brotli has no CPE (not watched automatically). **Preflight** (`documentalist`,
+  178d711d): 8 PROCEED WITH NOTES (no atom names the embedded fonts; expect no revision); 9
+  PROCEED WITH NOTES (Revisions touch STABLE codec and database atoms, interface wording only, no
+  CONTRACT bump); 10 PROCEED; 11 PROCEED. **Gate JD: drift** (the host modules are Jam's; the
+  shell and ScorePanel import them statically; the boundary check scans only `src/jam/`): chunk
+  10's Revisions none. Captures DRAFT `module_notation_font_loading`,
+  `module_database_upgrade_step_loading`, `module_jam_host_seam`, open points to the chunk owners.
+  Plan corrections to `spec-writer`: plan v5 6d26f9b9 (JD done; chunks 9 and 10 Atoms and Files;
+  `quantized-doodle` leaves with chunk 9; capture lines). Chunk 8 dispatched (merge gate NB).

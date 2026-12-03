@@ -438,7 +438,7 @@ Architecture capture: none
 
 ### Chunk 8 — Notation fonts as files
 
-Status: planned
+Status: in progress (w3)
 Wave: 3
 Depends on: wave 2, SEC (8b), NB
 Architecture capture: DRAFT atom `module_notation_font_loading`: how the engraver loads its fonts:
