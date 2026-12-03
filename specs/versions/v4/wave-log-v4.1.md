@@ -187,3 +187,11 @@ last.
   `service_headless_phrase_replay` and `service_generation_window_search` not triggered.
   Figures: 3 agents, 143 tool calls, 15.6M tokens in / 88k out, max context 175k, $7.05 at API
   prices.
+- 2026-12-03: **fix on the wave branch** (`coding-executor`, 1d2c9b69): Vite 8.4's preview lock (a
+  file in `<cacheDir>/lock/`, matching command, root, config and mode) made the 4175 and 4176
+  servers, both previewing `vite.workspace-harness.config.ts`, clash. The 4176 server now runs
+  with `--mode pregeneration` (no `.env*`, nothing reads the mode); the lock still blocks a real
+  duplicate; one line in `docs/testing.md`. Four lanes, 1,818 tests: 1,810 passed, 6 skipped, 0
+  failed, 2 flaky (`controller-connection-states` "MIDI permission denied",
+  `jam-ends-before-phrase-one` "too narrow"; both passed on retry; watch at the gate). Chunk 7
+  dispatched.

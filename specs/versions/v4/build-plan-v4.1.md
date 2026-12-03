@@ -409,7 +409,7 @@ captures it before code.
 
 ### Chunk 7 — The boot order
 
-Status: planned
+Status: in progress (w2)
 Wave: 2
 Depends on: wave 1
 Architecture capture: none
