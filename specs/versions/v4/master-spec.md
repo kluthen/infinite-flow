@@ -8,7 +8,8 @@ v1.0.2, the same day, during wave 1: the fill's register rule read as the whole 
 and the readings of chunks 3 and 4 (§6.5, §6.7, §14; spec D604, D605). v1.0.3 (2026-12-01),
 during wave 2: phones gate nothing in v4.0, and the spike chose plain Web Audio with a small
 AudioWorklet, its setup at Start read (§2, §9.1, §9.2, §9.4, §10.2, §10.6, §11, §13 item 7, §14;
-spec D607–D609). Its
+spec D607–D609). v1.0.4 (2026-12-03), during wave 2: a v3.4 tab left open beside v4.0 and the
+sessions v4.0 keeps, an accepted exception to the outdated-tab rules (§10.4; spec D612). Its
 build plan waits for the design set (§12). Where it differs from the drafts
 ([accompaniment roles](accompaniment-roles.md), [arranger](arranger.md),
 [sound library](sound-library.md)) or from the [prerequisites](../prerequisites.md), this document
@@ -360,6 +361,13 @@ it ended, and the arranger's version (1); a review or an export renders them aga
 phrase's timeline, harmony and seed. Sessions kept before v4.0 have no such record and render the
 backing only. Replay keys do not change: an `ifk5.` key encodes the generation intent, and the
 arranger's inputs are not part of it.
+
+A session kept by v4.0 stays at the kept-session data version v3.4 writes, with one more key. A
+v3.4 tab still open beside v4.0 therefore reads such a session as damaged rather than as kept by a
+newer version, and, with saving on, can delete it. This is an accepted exception to v3.0's
+outdated-tab rules (a session kept by a newer version is listed as such and does not open; an
+outdated tab deletes nothing), chosen by the owner over a new data version and its upgrade step
+(spec D612). v3.4's kept sessions still load unchanged in v4.0.
 
 ### 10.5 Exports
 

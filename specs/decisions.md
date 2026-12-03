@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.156
+Status: draft v2.157
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -403,3 +403,20 @@ archive notice lists.
   `rule_parts_unavailable_without_sound_library` (a failed setup; a part counts as off while
   unavailable), and accepted it: "ok you may continue working on wave 2". The atoms are reworded by
   `documentalist` at wave 2's sync. Now in: [build plan](versions/v4/build-plan.md) status line.
+- **D612 (2026-12-03, the owner, answering wave 2's report): a v3.4 tab beside v4.0's kept
+  sessions, risk accepted.** v4.0 keeps sessions at data version 5 with a new key, so a v3.4 tab
+  still open reads one as damaged and, saving on, can delete it. Why: only a v3.4 tab left open
+  beside v4.0 that opens a v4.0-kept session; owner's choice over data version 6 and an upgrade
+  step. `documentalist` rewords `rule_outdated_tab_reads_what_it_can` and
+  `rule_outdated_tab_stops_saving` with the exception inside wave 2's 20.0.0 (not yet off the wave
+  branch, one MAJOR per wave sync, spec D600). Now in:
+  [§10.4](versions/v4/master-spec.md#104-keeping-and-replay), [gate OT](versions/v4/build-plan.md#gates).
+- **D613 (2026-12-03, the owner): M5 runs at wave 3's gate.** The parts switch on in the app only
+  with chunk 9, so M5 joins the lights' check there. Now in:
+  [M5](versions/v4/build-plan.md#m5--timing-with-every-part-on), chunks 7 and 9.
+- **D614 (2026-12-03, the owner): the start-up budget is studied before it is decided.** Start-up
+  is 409,567 B of 409,600 B after wave 2, and wave 3 will overrun; a lever study comes first, then
+  the owner's call (spec D571). Gate B3 blocks chunk 9, and 10 if it adds start-up code. Now in:
+  [gate B3](versions/v4/build-plan.md#gates).
+- **D615 (2026-12-03, the owner): branch `v4.0-c1-spike` deleted.** Chunk 6 merged; the spike's
+  record stays in the wave log. Now in: [workflow deltas](versions/v4/build-plan.md#workflow-deltas).
