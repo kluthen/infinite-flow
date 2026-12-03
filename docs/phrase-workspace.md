@@ -1514,7 +1514,8 @@ entry chunk.
   current controls): the phrases, in the order they started sounding; the session's instrument
   profile name; the workspace staff's latest viewport, from every `layout-inputs` report
   `ScorePanel` passes through; whether the staff has no room (the no-room cause only), live; and
-  the export's format, backing track and file action.
+  the export's format, its accompaniment tracks option (the backing track plus one track per part
+  on at the session's end, for MIDI) and file action.
 - **Header.** `review-title`, "Last session" (an `h2` with `tabindex="-1"`, focused by
   `Review last session`), `review-summary`, "{n} phrases · {instrument profile}. Kept until the next
   session starts or the page is closed." (shown from `bp-tablet-landscape` up), and the export
@@ -1527,9 +1528,11 @@ entry chunk.
   never announced) stands in for the list, with the staff's own sentences
   (`room-notice-copy.ts`); the list returns when the staff has room again. The too-many-notes
   cause never replaces the list.
-- **Format and backing track** belong to the page session, not to one Review: `useReviewHost`
-  holds them (`MusicXML`, backing off, at first), keeps them across Reviews and sessions, and
-  stores them nowhere, so a reload resets them.
+- **Format and accompaniment tracks** belong to the page session, not to one Review:
+  `useReviewHost` holds them (`MusicXML`, accompaniment tracks off, at first), keeps them across
+  Reviews and sessions, and saves each one as a review preference when it changes, so they come
+  back after a reload; the accompaniment tracks keep v3.4's key `review.backingTrack`, so a choice
+  saved for `Backing track` carries over.
 
 ## Jam's controls
 

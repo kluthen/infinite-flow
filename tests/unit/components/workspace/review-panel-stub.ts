@@ -14,6 +14,7 @@ import type {
   PlayedNotesUnavailable,
   ReviewExportScope,
 } from '@/components/review/review-types'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { SessionHistoryRecord } from '@/session/session-history'
 
@@ -29,6 +30,7 @@ const ReviewPanelStub = defineComponent({
     noRoom: { type: Boolean, required: true },
     format: { type: String as PropType<GeneratedNotesFormat>, required: true },
     backingTrack: { type: Boolean, required: true },
+    accompanimentParts: { type: Array as PropType<readonly PartVoice[]>, default: () => [] },
     exportFile: {
       type: Function as PropType<(request: ExportRequest) => Promise<void>>,
       required: true,

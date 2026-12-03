@@ -5,7 +5,8 @@
  * session holds a played note, and the played-notes export as the host's `Include very short
  * notes` and the scope ask, with the reason it would hold no note. A Jam session's files open with
  * the doodle's part, built by Jam's code once it has settled; while it could not load, neither file
- * is made and the Review says why.
+ * is made and the Review says why. Also the parts on at the session's end, which the MIDI file's
+ * accompaniment tracks hold beside the backing.
  */
 import { computed, ref, watch, type ComputedRef, type Ref } from 'vue'
 
@@ -16,6 +17,7 @@ import type {
   ReviewExportScope,
   ReviewJamCode,
 } from '@/components/review/review-types'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import { WHOLE_SESSION, type ExportScope } from '@/export/export-file'
 import type { ReviewedPhrase } from '@/session/session-history'
 import { rawDoodleNotesInSection } from '@/session/session-history-played-notes'
@@ -89,6 +91,13 @@ export interface ReviewExports {
    */
   // @spec-link [[rule_jam_code_loaded_on_demand]]
   readonly generatedNotesUnavailable: ComputedRef<GeneratedNotesUnavailable | null>
+  /**
+   * The accompaniment parts on at the showing Review's session end, which the accompaniment tracks
+   * hold beside the backing; none while no Review shows, or for a session kept before v4.0.
+   */
+  // @spec-link [[rule_accompaniment_export_parts]]
+  // @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
+  readonly accompanimentParts: ComputedRef<readonly PartVoice[]>
 }
 
 /** What a Jam's exports take from Jam's code: the builders of the doodle's part of each file. */
@@ -130,6 +139,12 @@ export function useReviewExports(deps: ReviewExportsDependencies): ReviewExports
     () =>
       historyHoldsPlayedNote(records.value) ||
       (shownJam.value !== null && rawDoodleNotesInSection(shownJam.value.doodle).length > 0),
+  )
+  /** The parts on at the showing Review's session end; none while none shows or none were kept. */
+  // @spec-link [[rule_accompaniment_export_parts]]
+  // @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
+  const accompanimentParts = computed(
+    (): readonly PartVoice[] => shownHistory.value?.accompaniment()?.partsOn ?? [],
   )
   /** The showing Review's favorite phrases, by number; none while no Review shows. */
   const favorites = computed(() => host.shownReview.value?.favorites ?? [])
@@ -290,5 +305,6 @@ export function useReviewExports(deps: ReviewExportsDependencies): ReviewExports
     playedNotesFileHoldsNote: playedNotesFileHolds,
     playedNotesUnavailable: playedNotesReason,
     generatedNotesUnavailable: generatedNotesReason,
+    accompanimentParts,
   }
 }

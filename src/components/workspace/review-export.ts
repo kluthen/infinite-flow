@@ -37,8 +37,9 @@ export function browserReviewExportPorts(doc: Document): ReviewExportPorts {
 }
 
 /**
- * What the generated-notes export is asked for: the format, the backing track for MIDI, and the
- * scope, the favorite phrases' numbers already read when it names favorites only.
+ * What the generated-notes export is asked for: the format, the accompaniment tracks (the backing
+ * track plus one track per part on at the session's end) for MIDI, and the scope, the favorite
+ * phrases' numbers already read when it names favorites only.
  */
 // @spec-link [[req_session_export]]
 // @spec-link [[rule_favorites_only_export]]

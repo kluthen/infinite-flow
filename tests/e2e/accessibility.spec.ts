@@ -54,7 +54,7 @@ import {
   type JamGrid,
 } from './session/jam-helpers'
 import {
-  backingTrackToggle,
+  accompanimentTracksToggle,
   deletePlayedNotesButton,
   exportButton,
   exportError,
@@ -423,12 +423,12 @@ const REVIEW_SCANS: readonly ReviewScan[] = [
   { name: 'the Review showing at desktop width', size: DESKTOP, reach: async () => {} },
   { name: 'the Review showing at tablet width', size: TABLET, reach: async () => {} },
   {
-    name: 'the Review with MIDI and the backing track picked',
+    name: 'the Review with MIDI and the accompaniment tracks picked',
     size: DESKTOP,
     reach: async (page) => {
       await pickFormat(page, 'MIDI')
-      await backingTrackToggle(page).click()
-      await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+      await accompanimentTracksToggle(page).click()
+      await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
     },
   },
   {

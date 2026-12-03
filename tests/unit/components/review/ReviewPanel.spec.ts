@@ -1,6 +1,6 @@
 /**
  * The Review panel's markup, copy and ARIA (its title, the summary with the session date, the keep
- * line in its three wordings, only "Not saved" in the split layout), its Format and Backing track controls, its export
+ * line in its three wordings, only "Not saved" in the split layout), its Format and Accompaniment tracks controls, its export
  * button's pending, failure and focus behaviour, its title focus, and the room notice that stands
  * in for the list while the workspace staff has no room. Engraving is covered in
  * ReviewPanel-engraving.spec.ts; here the fake engraver only keeps jsdom away from VexFlow.
@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import ReviewPanel from '@/components/review/ReviewPanel.vue'
 import type { ExportRequest, GeneratedNotesFormat } from '@/components/review/review-types'
+import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { SessionHistoryRecord } from '@/session/session-history'
 import type { SessionKeeping } from '@/components/workspace/workspace-session-controller-types'
@@ -44,6 +45,7 @@ interface PanelOptions {
   readonly noRoom?: boolean
   readonly format?: GeneratedNotesFormat
   readonly backingTrack?: boolean
+  readonly accompanimentParts?: readonly PartVoice[]
   readonly exportFile?: (request: ExportRequest) => Promise<void>
 }
 
@@ -65,6 +67,9 @@ function mountPanel(options: PanelOptions = {}) {
       noRoom: options.noRoom ?? false,
       format: options.format ?? 'musicxml',
       backingTrack: options.backingTrack ?? false,
+      ...(options.accompanimentParts === undefined
+        ? {}
+        : { accompanimentParts: options.accompanimentParts }),
       exportFile: options.exportFile ?? (() => Promise.resolve()),
       // The played-notes tools and lanes are covered in ReviewPanel-played-notes.spec.ts and
       // ReviewPhrase-played-notes.spec.ts; here they are not rendered.
@@ -327,12 +332,12 @@ describe('the review export controls', () => {
   })
 
   // @test-link [[req_session_export]]
-  it('shows the Backing track toggle only while MIDI is the format', async () => {
+  it('shows the Accompaniment tracks toggle only while MIDI is the format', async () => {
     const wrapper = mountPanel({ format: 'midi', backingTrack: false })
     const toggle = wrapper.get('.review-export > button.btn.toggle-button')
 
     expect(toggle.attributes('aria-pressed')).toBe('false')
-    expect(toggle.text()).toBe('Backing track off')
+    expect(toggle.text()).toBe('Accompaniment tracks off')
     const state = toggle.get('.toggle-button-state')
     expect(state.attributes('aria-hidden')).toBe('true')
     expect(state.text()).toBe('off')
@@ -345,6 +350,35 @@ describe('the review export controls', () => {
 
     await wrapper.setProps({ format: 'musicxml' })
     expect(wrapper.find('.toggle-button').exists()).toBe(false)
+  })
+
+  // @test-link [[rule_earlier_kept_sessions_export_backing_only]]
+  it('names the accompaniment tracks by the toggle alone, its note after it saying the backing only', async () => {
+    const wrapper = mountPanel({ format: 'midi' })
+    const toggle = wrapper.get('.review-export > button.btn.toggle-button')
+    const stateText = toggle.get('.toggle-button-state').text()
+    expect(toggle.text().slice(0, -stateText.length).trim()).toBe('Accompaniment tracks')
+
+    const note = wrapper.get('.review-export > p.field-note')
+    expect(toggle.element.nextElementSibling).toBe(note.element)
+    expect(note.text()).toBe('The backing only.')
+    expect(note.attributes('id')).toBeTruthy()
+    expect(toggle.attributes('aria-describedby')).toBe(note.attributes('id'))
+    expect(note.element.nextElementSibling).toBe(wrapper.get('.review-export-action').element)
+
+    await wrapper.setProps({ format: 'musicxml' })
+    expect(wrapper.find('.review-export .field-note').exists()).toBe(false)
+  })
+
+  // @test-link [[rule_accompaniment_export_parts]]
+  it('names the parts on at the session end in the note after the Accompaniment tracks toggle', () => {
+    const wrapper = mountPanel({
+      format: 'midi',
+      accompanimentParts: ['thirds', 'fills', 'drums'],
+    })
+    expect(wrapper.get('.review-export > p.field-note').text()).toBe(
+      'The backing, plus the parts on when the session ended: Thirds, Fills and Drums.',
+    )
   })
 
   // @test-link [[req_session_export]]

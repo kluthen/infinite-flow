@@ -22,7 +22,7 @@ import { gotoJamIdle } from '../session/jam-helpers'
 import { reloadHarness } from '../storage/storage-helpers'
 import { expectChecked, holdJamChunk, refuseJamChunk } from '../workspace/jam-mode-helpers'
 import {
-  backingTrackToggle,
+  accompanimentTracksToggle,
   collectDownloads,
   exportButton,
   exportError,
@@ -168,9 +168,9 @@ async function expectExportsNeedDoodle(page: Page): Promise<void> {
     await expect(button).not.toHaveClass(/is-loading/u)
     await expect(button).toHaveAccessibleDescription(DOODLE_NOT_LOADED)
   }
-  await expect(reviewPanel(page).locator('.review-export > p.field-note')).toHaveText(
-    DOODLE_NOT_LOADED,
-  )
+  await expect(
+    reviewPanel(page).locator('.review-export > .review-export-action + p.field-note'),
+  ).toHaveText(DOODLE_NOT_LOADED)
   await expect(reviewPanel(page).locator('.review-export-played > p.field-note')).toHaveText(
     DOODLE_NOT_LOADED,
   )
@@ -196,10 +196,10 @@ test.describe("a Jam's exports when Jam's code could not load", () => {
     await expect(reviewTitle(page)).toBeFocused()
 
     await expectExportsNeedDoodle(page)
-    // Format, Backing track, the scope and Include very short notes stay live.
+    // Format, Accompaniment tracks, the scope and Include very short notes stay live.
     await pickFormat(page, 'MIDI')
-    await backingTrackToggle(page).click()
-    await expect(backingTrackToggle(page)).toHaveAttribute('aria-pressed', 'true')
+    await accompanimentTracksToggle(page).click()
+    await expect(accompanimentTracksToggle(page)).toHaveAttribute('aria-pressed', 'true')
     await includeVeryShortNotesToggle(page).click()
     await expect(includeVeryShortNotesToggle(page)).toHaveAttribute('aria-pressed', 'true')
     await star(page, 1).click()

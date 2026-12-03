@@ -448,7 +448,10 @@ const SESSION_OPTION_PARSERS: GroupParsers<SessionOptionChoices> = {
   allowedGroups: readAllowedGroups,
 }
 
-/** Each review preference's parser. */
+/**
+ * Each review preference's parser; the accompaniment tracks' key keeps its v3.4 name
+ * `backingTrack`, so a choice saved for `Backing track` carries over as `Accompaniment tracks`.
+ */
 const REVIEW_PARSERS: GroupParsers<ReviewPreferences> = {
   format: oneOf(GENERATED_NOTES_FORMATS),
   backingTrack: readBoolean,
