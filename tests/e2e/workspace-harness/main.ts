@@ -660,6 +660,8 @@ function composeHarnessWorkspace(saved: SavedDataLoad): WorkspaceSession {
     pregenerationPolicy,
     prewarm: harnessPrewarm,
     audio: harnessAudio.transport,
+    // The page's one loader, the one the transport plays through, as in the app.
+    soundLibrary: harnessSoundLibrary.loader,
     midi: harnessMidi.controller,
     browser: harnessBrowser.ports,
     sessionClock: {

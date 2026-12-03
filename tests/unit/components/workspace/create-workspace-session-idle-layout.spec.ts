@@ -28,6 +28,7 @@ import { NotationError } from '@/notation/notation-error'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import type { FakeAudioRig } from '../../audio/fake-audio'
 import { transportRig } from '../../audio/transport-rig'
+import { settableSoundLibraryStatus } from '../../audio/fake-sound-library'
 import { createFakeViewportWidth } from '../../composables/fake-viewport-width'
 import { createFakeMidiAccess } from '../../midi/fake-midi-access'
 import { fakeEngraver, resetFakeEngraver } from '../../notation/fake-vexflow-engraver-loader'
@@ -108,6 +109,7 @@ async function readyRig(): Promise<Rig> {
     pregenerationPolicy: 'disabled',
     prewarm: vi.fn(),
     audio: transport,
+    soundLibrary: settableSoundLibraryStatus().status,
     midi: createMidiController({
       provider: createFakeMidiAccess(),
       clock: { anchor: () => transport.clockAnchor() },

@@ -13,8 +13,11 @@ import { BEAT, advanceAudioBy, sessionState, sessionTimeline } from './session-h
 /** One 4/4 measure at the default 90 BPM, in seconds. */
 export const MEASURE = 4 * BEAT
 
-/** How far past a barline the clock is moved, so the barline is surely heard. */
-const PAST_BARLINE = 0.03
+/**
+ * How far past a barline the clock is moved, so the barline is surely heard: the playhead's
+ * tolerance, which the parts' playing lights are held to as well.
+ */
+export const PAST_BARLINE = 0.03
 
 /** A system position of the staff. */
 export type Position = 'top' | 'bottom'

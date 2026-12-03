@@ -41,6 +41,14 @@ export interface SoundLibraryLoader extends SoundLibrarySessions {
   load(): void
 }
 
+/**
+ * The loader's state as the screen reads it, read-only: the state now and its changes. The mix's
+ * part switches show the parts unavailable from it; nothing that holds it loads the library or
+ * opens a session on it.
+ */
+// @spec-link [[rule_parts_unavailable_without_sound_library]]
+export type SoundLibraryStatus = Pick<SoundLibraryLoader, 'state' | 'onStateChange'>
+
 /** One context's setup: pending, then ended with its instance and when it ended, or failed. */
 type ContextSetup =
   | { readonly status: 'pending' }

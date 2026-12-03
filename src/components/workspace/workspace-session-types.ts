@@ -15,6 +15,7 @@ import type { NotationError } from '@/notation/notation-error'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import type { SessionBrowserPorts } from '@/session/session-browser-ports'
 import type { AudioTransport } from '@/audio/audio-transport'
+import type { SoundLibraryStatus } from '@/audio/sound-library-loader'
 import type { MidiController } from '@/midi/midi-controller'
 import type { SavedDataLoad } from '@/storage-bootstrap'
 import type { SaveSettings } from '@/storage/settings-saver'
@@ -64,6 +65,11 @@ export interface WorkspaceSession {
   // @spec-link [[req_session_audio_mix]]
   // @spec-link [[rule_audio_unlocked_by_player_click]]
   readonly audio: AudioTransport
+  /**
+   * The state of the page's one sound-library loader, read-only: the mix shows the four part
+   * switches unavailable at Idle once it has failed.
+   */
+  readonly soundLibrary: SoundLibraryStatus
   /**
    * The app's one MIDI controller reading, its notes placed on `audio`'s clock. MIDI access is
    * requested only by `midi.connect()`, which the header's `controller-status` click calls right

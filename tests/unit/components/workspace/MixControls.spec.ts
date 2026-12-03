@@ -154,7 +154,7 @@ describe('MixControls guide toggles', () => {
   it('shows Backing, Click, Melody guide then Rhythm guide, the guides off by default and named alone', () => {
     const { wrapper, transport } = mountMix()
 
-    const toggles = wrapper.findAll('.mix-controls .toggle-button')
+    const toggles = wrapper.findAll('.mix-controls > .mix-row:first-child .toggle-button')
     expect(toggles.map((button) => button.text())).toEqual([
       'Backing on',
       'Click on',
@@ -313,7 +313,7 @@ describe('MixControls volume popover', () => {
   })
 
   // @test-link [[req_guide_playback]]
-  it("opening shows the four sliders in order, the guides' with their tokens' ranges down to silence and the current levels", async () => {
+  it("opening shows the eight sliders in order, the guides' with their tokens' ranges down to silence and the current levels", async () => {
     const { wrapper } = mountMix()
     const { range, defaults } = themeDesign()
     const step = Number(themeMixTokens().getPropertyValue('--mix-volume-step'))
@@ -324,8 +324,17 @@ describe('MixControls volume popover', () => {
       popoverElement(wrapper)
         .findAll('label.field-label')
         .map((label) => label.text()),
-    ).toEqual(['Backing volume', 'Click volume', 'Melody guide volume', 'Rhythm guide volume'])
-    expect(popoverElement(wrapper).findAll('input[type="range"]')).toHaveLength(4)
+    ).toEqual([
+      'Backing volume',
+      'Click volume',
+      'Melody guide volume',
+      'Rhythm guide volume',
+      'Thirds volume',
+      'Counter-melody volume',
+      'Fills volume',
+      'Drums volume',
+    ])
+    expect(popoverElement(wrapper).findAll('input[type="range"]')).toHaveLength(8)
     const melody = slider(wrapper, 'Melody guide volume')
     const rhythm = slider(wrapper, 'Rhythm guide volume')
     expect(melody.attributes('id')).toBe('mix-volume-popover-melody-guide')

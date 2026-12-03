@@ -17,6 +17,7 @@ import { makeRequestId } from '@/domain/generation/generation-request'
 import { makeSeed } from '@/domain/random/seed'
 import { createMidiController } from '@/midi/midi-controller'
 import { transportRig } from '../../audio/transport-rig'
+import { settableSoundLibraryStatus } from '../../audio/fake-sound-library'
 import { createFakeViewportWidth } from '../../composables/fake-viewport-width'
 import { createFakeMidiAccess } from '../../midi/fake-midi-access'
 import { createFakeSessionBrowser } from '../../session/fake-session-browser'
@@ -87,6 +88,7 @@ describe('composeWorkspaceSession: the session browser ports', () => {
       pregenerationPolicy: 'disabled',
       prewarm: vi.fn(),
       audio: transport,
+      soundLibrary: settableSoundLibraryStatus().status,
       midi: createMidiController({
         provider: createFakeMidiAccess(),
         clock: { anchor: () => transport.clockAnchor() },

@@ -36,6 +36,7 @@ import type { SavedDataLoad } from '@/storage-bootstrap'
 import { defaultSettings, type SavedSettings } from '@/storage/records/setting-defaults'
 import type { FakeWakeTimer } from '../../audio/fake-audio'
 import { themeDesign, transportRig } from '../../audio/transport-rig'
+import { settableSoundLibraryStatus } from '../../audio/fake-sound-library'
 import {
   createFakeViewportWidth,
   type FakeViewportWidth,
@@ -141,6 +142,7 @@ export function fakeDependencies(
     pregenerationPolicy,
     prewarm: prewarmMock,
     audio: transport,
+    soundLibrary: settableSoundLibraryStatus().status,
     midi: createMidiController({
       provider: midiAccess,
       clock: { anchor: () => transport.clockAnchor() },
