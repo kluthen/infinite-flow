@@ -372,7 +372,10 @@ it before code.
 
 ### Chunk 6 — The worker's reply trimmed
 
-Status: in progress (w2)
+Status: merged (w2, 82ece29d)
+Record: d73a93e4 (capture), 09d20340, merged 82ece29d. Index, not hash; trim at the worker
+boundary only (`toGenerationWorkerReply`); harmony identity and the rhythm's bars kept. M6
+heaviest 130,214 → 30,385 B (−76.7%), median 63,911 → 15,498 B; replay JSON byte-identical.
 Wave: 2
 Depends on: wave 1
 Architecture capture: DRAFT atom `api_generation_worker_reply`: the worker reply's wire shape:

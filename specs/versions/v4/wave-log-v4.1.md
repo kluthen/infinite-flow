@@ -164,3 +164,26 @@ last.
   Revisions to `module_generation_prewarm` and `entity_rhythm_candidate_domain`; `spec-writer`
   rewords generative-process.md §8 and D442's premise (D622). Figures: 4 agents, 86 tool calls,
   6.8M tokens in / 54k out, max context 135k, $3.68 at API prices. Chunk 6 next.
+- 2026-12-03: **chunk 6 merged** (82ece29d; d73a93e4 capture, 09d20340). Capture
+  `api_generation_worker_reply` (DRAFT 0.2) settled: an **index**, not a hash (the indices already
+  travel: candidateIndex, bindingIndex, the windows' *Index fields); dropped from the wire:
+  `provenance.rhythm.identity`, `provenance.tensionBinding.identity`, each window's harmony,
+  rhythm and binding identities; kept: `provenance.harmony.identity` (the kept-session parser
+  needs it), the rhythm's bars, `rhythmLockOutcome`, `rhythmChange`; trim at the worker boundary
+  only (`toGenerationWorkerReply` when generation.worker.ts posts; domain types unchanged, derived
+  type `GenerationReplyOutcome`); the page's parser refuses the old shape; replay reads the
+  untrimmed runtime response. **M6** (new `npm run measure:worker-reply`, 324 settings, seed 1;
+  M0 by this script, the review's 103 kB was another setting and seed): heaviest (Sixteenth /
+  Strict / Sparse / Occasional offbeats / Settled) **130,214 → 30,385 B (−76.7%)**; median
+  63,911 → 15,498 B (−75.8%); identity characters 87,920 → 505 (the kept harmony identity).
+  Rhythm lock reads the same bars (new unit test); replay JSON byte-identical for four v3.2 keys;
+  corpus guard 127/127; unit 10,760; M1 399,972 B, M3 58 unchanged; e2e rhythm-lock-controls,
+  kept-session, deterministic-replay, generate-flow ×3: 87 passed, 3 skipped (env-gated). Also
+  fixed chunk 5's implicit any in `scripts/measure-memo-heap.mjs:154` (typecheck). **Found on the
+  wave branch, from chunk 1:** Vite 8.4's preview lock ("Found another Vite preview process")
+  stops Playwright's sibling preview servers; the e2e lane cannot start; fix dispatched before
+  chunk 7. Revisions for the sync: likely `module_generation_worker_protocol` (the entry posts
+  the reply; the parser refuses the old shape); `entity_generation_diagnostics` to check;
+  `service_headless_phrase_replay` and `service_generation_window_search` not triggered.
+  Figures: 3 agents, 143 tool calls, 15.6M tokens in / 88k out, max context 175k, $7.05 at API
+  prices.
