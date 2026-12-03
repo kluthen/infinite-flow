@@ -409,7 +409,10 @@ captures it before code.
 
 ### Chunk 7 — The boot order
 
-Status: in progress (w2)
+Status: merged (w2, 6e6c399a)
+Record: 2f1a77da, merged 6e6c399a. Engraver import in `main.ts` before the saved-data read;
+`registerSW` on the first staff, idle or a 10 s fallback (`src/service-worker-registration.ts`,
+`src/notation/first-staff-drawn.ts`). M1 400,663 B (+691 B of boot code), M3 58 files.
 Wave: 2
 Depends on: wave 1
 Architecture capture: none

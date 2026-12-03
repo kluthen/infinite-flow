@@ -195,3 +195,22 @@ last.
   failed, 2 flaky (`controller-connection-states` "MIDI permission denied",
   `jam-ends-before-phrase-one` "too narrow"; both passed on retry; watch at the gate). Chunk 7
   dispatched.
+- 2026-12-04: **chunk 7 merged** (6e6c399a; 2f1a77da). `main.ts` starts the engraver import
+  before the saved-data read (the shell's call is a no-op re-entry); the service worker registers
+  on the first of: first staff drawn (`PhraseScore` → `reportStaffDrawn()`, new
+  `src/notation/first-staff-drawn.ts`), idle (window loaded, engraver load settled, then
+  `requestIdleCallback`, 1 s timer where missing), or a 10 s fallback; scheduler in
+  `src/service-worker-registration.ts` with unit tests. Offline journey: `offline-and-fonts`,
+  `persistence-absence`, `startup`, `jam-mode-switch` ×3: 63 passed, 0 flaky. Trace (preview,
+  Chromium, armenelos, load about 2.5, 5 runs each): engraver request ~80 ms after mount → ~27 ms
+  before mount (~90 ms); `sw.js` ~31 → ~170 ms; first precache request ~48 → ~185 ms; first
+  staff with Generate clicked at mount 224–257 → 235–256 ms (unchanged on localhost). Note on the
+  Done when: a cold first visit draws no staff until Generate is pressed, so with an automated
+  click the page goes idle first and the precache starts (~185 ms) before the staff (~245 ms),
+  though after the engraver; a human-paced click gets the staff first. This is the spec's
+  "whichever comes first" (§3.4). **M1 400,663 B (+691 B)**: the new boot code (~450 B scheduler,
+  ~240 B signal and warm-up); under the 409,600 B budget and wave 1's 401,018 B. The driver's
+  brief had said byte figures must not move; the plan's rule is that both budgets stay, so
+  accepted by the driver, no ruling needed. M3 58 files. Checks pass; unit 10,772. Figures: 2
+  agents, 52 tool calls, 3.8M tokens in / 35k out, max context 109k, $2.09 at API prices. Every
+  wave 2 chunk merged; gate next.
