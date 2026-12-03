@@ -723,7 +723,7 @@ Architecture capture: none
 
 ### Chunk 11a — The lights' off-timing
 
-Status: planned
+Status: in progress (w4)
 Wave: 4
 Depends on: wave 3, P4
 Architecture capture: none
