@@ -355,3 +355,15 @@ state.
   session (its usual pruning). Records worded (`queuePhrase`, session history). Still open for the
   owner (not blocking): the contract's "Version 20.0" paragraph; optional MIDI-channel wording.
   `docs/session-engine.md` brought to `queuePhrase` by the driver. B3 study running.
+- 2026-12-03: **B3 lever study** (`coding-executor`, scratch worktree, nothing committed; patches in
+  the session scratchpad). Wave 2's +14,664 B: arranger, four part renderers, lead facts and
+  randomness 8,597 B; `accompaniment-part` chunk 1,690 B; audio playback 2,853 B; kept-session
+  records 1,009 B; glue ≈ 514 B. Cause: `ARRANGER_VERSION` imported from the arranger by three
+  start-up files, and the transport calling the arranger. Wave 3 estimated 3.3–6.8 KB (plan on 7.5
+  KB). Levers measured: **E** (the three callers, already in the lazy session-controller chunk, call
+  the arranger; `queuePhrase` takes rendered parts; `ARRANGER_VERSION` in its own module) 396,337 B
+  (−13,222 B), keeps §10.2/§10.3/D602, needs `module_accompaniment_part_playback`'s interface
+  reworded and ~65 test call sites; A (lazy renderers) −7,382 B, departs §10.3; B (merge shared
+  start-up chunks) −303 to −2,728 B; C (Volume panel async) −3,188 B, design risk on its instant
+  open; D-a (voice data out of `sound-roles.ts`) −916 B, departs §9.3. No lever: a raise to 410
+  KiB. Recommended to the owner: E.
