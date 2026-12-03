@@ -4,7 +4,7 @@
  * the session, in the arranger's part order, with the arranger's version. Pure.
  */
 import { channelOn, type AudioMix } from '@/audio/audio-mix'
-import { ARRANGER_VERSION } from '@/domain/backing/accompaniment-arranger'
+import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import { PART_VOICES, type PartVoice } from '@/domain/backing/accompaniment-part'
 import type { SessionAccompaniment } from '@/session/session-accompaniment'
 

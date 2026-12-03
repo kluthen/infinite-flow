@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { HarmonyEvent } from '@/domain/harmony/harmony-types'
-import { phraseOf, renderedAttacks, restTimeline, twoPhraseHarmonies } from './backing-harmony'
+import { partsOf, renderedAttacks, restTimeline, twoPhraseHarmonies } from './backing-harmony'
 import type { FakeAudioEvent } from './fake-audio'
 import { beat, transportRig, type TransportRig } from './transport-rig'
 
@@ -27,8 +27,8 @@ function eightBarsOfBacking(tempo: number): TransportRig {
   const [first, second] = twoPhraseHarmonies()
   transport.unlock()
   const { startAt } = transport.start({ tempo })
-  transport.queuePhrase(1, phraseOf(first, restTimeline()), tempo)
-  transport.queuePhrase(2, phraseOf(second, restTimeline()), tempo)
+  transport.queuePhrase(1, partsOf(first, restTimeline()), tempo)
+  transport.queuePhrase(2, partsOf(second, restTimeline()), tempo)
   rig.advanceTo(startAt + (37 * 60) / tempo)
   return setup
 }
@@ -67,10 +67,10 @@ describe('eight bars of backing', () => {
     const [first, second] = twoPhraseHarmonies()
     transport.unlock()
     const { startAt, countInEndsAt } = transport.start({ tempo: 120 })
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
     rig.advanceTo(beat(startAt, 3.5))
     expect(rig.backingNotes()).toEqual([])
-    transport.queuePhrase(2, phraseOf(second, restTimeline()), 120)
+    transport.queuePhrase(2, partsOf(second, restTimeline()), 120)
     rig.advanceTo(beat(startAt, 37))
     const notes = rig.backingNotes()
     expect(Math.min(...notes.map((note) => note.at))).toBe(countInEndsAt)
@@ -89,8 +89,8 @@ function backingRun(toggle: boolean): TransportRig {
   const [first, second] = twoPhraseHarmonies()
   transport.unlock()
   const { startAt } = transport.start({ tempo: 120 })
-  transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
-  transport.queuePhrase(2, phraseOf(second, restTimeline()), 120)
+  transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
+  transport.queuePhrase(2, partsOf(second, restTimeline()), 120)
   rig.advanceTo(beat(startAt, 9.3))
   if (toggle) transport.setBackingOn(false)
   rig.advanceTo(beat(startAt, 13.3))
@@ -159,8 +159,8 @@ describe('stopping with backing queued', () => {
     const [first, second] = twoPhraseHarmonies()
     transport.unlock()
     const { startAt } = transport.start({ tempo: 120 })
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
-    transport.queuePhrase(2, phraseOf(second, restTimeline()), 120)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
+    transport.queuePhrase(2, partsOf(second, restTimeline()), 120)
     rig.advanceTo(beat(startAt, 5.8))
     const stopAt = rig.now()
     const { fadeEndsAt } = transport.stop()
@@ -171,7 +171,7 @@ describe('stopping with backing queued', () => {
     const audible = rig.audibleBacking()
     expect(audible.every((note) => note.at < stopAt)).toBe(true)
     expect(audible.some((note) => note.at >= fadeEndsAt)).toBe(false)
-    expect(() => transport.queuePhrase(3, phraseOf(first, restTimeline()), 120)).toThrow(
+    expect(() => transport.queuePhrase(3, partsOf(first, restTimeline()), 120)).toThrow(
       /no session/,
     )
   })
@@ -183,13 +183,13 @@ describe('stopping with backing queued', () => {
     const [first, second] = twoPhraseHarmonies()
     transport.unlock()
     transport.start({ tempo: 120 })
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
     rig.advance(3)
     transport.stop()
     rig.advance(1)
     const { startAt, countInEndsAt } = transport.start({ tempo: 90 })
-    expect(() => transport.queuePhrase(2, phraseOf(second, restTimeline()), 90)).toThrow(/phrase 1/)
-    transport.queuePhrase(1, phraseOf(second, restTimeline()), 90)
+    expect(() => transport.queuePhrase(2, partsOf(second, restTimeline()), 90)).toThrow(/phrase 1/)
+    transport.queuePhrase(1, partsOf(second, restTimeline()), 90)
     rig.advanceTo(startAt + (21 * 60) / 90)
     const secondSession = rig.backingNotes().filter((note) => note.bus === 2)
     expect(secondSession.length).toBeGreaterThan(0)
@@ -205,11 +205,11 @@ describe('queueing backing early and in order', () => {
   it('refuses a phrase with no session running', () => {
     const { transport } = transportRig()
     const [first] = twoPhraseHarmonies()
-    expect(() => transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)).toThrow(
+    expect(() => transport.queuePhrase(1, partsOf(first, restTimeline()), 120)).toThrow(
       /no session/,
     )
     transport.unlock()
-    expect(() => transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)).toThrow(
+    expect(() => transport.queuePhrase(1, partsOf(first, restTimeline()), 120)).toThrow(
       /no session/,
     )
     expect(() => transport.phraseStartsAt(1)).toThrow(/no session/)
@@ -222,15 +222,15 @@ describe('queueing backing early and in order', () => {
     transport.unlock()
     transport.start({ tempo: 120 })
     for (const bad of [2, 0, -1, 1.5, Number.NaN]) {
-      expect(() => transport.queuePhrase(bad, phraseOf(first, restTimeline()), 120)).toThrow(
+      expect(() => transport.queuePhrase(bad, partsOf(first, restTimeline()), 120)).toThrow(
         /phrase/,
       )
     }
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
-    expect(() => transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)).toThrow(/phrase 2/)
-    expect(() => transport.queuePhrase(3, phraseOf(first, restTimeline()), 120)).toThrow(/phrase 2/)
-    expect(() => transport.queuePhrase(2, phraseOf([], restTimeline()), 120)).toThrow()
-    transport.queuePhrase(2, phraseOf(second, restTimeline()), 120)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
+    expect(() => transport.queuePhrase(1, partsOf(first, restTimeline()), 120)).toThrow(/phrase 2/)
+    expect(() => transport.queuePhrase(3, partsOf(first, restTimeline()), 120)).toThrow(/phrase 2/)
+    expect(() => transport.queuePhrase(2, partsOf([], restTimeline()), 120)).toThrow()
+    transport.queuePhrase(2, partsOf(second, restTimeline()), 120)
     rig.advance(20)
     expect(rig.backingNotes().length).toBeGreaterThan(40)
   })
@@ -242,11 +242,9 @@ describe('queueing backing early and in order', () => {
     const [first, second] = twoPhraseHarmonies()
     transport.unlock()
     const { startAt } = transport.start({ tempo: 120 })
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 120)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 120)
     rig.advanceTo(beat(startAt, 19.7))
-    expect(() => transport.queuePhrase(2, phraseOf(second, restTimeline()), 120)).toThrow(
-      /too late/,
-    )
+    expect(() => transport.queuePhrase(2, partsOf(second, restTimeline()), 120)).toThrow(/too late/)
     expect(rig.backingNotes().every((note) => note.at < beat(startAt, 20))).toBe(true)
   })
 
@@ -256,9 +254,9 @@ describe('queueing backing early and in order', () => {
     const [first, second] = twoPhraseHarmonies()
     transport.unlock()
     const { startAt } = transport.start({ tempo: 240 })
-    transport.queuePhrase(1, phraseOf(first, restTimeline()), 240)
+    transport.queuePhrase(1, partsOf(first, restTimeline()), 240)
     rig.advanceTo(startAt + (16 * 60) / 240)
-    transport.queuePhrase(2, phraseOf(second, restTimeline()), 240)
+    transport.queuePhrase(2, partsOf(second, restTimeline()), 240)
     rig.advanceTo(startAt + (21 * 60) / 240)
     expect(
       rig.backingNotes().filter((note) => note.at === transport.phraseStartsAt(2)),

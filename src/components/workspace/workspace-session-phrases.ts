@@ -10,7 +10,7 @@
  * start, at the starting tempo. Holds no clock of its own.
  */
 import type { AudioTransport } from '@/audio/audio-transport'
-import { arrangerPhraseOf } from '@/session/session-history'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import type { AudioTimeAgenda } from '@/session/session-agenda'
 import type { AudioTime, SessionPhrase } from '@/session/session-types'
 import type { SessionDisplay } from './workspace-session-display'
@@ -97,7 +97,7 @@ export function createSessionPhrases(deps: SessionPhrasesDependencies): SessionP
     if (phrase === undefined) {
       throw new Error(`session controller: phrase ${phraseNumber}'s tempo came before it was ready`)
     }
-    audio.queuePhrase(phraseNumber, arrangerPhraseOf(phrase), tempo)
+    audio.queuePhrase(phraseNumber, phrasePartsOf(phrase), tempo)
     kept.delete(phraseNumber)
     nextTempo += 1
     midi.phraseReady(phraseNumber, phrase.outcome.result.timeline, tempo)

@@ -13,10 +13,11 @@ import { describe, expect, it } from 'vitest'
 
 import type { ScheduledPartNote } from '@/audio/audio-ports'
 import { beatAt, createClickPlan } from '@/audio/click-track'
+import { arrangeAccompaniment, ARRANGER_VERSION } from '@/domain/backing/accompaniment-arranger'
 import {
   PART_VOICES,
-  type ArrangerPhrase,
   type PartVoice,
+  type RenderedAccompaniment,
 } from '@/domain/backing/accompaniment-part'
 import { corpusArrangerPhrase, corpusCaseKeys } from '../domain/backing/accompaniment-corpus'
 import type { FakePartEvent } from './fake-audio'
@@ -25,14 +26,16 @@ import { transportRig, type TransportRig } from './transport-rig'
 /** The output latency every rig here reports, in seconds. */
 const LATENCY = 0.04
 
-/** Phrase 1 of a C keyboard chain from the v3.2 corpus, with notes in every part. */
-const PHRASE: ArrangerPhrase = (() => {
+/** The parts of phrase 1 of a C keyboard chain from the v3.2 corpus, with notes in every part. */
+const PARTS: RenderedAccompaniment = (() => {
   const cases = corpusCaseKeys(
     JSON.parse(readFileSync('tests/fixtures/replay-keys/v3.2-corpus.json', 'utf8')),
   )
   const found = cases.find((c) => c.label === 'c-keyboard-levels1-chain-p1')
   if (found === undefined) throw new Error('no corpus case c-keyboard-levels1-chain-p1')
-  return corpusArrangerPhrase(found).phrase
+  return arrangeAccompaniment(corpusArrangerPhrase(found).phrase, {
+    arrangerVersion: ARRANGER_VERSION,
+  })
 })()
 
 /**
@@ -61,7 +64,7 @@ function soundingAt(events: readonly FakePartEvent[], heardAt: number) {
 /** A rig whose session runs phrase 1, its clock `into` seconds into it. */
 function intoPhraseOne(setup: TransportRig, into: number): void {
   setup.transport.start({ tempo: 120 })
-  setup.transport.queuePhrase(1, PHRASE, 120)
+  setup.transport.queuePhrase(1, PARTS, 120)
   setup.rig.advanceTo(setup.transport.phraseStartsAt(1) + into)
 }
 
@@ -132,7 +135,7 @@ describe("the parts' notes as heard", () => {
     })
 
     setup.transport.startPhraseOneAt(beatAt(createClickPlan(startAt, 120), 16))
-    setup.transport.queuePhrase(1, PHRASE, 120)
+    setup.transport.queuePhrase(1, PARTS, 120)
     setup.rig.advanceTo(setup.transport.phraseStartsAt(1) - 0.2)
     expect(setup.transport.heardPartNotes().notes).toEqual([])
   })

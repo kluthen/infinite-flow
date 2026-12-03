@@ -14,7 +14,7 @@
  */
 
 import type { ExpectedNoteIdentity } from '../domain/acknowledgement/expected-note'
-import { ARRANGER_VERSION } from '../domain/backing/accompaniment-arranger'
+import { ARRANGER_VERSION } from '../domain/backing/arranger-version'
 import type { ConcertPitch } from '../domain/events/concert-pitch'
 import { deepFreeze } from '../domain/events/deep-freeze'
 import type { GenerationIntent } from '../domain/generation/generation-intent'

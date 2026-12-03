@@ -7,7 +7,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 
-import { arrangerPhraseOf } from '@/session/session-accompaniment'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import {
   alwaysFail,
   alwaysSucceed,
@@ -46,7 +46,7 @@ describe('session controller: phrases', () => {
     await playTo(rig, phraseStart(2) - 0.05)
     const ready = outputsOf(rig, 'phrase-ready').map((o) => o.phrase)
     expect(ready.map((phrase) => phrase.phraseNumber)).toEqual([2])
-    expect(queuePhrase.mock.calls[1]).toEqual([2, arrangerPhraseOf(ready[0]!), RIG_TEMPO])
+    expect(queuePhrase.mock.calls[1]).toEqual([2, phrasePartsOf(ready[0]!), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([])
 
     await playTo(rig, phraseStart(2))
@@ -59,7 +59,7 @@ describe('session controller: phrases', () => {
     await playTo(rig, phraseStart(3))
     const third = outputsOf(rig, 'phrase-ready')[1]!.phrase
     expect(third.phraseNumber).toBe(3)
-    expect(queuePhrase.mock.calls[2]).toEqual([3, arrangerPhraseOf(third), RIG_TEMPO])
+    expect(queuePhrase.mock.calls[2]).toEqual([3, phrasePartsOf(third), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([2, 3])
     expect(rig.events.at(-1)).toMatchObject({ at: phraseStart(3), phraseNumber: 3 })
   })
@@ -89,7 +89,7 @@ describe('session controller: phrases', () => {
 
     const repeat = outputsOf(rig, 'phrase-ready')[0]!.phrase
     expect(repeat).toMatchObject({ phraseNumber: 2, origin: 'repeat', repeatOf: 1 })
-    expect(queuePhrase.mock.calls[1]).toEqual([2, arrangerPhraseOf(rig.phraseOne), RIG_TEMPO])
+    expect(queuePhrase.mock.calls[1]).toEqual([2, phrasePartsOf(rig.phraseOne), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([2])
   })
 })

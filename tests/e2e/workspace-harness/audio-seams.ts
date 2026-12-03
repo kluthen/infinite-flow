@@ -136,7 +136,7 @@ function pageMixDesign(): AudioMixDesign {
   return readAudioMixDesign(getComputedStyle(document.documentElement))
 }
 
-/** The phrase the workspace shows, as `queueBacking` queues it: as the arranger takes it. */
+/** The phrase the workspace shows, as the arranger takes it before `queueBacking` queues it. */
 export type HarnessShownPhrase = ArrangerPhrase
 
 /** The harness's plain-JSON view of the harmony events `queueBacking` queued. */
@@ -153,8 +153,9 @@ function queuedHarmonyView(harmony: readonly HarmonyEvent[]): WorkspaceHarnessQu
  * Build the harness's audio in `mode`: a transport on that mode's seams, and the API a
  * spec drives it through. `start` is not on the API: only the harness's Start button starts a
  * session, from a real click, at the tempo `armStart` set beforehand. `shownPhrase` reads the
- * phrase the workspace shows, which `queueBacking` hands to the transport's `queuePhrase` at the
- * tempo the last session started at. `loadedMix` reads the mix the saved-data load gave, on the
+ * phrase the workspace shows, whose parts `queueBacking` renders with the arranger and hands to
+ * the transport's `queuePhrase`, as a session's phrase steps do, at the tempo the last session
+ * started at. `loadedMix` reads the mix the saved-data load gave, on the
  * transport's first use, as the app's transport does. `soundLibrary` opens each session's view of
  * the sound library in the real mode; the fake rig has no Web Audio context and never calls it.
  */
@@ -215,7 +216,8 @@ export function createHarnessAudio(
     audibleClicks: () => audibleClicksOf(parts.events()),
     queueBacking: (phraseNumber) => {
       const phrase = shownPhrase()
-      transport.queuePhrase(phraseNumber, phrase, sessionTempo())
+      const rendered = arrangeAccompaniment(phrase, { arrangerVersion: ARRANGER_VERSION })
+      transport.queuePhrase(phraseNumber, rendered, sessionTempo())
       return queuedHarmonyView(phrase.harmony)
     },
     backingNotes: () => parts.events().filter((e): e is FakeBackingEvent => e.kind === 'backing'),

@@ -11,7 +11,7 @@
  */
 
 import { parseQuantizedDoodle } from '@/domain/doodle/quantized-doodle'
-import { ARRANGER_VERSION } from '@/domain/backing/accompaniment-arranger'
+import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import { deepFreeze } from '@/domain/events/deep-freeze'
 import {
   parseGenerationRequest,

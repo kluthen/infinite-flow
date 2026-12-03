@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createSessionPhrases } from '@/components/workspace/workspace-session-phrases'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import type { SessionPhrase } from '@/session/session-types'
 import { phraseOneFor, sessionSettings } from '../../session/session-harness'
 
@@ -25,8 +26,7 @@ function phrasesRig() {
   const scheduled: { at: number; action: () => void }[] = []
   const phrases = createSessionPhrases({
     audio: {
-      queuePhrase: (n, phrase, tempo) =>
-        calls.push(['queuePhrase', n, phrase.harmony, phrase.timeline, tempo]),
+      queuePhrase: (n, parts, tempo) => calls.push(['queuePhrase', n, parts, tempo]),
       phraseStartsAt: (n) => 10 * n,
     },
     display: {
@@ -55,7 +55,7 @@ describe('session phrase steps', () => {
 
     rig.phrases.phraseTempo(2, 95)
     expect(rig.calls.slice(1)).toEqual([
-      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 95],
+      ['queuePhrase', 2, phrasePartsOf(two), 95],
       ['midi.phraseReady', 2, two.outcome.result.timeline, 95],
       ['display.phraseTempo', 2, 95],
     ])
@@ -76,14 +76,8 @@ describe('session phrase steps', () => {
 
     const queued = rig.calls.filter((call) => call[0] === 'queuePhrase')
     expect(queued).toEqual([
-      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
-      [
-        'queuePhrase',
-        3,
-        three.outcome.provenance.harmony.events,
-        three.outcome.result.timeline,
-        95,
-      ],
+      ['queuePhrase', 2, phrasePartsOf(two), 90],
+      ['queuePhrase', 3, phrasePartsOf(three), 95],
     ])
   })
 
@@ -123,14 +117,8 @@ describe('session phrase steps', () => {
       ['display.phraseTempo', 3, 90],
     ])
     expect(rig.calls.filter((call) => call[0] === 'queuePhrase')).toEqual([
-      ['queuePhrase', 2, two.outcome.provenance.harmony.events, two.outcome.result.timeline, 90],
-      [
-        'queuePhrase',
-        3,
-        threeAgain.outcome.provenance.harmony.events,
-        threeAgain.outcome.result.timeline,
-        90,
-      ],
+      ['queuePhrase', 2, phrasePartsOf(two), 90],
+      ['queuePhrase', 3, phrasePartsOf(threeAgain), 90],
     ])
   })
 
