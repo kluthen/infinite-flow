@@ -513,3 +513,23 @@ state.
   underruns. Risk: the off edge can still be a frame late less the lead; the owner's laptop M5
   settles it. Figures: 2 agents, 47 tool calls, 3.2M tokens in / 25k out, max context 98k, $1.73
   at API prices. Next: chunk 11b waits on HT (device open) and L1; the owner's M5.
+- 2026-12-03: owner "ok" to close wave 4 with 11a only: `spec-writer` a9954585 (spec D620, plan
+  v12: 11b alone in wave 5, behind HT, L1 and P5; M5 owed at the release gate) and the owner's
+  L1 listening sheet 22e2b79b (`l1-listening-checklist.md`; its chunk 6 sound choices match chunk
+  6's Record). Release notes drafted e06fe31b (`docs/release/v4.0-release-notes.md`: items 2, 4,
+  5, 8, 9 evidenced; 1, 3, 10 each with one point to find; 6, 7, 11 pending (owner); 12 at the
+  release gate). Owner, for after v4.0: a major review and refactoring session; size and
+  structure problems wait for it.
+- 2026-12-03: **wave 4 gate passed** (this machine, another project's Python tests loading it).
+  Run 1: 6 e2e failures; 5 passed alone (load timeouts); `review-suggestion.spec.ts:158` a test
+  race also on main 6737f95e (4 of 15), fixed 5b411116 (wait for the stored decline before the
+  reload; 15/15). Run 2: unit 699 files / 10,744 tests; build; `verify:boundaries`; **M1
+  401,018 B in 18 chunks** (+174 B on wave 3's 400,844 B); e2e 817 passed, 1 skipped; the
+  pregeneration e2e 813 passed, 4 load timeouts, each passed 3 of 3 alone; a11y 90; notation 121
+  passed, 4 skipped; atd lint and check pass. **Wave 4 sync** (`documentalist`, no record change):
+  the three light atoms and `module_accompaniment_part_playback` aligned, no tag missing; for the
+  owner, the light atoms to STABLE once L1 passes. `doc-ids compare main v4.0-w4`: 0 collisions.
+  Wave figures: 10 agents, 256 tool calls, 20.3M tokens in / 133k out, max context 154k, $11.02
+  at API prices. Main now 3cb4a182 (the dependency patch). **Next (wave 5):** the owner's HT
+  (device open: Android tablet later, laptop approximation, or `ux-writer`'s call), L1 (the
+  sheet), M5 on the laptop; then P5 and chunk 11b (or its drop), then the release gate.
