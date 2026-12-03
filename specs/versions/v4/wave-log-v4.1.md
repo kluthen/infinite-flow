@@ -110,3 +110,23 @@ last.
   beforehand (PROCEED WITH PINS, cve-watch clear; versions in chunk 1's brief). Open for later:
   gate M0's M5–M7 (chunks 5, 6, 11); PB after chunk 5; ISS-022. Next: wave 2 (chunks 1, 5, 6, 7),
   branched from main after this merge.
+
+## Wave 2
+
+- 2026-12-03: **wave 2 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w2`, branch
+  `v4.1-w2` from main a0e2e6b9 (wave 1 merged). Chunks 1, 5, 6, 7, in that order (κ = 1).
+  **SEC before chunk 1** (`security-advisor`, read-only): PROCEED WITH PINS, cve-watch clear;
+  vite 8.4.1, `@vitejs/plugin-vue` 6.1.1, vue-tsc 3.3.14, vue 3.5.47, vitest and
+  `@vitest/coverage-v8` 5.1.2, vite-plugin-pwa 2.0.0, prettier 3.10.2; patch group
+  `@axe-core/playwright` 4.14.1, `@fontsource-variable/source-sans-3` 5.3.1, `@tailwindcss/vite`
+  4.3.5, `@types/node` 26.6.11, eslint 10.16.0, eslint-plugin-vue 10.13.0, eslint-config-prettier
+  10.1.9, typescript-eslint 8.74.0, fake-indexeddb 6.2.8, globals 17.15.0. The "two security
+  fixes" are upstream hardening (plugin-vue 6.1.1 `server.fs` check; vue-tsc ≥ 3.3.12), no
+  advisories; `SECURITY_TODO.md` has 0 open items. Overrides `glob` and `minimatch` both stay.
+  **Preflight** (`documentalist`, 518e9e69): chunk 1 PROCEED; 5 PROCEED WITH NOTES; 6 PROCEED
+  WITH NOTES (Atoms line incomplete; `rhythm-lock-session.ts:81` reads `provenance.rhythm.bars`,
+  which must keep travelling); 7 PROCEED. Captures: DRAFT `module_rhythm_domain_memo_bound`
+  (chunk 5) and DRAFT `api_generation_worker_reply` (chunk 6), each with open points for its
+  chunk owner to settle and capture before code. Plan correction to `spec-writer`: plan v3
+  fbd752c9 (chunk 6's Atoms, Files, Revisions, constraint; both capture lines; chunk 5's
+  Revisions quoted). Chunk 1 dispatched.
