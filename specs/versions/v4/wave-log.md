@@ -424,3 +424,12 @@ state.
   loading-then-failed is unit-covered only. Figures: 4 agents, 268 tool calls, 32.5M tokens in /
   176k out, max context 220k, $13.71 at API prices. Hand check HT asked of the owner (tablet).
   Chunk 10 dispatched (branch `v4.0-c10-tracks-option`).
+- 2026-12-03: **chunk 10 merged** (c312df76; becb9073). Done when met: "The backing only." for a
+  backing-only or pre-v4.0 session (unit, `review-export` e2e as the toggle's description); the
+  parts' line ("The backing, plus the parts on when the session ended: …") by unit tests; a saved
+  `review.backingTrack: true` reloads as `Accompaniment tracks` pressed (`saved-settings-session`
+  e2e). No lexicon entry due (ux D501 lists none). Checks: vitest related 2,269; typecheck, lint,
+  format, link lint; touched Playwright specs passed. Start-up 400,844 B (unchanged). Risk: the
+  note's part labels duplicate `PART_SWITCHES`' (typed by part). Figures: 2 agents, 91 tool calls,
+  6.9M tokens in / 45k out, max context 110k, $4.02 at API prices. Every wave 3 chunk merged: wave
+  gate starts. HT build for the owner: detached worktree `../infinite_flow-ht` at c1858313.
