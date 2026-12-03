@@ -63,7 +63,6 @@ test.describe('leaving and reopening the Review', () => {
   test('Close review keeps it behind review-link; Review last session shows it again at the top', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await sessionEndedAfter(page, 2)
     await expectIdleReady(page)
@@ -101,7 +100,6 @@ test.describe('leaving and reopening the Review', () => {
   test('Close review while the next phrase still loads moves focus to controller-status', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     // The phrase the end asks for waits at the generation gate.
     await sessionEndedAfter(page, 1, 7, () => holdGeneration(page))
@@ -191,7 +189,6 @@ test.describe('the next session and the most recent one', () => {
   test('the next session start hides the Review with no confirmation; its count-in end brings review-link back to it', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await sessionEndedAfter(page, 2)
     await expectIdleReady(page)
@@ -234,7 +231,6 @@ test.describe('after a reload', () => {
   test('Review last session opens the kept session, read by its key: the same notation and exports', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await countBodyReads(page)
     await gotoSessionHarness(page)
     await sessionEndedAfter(page, 2)
@@ -293,7 +289,6 @@ test.describe('after a reload', () => {
   test('a Review showing at the reload is not showing after it; review-link opens it', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await sessionEndedAfter(page, 1)
     await expect

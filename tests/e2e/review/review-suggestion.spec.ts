@@ -125,7 +125,6 @@ test.describe('the suggestion in the review of the Jam just played', () => {
   test("Jam in A Major sets Jam's key and mode, kept after a reload, never session mode's", async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamInCMajor(page)
     await jamReviewed(page, G_MAJOR)
     await expectOffered(page)
@@ -156,7 +155,6 @@ test.describe('the suggestion in the review of the Jam just played', () => {
 
   // @test-link [[rule_suggestion_keep_mine]]
   test('Keep C Major takes the row away for good, after a reload too', async ({ page }) => {
-    test.setTimeout(150_000)
     await gotoJamInCMajor(page)
     await jamReviewed(page, G_MAJOR)
     await expectOffered(page)
@@ -181,7 +179,6 @@ test.describe('the suggestion in the review of the Jam just played', () => {
 
   // @test-link [[rule_doodle_outside_modes_told]]
   test('a chromatic doodle gets the "no mode fits" sentence, naming no note', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoJamInCMajor(page)
     await jamReviewed(page, CHROMATIC)
 
@@ -193,7 +190,6 @@ test.describe('the suggestion in the review of the Jam just played', () => {
   test("the doodle section's controls come between review-view's and the first favorite", async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamInCMajor(page)
     await jamReviewed(page, G_MAJOR)
     await expectOffered(page)
@@ -223,7 +219,6 @@ test.describe("the suggestion in a kept Jam session's Review over session mode",
   test("Jam in A Major sets Jam's key and mode only; Jam again opens Jam mode", async ({
     page,
   }) => {
-    test.setTimeout(150_000)
     await gotoJamInCMajor(page)
     await jamReviewed(page, G_MAJOR)
     await untilKept(page, 1)

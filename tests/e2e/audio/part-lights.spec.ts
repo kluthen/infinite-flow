@@ -228,7 +228,6 @@ test("the lights follow the parts' notes as heard within the playhead's toleranc
 test("every light is dark before a fresh Jam's phrase 1, and Drums on lights from it", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoJamIdle(page)
   await switchOn(page, ['Drums'])
   await startJamByClick(page)

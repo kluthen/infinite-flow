@@ -36,6 +36,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import { watchPageErrors } from '../controller/controller-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import {
   collectDownloads,
   expectIdleReady,
@@ -80,9 +81,6 @@ declare global {
 
 const STORAGE_FULL =
   "This device has no room left for the app's data, so something couldn't be saved. Deleting sessions you no longer need frees space."
-
-/** How long a save, or a notice it raises, takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 /** The key a seeded unreadable kept session is stored under. */
 const UNREADABLE_KEY = 'session-1-1'
@@ -226,7 +224,6 @@ test.describe('the session saved at its end', () => {
     test(`with ${changed ? 'a setting' : 'no setting'} changed during it: nothing from Start to the end, then ${changed ? 'the settings, then ' : ''}one transaction for the session`, async ({
       page,
     }) => {
-      test.setTimeout(90_000)
       await installTransactionSpy(page)
       await gotoStorageHarness(page)
       await readyToStart(page)
@@ -238,8 +235,9 @@ test.describe('the session saved at its end', () => {
         await radio(page, 'Presentation theme', 'Dark').click()
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
       }
-      // A write the hold failed to hold would land within a few milliseconds of its change.
-      await page.waitForTimeout(SETTLE_MS)
+      // A write the hold failed to hold would start in its change's handler: once the storage
+      // is idle, it is done and the spy has seen it.
+      await untilStorageIdle(page)
       expect(await transactionsIn(page, 'session')).toEqual([])
 
       await setPhase(page, 'ended')
@@ -248,7 +246,7 @@ test.describe('the session saved at its end', () => {
       await expect
         .poll(async () => (await transactionsIn(page, 'ended')).includes(session))
         .toBe(true)
-      await page.waitForTimeout(SETTLE_MS)
+      await untilStorageIdle(page)
       expect(await transactionsIn(page, 'ended')).toEqual([
         ...(changed ? ['readwrite meta,settings'] : []),
         'readonly sessionSummaries',
@@ -264,7 +262,6 @@ test.describe('the session saved at its end', () => {
 test('each save keeps one unpinned session under its key; a pinned one survives, a damaged one goes', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   await sessionEndedAfter(page, 1)
   const [first] = await untilKept(page, 1)
@@ -303,7 +300,6 @@ test('each save keeps one unpinned session under its key; a pinned one survives,
 
 // @test-link [[module_kept_session_save]]
 test('a session ended in its count-in changes nothing kept', async ({ page }) => {
-  test.setTimeout(90_000)
   await installTransactionSpy(page)
   await gotoStorageHarness(page)
   await sessionEndedAfter(page, 1)
@@ -317,7 +313,7 @@ test('a session ended in its count-in changes nothing kept', async ({ page }) =>
   await toCountInMiddle(page)
   await sessionAction(page).click()
   await expect(sessionAction(page)).toHaveText('Start session')
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
 
   expect(await transactionsIn(page, 'count-in')).toEqual([])
   await setPhase(page, 'check')
@@ -336,7 +332,6 @@ test.describe("a refusal of the session's save", () => {
     test(`as ${kind}: the end and the Review as usual, ${kind === 'quota' ? 'the storage-full notice' : 'no notice'}`, async ({
       page,
     }) => {
-      test.setTimeout(90_000)
       await gotoStorageHarness(page)
       await readyToStart(page)
       await startSession(page)
@@ -348,7 +343,7 @@ test.describe("a refusal of the session's save", () => {
 
       await expectReviewShowing(page, 1)
       await expect.poll(() => portChanges(page)).toBe(before + 1)
-      await page.waitForTimeout(SETTLE_MS)
+      await untilStorageIdle(page)
       if (kind === 'quota') {
         await expect(notices(page)).toHaveCount(1)
         await expect(notices(page).locator('p')).toHaveText(STORAGE_FULL)
@@ -384,7 +379,6 @@ test.describe('with saving off', () => {
     test(`in ${cause}: the end writes and deletes nothing, and the kept session is still there after a reload`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
       await gotoStorageHarness(page)
       await sessionEndedAfter(page, 1)
       const kept = await untilKept(page, 1)
@@ -400,7 +394,7 @@ test.describe('with saving off', () => {
 
       await sessionEndedAfter(page, 1)
       await expect(keepLine(page)).toHaveText(NOT_SAVED)
-      await page.waitForTimeout(SETTLE_MS)
+      await untilStorageIdle(page)
 
       expect(await portChanges(page)).toBe(0)
       await expect(keepLine(page)).toHaveText(NOT_SAVED)
@@ -454,7 +448,6 @@ test.describe('a session cut short by the page going away', () => {
   test('reloaded after phrase 1 has sounded: no new kept session, the kept one stays and opens', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await sessionEndedAfter(page, 1)
     const kept = await untilKept(page, 1)
@@ -476,7 +469,6 @@ test.describe('a session cut short by the page going away', () => {
   test('a pagehide that leaves the page alive: the Review reads not saved and nothing is written, then the page back saves the next session', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await installTransactionSpy(page)
     await gotoStorageHarness(page)
     await sessionEndedAfter(page, 1)
@@ -488,7 +480,7 @@ test.describe('a session cut short by the page going away', () => {
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')))
     await expectReviewShowing(page, 1)
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
-    await page.waitForTimeout(SETTLE_MS)
+    await untilStorageIdle(page)
 
     expect(await transactionsIn(page, 'leaving')).toEqual([])
     await expect(page.locator('.app-notice-row')).toHaveCount(0)

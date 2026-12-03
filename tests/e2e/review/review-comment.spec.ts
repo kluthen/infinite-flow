@@ -70,7 +70,6 @@ test.describe('the comment', () => {
   test('a paste of 600 characters keeps 500; Done saves it; it survives a reload', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     await expect.poll(() => storedComment(page)).toBe('')
@@ -97,7 +96,6 @@ test.describe('the comment', () => {
   test('saves on blur and when the Review is left with the editor open; an emptied one is removed', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
 
@@ -123,7 +121,6 @@ test.describe('the comment', () => {
 
   // @test-link [[rule_failed_save_never_disturbs_session]]
   test("in a session whose save failed, retries the session's own save", async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await readyToStart(page, 7)
     await startSession(page)

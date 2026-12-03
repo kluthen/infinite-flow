@@ -45,6 +45,7 @@ import path from 'node:path'
 
 import { chromium, expect, test, type Browser, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import { reviewTitle } from '../review/review-helpers'
 import { untilKept } from '../review/review-tools-helpers'
@@ -247,6 +248,9 @@ async function playedJamTemplate(browser: Browser): Promise<StoredSession> {
   }
 }
 
+/** The bound on the cold open: an upgrade of the largest count on a loaded machine, still bounded. */
+const UPGRADE_OPEN_BOUND_MS = 120_000
+
 /** Wait until the harness has loaded the saved data and published its API. */
 async function harnessPublished(page: Page): Promise<void> {
   await page.waitForFunction(() => typeof window.__workspaceHarness !== 'undefined')
@@ -440,8 +444,10 @@ async function timeProfile(
   const context = await chromium.launchPersistentContext(profile)
   try {
     const page = await context.newPage()
-    await page.goto(WORKSPACE_HARNESS_URL)
-    await harnessPublished(page)
+    await openHarness(page, WORKSPACE_HARNESS_URL, {
+      ready: () => typeof window.__workspaceHarness !== 'undefined',
+      boundMs: UPGRADE_OPEN_BOUND_MS,
+    })
     const cold = await lastLoad(page, sessions)
     await expectFirstSessionCarriedOver(page, template)
     await upgrade.carriedOver(page)

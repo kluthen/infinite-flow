@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The doodle as a Jam's review engraves it: a four-measure written phrase whose first measures are
  * the doodle's, spelled in the written key and collection the Jam started with, for the session's

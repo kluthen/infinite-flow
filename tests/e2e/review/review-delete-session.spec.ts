@@ -12,6 +12,7 @@
  */
 import { expect, test } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { expectReviewShowing, playUntilPhrase, reviewLink, reviewPanel } from './review-helpers'
 import {
@@ -48,7 +49,6 @@ test.describe('Delete session', () => {
   test('after its confirmation, deletes the session in one batch, and from memory with review-link; Cancel keeps it', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     const [key] = await untilKept(page, 1)
@@ -83,7 +83,6 @@ test.describe('Delete session', () => {
   test('a refused deletion keeps its sheet with its error and the session as it was', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     await untilKept(page, 1)
@@ -105,7 +104,6 @@ test.describe('Delete session', () => {
   test('is absent while saving is off; the star and the pin still work, in memory', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page, '?storageRead=fail')
     await playSession(page)
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
@@ -115,7 +113,7 @@ test.describe('Delete session', () => {
     await expect(star(page, 1)).toHaveAttribute('aria-pressed', 'true')
     await expect(pinButton(page)).toHaveText('Unpin')
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     expect(await portChanges(page)).toBe(0)
   })
 })
@@ -126,7 +124,6 @@ test.describe('a session whose own save failed', () => {
   test('a favorite retries the save; once saved, the keep line takes its pinned wording', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await readyToStart(page, 7)
     await startSession(page)
@@ -140,7 +137,7 @@ test.describe('a session whose own save failed', () => {
     // A failed retry changes nothing shown.
     await pinButton(page).click()
     await expect(pinButton(page)).toHaveText('Unpin')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
 
     await page.evaluate(() => window.__workspaceHarness.storage.refuseSaves(null))

@@ -102,7 +102,6 @@ function otherStorageNow(page: Page) {
 // @test-link [[req_idle_pregeneration]]
 // @test-link [[module_idle_pregeneration_queue]]
 test('at Idle up to four phrases are pre-generated and a session spends them', async ({ page }) => {
-  test.setTimeout(120_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
 
@@ -279,7 +278,6 @@ const KEY_CHANGES: readonly KeyChange[] = [
 for (const change of KEY_CHANGES) {
   // @test-link [[rule_pregeneration_discarded_on_change]]
   test(`${change.name} discards the ready phrases`, async ({ page }) => {
-    test.setTimeout(90_000)
     await gotoPregenerationHarness(page)
     await readyWithSessionSeed(page, SESSION_SEED)
     await untilQueueFull(page)
@@ -320,7 +318,6 @@ test('a tempo change keeps the ready phrases', async ({ page }) => {
 
 // @test-link [[rule_pregeneration_discarded_on_change]]
 test('a rename of the selected preset keeps the ready phrases', async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await seedAndReload(page, [LATE_NIGHT], LATE_NIGHT)
   await expectPresetShown(page, 'Late night')
@@ -342,7 +339,6 @@ test('a rename of the selected preset keeps the ready phrases', async ({ page })
 // @test-link [[rule_pregeneration_discarded_on_change]]
 // @test-link [[module_idle_pregeneration_queue]]
 test('a window change that steps the density down discards the wider phrases', async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await radio(page, 'Note density', 'Sixteenth').click()
   await readyWithSessionSeed(page, SESSION_SEED)
@@ -365,7 +361,6 @@ test('a window change that steps the density down discards the wider phrases', a
 // @test-link [[req_idle_pregeneration]]
 // @test-link [[module_idle_pregeneration_queue]]
 test('nothing is pre-generated while a review shows', async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   await untilQueueFull(page)

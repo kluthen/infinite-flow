@@ -127,7 +127,6 @@ test.describe('the Review a session end opens', () => {
   test('lists the phrases that sounded, in order with number and tempo, never the read-ahead one, and no played note', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page, DESKTOP, PREGENERATION_OFF)
     await connectDevice(page, KEYS)
     await readyToStart(page)
@@ -191,7 +190,6 @@ test.describe('the Review a session end opens', () => {
   test('a repeat is an ordinary item with its own number, drawn like the phrase it repeats', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page, DESKTOP, PREGENERATION_OFF)
     await readyToStart(page)
     // Every rung of phrase 2's failure ladder fails: phrase 1 is repeated as phrase 2.
@@ -234,7 +232,6 @@ test.describe('the next phrase', () => {
   test('is generated at the end under the Review, on a staff kept laid out, and starts the next session', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await readyToStart(page)
     const before = await harnessSnapshot(page)
@@ -288,7 +285,6 @@ test.describe('the next phrase', () => {
 
 // @test-link [[rule_preset_label_kept_with_session]]
 test('the summary names the preset selected at Start', async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await choosePreset(page, 'Jazz')
   await readyToStart(page)
@@ -304,7 +300,6 @@ test('the summary names the preset selected at Start', async ({ page }) => {
 
 // @test-link [[req_last_session_review]]
 test('a Review inflated to 2 000 phrases lists every one, numbered in order', async ({ page }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await page.evaluate(() => window.__workspaceHarness.session.inflateHistory(2000))
   await sessionEndedAfter(page, 1)
@@ -345,7 +340,6 @@ const CONTROL_ROLES = [
 test('the Review holds no grading or scoring wording, its favorites and played notes included', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await connectDevice(page, KEYS)
   // A played note too, so the Review renders every control it can offer.

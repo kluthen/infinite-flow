@@ -21,7 +21,10 @@
  *   client's cancellation error, never waiting for the release. `backgroundGeneration()` counts
  *   them (made, held, answered, cancelled);
  * - armed failure injection for generation (`failNextGeneration`, resolving one or more calls in a
- *   row with the real `GenerationOutcome` failure shape orchestration itself produces, with a count
+ *   row with the real `GenerationOutcome` failure shape orchestration itself produces, applied to
+ *   foreground calls only: a background attempt neither takes an armed failure nor counts toward
+ *   its `skip`, so the Idle pre-generation queue running beside the click can never take the
+ *   failure meant for it (ISS-016); with a count
  *   of the calls that have returned, `generationsSettled`, and the timeline of every successful
  *   answer, `generatedTimelines`, session look-ahead phrases included) and one-shot injection for notation
  *   (`failNextNotation`, a retryable failure or one of the staff layout's two, armed through the
@@ -89,7 +92,9 @@
  *   `storage.openNewerVersion` outdates the tab as a newer version would; `storage.keyedRecords`
  *   reads a store with its keys, `storage.pinKeptSession` pins a saved session,
  *   `storage.seedUnreadableKeptSession` seeds one no codec reads and
- *   `storage.seedDamagedKeptBody` damages a saved session's body.
+ *   `storage.seedDamagedKeptBody` damages a saved session's body; the storage activity
+ *   (storage-activity.ts, `window.__workspaceHarnessStorageActivity`) counts the open IndexedDB
+ *   transactions and the port calls in flight, for a spec's storage-idle wait.
  * - the in-browser phrase replay (replay-seams.ts): `replay.replayKey` decodes a phrase replay key
  *   in the page and replays it through the real browser worker, on a worker client of its own that
  *   never prewarms, and `replay.reEncodeKey` gives the key's `ifk5.` re-encoding.
@@ -147,6 +152,7 @@ import { createHarnessMidi, harnessMidiMode } from './midi-seams'
 import { createHarnessSoundLibrary, harnessSoundLibraryMode } from './sound-library-seams'
 import { createHarnessSessionBrowser } from './session-browser-seams'
 import { createHarnessSessionController } from './session-controller-seams'
+import { installStorageActivity } from './storage-activity'
 import {
   createHarnessStorage,
   harnessStorageLoadMode,
@@ -269,19 +275,17 @@ function createBackgroundGate(): BackgroundGate {
 
 /**
  * The harness's pre-generation policy: production's own parser reads the page URL's value
- * when it names one; with none, it is off, so a spec meets no background attempt, unless the
- * harness is built with `VITE_HARNESS_PREGENERATION=on`, as the e2e lane that runs the suite with
- * pre-generation on builds it. Any other build value is a wiring defect and throws.
+ * when it names one; with none, it is off, so a spec meets no background attempt, unless the page
+ * is the build's `pregeneration.html` (`<html data-harness-pregeneration="on">`), which the
+ * pregeneration lane's server serves for `/`. Any other page value is a wiring defect and throws.
  */
 function harnessPregenerationPolicy(search: string): WorkspacePregenerationPolicy {
   if (new URLSearchParams(search).get('pregeneration') !== null)
     return pregenerationPolicyFromSearch(search)
-  const built: unknown = import.meta.env.VITE_HARNESS_PREGENERATION
-  if (built === undefined || built === 'off') return 'disabled'
-  if (built === 'on') return 'enabled'
-  throw new Error(
-    `workspace harness: VITE_HARNESS_PREGENERATION must be on or off, not ${String(built)}`,
-  )
+  const page = document.documentElement.dataset.harnessPregeneration
+  if (page === undefined || page === 'off') return 'disabled'
+  if (page === 'on') return 'enabled'
+  throw new Error(`workspace harness: data-harness-pregeneration must be on or off, not ${page}`)
 }
 
 /** One `generate` call's record, settled in place as the call settles. */
@@ -305,9 +309,9 @@ const requestIdProvider = createRequestIdProvider()
 const gate = createGenerationGate()
 const backgroundGate = createBackgroundGate()
 let armedFailureCode: WorkspaceHarnessGenerationFailureCode | null = null
-/** How many gated `generate` calls still pass through before the armed failure applies. */
+/** How many foreground `generate` calls still pass through before the armed failure applies. */
 let callsBeforeArmedFailure = 0
-/** How many calls in a row the armed failure still fails, once it applies. */
+/** How many foreground calls in a row the armed failure still fails, once it applies. */
 let armedFailuresLeft = 0
 /**
  * How many `generate` calls have returned, failed, answered or been cancelled, since the page
@@ -319,6 +323,8 @@ const generatedTimelines: string[] = []
 /** The record of every `generate` call, in call order. */
 const generationRequests: GenerationRecord[] = []
 
+// Before the load opens the database, so every transaction the page opens is counted.
+installStorageActivity()
 const harnessStorage = createHarnessStorage(
   harnessStorageLoadMode(window.location.search),
   harnessStorageReadMode(window.location.search),
@@ -425,9 +431,10 @@ async function harnessGenerate(
 
 /**
  * Gate (a background attempt at the background gate too, where an abort cancels it at
- * once), then optionally fail with a real orchestration failure shape (once the armed number of
- * calls has passed through, for the armed number of calls in a row), then delegate for real with
- * the caller's abort signal; count every call that returns or is cancelled.
+ * once), then, for a foreground call only, optionally fail with a real orchestration failure
+ * shape (once the armed number of foreground calls has passed through, for the armed number of
+ * foreground calls in a row; a background attempt passes the armed failure by untouched), then
+ * delegate for real with the caller's abort signal; count every call that returns or is cancelled.
  */
 async function gatedGenerate(
   intent: GenerationIntent,
@@ -441,10 +448,11 @@ async function gatedGenerate(
       throw error
     })
   }
-  if (armedFailureCode !== null && callsBeforeArmedFailure > 0) {
+  // A background attempt never meets the armed failure (ISS-016).
+  const code = background ? null : armedFailureCode
+  if (code !== null && callsBeforeArmedFailure > 0) {
     callsBeforeArmedFailure -= 1
-  } else if (armedFailureCode !== null) {
-    const code = armedFailureCode
+  } else if (code !== null) {
     armedFailuresLeft -= 1
     if (armedFailuresLeft === 0) armedFailureCode = null
     generationsSettled += 1
@@ -477,7 +485,7 @@ function backgroundGeneration(): WorkspaceHarnessBackgroundGeneration {
   }
 }
 
-/** Arm `count` forced failures in a row with `code`, after `skip` real calls. */
+/** Arm `count` forced foreground failures in a row with `code`, after `skip` real foreground calls. */
 function armGenerationFailures(
   code: WorkspaceHarnessGenerationFailureCode,
   skip: number,

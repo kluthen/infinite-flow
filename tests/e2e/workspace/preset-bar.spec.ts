@@ -418,7 +418,6 @@ test('while a phrase is generated the box is read-only: a keyboard change is ref
 test('during a session the box is read-only, a keyboard change refused, the box and its description keeping their text through the count-in, and it is editable again in the review mode', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await choosePreset(page, 'Jazz')
   await readyToStart(page)

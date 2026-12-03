@@ -106,7 +106,6 @@ test.describe('ledger lines take the staff colour on the Idle staff', () => {
 test('ledger lines take the staff colour on the session staff and the Review, in both themes', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await radio(page, 'Register', 'High').click()
   await readyToStart(page, LEDGER_SEED)

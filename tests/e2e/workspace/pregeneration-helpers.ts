@@ -6,6 +6,7 @@
  */
 import { expect, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL, queueSessionSeeds } from '../release/harness-helpers'
 import { DESKTOP, readyToStart } from '../session/session-helpers'
 
@@ -18,9 +19,11 @@ export async function gotoPregenerationHarness(
   size: { readonly width: number; readonly height: number } = DESKTOP,
 ): Promise<void> {
   await page.setViewportSize(size)
-  await page.goto(`${WORKSPACE_HARNESS_URL}?pregeneration=on`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness !== 'undefined')
-  await page.waitForFunction(() => window.__workspaceHarness.session.loaded())
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?pregeneration=on`, {
+    ready: () =>
+      typeof window.__workspaceHarness !== 'undefined' &&
+      window.__workspaceHarness.session.loaded(),
+  })
 }
 
 /** Every `generate` call's record since the page loaded, in call order. */

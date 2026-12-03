@@ -8,3 +8,14 @@ tests/fixtures/vary-settings/v3.1-mutation-draws.json
 tests/fixtures/replay-keys/v3.2-corpus.json
 # The v3.2 backing and file corpus is a read-only recorded baseline, compared byte for byte.
 tests/fixtures/sessions/v3.2-backing-and-files/
+# Prose Prettier does not own: the specs, the design set, the issues, the intent atoms and the
+# area documents keep their authors' wrapping. docs/release/ stays formatted.
+/specs/
+/ui_ux/
+/issues/
+/docs/*
+!/docs/release/
+/deploy/
+/CODING_RULE.md
+/SECURITY_TODO.md
+/precusor.md

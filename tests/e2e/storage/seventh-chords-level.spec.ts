@@ -20,6 +20,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { generateShownPhrase } from '../audio/audio-harness-helpers'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { playSession, portChanges, untilKept } from '../review/review-tools-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import { expectPresetShown, choosePreset } from '../workspace/helpers'
 import { storedPhrases, storedSession } from './kept-session-v1-helpers'
 import {
@@ -37,9 +38,6 @@ const LEVEL_KEY = 'chordFamilies.seventh-chords'
 
 /** The level's internal ids, Off first; the interface calls `stronglyFavored` Always. */
 const LEVELS = ['off', 'sometimes', 'favored', 'stronglyFavored'] as const
-
-/** How long a save takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 /** A player preset holding Neutral's values with the Seventh chords level at Always, anywhere. */
 const NEUTRAL_SEVENTHS: WorkspaceHarnessPresetInput = {
@@ -112,7 +110,6 @@ async function storedLevel(page: Page): Promise<unknown> {
 // @test-link [[req_seventh_chords_level]]
 // @test-link [[rule_settings_saved_on_change]]
 test('the level comes back after a reload at each of its four values', async ({ page }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   expect(await generatedLevel(page)).toBe('off')
 
@@ -168,7 +165,6 @@ test("a saved level differing from the selected built-in's loads as Custom, base
 test('choosing a preset that differs only in its level saves the level with the selection, there and back', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await seedNeutralSevenths(page)
   await reloadHarness(page)
@@ -223,7 +219,7 @@ test('an outdated tab writes no level', async ({ page }) => {
   const changes = await portChanges(page)
 
   expect(await setLevel(page, 'favored')).toBe(true)
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
 
   expect(await portChanges(page)).toBe(changes)
   expect(await storedLevel(page)).toBeUndefined()
@@ -240,7 +236,7 @@ test('a visit whose read failed starts at Off and writes no level', async ({ pag
 
   expect(await generatedLevel(page)).toBe('off')
   expect(await setLevel(page, 'stronglyFavored')).toBe(true)
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
 
   expect(await portChanges(page)).toBe(0)
   expect(await storedLevel(page)).toBe('sometimes')
@@ -251,7 +247,6 @@ test('a visit whose read failed starts at Off and writes no level', async ({ pag
 test('a session played at Always, saving on, is kept at Always with no page error', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   expect(await setLevel(page, 'stronglyFavored')).toBe(true)
   await untilStored(page, { [LEVEL_KEY]: 'stronglyFavored' })

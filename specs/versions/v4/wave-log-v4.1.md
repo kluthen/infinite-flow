@@ -1,0 +1,112 @@
+# Infinite Flow v4.1 — Wave log
+
+The wave driver's log for the [v4.1 build plan](build-plan-v4.1.md): one entry per event, newest
+last.
+
+## Wave 1
+
+- 2026-12-03: **v4.1 started** on the owner's word ("yes merge, push, i approve the specs. ok for
+  the rest. You may begin to work on v4.1"). `main` pushed at b24f2316 (dependency ranges pinned
+  75f5a114, merged 2c1b6131; the review; the v4.1 spec and plan). Rulings by `spec-writer`
+  eba19204: spec D628 (AP: master spec v1.0 and plan approved), D629 (O323 yes), D630 (O324 yes),
+  D631 (DP done), D632 (V40 replaced: v4.0's wave 5 and release gate run on branch `release-v4.0`
+  from b24f2316, v4.0 plan v13 ed1cedd1 there), D633 (M0 at b24f2316; M5, M6, M7 by chunks 5, 6,
+  11). Branch `release-v4.0` is local only: pushing it awaits the owner's word.
+- 2026-12-03: wave worktree /home/bastien/work/infinite_flow-v4.1-w1, branch `v4.1-w1` from
+  b24f2316. Chunks 2, 3, 4 (κ = 1, in that order).
+- 2026-12-03: **gate P1** (`documentalist`, peek, no record change): chunks 2, 3, 4 proceed, no
+  governing atom. Chunk 2 keeps the `@test-link` tags of `tests/e2e/audio/audio-harness-helpers.ts`
+  (lines 32, 83, 134, above `installAudioSpy`, `startAudio`, `generateShownPhrase`, not above
+  `gotoAudioHarness`) and those of the specs it edits in place. `specification_behavioral_quality_gates`
+  and CONTRACT name no lane: no rewording. For the wave sync: `module_lexicon_single_source` (names
+  the three configs; after chunk 4, the shared base), `module_idle_pregeneration_queue` (the
+  flagged lane "runs the suite"; after chunk 3, only the specs reaching the workspace harness, on
+  its own port), `module_jam_code_boundary` (only if chunk 4 moves `module-graph-plugin` out of
+  `vite.config.ts`).
+- 2026-12-03: gate M0 running (`coding-executor`, detached worktree at b24f2316: M1–M4, M8 over
+  three `npm run quality` runs). Chunk 2 waits for it (its test runs would skew M4 and M8).
+- 2026-12-03: **gate M0 taken** at b24f2316 (host armenelos, 12 CPUs, shared; load 10–12 most of
+  the time; the machine suspended ~34 min in run 3). M1 **401,018 B** in 18 chunks (entry
+  345,771 B). M2 engraver chunk 735,126 B raw / 392,902 gz / 372,906 br; no separate font file
+  (Bravura and Academico embedded). M3 precache 75 files, 2,147,020 raw / 887,265 gz / 810,517 br.
+  M4 / M8 over three runs of the 13 quality steps (run one by one, past failures; a real
+  `npm run quality` would have stopped at `test:e2e` in all three): harness builds 8 / 8 / 8;
+  whole run 1,039 / 900 / ~1,114 s (3,141 s with the suspend); unit 10,744 tests 233 / 220 /
+  303 s; e2e 818 tests 372 / 232 / 414 s; pregeneration lane 240 / 248 / 196 s; a11y 90 tests 70
+  / 70 / 52 s; notation 121 (4 skipped) 40 / 44 / 36 s. Failed tests 13 / 6 / 4: with
+  `ERR_NETWORK_CHANGED` 4 / 1 / 1, harness-open timeout only 8 / 4 / 3, other 1 / 1 / 0; no
+  failure repeated across runs; no flaky report (retries off). M5, M6, M7: by chunks 5, 6, 11
+  (D633). Chunk 2 dispatched.
+- 2026-12-03: **chunk 2 merged** (415f4149; 2a 6ddb6ece, 2b 661efed2). The first owner paused
+  at a WIP after 2a; a second owner resumed (the first owner's 2b executor, still alive, was told
+  to report only: 236/236 default and pregeneration at the WIP). Done when met: the dead-URL test
+  fails within its bound with the network log (`harness-open.spec.ts`); no `waitForTimeout(300)`
+  in the storage specs; long timeouts only on tests M0 measured over 5 s (190 removed, 48 kept, 16
+  unmeasured kept and listed in `docs/testing.md`); ISS-016, ISS-017, ISS-018 resolved (files
+  removed by the driver). P5 checked: no write in `src/` runs on a timer, and the idle helper now
+  throws on a page with no storage activity (a negative check can't pass silently). Checks: e2e
+  tsc, eslint, prettier, link lint, `verify:boundaries` (harness symbols absent from `dist/`);
+  71 spec files three times: 548 passed, 1 skipped, 0 failed each. M8 at the wave gate. Risks:
+  `untilStorageIdle` uses expect's 5 s default under load; the idle signal relies on
+  `requestAnimationFrame` in headless Chromium. Figures: 4 agents, 210 tool calls, 22.8M tokens
+  in / 136k out, max context 197k, $10.65 at API prices. Chunk 3 next.
+- 2026-12-03: **chunk 3 merged** (2f6909a8; 5986cfbd). Done when met: the quality log shows **2
+  harness builds** (M0: 8); project `e2e` runs every spec under `tests/e2e` not excluded by name
+  (125 files, 824 tests), checked by `tests/unit/scripts/playwright-lanes.spec.ts` against
+  `--list` (a probe spec made it fail); project `pregeneration` runs the 113 specs that reach the
+  workspace harness (779 tests; skips the review's 11 and `harness-open.spec`) once, on port 4176
+  (`HARNESS_PREGENERATION=on vite preview` serving `pregeneration.html`; the lane's Chromium maps
+  127.0.0.1:4175 to 4176, so specs are unchanged); `VITE_HARNESS_PREGENERATION` removed. Wall
+  time: the four lanes in one Playwright run, 1,818 tests, 9.1 min (an earlier run 8.2 min), 0
+  flaky; whole quality 14.3 min (M0: 15–18.5 min; M0's four lanes summed 8.6–12.9 min plus 8
+  builds), loaded machine. Quality run 1 failed 14 notation tests (baseline names took the project
+  name; fixed with `snapshotPathTemplate` keeping `-chromium`); run 2 passed. Deviations: also
+  `vite.workspace-harness.config.ts`; a `@lint-ignore-atd` tooling header on
+  `harness-open.spec.ts` (lint:health failed on the wave branch after chunk 2); flaky tests shown
+  in the summary, not failing; `retries: 1`. For the sync: `module_idle_pregeneration_queue` names
+  `VITE_HARNESS_PREGENERATION` (gone) and "runs the suite". Risk: `test:e2e:lanes` serves whatever
+  harness build is already there. Figures: 2 agents, 91 tool calls, 8.7M tokens in / 65k out, max context 151k, $5.25 at API prices. Chunk 4 next.
+- 2026-12-03: **chunk 4 merged** (af76545e; 530c197f 4a, abd36942 4b). Done when met: build output
+  byte-identical (`diff -r` on `dist`, `dist-notation-harness`, `dist-workspace-harness`, same
+  HEAD); every project lists the same files and tests (`vitest list`; unit 10,745 tests, 700
+  files; perf 2, sweep 167, measure-sweep 62 passed after); unit wall time **163 s** against 236 s
+  just before and M0's 248 s (shared machine, load 2–7; environment setup 34% → 16% of the run).
+  Prettier runs `prettier .` with `.prettierignore` (now also checks `.claude/`, `docker/`,
+  `HARDWARE-CHECKLIST.md`, `package-lock.json`). `lexiconWordsPlugin` lives only in the new
+  `vite.shared.ts`, which `vite.config.ts`, `vite.workspace-harness.config.ts` and
+  `vitest.config.ts` build on (the notation harness takes it without the plugin);
+  `module-graph-plugin` stays in `vite.config.ts`. Deviations: unit runs as two projects (`unit`
+  in node, `unit-dom` for `tests/unit/components/**` and `App.spec.ts` in jsdom; `test:unit` runs
+  `--project 'unit*'`); 14 other specs carry `// @vitest-environment jsdom`; sweep scripts pass
+  `--reporter=default`. For the sync: `module_lexicon_single_source` must name `vite.shared.ts`.
+  Found, older than the chunk: the my-instrument sweep fails in 1 s (`MyInstrumentError: written
+  range must lie within 36 to 96`), same on the old config, so an issue is to be filed. Risk: a bare
+  `vitest run` now runs every project, sweeps included (documented). Figures: 1 agent, 72 tool
+  calls, 7.4M tokens in / 43k out, max context 136k, $3.54 at API prices. Every wave 1 chunk merged;
+  wave gate next.
+- 2026-12-03: **wave 1 gate passed** at e1e947a2 (host armenelos, 12 CPUs, shared; 1-min load
+  1.05 → 12.65; after `npm ci`). Three runs of the quality steps, each step rc 0 in every run
+  (M0: `test:e2e` failed in all three). M4: whole run 694 / 720 / 727 s (M0 1,039 / 900 / ~1,114
+  s); unit 157 / 162 / 168 s, 10,745 tests, 700 files (M0 233 / 220 / 303 s); harness builds **2**
+  per run (M0 8); the four Playwright lanes in one call 7.7 / 8.1 / 8.1 min, 1,818 tests (e2e 823
+  passed + 1 skipped; pregeneration 778 + 1 skipped, M0 818 — it now leaves out the harness-free
+  specs; a11y 90; notation 121 + 4 skipped). **M8: 0 failed, 0 flaky** in each run (M0 13 / 6 /
+  4 failed); no harness open past its 15 s bound; no `ERR_NETWORK_CHANGED`. M1 **401,018 B**
+  (entry 345,771, 18 chunks), equal to M0; M2 735,126 raw / 392,901 gz / 373,139 br; M3 75 files,
+  2,147,020 / 887,183 / 810,601 B. The gz/br differences (−1 to +233 B) come only from the entry
+  chunk's hashed name (it embeds the commit id): with M0's name put back, the engraver gives M0's
+  exact figures. Issue **ISS-022** (14b8920d): the my-instrument sweep's ranges predate the clef
+  bound (D294), so 5 of its 7 cases are rejected; test input, not data. Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w1gate/figures.md (volatile).
+- 2026-12-03: **wave 1 sync** (`documentalist`, 76e06e85): `module_lexicon_single_source` 0.3
+  (plugin registered only in `vite.shared.ts`), `module_idle_pregeneration_queue` 0.14 (lane
+  `pregeneration` on port 4176, `VITE_HARNESS_PREGENERATION` gone); `module_jam_code_boundary`
+  unchanged; no link moved, nothing dangling (553 atoms); nothing for the owner. No dependency
+  changed, so no post-change security check. `doc-ids compare main v4.1-w1`: 0 collisions.
+- 2026-12-03: **wave 1 merged into main** on the owner's standing word ("you may merge whenever
+  appropriate"; not pushed). Wave figures: 14 agents, 553 tool calls, 58.1M tokens in / 346k
+  out, max context 258k (the driver), $29.51 at API prices; by chunk 2 $10.65, 3 $5.25, 4 $3.54,
+  outside chunks $9.73 (M0, gate, preflight, sync); no agent over 300k. SEC for chunk 1 done
+  beforehand (PROCEED WITH PINS, cve-watch clear; versions in chunk 1's brief). Open for later:
+  gate M0's M5–M7 (chunks 5, 6, 11); PB after chunk 5; ISS-022. Next: wave 2 (chunks 1, 5, 6, 7),
+  branched from main after this merge.

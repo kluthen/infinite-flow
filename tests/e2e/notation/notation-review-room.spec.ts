@@ -55,7 +55,6 @@ function reviewSystemHeights(page: Page): Promise<number[]> {
 test('a session played in treble clef, written C2 to C4, reviews whole after my instrument is switched to bass clef', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await seedMyInstrument(page, {
     template: 'c-keyboard',

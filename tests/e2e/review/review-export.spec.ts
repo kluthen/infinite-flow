@@ -128,7 +128,6 @@ test.describe('exporting the played notes', () => {
   test('a MIDI file of its own holding the played notes, beside the generated MIDI file with none', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     const downloads = collectDownloads(page)
     await reviewOfSession(page, true)
     await expect(playedNotesToggle(page)).toHaveAttribute('aria-pressed', 'false')
@@ -163,7 +162,6 @@ test.describe('exporting the played notes', () => {
   test('a failed played-notes export shows the export error, which the next export removes', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     const downloads = collectDownloads(page)
     await reviewOfSession(page, true)
     await page.evaluate(() => window.__workspaceHarness.failNextExport())
@@ -199,7 +197,6 @@ test.describe('an export that fails', () => {
   test('the export code failing to load shows the error, with nothing downloaded', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     // The browser reports the aborted fetch of the export code's chunk.
     expectedErrors = [/^console: Failed to load resource: net::ERR_FAILED$/]
     const downloads = collectDownloads(page)
@@ -220,7 +217,6 @@ test.describe('an export that fails', () => {
   test('the file failing to build shows the error, which the next export removes', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     const downloads = collectDownloads(page)
     await gotoSessionHarness(page)
     await fixWallClock(page)

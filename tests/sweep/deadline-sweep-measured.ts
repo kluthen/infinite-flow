@@ -1,5 +1,5 @@
 /**
- * The full look-ahead deadline sweep's timing, run by `npm run test:sweep` (vitest.sweep.config.ts)
+ * The full look-ahead deadline sweep's timing, run by `npm run test:sweep` (Vitest project `sweep`)
  * and never by `npm run test:unit`: each attempt is charged what it really costs on the machine
  * running the sweep, and each swept session is checked against the look-ahead deadline.
  *

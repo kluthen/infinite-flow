@@ -86,7 +86,6 @@ test.afterEach(() => expectNoPageErrors())
 test('the counts, the space and the protection as designed; the empty overview of a first visit', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await stubStorageManager(page, { databaseBytes: 2_621_440, persisted: true })
   await gotoStorageHarness(page)
 
@@ -148,7 +147,6 @@ test('the counts, the space and the protection as designed; the empty overview o
 test('Delete everything: the page reloads into a first visit, the database empty, the remembered controller gone', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   const allowed = { atLoad: { permission: 'granted' as const, devices: [KEYS] } }
   await gotoControllerHarness(page, allowed)
   await clickControllerStatus(page)
@@ -211,7 +209,6 @@ test("the storage-full notice's Your data opens the sheet; the notice stays and 
 test('its openers are disabled during a session; no MIDI note starts one while it is open', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoControllerHarness(page)
   await readyToStart(page)
   await plug(page, KEYS)
@@ -238,7 +235,6 @@ test('its openers are disabled during a session; no MIDI note starts one while i
 test('a failed read offers Delete everything only; data a newer version wrote then closes it, deleting nothing', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page, '?storageRead=fail')
   await openYourData(page)
   await expect(yourDataSheet(page).locator('.alert-notice')).toHaveText(UNREADABLE_NOTICE)
@@ -267,7 +263,6 @@ test('a failed read offers Delete everything only; data a newer version wrote th
 test('two tabs, saving on: after Delete everything in one, the other saves nothing and offers no deletion', async ({
   context,
 }) => {
-  test.setTimeout(180_000)
   const first = await context.newPage()
   const second = await context.newPage()
   const pageErrors = [watchPageErrors(first), watchPageErrors(second)]

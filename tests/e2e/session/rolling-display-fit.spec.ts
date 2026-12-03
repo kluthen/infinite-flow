@@ -143,7 +143,6 @@ async function phraseTwoOfSession(
 test('a look-ahead phrase too wide for the held layout is never drawn: its retry is', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoSessionHarness(page, DESKTOP, PREGENERATION_OFF)
   await readyToStart(page)
   const sessions = await sessionSeeds(page)

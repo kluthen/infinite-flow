@@ -8,6 +8,7 @@
 
 import { expect, test } from '@playwright/test'
 
+import { untilWorkspaceSettled } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import { harnessSnapshot } from '../release/harness-helpers'
 import { readyToStart } from '../session/session-helpers'
@@ -58,7 +59,6 @@ test.afterEach(() => expectNoPageErrors())
 test('created from the tenor template with a name and a changed range: saved, selected, the phrase replaced in its written pitch, and back after a reload', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   const before = await harnessSnapshot(page)
@@ -246,7 +246,6 @@ test.describe('the range is refused live, never clamped', () => {
 test('a name change alone relabels the fourth segment and keeps the phrase; the saved selection still names my instrument', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   await createThroughSheet(page, { template: TENOR_LABEL, name: 'Tenor' })
@@ -265,7 +264,7 @@ test('a name change alone relabels the fourth segment and keeps the phrase; the 
   await expect
     .poll(() => instrumentRecords(page))
     .toEqual([expect.objectContaining({ name: 'Night tenor', template: 'bb-tenor' })])
-  await page.waitForTimeout(300)
+  await untilWorkspaceSettled(page)
   expect(await idleRequests(page)).toHaveLength(requestsBefore)
   const after = await harnessSnapshot(page)
   expect(after.timeline).toBe(before.timeline)

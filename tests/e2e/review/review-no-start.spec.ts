@@ -71,7 +71,6 @@ test.describe('while the Review shows', () => {
   test('neither a Start click nor any note starts a session, and no starting note is named', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await reviewWithController(page)
     const would = await firstAttack(page)
 
@@ -116,7 +115,6 @@ test.describe('the controller from the Review', () => {
   test('the same controller unplugged and plugged back reattaches by itself; nothing starts', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await reviewWithController(page)
 
     await unplugNow(page, KEYS)
@@ -135,7 +133,6 @@ test.describe('the controller from the Review', () => {
 
   // @test-link [[rule_same_controller_reattaches]]
   test('the connection sheet opens over the Review and closes back to it', async ({ page }) => {
-    test.setTimeout(90_000)
     await reviewWithController(page)
 
     await clickControllerStatus(page)

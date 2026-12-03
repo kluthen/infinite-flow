@@ -56,8 +56,8 @@ export async function setRisingTempo(page: Page, on: boolean): Promise<void> {
 
 /**
  * The page URL's search for a spec that scripts or counts every generate call, or every phrase a
- * session requests: pre-generation off, whatever the harness build's default
- * (`VITE_HARNESS_PREGENERATION`, the `test:e2e:pregeneration` lane).
+ * session requests: pre-generation off, whatever the harness page's default (on in the
+ * `pregeneration` Playwright project's lane).
  */
 export const PREGENERATION_OFF = '?pregeneration=off'
 

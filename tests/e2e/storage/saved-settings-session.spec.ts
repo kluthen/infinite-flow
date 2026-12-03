@@ -20,6 +20,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import {
   queueSessionSeeds,
   sessionSeedsDrawn,
@@ -141,7 +142,6 @@ test("the review's format, accompaniment tracks and Played notes switch come bac
 test("a Rising-tempo session's reached tempo does not come back after a reload", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await readyToStart(page)
   await connectDevice(page, KEYS)
@@ -169,7 +169,6 @@ test("a Rising-tempo session's reached tempo does not come back after a reload",
 test("after a session in which Vary settings changed a setting and Rising tempo raised the tempo, a reload shows the player's own values", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await choosePreset(page, 'Jazz')
   await queueSessionSeeds(page, [await settingsMutationSeed(page, REGISTER_ON_PHRASE_3)])
@@ -289,7 +288,6 @@ async function writesIn(page: Page, phase: string): Promise<string[]> {
 test("a write spy on IndexedDB sees no write from Start to the session's end, then the theme and mix changes made during it and the session", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await installWriteSpy(page)
   await gotoSessionHarness(page)
   await readyToStart(page)
@@ -303,8 +301,9 @@ test("a write spy on IndexedDB sees no write from Start to the session's end, th
   await click.click()
   await expect(click).toHaveAttribute('aria-pressed', 'false')
   await clockTo(page, (await sessionTimeline(page)).countInEndsAt + 4)
-  // A write the hold failed to hold would land within a few milliseconds of its change.
-  await page.waitForTimeout(500)
+  // A write the hold failed to hold would start in its change's handler: once the storage is
+  // idle, it is done and the spy has seen it.
+  await untilStorageIdle(page)
   expect(await writesIn(page, 'session')).toEqual([])
 
   await setPhase(page, 'ended')

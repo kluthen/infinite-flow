@@ -1,7 +1,10 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: v1 (2026-12-03): first draft, written from the owner's rulings on the post-v4.0 review
-(spec D621–D627); not yet approved (gate AP).
+Status: approved, v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
+(spec D629, D630); DP done (spec D631); gate V40 replaced: v4.1 starts before v4.0's release,
+which finishes on branch `release-v4.0` (spec D632); M0 at b24f2316, M5–M7 by their chunks
+(spec D633). v1 (2026-12-03): first draft, from the owner's rulings on the post-v4.0 review
+(spec D621–D627).
 
 Written from the [v4.1 master spec](master-spec-v4.1.md) v1.0 draft and the
 [post-v4.0 review](../../../docs/review/post-v4.0-review.md) (main 3e3ca67f). No design set: no
@@ -10,53 +13,47 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 (`~/.local/share/dev_team/references/build-plan-model.md`) through the project's
 [build workflow](../v3/build-workflow.md). No data register: no data preflight.
 
-## Owner confirmation
-
-Still open for the owner (the six review decisions are ruled, spec D622–D627):
-
-1. **AP** — approve the [master spec](master-spec-v4.1.md) and this plan.
-2. **O323** — VexFlow 5.0 → 5.11 inside chunk 8 (half 8b), so the notation is re-baselined once.
-   Proposed: yes, behind gate NB.
-3. **O324** — remove the source-file paths from the lexicon's player-visible text too (about 90
-   more entries). Proposed: yes, in chunk 14.
 
 ## Read first
 
 - **Behaviour is kept** ([master spec §2](master-spec-v4.1.md#2-behaviour-kept)): every seed gives
   the same phrase, the staff draws the same, every asset stays precached, no data version moves,
   both byte budgets stay. A chunk that finds it cannot keep one of these stops and reports.
-- **v4.1 starts after v4.0's release** (gate V40). v4.0's wave 5 (chunk 11b) and release gate come
-  first; nothing here changes v4.0's records.
-- **The dependency ranges are already pinned** before v4.0's release, on branch
-  `deps-pin-ranges` (gate DP); chunk 1 upgrades from those ranges on purpose.
+- **v4.1 runs beside v4.0's end** (spec D632). v4.0's wave 5 (chunk 11b), its gates HT, L1, M5
+  and P5, its release gate and the `v4.0.0` tag run on branch `release-v4.0`, cut from `main`
+  b24f2316, which merges into `main` after the tag. v4.1's waves merge into `main` as usual and
+  never into `release-v4.0`; nothing here changes v4.0's records. A fix that matters to both sides
+  is cherry-picked by decision.
+- **The dependency ranges are already pinned** (gate DP, 75f5a114, merged 2c1b6131); chunk 1
+  upgrades from those ranges on purpose.
 - **TypeScript 7 is not in v4.1** (spec D621): later, once vue-tsc and typescript-eslint support it.
 - **`doc-get` picks this plan by default** once it is on `main` (it takes the highest release).
-  While v4.0's wave 5 runs, the driver reads v4.0's plan with `--plan specs/versions/v4/build-plan.md`.
+  For v4.0's wave 5, the driver reads v4.0's plan with `--plan specs/versions/v4/build-plan.md`.
 
 ## Gates
 
 | Gate | What | Cleared by | Blocks | Status |
 | --- | --- | --- | --- | --- |
-| V40 | v4.0 released (tag `v4.0.0`) | the owner, v4.0's release gate | wave 1 | open |
-| DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact), merged before v4.0's release | the driver, branch `deps-pin-ranges` | chunk 1 | in progress |
-| AP | The owner approves the master spec and this plan | the owner | wave 1 | open |
-| M0 | The baseline figures (all of M1–M8) taken on `main` at the `v4.0.0` tag, in the wave log | the driver, at wave 1's start | every chunk's Done when | open |
+| V40 | Replaced (spec D632): v4.1 starts before v4.0's release, which finishes on branch `release-v4.0` | the owner | nothing | replaced (2026-12-03, spec D632) |
+| DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact) | the driver, branch `deps-pin-ranges` | chunk 1 | done (2026-12-03, 75f5a114, merged 2c1b6131; spec D631) |
+| AP | The owner approves the master spec and this plan | the owner | wave 1 | done (2026-12-03, spec D628) |
+| M0 | The baseline figures at b24f2316, the `release-v4.0` branch point (spec D633), in the wave log: M1–M4 and M8 by the driver at wave 1's start; M5, M6 and M7 by chunks 5, 6 and 11 on their base before any change, logged as M0 rows | the driver; chunks 5, 6, 11 | wave 1 (M1–M4, M8); each chunk's Done when | open |
 | SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 8b's VexFlow, chunk 11's nginx image | `security-advisor` | chunks 1, 8b, 11 | open |
-| O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | open (proposed: yes) |
+| O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
 | NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
 | JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
 | PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | open |
-| O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | open (proposed: yes) |
+| O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
 
 ## Waves
 
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
-| 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | V40, AP, M0; P1 (wave 1's preflight) | planned |
-| 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; DP, SEC (1) | planned |
-| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; O323, SEC (8b, 11); JD at the preflight | planned |
-| 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged; O324 (14) | planned |
+| 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
+| 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | planned |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | planned |
+| 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
 
 The [release gate](#release-gate) follows wave 4. κ = 1, strictly
 ([workflow deltas](#workflow-deltas)). Order inside each wave is by number. Wave 1 comes first
@@ -66,14 +63,9 @@ Jam host files.
 
 ```mermaid
 flowchart LR
-  V40{{V40: v4.0 released}}
-  AP{{AP: plan approved}}
   M0{{M0: baselines}}
-  DP{{DP: ranges pinned}}
   SEC{{SEC: dependency checks}}
-  O323{{O323: VexFlow 5.11}}
   JD{{JD: Jam drift ruling}}
-  O324{{O324: lexicon paths}}
   PB{{PB: perf-investigation deleted}}
   subgraph W1[Wave 1]
     K2[2 Harness open]
@@ -97,21 +89,17 @@ flowchart LR
     K13[13 Validation kit]
     K14[14 Lexicon text]
   end
-  V40 --> W1
-  AP --> W1
   M0 --> W1
   W1 --> W2
-  DP --> K1
   SEC --> K1
   K5 --> PB
   W2 --> W3
-  O323 --> K8
   SEC --> K8
   SEC --> K11
   JD --> K10
   W3 --> W4
   K10 --> K12
-  O324 --> K14
+
 ```
 
 ## Workflow deltas
@@ -152,7 +140,8 @@ branches `v4.1-w<n>` in `/home/bastien/work/infinite_flow-v4.1-w<n>`, chunk bran
 
 ## Measurements and hand checks
 
-Every figure is taken at M0 (the `v4.0.0` tag) and again at the gate of the wave named.
+Every figure is taken at M0 (b24f2316, the `release-v4.0` branch point, spec D633; M5, M6 and M7 by
+chunks 5, 6 and 11 on their base before any change) and again at the gate of the wave named.
 
 ### M1 — The start-up figure
 
@@ -209,7 +198,7 @@ lists as passed on retry, and harness opens that hit their bound. Wave 1's gate,
 
 Status: planned
 Wave: 2
-Depends on: wave 1, DP, SEC
+Depends on: wave 1, SEC
 Architecture capture: none
 
 - **Goal:** the review's safe batch, with the toolchain's two security fixes.
@@ -230,9 +219,14 @@ Architecture capture: none
 
 ### Chunk 2 — The harness opens or fails fast
 
-Status: planned
+Status: merged (w1, 415f4149)
+Record: 6ddb6ece (2a), 661efed2 (2b), merged 415f4149. No deviation; no product code. New
+`tests/e2e/harness-open.ts` (`openHarness`, `reloadUntilReady`) and `harness-open.spec.ts`;
+`tests/e2e/storage-idle.ts` (`untilStorageIdle`, `untilWorkspaceSettled`, `untilNextFrame`);
+190 long timeouts removed, 48 kept (measured over 5 s), 16 unmeasured listed in
+`docs/testing.md`. ISS-016/017/018 resolved, files removed.
 Wave: 1
-Depends on: V40, AP, M0
+Depends on: M0
 Architecture capture: none
 
 - **Goal:** no end-to-end test hangs on a harness that never boots, and the known flaky causes
@@ -264,9 +258,14 @@ Architecture capture: none
 
 ### Chunk 3 — Playwright lanes and one build per harness
 
-Status: planned
+Status: merged (w1, 2f6909a8)
+Record: 5986cfbd, merged 2f6909a8. Projects `e2e` (125 files, 824 tests; a11y, notation and 5
+measure specs excluded by name), a11y, notation, `pregeneration` (113 harness-reaching specs, 779
+tests, port 4176 serving `pregeneration.html`, Chromium maps 4175 → 4176); `retries: 1`, flaky
+tests shown in the summary; `tests/unit/scripts/playwright-lanes.spec.ts` checks the folder against
+`--list`. Also touched `vite.workspace-harness.config.ts`; `VITE_HARNESS_PREGENERATION` removed.
 Wave: 1
-Depends on: V40, AP, M0
+Depends on: M0
 Architecture capture: none
 
 - **Goal:** the end-to-end suite runs from its folder with its lanes as Playwright projects, each
@@ -294,9 +293,14 @@ Architecture capture: none
 
 ### Chunk 4 — One config per tool
 
-Status: planned
+Status: merged (w1, af76545e)
+Record: 530c197f (4a), abd36942 (4b), merged af76545e. Prettier `prettier .` with
+`.prettierignore`; one `vitest.config.ts` (projects unit, unit-dom, perf, sweep,
+my-instrument-sweep, measure-sweep) over `vite.shared.ts`; builds byte-identical; test counts
+unchanged (unit 10,745); unit wall 163 s (M0 248 s). Deviations: unit split into `unit` (node)
+and `unit-dom` (jsdom); 14 specs carry `// @vitest-environment jsdom`.
 Wave: 1
-Depends on: V40, AP, M0
+Depends on: M0
 Architecture capture: none
 
 - **Goal:** one prettier list, one Vitest config over one shared Vite base, and unit tests in
@@ -402,7 +406,7 @@ Architecture capture: none
 
 Status: planned
 Wave: 3
-Depends on: wave 2, SEC (8b), O323 (8b), NB
+Depends on: wave 2, SEC (8b), NB
 Architecture capture: how the engraver loads its fonts: `vexflow/core`, the woff2 assets through
 `FontFace`, the music font's subset and how it is produced, and what "the fonts are loaded" means
 for the layout preflight.
@@ -412,8 +416,8 @@ for the layout preflight.
 - **Scope:** import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
   list generated from the engraver's use, with the OFL licence checked), Academico as woff2 (the
   grounding found no bold weight set in the notation code: drop the bold face if unused); fonts
-  hashed and precached; the engraving still waits for them. 8b, if O323 says yes: VexFlow 5.11
-  and the notation baselines redone. Out: the text fonts.
+  hashed and precached; the engraving still waits for them. 8b (spec D629): VexFlow 5.11 and the
+  notation baselines redone, each moved baseline shown to the owner as images. Out: the text fonts.
 - **Files:** `src/notation/vexflow-engraver.ts`, the font assets and the subset script under
   `scripts/`, `vite.config.ts` (precache patterns, only if woff2 is not covered), the notation
   unit tests, `tests/e2e/notation/` baselines (8b), `tests/e2e/release/offline-and-fonts.spec.ts`,
@@ -427,8 +431,7 @@ for the layout preflight.
   same order; `verify:boundaries` passes with the 800 KiB budget; 8a moves no notation baseline;
   hand check HN finds no empty box; the offline journey passes.
 - **Verification:** chunk checks; `npm run test:notation`; HN; M2.
-- **Split rule:** 8a the fonts and the subset on VexFlow 5.0; 8b VexFlow 5.11 and the re-baseline
-  (only on O323's yes).
+- **Split rule:** 8a the fonts and the subset on VexFlow 5.0; 8b VexFlow 5.11 and the re-baseline.
 
 ### Chunk 9 — Upgrade steps on demand
 
@@ -572,13 +575,13 @@ per-field fallback) and its vocabulary.
 
 Status: planned
 Wave: 4
-Depends on: wave 3, O324 (paths half)
+Depends on: wave 3
 Architecture capture: none
 
 - **Goal:** the lexicon page shows the player no decision, question or issue ID (spec D627).
 - **Scope:** the entries' player-visible text (the `in_infinite_flow` field) rewritten by the
   lexicon's owners (`documentalist`, `ux-writer`) on the chunk's branch; a unit test that fails on
-  an ID in any non-Internal entry's shown text; the source-file paths too if O324 says yes. Out:
+  an ID or a source-file path in any non-Internal entry's shown text (spec D630). Out:
   Internal entries; the meaning of any entry.
 - **Files:** `docs/music/lexicon.md`, a unit test beside the lexicon parser
   (`parse-lexicon.ts`/`shown-entries.ts`).
@@ -586,7 +589,7 @@ Architecture capture: none
 - **Atoms:** `module_lexicon_single_source`, `req_lexicon_page`.
 - **Revisions:** none.
 - **Done when:** the test finds no match of `\b(?:[DOS]\d{2,4}|ISS-\d+)\b|[Ss]pec decision` in
-  shown text (47 entries at M0), nor of file paths if O324 says yes; the lexicon end-to-end specs
+  shown text (47 entries at M0), nor of source-file paths (about 90 entries); the lexicon end-to-end specs
   pass.
 - **Verification:** chunk checks; the lexicon specs.
 

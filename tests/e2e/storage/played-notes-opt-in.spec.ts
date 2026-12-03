@@ -21,6 +21,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { untilStorageIdle } from '../storage-idle'
 import { watchPageErrors } from '../controller/controller-helpers'
 import {
   HELD_NOTE_SECONDS,
@@ -172,7 +173,6 @@ test.describe('Keep my played notes', () => {
   test('off: the session is kept without its played notes, and after a reload its Review has no lane', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await playedSession(page)
     await expect(keepPlayedNotesToggle(page)).toHaveAttribute('aria-pressed', 'false')
     await expect(deletePlayedNotesButton(page)).toHaveCount(0)
@@ -188,7 +188,6 @@ test.describe('Keep my played notes', () => {
   test('on: the played notes are kept and come back after a reload, times from the session start', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     const { firstOnset } = await playedSession(page)
@@ -210,7 +209,6 @@ test.describe('Keep my played notes', () => {
   test("switched on in the just-ended session's Review, keeps that session's played notes too", async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await playedSession(page)
     const key = await untilKept(page)
 
@@ -233,7 +231,6 @@ test.describe("Delete played notes: one session's", () => {
   test('after its confirmation, deletes them and nothing else in one batch; a refused batch changes nothing', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await playedSession(page)
@@ -274,7 +271,6 @@ test.describe("Delete played notes: one session's", () => {
   })
 
   test('reads at the change: a session pinned meanwhile stays pinned', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await playedSession(page)
@@ -291,7 +287,6 @@ test.describe("Delete played notes: one session's", () => {
   })
 
   test('to a session deleted meanwhile, writes nothing and recreates nothing', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await playedSession(page)
@@ -319,7 +314,6 @@ test.describe('Keep my played notes turned off with played notes kept', () => {
   test('asks; Keep them keeps them; Delete them deletes every one, an unreadable session’s included, and nothing else', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await playedSession(page)
@@ -380,7 +374,6 @@ test.describe('Keep my played notes turned off with played notes kept', () => {
   test('with none kept, as read at the switch (another tab deleted the session), nothing opens', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await playedSession(page)
@@ -403,7 +396,6 @@ test.describe('while saving is off, or a change is refused', () => {
   test('saving off: the switch changes for the visit only, nothing is written, nothing asked, no deletion offered', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await playedSession(page, '?storageRead=fail')
     expect(await page.evaluate(() => window.__workspaceHarness.storage.savingState())).not.toBe(
       'on',
@@ -415,7 +407,7 @@ test.describe('while saving is off, or a change is refused', () => {
     await expect(deletePlayedNotesButton(page)).toHaveCount(0)
     await keepPlayedNotesToggle(page).click()
     await expect(keepPlayedNotesToggle(page)).toHaveAttribute('aria-pressed', 'false')
-    await page.waitForTimeout(300)
+    await untilStorageIdle(page)
 
     await expect(sheet(page)).toHaveCount(0)
     expect(await portChanges(page)).toBe(0)
@@ -424,7 +416,6 @@ test.describe('while saving is off, or a change is refused', () => {
   test('a refused change stays in memory for the visit, and the notice row tells it', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await playedSession(page)
     const key = await untilKept(page)
     await page.evaluate(() => window.__workspaceHarness.storage.refuseSaves('other'))

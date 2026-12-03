@@ -132,7 +132,6 @@ for (const { name, from, to, layout, keys } of RESIZES) {
   // @test-link [[module_session_staff_refill]]
   // @test-link [[rule_session_layout_fixed_at_start]]
   test(`${name}: both systems re-engrave in place, in the held layout`, async ({ page }) => {
-    test.setTimeout(120_000)
     const before = await runningAtBarTwo(page, from, layout)
     expect(drawnKeys(before)).toEqual(keys)
     expect(before.top?.bandMeasure).toBe(1)

@@ -192,7 +192,6 @@ test('five kept sessions: one row each, newest first, exactly as designed, no pe
 test('each row opens its Review and All sessions returns to it; pin, unpin, delete from the rows', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   const [first, second] = await twoKeptSessions(page)
   const [date1, date2] = [
     await sessionDateOf(page, startAt(1)),
@@ -260,7 +259,6 @@ test('each row opens its Review and All sessions returns to it; pin, unpin, dele
 test("a Review's Delete session lands on the list, its empty state included, focus on its title", async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await sessionAt(page, startAt(1))
   const first = await keyStartedAt(page, startAt(1))
@@ -289,7 +287,6 @@ test("a Review's Delete session lands on the list, its empty state included, foc
 test('a row whose body read the device refuses shows its note and keeps focus; it opens later', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await twoKeptSessions(page)
   const date1 = await sessionDateOf(page, startAt(1))
   await showListFromCueRow(page)
@@ -314,7 +311,6 @@ test('a row whose body read the device refuses shows its note and keeps focus; i
 test('after a reload, a refused read of Review last session shows the list, its row failed', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   await sessionAt(page, startAt(1))
   await untilKept(page, 1)
@@ -335,7 +331,6 @@ test('after a reload, a refused read of Review last session shows the list, its 
 test('a kept session whose summary cannot be read has no row; alone, neither link shows', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   await page.evaluate(() =>
     window.__workspaceHarness.storage.seedUnreadableKeptSession('session-1-1'),
@@ -399,7 +394,6 @@ test.describe('after a reload, no row for a session that was not saved', () => {
   }
 
   test('after a refused first save, neither link shows', async ({ page }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await page.evaluate(() => window.__workspaceHarness.storage.refuseSaves('other'))
     await sessionAt(page, startAt(1))

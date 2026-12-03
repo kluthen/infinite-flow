@@ -135,7 +135,6 @@ test.describe('a stale phrase 1 at Start', () => {
   test('asks, then Start with this phrase plays phrase 1 as it was and phrase 2 in the new key', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     const lines = replayKeyLines(page)
     const downloads = collectDownloads(page)
     await gotoSessionHarness(page)

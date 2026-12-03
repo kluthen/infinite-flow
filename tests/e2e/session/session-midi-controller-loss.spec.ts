@@ -177,7 +177,6 @@ test.describe('a controller lost while the session runs', () => {
   test('the banner counts down; the same device back clears it; silence counts from then', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await readyWithKeys(page)
     const starting = (await sessionState(page)).startingNote
     if (starting === null) throw new Error('no starting note is named')
@@ -215,7 +214,6 @@ test.describe('a controller lost while the session runs', () => {
   test('no replug: a different device changes nothing, and the session ends at 30 s', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await readyWithKeys(page)
     await startSession(page)
     await toRunning(page)
@@ -285,7 +283,6 @@ test.describe('a controller lost while the session runs', () => {
   test('the phrase keeps playing at tempo through the countdown and after the same device is back', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await readyWithKeys(page)
     await startSession(page)
     await untilReady(page, 2)
@@ -329,7 +326,6 @@ test.describe('a controller lost mid-session and still away when the session end
   test('ended by the 30-second rule: still selected in the Review, it reattaches there when back', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await readyWithKeys(page)
     await startSession(page)
     await untilReady(page, 2)
@@ -352,7 +348,6 @@ test.describe('a controller lost mid-session and still away when the session end
   test('ended by Stop during the countdown: still selected in the Review, it reattaches there when back', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await readyWithKeys(page)
     await startSession(page)
     await untilReady(page, 2)

@@ -317,7 +317,6 @@ test('Start Jam clicked while listening still starts, and listening ends', async
 // @test-link [[rule_jam_tap_in_listening]]
 // @test-link [[module_jam_idle_notes]]
 test("taps sound nothing and never reach a fresh Jam's doodle", async ({ page }) => {
-  test.setTimeout(120_000)
   await gotoJamIdle(page)
   const first = await pressTaps(page, [])
   await controllerNote(page, 60, first + 0.5)
@@ -351,7 +350,6 @@ test("taps sound nothing and never reach a fresh Jam's doodle", async ({ page })
 test("with a kept doodle, taps (its phrase 1's first note included) start nothing and change no phrase", async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await freshJamReviewed(page)
   await closeReview(page)

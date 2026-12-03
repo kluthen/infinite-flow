@@ -258,7 +258,6 @@ test('a mark is a dot the size of --segment-mark-size drawn as the segment’s :
 test('during a session started under Reel at C Mixolydian the marks and the note keep their start state through the count-in and the running session, and after Stop follow the player’s settings again', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await choosePreset(page, 'Reel')
   await readyToStart(page)
@@ -288,7 +287,6 @@ test('during a session started under Reel at C Mixolydian the marks and the note
 test('after Start with this phrase, phrase 1 made at C Ionian under Neutral shows Ionian checked through the count-in and phrase 1 while Reel’s marks and note stay as Start showed them', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoSessionHarness(page)
   await readyToStart(page)
   await expectChecked(page, 'Collection', 'Ionian')

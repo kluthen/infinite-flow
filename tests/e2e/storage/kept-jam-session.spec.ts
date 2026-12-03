@@ -41,6 +41,7 @@ import {
 import { gotoJamIdle, jamToRunning, startJamByClick } from '../session/jam-helpers'
 import { connectDevice } from '../session/session-midi-helpers'
 import { sessionAction } from '../session/session-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import { expectChecked, jamFrame, modeSegment } from '../workspace/jam-mode-helpers'
 import { reviewLink } from '../review/review-helpers'
 import {
@@ -60,9 +61,6 @@ test.beforeEach(({ page }) => {
 })
 
 test.afterEach(() => expectNoPageErrors())
-
-/** How long a save takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 /** What a kept Jam session's body holds of its Jam part. */
 interface StoredJamBody {
@@ -117,7 +115,6 @@ test.describe('a Jam session kept on the device', () => {
   test('with Keep my played notes off: the doodle and its tempo are back after a reload, and no raw doodle note is stored', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await jamThenStop(page)
     const [key] = await untilKept(page, 1)
@@ -185,7 +182,6 @@ test.describe('a Jam session kept on the device', () => {
   test('turned off with a Jam keeping its raw doodle notes, the played notes already kept says the doodles stay; Keep them keeps them', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await gotoJamIdle(page)
@@ -211,7 +207,6 @@ test.describe('a Jam session kept on the device', () => {
   test('Delete session removes the session-wide record, the body with its doodle, and the played notes', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await gotoJamIdle(page)
@@ -235,7 +230,6 @@ test.describe('a Jam session kept on the device', () => {
 test.describe('a Jam in a visit that saves nothing', () => {
   for (const cause of ['an outdated tab', 'a failed read'] as const) {
     test(`in ${cause}: the Jam runs and is reviewed, and nothing is written`, async ({ page }) => {
-      test.setTimeout(120_000)
       if (cause === 'an outdated tab') {
         await gotoJamIdle(page)
         await page.evaluate(() => window.__workspaceHarness.storage.openNewerVersion())
@@ -249,7 +243,7 @@ test.describe('a Jam in a visit that saves nothing', () => {
 
       await jamThenStop(page)
       await expect(keepLine(page)).toHaveText(NOT_SAVED)
-      await page.waitForTimeout(SETTLE_MS)
+      await untilStorageIdle(page)
 
       expect(await portChanges(page)).toBe(from)
       expect(await keyedRecords(page, 'sessionSummaries')).toEqual([])
@@ -269,7 +263,6 @@ test.describe("a Jam session's mark", () => {
   test('its review summary and its row begin with "Jam" and name no preset, after a reload too; a newer one is listed as such', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await jamThenStop(page)
     await expect(reviewPanel(page).locator('p.review-summary')).toHaveText(JAM_SUMMARY)
@@ -295,7 +288,6 @@ test.describe('a Jam session in Your data', () => {
   test('Delete all played notes says the doodles stay and keeps the doodle; Delete everything leaves no Jam session', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoJamIdle(page)
     await seedSettings(page, { keepPlayedNotes: true })
     await gotoJamIdle(page)

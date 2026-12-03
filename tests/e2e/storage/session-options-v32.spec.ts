@@ -362,7 +362,6 @@ const DISCARD_CASES: readonly DiscardCase[] = [
 for (const { name, prepare, apply, lockGroup } of DISCARD_CASES) {
   // @test-link [[rule_pregeneration_discarded_on_change]]
   test(`with pre-generation on, ${name} at Idle empties the prepared phrases`, async ({ page }) => {
-    test.setTimeout(90_000)
     await gotoPregenerationHarness(page)
     // Set before phrase 1 exists, while no queue runs, so the queue fills once, under it.
     await prepare(page)
@@ -396,7 +395,6 @@ for (const { name, prepare, apply, lockGroup } of DISCARD_CASES) {
 test('with pre-generation on and the three set, a tempo change keeps the prepared phrases', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   // Set before phrase 1 exists, while no queue runs, so the queue fills once, under them.
   await setRhythmLock(page, true)

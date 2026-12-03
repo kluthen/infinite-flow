@@ -99,7 +99,6 @@ test('Rising tempo is unavailable, saying why, until a controller is attached', 
 test('with Rising tempo on, each phrase starts and shows at its own tempo, and Stop shows the starting tempo and the tempo reached', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await readyToStart(page)
   await connectDevice(page, KEYS)

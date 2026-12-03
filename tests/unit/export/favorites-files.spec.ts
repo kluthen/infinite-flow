@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The favorites-only export files of a seven-phrase session whose favorites are phrases 2, 5 and
  * 6: each of the three file kinds holds exactly those phrases, in order, numbered 2, 5 and 6,

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Jam's controls, "Shape your Jam": the title, copy and summary line; three groups, Foundation
  * (Tempo 60 to 180 in steps of 10, Written key, Collection, the shared instrument with its range

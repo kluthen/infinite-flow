@@ -17,7 +17,6 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import {
   PHONE,
   phraseAction,
@@ -28,8 +27,15 @@ import {
   toRunning,
 } from '../session/session-helpers'
 import { clockTo, phraseStartsAt } from '../session/session-midi-helpers'
+import { untilStorageIdle } from '../storage-idle'
 import { radio } from '../workspace/helpers'
-import { gotoStorageHarness, harnessReady, reloadHarness, seedSettings } from './storage-helpers'
+import {
+  gotoStorageHarness,
+  openHeldLoad,
+  openStorageHarness,
+  reloadHarness,
+  seedSettings,
+} from './storage-helpers'
 
 const OUTDATED_SAVED_DATA =
   'A newer version of Infinite Flow has saved data on this device. Reload this page to use it; until then, nothing here is saved.'
@@ -41,9 +47,6 @@ const STORAGE_FULL =
   "This device has no room left for the app's data, so something couldn't be saved. Deleting sessions you no longer need frees space."
 const SAVE_FAILED =
   "Something couldn't be saved on this device. The app keeps working, but this change may be lost when the page closes."
-
-/** How long a save, or a notice it raises, takes at most to land on this harness. */
-const SETTLE_MS = 300
 
 /** The notice row's notices. */
 function notices(page: Page): Locator {
@@ -62,9 +65,9 @@ async function expectNotice(page: Page, text: string, buttons: readonly string[]
   await expect(notices(page).getByRole('button')).toHaveText([...buttons])
 }
 
-/** Expect no notice row at all, after giving a late save time to raise one. */
+/** Expect no notice row at all, once the storage is idle, so a late save has raised its notice. */
 async function expectNoNotice(page: Page): Promise<void> {
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   await expect(page.locator('.app-notice-row')).toHaveCount(0)
 }
 
@@ -90,8 +93,7 @@ function refuseSaves(page: Page, kind: 'quota' | 'other' | null): Promise<void> 
 
 /** Open the harness at `search` (an injected read, say), the load ended and mounted. */
 async function gotoWith(page: Page, search: string): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await harnessReady(page)
+  await openStorageHarness(page, search)
 }
 
 /** Change the theme to `option`, a player's change that saves. */
@@ -109,7 +111,7 @@ async function changeTheme(page: Page): Promise<void> {
   const before = await portChanges(page)
   await pickTheme(page, dark === 'true' ? 'Light' : 'Dark')
   await expect.poll(() => portChanges(page)).toBe(before + 1)
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
 }
 
 /** Mark the notice's element, to tell later whether it changed in place. */
@@ -126,7 +128,6 @@ async function expectSameNotice(page: Page): Promise<void> {
 test('data written by a newer version: the outdated notice in its saved-data wording, held still during a session, and no write for the rest of the visit', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await openNewerVersion(page)
   await reloadHarness(page)
@@ -147,7 +148,7 @@ test('data written by a newer version: the outdated notice in its saved-data wor
   await expect(sessionAction(page)).toHaveText('Start session')
   await expect(noticeButton(page, 'Reload')).toBeEnabled()
 
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(0)
 })
 
@@ -195,7 +196,7 @@ test('the database deleted from a second page: the outdated notice in the newer 
 
   // Another tab's Delete everything, as the browser sees it: the database deleted.
   const other = await context.newPage()
-  await other.goto(`${WORKSPACE_HARNESS_URL}?storageLoad=held`)
+  await openHeldLoad(other)
   await other.evaluate(
     () =>
       new Promise<void>((resolve, reject) => {
@@ -208,7 +209,7 @@ test('the database deleted from a second page: the outdated notice in the newer 
   await expectNotice(page, OUTDATED_SAVED_DATA, ['Reload'])
   expect(await savingState(page)).toBe('off-outdated')
   await pickTheme(page, 'Dark')
-  await page.waitForTimeout(SETTLE_MS)
+  await untilStorageIdle(page)
   expect(await portChanges(page)).toBe(0)
 })
 
@@ -229,7 +230,7 @@ for (const read of ['fail', 'slow'] as const) {
     expect(await savingState(page)).toBe('off-unreadable')
 
     await pickTheme(page, 'Light')
-    await page.waitForTimeout(SETTLE_MS)
+    await untilStorageIdle(page)
     expect(await portChanges(page)).toBe(0)
   })
 }
@@ -313,7 +314,6 @@ for (const [first, second] of [
 test('an outdated condition raised during a session shows only once it has ended, and the session keeps its timing', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page)
   await startSession(page)
