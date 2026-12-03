@@ -441,3 +441,14 @@ state.
   deterministic, passed at wave 2. Likely chunk 9's two-row toolbar (Q90's question, in the
   harness). Sent to a `coding-executor` to diagnose (fix only if the jump's code is wrong; a
   space question goes to `ux-writer`).
+- 2026-12-03: Q90 answered by the gate's measurement: chunk 9's two-row toolbar (+52 px) pushed
+  the staff's bottom 33 px off 1024×768, 1 px off 1280×800 (the start's jump correct). Remedy by
+  `ux-writer` under the design delegation, built in wave 3 (driver's call, spec D618, f8d85282):
+  ux D512 d1665bc8 (cue row 4rem from `bp-tablet-landscape` up, frame block padding 8 px
+  everywhere; 48 px won; staff ends 15 px above 768). New Q91 (viewports under ~760 px tall,
+  predates v4.0, not a blocker). Tests aligned 714bbaed (frame 402 px; one visual baseline
+  regenerated after a pixel check: only the 8 px shift and the rounded corners). **Wave 3 gate
+  passed** (run 3 + notation rerun): unit 699 files / 10,741 tests; e2e 817 passed, 1 skipped;
+  a11y 90; notation 121 passed, 4 skipped; atd lint and check pass. **M1 400,844 B in 18 chunks**
+  (+4,507 B on wave 2), entry 345,597 B. HT now only the light's readability (owner, tablet).
+  **M5** with the lights: open, the owner's. Wave sync dispatched.
