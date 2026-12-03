@@ -50,37 +50,48 @@
      Sized in `ch` of the button's own font for the longer label, "Start session" (13
      characters), plus one character of slack, plus `.btn-lg`'s inline padding on both sides. */
   --session-action-inline-size: calc(14ch + 2 * var(--spacing-5));
-  /* The fixed block size of the session cue row between the score toolbar and the staff,
-     present at Idle, during a session and in the Review, whatever it holds (nothing, the
-     starting-note line, the count-in, or a session notice; with a Review kept but not showing,
-     `review-link` at its end, one `.btn` high). Sized for its tallest content, the
-     disconnect banner at `bp-mobile-landscape`, where its sentence (`--text-lg`) wraps to at
-     most two lines and the second line carries the `--text-2xl` countdown at
+  /* v4.0 changed: below `bp-tablet-landscape` only (was every breakpoint).
+     The fixed block size of the session cue row between the score toolbar and the staff below
+     `bp-tablet-landscape`, present at Idle, during a session and in the Review, whatever it
+     holds (nothing, the starting-note line, the count-in, or a session notice; with a Review
+     kept but not showing, `review-link` at its end, one `.btn` high). Sized for its tallest
+     content, the disconnect banner at `bp-mobile-landscape`, where its sentence (`--text-lg`)
+     wraps to at most two lines and the second line carries the `--text-2xl` countdown at
      `--leading-tight`: about 1.875rem + 2.4rem of line boxes, plus `.inline-alert`'s block
      padding (2 x `--spacing-3`), rounded up to the 8pt grid. Fixed, never content-sized, so no
      change of content ever moves the staff. At `bp-mobile-landscape` during a session the
      banner shares the row with `session-cue-actions` (compact Stop and Volume), which narrows
      it, so there it takes its shorter wording (without `session-alert-clause`) and keeps to
-     the same two lines. One value at every breakpoint, the phone included: there is no separate
-     phone cue-row size. Below `bp-tablet-landscape` it is also the largest fixed cost in the
-     phone staff budget below. */
+     the same two lines. It is also the largest fixed cost in the phone staff budget below. */
   --session-cue-row-block-size: 6rem;
+  /* v4.0 new */
+  /* The same row's fixed block size from `bp-tablet-landscape` up, where everything it holds
+     takes one line: the disconnect banner's full sentence, its tallest content, measures about
+     42rem wide at 64rem, the narrowest width of the breakpoint, one line box of about 2.25rem
+     (the `--text-2xl` countdown at `--leading-tight` sets it) plus `.inline-alert`'s block
+     padding (2 x `--spacing-3`), so 3.75rem, rounded up to the 8pt grid; the count-in, a `.btn`
+     and the starting-note line are lower. The two rem it gives back keep both staff systems in
+     view under the mix's two lines on a 1024 x 768 tablet. Fixed, never content-sized, as
+     below the breakpoint. */
+  --session-cue-row-block-size-wide: 4rem;
   /* The space between the session cue row and the staff area under it (`session-cue-row`'s
      `margin-block-end`). Named because the phone staff budget below subtracts it. */
   --session-cue-row-gap: var(--spacing-3);
-  /* The staff frame's chrome: its padding on every side and its border width, the same values
-     as v1. Named because the phone staff budget below subtracts them. */
+  /* The staff frame's chrome: its inline (side) padding and its border width, the same values
+     as v1. Named because the phone staff budget below subtracts the border. */
   --staff-frame-padding: var(--spacing-4);
   --staff-frame-border-width: 1px;
-  /* The staff frame's block (top and bottom) padding below `bp-tablet-landscape`, smaller than
-     `--staff-frame-padding`, which the frame keeps on its inline sides there: on a landscape
-     phone the height limits the staff and the width does not, so the padding above and below
-     gives up its breathing room to the notes. Named because the phone staff budget below
-     subtracts it. */
-  --staff-frame-padding-block-phone: var(--spacing-2);
+  /* v4.0 changed: every breakpoint (was below `bp-tablet-landscape` only, as
+     `--staff-frame-padding-block-phone`; the frame took `--staff-frame-padding` above it).
+     The staff frame's block (top and bottom) padding, smaller than `--staff-frame-padding`,
+     which the frame keeps on its inline sides: the height is what the staff runs short of, on
+     a landscape phone and on a short tablet under the mix's two lines, so the padding above and
+     below gives up its breathing room to the notes; each system position keeps its own room
+     above and below its staff. Named because the phone staff budget below subtracts it. */
+  --staff-frame-padding-block: var(--spacing-2);
   /* The phone staff budget: below `bp-tablet-landscape`, the block size the two staff systems
      may take together. The small viewport height (`100svh`, browser toolbars showing) minus
-     `session-cue-row`, the gap under it, and the staff frame's phone block padding and its
+     `session-cue-row`, the gap under it, and the staff frame's block padding and its
      border, so that
      the cue row and both systems, with the frame around them, always fit together inside the
      viewport: the start jump can always put them wholly in view, and nothing needs scrolling
@@ -106,17 +117,17 @@
      needs more (NOTATION_SYSTEM_POSITION_UNITS in src/domain/notation/staff-layout.ts, the floor
      of planSystemPositionUnits in src/notation/notation-layout-policy.ts), so at the floor two
      systems need
-     2 x 16 spaces x 5 px = 160 px; the cue row (96 px), its gap (12 px), the phone block
+     2 x 16 spaces x 5 px = 160 px; the cue row (96 px), its gap (12 px), the frame's block
      padding (2 x 8 px) and the border (2 x 1 px) add 126 px, so the staff needs about 286 px of
      small viewport height. My instrument's range bound per clef keeps the size at most 24
      spaces, which needs about 366 px. A landscape phone about 360 px tall has about 300 px
      with its toolbar showing, which draws the staff at about 5.4 px per space (about 6.4 px at
      330 px). From `bp-tablet-landscape` up this budget does not apply: the frame keeps v1's
      fixed minimum block size. Applied in components.css as the frame's `max-block-size` (the
-     budget plus the frame's own phone block padding and border). */
+     budget plus the frame's own block padding and border). */
   --staff-systems-phone-block-budget: calc(
     100svh - var(--session-cue-row-block-size) - var(--session-cue-row-gap) - 2 *
-      var(--staff-frame-padding-block-phone) - 2 * var(--staff-frame-border-width)
+      var(--staff-frame-padding-block) - 2 * var(--staff-frame-border-width)
   );
   /* The fixed inline size of a `toggle-button`'s state word ("on" / "off"), so the button keeps
      one width in both states. */

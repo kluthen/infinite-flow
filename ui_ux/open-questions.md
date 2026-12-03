@@ -39,7 +39,10 @@ through the header of [`decisions.md`](decisions.md).
   can occur after all; ux D100 handles it as a failed generation attempt (retried, never a
   notation-error display), so Q16 stays Idle-only.
 
-- **Q90 — does a short tablet still show both staff systems once the mix takes two lines?** The
+- **Q90 — does a short tablet still show both staff systems once the mix takes two lines?**
+  **Closed 2026-12-03 by D512** (kept here until v4.0's archive pass): measured failing at
+  1024 × 768 on the built toolbar; the cue row and the frame's block padding give the line back.
+  The
   two fixed rows (D500) add one toolbar line above the staff from bp-tablet-landscape up, where
   the staff has no height fit (its frame keeps a fixed minimum) and the session's start jumps only
   when the staff's top is out of view. Rough sums from the token source put a landscape Android
@@ -59,3 +62,16 @@ through the header of [`decisions.md`](decisions.md).
   (52 px) and the staff frame's bottom moves from 749 px (already 29 px below the viewport in
   v3.4) to 801 px; at 1280 px a phrase is one system, its ink ending at 621 px. The session's two
   systems were not measured (no session runs headless): the reference tablet still settles it.
+
+- **Q91 — on a viewport shorter than about 760 px from bp-tablet-landscape up, the bottom staff
+  system starts a session below the screen.** Not the mix's doing: the 24rem frame already
+  ended at 749 px in v3.4. After D512 the frame ends at 753 px with the page at its top, so a
+  1280 × 720 viewport (a landscape Android tablet in Chrome, a 768-px laptop screen with its
+  browser bars) still cuts about 24 px of the bottom system's position, and in Jam on a kept
+  doodle `jam-bar` adds its own height above the staff, never measured. The start jump fires
+  only when the staff's top is out of view, and a jump past the header loses Stop on a tablet
+  (D507). Candidates: a start jump of the least distance capped so `session-action` stays
+  wholly in view (new behaviour), or a height fit from bp-tablet-landscape up like the phone's.
+  See `screens/phrase-workspace/handoff.md` (Responsive Behavior: Cue row height) and
+  `flows/play-session/handoff.md` (What the Start Does: Jump). Not a v4.0 blocker: v3.4 behaved
+  so too, and the tablet is still only a candidate (personas).

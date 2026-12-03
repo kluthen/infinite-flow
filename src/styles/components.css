@@ -174,11 +174,13 @@
   /* States: default, loading, ready, fading-out, error, no-room (`staff-no-room`: the
      staff has no room and `room-notice` replaces the score). Hover/focus/active are not
      applicable to the static staff container. */
-  /* The border and padding read the named `--staff-frame-border-width` and
-     `--staff-frame-padding`, because the phone staff budget subtracts them. The fixed minimum
-     block size holds from bp-tablet-landscape up only: below it, the phone block right after
-     this rule removes it, takes the smaller phone block padding and caps the frame at the phone
-     staff budget (see `--staff-systems-phone-block-budget` in
+  /* The border and padding read the named `--staff-frame-border-width`,
+     `--staff-frame-padding-block` and `--staff-frame-padding`, because the phone staff budget
+     subtracts the first two. v4.0 changed: the block padding is `--staff-frame-padding-block`
+     at every breakpoint (was `--staff-frame-padding` from bp-tablet-landscape up), the inline
+     padding `--staff-frame-padding`. The fixed minimum block size holds from
+     bp-tablet-landscape up only: below it, the phone block right after this rule removes it and
+     caps the frame at the phone staff budget (see `--staff-systems-phone-block-budget` in
      theme.css). */
   .staff-frame,
   .staff-ready {
@@ -187,7 +189,7 @@
     border-radius: var(--radius-lg);
     color: var(--color-staff);
     min-block-size: 24rem;
-    padding: var(--staff-frame-padding);
+    padding: var(--staff-frame-padding-block) var(--staff-frame-padding);
   }
   /* Below bp-tablet-landscape, the staff area is sized by the engraving scale, not by
      a fixed minimum. The query is width-only, the same as the notation layout's
@@ -196,10 +198,9 @@
      scale is the largest that fits both the width and the height, never below the legibility
      floor (5 CSS px per staff space, NOTATION_LEGIBILITY_FLOOR_STAFF_SPACE_PX in
      src/domain/notation/staff-layout.ts).
-     The frame has no minimum block size; its block padding drops to
-     `--staff-frame-padding-block-phone` (the inline padding stays `--staff-frame-padding`, since
-     the width does not limit the phone's staff); its maximum is the phone staff budget plus
-     that block padding and its border, so its content box at that maximum is exactly
+     The frame has no minimum block size; its maximum is the phone staff budget plus its block
+     padding (`--staff-frame-padding-block`) and its border, so its content box at that maximum
+     is exactly
      `--staff-systems-phone-block-budget`. The notation layout reads the height budget from the
      frame's computed `max-block-size` (viewport units resolve to CSS px there) minus its padding
      and border; no pixel value is written in application code. Within that ceiling the frame's
@@ -210,11 +211,10 @@
     .staff-frame,
     .staff-ready {
       max-block-size: calc(
-        var(--staff-systems-phone-block-budget) + 2 * var(--staff-frame-padding-block-phone) + 2 *
+        var(--staff-systems-phone-block-budget) + 2 * var(--staff-frame-padding-block) + 2 *
           var(--staff-frame-border-width)
       );
       min-block-size: 0;
-      padding-block: var(--staff-frame-padding-block-phone);
     }
   }
   .staff-empty,
@@ -851,7 +851,9 @@
      (`session-alert`: the disconnect banner, or the struggling notice). It holds one of them at
      a time, plus, on the phone during a session only, `session-cue-actions` at its trailing
      end. Always present, between `score-toolbar` and `staff-viewport`, at one fixed block
-     size at every breakpoint, so no change of content ever moves the staff. Contents appear
+     size on each side of bp-tablet-landscape (`--session-cue-row-block-size` below it,
+     `--session-cue-row-block-size-wide` from it up; v4.0 changed: was the first at every
+     breakpoint), so no change of content ever moves the staff. Contents appear
      and leave with no animation. Not interactive itself, so hover/focus-visible/active/
      disabled do not apply to the row (the buttons in `session-cue-actions` carry their own). */
   .session-cue-row {
@@ -861,6 +863,13 @@
     gap: var(--spacing-3);
     margin-block-end: var(--session-cue-row-gap);
     min-inline-size: 0;
+  }
+  /* v4.0 new: from bp-tablet-landscape up, width-only like the phone blocks (the same boundary
+     as `session-cue-actions`), everything the row holds takes one line, so it is lower. */
+  @media (min-width: 64rem) {
+    .session-cue-row {
+      block-size: var(--session-cue-row-block-size-wide);
+    }
   }
   /* Layout only: each child carries its own states. The phone's compact session actions, at
      the trailing end of `session-cue-row`, rendered from a session's start (count-in

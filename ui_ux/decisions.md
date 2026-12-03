@@ -228,3 +228,15 @@ After the owner's approval (gate A0, build plan v4), on wave branch `v4.0-w1`.
   unchecked, with no phone-only rule, style or token. Now in:
   `screens/phrase-workspace/handoff.md` (Audio mix: The playing light; Cue row: Playing lights
   on a phone; Responsive Behavior: Mix controls placement), both intents' phone paragraphs.
+
+## v4.0 wave 3: Q90's remedy, 2026-12-03
+
+- **D512 (2026-12-03): Q90 fails by measurement; the mix's extra line is won back below the
+  toolbar, the start jump unchanged.** Measured on chunk 9's build: the frame 33 px past a
+  1024 × 768 viewport; the scale is the 12 px maximum there, so the 24rem frame is exactly two
+  systems. A lower cue row from bp-tablet-landscape up (its contents take one line) and the
+  frame's smaller block padding everywhere win 48 px. Rejected: a further start jump (sends
+  Stop above, D507) and a lower frame (smaller notes). Closes Q90. Now in: `src/styles/`
+  (`--session-cue-row-block-size-wide`, `--staff-frame-padding-block`),
+  `screens/phrase-workspace/handoff.md` (Responsive Behavior: Cue row height, Staff frame
+  padding), `screens/phrase-workspace/intent.md` (The Audio Mix).
