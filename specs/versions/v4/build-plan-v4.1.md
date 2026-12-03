@@ -57,7 +57,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | --- | --- | --- | --- |
 | 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
 | 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | merged (2026-12-04) |
-| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | planned |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | in progress |
 | 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
 
 The [release gate](#release-gate) follows wave 4. κ = 1, strictly
