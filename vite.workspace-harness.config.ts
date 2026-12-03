@@ -9,15 +9,51 @@ import { fileURLToPath, URL } from 'node:url'
 
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 import { appVersionDefine } from './scripts/app-version-define.mjs'
 import { lexiconWordsPlugin } from './scripts/lexicon-words-plugin.ts'
 
+/** The built page's root tag, and the same tag with pre-generation on by default. */
+const HTML_TAG = '<html lang="en">'
+const PREGENERATION_HTML_TAG = '<html lang="en" data-harness-pregeneration="on">'
+
+/**
+ * One build, two pages: the build emits `pregeneration.html`, the built `index.html` with the
+ * harness's pre-generation default on, and a preview started with `HARNESS_PREGENERATION=on`
+ * serves it for `/` (the pregeneration lane's port), so that lane needs no build of its own.
+ */
+function pregenerationPage(): Plugin {
+  return {
+    name: 'workspace-harness-pregeneration-page',
+    // After Vite's own HTML plugin, which emits the built index.html.
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const index = bundle['index.html']
+      if (index?.type !== 'asset' || !String(index.source).includes(HTML_TAG))
+        throw new Error(`workspace harness: index.html must open with ${HTML_TAG}`)
+      this.emitFile({
+        type: 'asset',
+        fileName: 'pregeneration.html',
+        source: String(index.source).replace(HTML_TAG, PREGENERATION_HTML_TAG),
+      })
+    },
+    configurePreviewServer(server) {
+      if (process.env.HARNESS_PREGENERATION !== 'on') return
+      server.middlewares.use((request, _response, next) => {
+        const url = new URL(request.url ?? '/', 'http://harness')
+        if (url.pathname === '/' || url.pathname === '/index.html')
+          request.url = `/pregeneration.html${url.search}`
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig({
   define: appVersionDefine(),
   root: 'tests/e2e/workspace-harness',
-  plugins: [vue(), tailwindcss(), lexiconWordsPlugin()],
+  plugins: [vue(), tailwindcss(), lexiconWordsPlugin(), pregenerationPage()],
   resolve: {
     alias: {
       // The harness-only substitute for the lazy engraver loader: same public shape, but can arm

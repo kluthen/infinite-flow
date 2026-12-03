@@ -40,14 +40,19 @@ npx @devcontainers/cli exec --workspace-folder . npm run quality
 
 ## Ports
 
-`forwardPorts` covers everything the app and its test harnesses serve on:
+`forwardPorts` covers the app and its test harnesses, all but 4176, which only Playwright's
+`pregeneration` lane opens inside the container:
 
-| Port | What                                              |
-| ---- | ------------------------------------------------- |
-| 5173 | `npm run dev` (Vite dev server)                   |
-| 4173 | `npm run preview` (production build, `dist/`)     |
-| 4174 | Notation e2e harness (`build:notation-harness`)   |
-| 4175 | Workspace e2e harness (`build:workspace-harness`) |
+| Port | What                                                                           |
+| ---- | ------------------------------------------------------------------------------ |
+| 5173 | `npm run dev` (Vite dev server)                                                |
+| 4173 | `npm run preview` (production build, `dist/`)                                  |
+| 4174 | Notation e2e harness (`build:notation-harness`)                                |
+| 4175 | Workspace e2e harness (`build:workspace-harness`)                              |
+| 4176 | The same workspace harness build, pre-generation on by default (not forwarded) |
+
+The harness ports are `vite preview` servers that Playwright starts on builds made beforehand
+(`npm run build:harnesses`, which `quality` and the `test:*` lane scripts run first).
 
 ## Running the quality gate
 

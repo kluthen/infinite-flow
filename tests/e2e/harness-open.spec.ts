@@ -1,3 +1,4 @@
+// @lint-ignore-atd test tooling: the bounded open of tests/e2e/harness-open.ts; no business rule
 /**
  * The bounded harness open (tests/e2e/harness-open.ts): a dead URL and a page that never becomes
  * ready both fail within the bound, their error naming the URL, the bound and the network and
