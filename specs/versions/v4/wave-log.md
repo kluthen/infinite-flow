@@ -340,3 +340,10 @@ state.
   20.0" paragraph in the contract; the start-up budget before wave 3 (33 B left); M5 needs the parts
   on in the app (switches come with chunk 9). Wave figures: 16 agents, 1,100 tool calls, 158.2M
   tokens in / 881k out, max context 336k (chunk 7's owner), $68.00 at API prices.
+- 2026-12-03: **owner's rulings on the wave 2 report.** Outdated-tab risk accepted (spec D612; the
+  two STABLE rules reworded, riding 20.0.0, gate OT, `documentalist`, before the merge); M5 at wave
+  3's gate (D613); start-up budget: lever study first, then the owner's call (D614, gate B3, blocks
+  chunk 9); branch `v4.0-c1-spike` deleted (D615). `spec-writer` 71d7be29: plan v6, master spec
+  v1.0.4 (§10.4's exception). Sync drift items 2 and 3 (drum worklet error not counted as a part
+  failure; old reverb tail after a quick restart) sent to a `coding-executor` on branch
+  `v4.0-w2-gate-fixes`.

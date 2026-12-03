@@ -254,7 +254,7 @@ item 7); and, in the same run, the lights against the playhead's tolerance (item
 
 Status: built (b79c5c93 on `v4.0-c1-spike`, never merged; closed by gate SPK, spec D608)
 Record: b79c5c93, never merged (spike). M3 on the laptop and hand check HS in the wave log; O322
-closed for B (spec D608). Worktree removed 2026-12-01; branch kept until chunk 6 merges.
+closed for B (spec D608). Worktree removed 2026-12-01; branch deleted 2026-12-03 (spec D615).
 Wave: 1
 Depends on: A0, P1, S1
 Architecture capture: none (nothing is merged)
