@@ -723,7 +723,12 @@ Architecture capture: none
 
 ### Chunk 11a — The lights' off-timing
 
-Status: in progress (w4)
+Status: merged (w4, 066e823b)
+Record: 829a9556, merged 066e823b. No deviation. The hold now counts from the last heard note's
+`until` (notes seen ahead of their start remembered, so a sub-frame note counts); the clock's lead
+left as built (lights and playhead read the same heard time); `MixControls.vue` and
+`transport-session.ts` untouched; the e2e heard-notes model in `part-lights.spec.ts` moved to the
+note's end.
 Wave: 4
 Depends on: wave 3, P4
 Architecture capture: none

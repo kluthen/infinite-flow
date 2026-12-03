@@ -502,3 +502,14 @@ state.
   (`cross-spawn`, `glob`, `minimatch` ×3, `terser`) triaged by `security-advisor` (none shipped,
   none reachable) and patched on branch `deps-security-2026-12-03` (worktree
   /home/bastien/work/infinite_flow-deps), merged into `main` only on the owner's word.
+- 2026-12-03: **chunk 11a merged** (066e823b; 829a9556). Done when met: a 240 BPM unit test at
+  60 fps puts the first dark frame at 1.355 s (window ≥ 1.35, < 1.37; old code 1.3383, a frame
+  early), plus a sub-frame note test; the 7 existing unit tests unchanged; the e2e heard-notes
+  model moved to the note's end (intent unchanged). Checks: vitest lights specs 17, workspace
+  unit folder 1,568; eslint, prettier, typecheck, build; link lint, health, atd lint 0 errors;
+  Playwright lights + mix-controls 36. Clock lead not changed (lights read the playhead's heard
+  time, as `rule_playing_light_follows_heard_sound` asks). **Headless M5 lights row** (VM, 1 min,
+  never gates): max 17.1 ms (on 10.1, off 17.1; was 22.0), playhead 13.8 ms, barline 18.2 ms, 0
+  underruns. Risk: the off edge can still be a frame late less the lead; the owner's laptop M5
+  settles it. Figures: 2 agents, 47 tool calls, 3.2M tokens in / 25k out, max context 98k, $1.73
+  at API prices. Next: chunk 11b waits on HT (device open) and L1; the owner's M5.
