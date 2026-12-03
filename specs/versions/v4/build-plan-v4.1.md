@@ -258,7 +258,7 @@ Architecture capture: none
 
 ### Chunk 3 — Playwright lanes and one build per harness
 
-Status: planned
+Status: in progress (w1)
 Wave: 1
 Depends on: M0
 Architecture capture: none
