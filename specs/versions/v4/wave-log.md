@@ -399,3 +399,14 @@ state.
   waiver (D607) and design delegation: `spec-writer` 091b0907 (spec D617, master spec v1.0.6, plan
   v8), `ux-writer` 42c88551 (ux D511). P3 dispatched (`documentalist`), with the D617 rewordings of
   `req_part_playing_lights` and `req_accompaniment_parts`.
+- 2026-12-03: **gate P3 done** (`documentalist` 24b4615d). Verdicts: chunk 9 proceed, sign-off
+  pending (A2–A4, A6's settings half under C1, applied at the sync with 21.0.0; keep
+  `rule_click_volume_never_silent` true in the two columns; "switches disabled, reading off" must
+  not overwrite saved choices, `rule_saved_setting_is_players_choice`); chunk 10 proceed. D617
+  rewordings: `req_part_playing_lights`, `req_accompaniment_parts` 0.2 DRAFT. For the owner later:
+  `vision_infinite_flow_first_release` still promises a playing light unconditionally (proposed
+  scoping at the sync's VISION amendment). Plan corrections sent to `spec-writer`: chunk 9 Atoms
+  (+ `req_accompaniment_parts`, `rule_part_switch_takes_effect`,
+  `rule_session_start_never_waits_for_sound_library`); chunk 10 Atoms (+
+  `rule_accompaniment_export_parts`, `rule_earlier_kept_sessions_export_backing_only`,
+  `module_review_export_pipeline`); chunk 10 Scope (the saved preference key keeps its name).
