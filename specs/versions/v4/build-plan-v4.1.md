@@ -45,7 +45,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
 | NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
 | JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
-| PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | open |
+| PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
 
@@ -336,7 +336,10 @@ Architecture capture: none
 
 ### Chunk 5 — The rhythm memo bounded
 
-Status: in progress (w2)
+Status: merged (w2, 77ad82a7)
+Record: 669ce19b (capture), 455e97d9, merged 77ad82a7. Size-estimated LRU, cap = the entry in use
+plus 104,857,600 B; M5 916.4 MiB before (this method's M0) → 75.2 MiB at the end, 145.9 MiB peak
+(bound 215.8 MiB); outputs identical (corpus guard passes). Gate PB cleared.
 Wave: 2
 Depends on: wave 1
 Architecture capture: DRAFT atom `module_rhythm_domain_memo_bound`: the memo's bound: how an
@@ -369,7 +372,7 @@ it before code.
 
 ### Chunk 6 — The worker's reply trimmed
 
-Status: planned
+Status: in progress (w2)
 Wave: 2
 Depends on: wave 1
 Architecture capture: DRAFT atom `api_generation_worker_reply`: the worker reply's wire shape:

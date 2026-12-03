@@ -144,3 +144,23 @@ last.
   `security-advisor`: the deepmerge `[[ignore]]` in `.tech` looks dead (advisory no longer matches
   4.3.1), owner's call at the next triage. Figures: 4 agents, 53 tool calls, 2.8M tokens in / 22k
   out, max context 79k, $1.87 at API prices. Chunk 5 next.
+- 2026-12-03: **chunk 5 merged** (77ad82a7; 669ce19b capture, 455e97d9). Capture
+  `module_rhythm_domain_memo_bound` (DRAFT) settled by the chunk owner: entry size estimated at
+  store time, 1.5 B per character of the candidates' identity strings (no-plan entry 0; the
+  bars-keyed domain and tie-key plan live in WeakMaps keyed by the candidate list and leave with
+  it; factor calibrated: 1,078 MiB estimated against 916 MiB measured); cap = the entry in use +
+  104,857,600 B, LRU eviction after each store; "in use" = last returned by a lookup or last stored
+  by a completed prewarm; a hit and `beginBuild` on a stored setting refresh recency. **M5**
+  (every setting visited): M0 **916.4 MiB** retained by this method (the review's 745 MiB used
+  another); after **75.2 MiB** at the end, **145.9 MiB** peak, within the cap plus the largest
+  entry (215.8 MiB; largest entry 57.9 MiB, Sixteenth / Heavily varied / Sparse / Straight /
+  Edge). New unit tests: setting in use kept, LRU evicted, rebuilt entry strictly equal; a 0-byte
+  budget gives the unbounded memo's outcomes. Corpus guard: 70 + 401 tests pass. Warm generation
+  median 2.2 / p90 11.4 / max 50.3 ms against the doc's 1.6 / 9.3 / 42.2 (one run, loaded machine,
+  2026-12-03; recorded in `docs/generation-latency.md`). Unit 10,750 passed. Risk: a revisit after
+  eviction pays a cold rebuild (≤ about 0.5 s; prewarm hides it). **Variant B** (review §2.0): the
+  bound changes no output and keeps the full ranked list, so variant B stays not adopted; **gate
+  PB cleared**: branch `perf-investigation` (11e94120, local only) deleted. For the sync: the
+  Revisions to `module_generation_prewarm` and `entity_rhythm_candidate_domain`; `spec-writer`
+  rewords generative-process.md §8 and D442's premise (D622). Figures: 4 agents, 86 tool calls,
+  6.8M tokens in / 54k out, max context 135k, $3.68 at API prices. Chunk 6 next.
