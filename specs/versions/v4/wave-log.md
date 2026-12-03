@@ -433,3 +433,11 @@ state.
   note's part labels duplicate `PART_SWITCHES`' (typed by part). Figures: 2 agents, 91 tool calls,
   6.9M tokens in / 45k out, max context 110k, $4.02 at API prices. Every wave 3 chunk merged: wave
   gate starts. HT build for the owner: detached worktree `../infinite_flow-ht` at c1858313.
+- 2026-12-03: **wave 3 gate** (this machine). Run 1 stopped at lint:health: `ReviewPanel.vue` 12
+  atom ids (limit 10) from chunk 10; fix 9e3646c5 (`use-accompaniment-tracks-note.ts`). Run 2:
+  699 files / 10,741 unit tests passed; build; `verify:boundaries` passed; **M1 400,844 B in 18
+  chunks** (+4,507 B on wave 2's 396,337 B), entry 345,597 B (+4,507 B); e2e 815 passed, 1
+  skipped, 2 failed: `jam-fresh.spec.ts:306` (both starts), "Jam's staff in view" false,
+  deterministic, passed at wave 2. Likely chunk 9's two-row toolbar (Q90's question, in the
+  harness). Sent to a `coding-executor` to diagnose (fix only if the jump's code is wrong; a
+  space question goes to `ux-writer`).
