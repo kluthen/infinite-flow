@@ -26,6 +26,7 @@ import { writeFileSync } from 'node:fs'
 import { expect, type Page, test } from '@playwright/test'
 
 import { generateShownPhrase } from '../audio/audio-harness-helpers'
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import {
   DENSEST_SETTING,
@@ -130,8 +131,9 @@ async function readyRealAudioSession(
   tempo: number,
   settings: readonly (readonly [group: string, option: string])[],
 ): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=real`)
-  await page.waitForFunction(() => window.__workspaceHarness?.session.loaded() === true)
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?audio=real`, {
+    ready: () => window.__workspaceHarness?.session.loaded() === true,
+  })
   for (const [group, option] of settings) await radio(page, group, option).click()
   const stepper = page.getByRole('spinbutton', { name: 'Tempo' })
   await stepper.focus()

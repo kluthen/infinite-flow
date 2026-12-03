@@ -221,7 +221,6 @@ test('Delete everything names the presets and deletes them all, an unreadable re
 
 // @test-link [[req_your_data]]
 test('Delete all played notes and Delete every session leave every preset', async ({ page }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await seedAndReload(page, [LATE_NIGHT, EARLY_MORNING], EARLY_MORNING)
   await playSession(page)

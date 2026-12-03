@@ -33,6 +33,7 @@ import path from 'node:path'
 
 import { chromium, expect, test, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import { measuredCounts, timingPlayerPreset } from './timing-player-presets'
 
@@ -89,10 +90,15 @@ interface TimingRow {
   readonly warmMs: readonly number[]
 }
 
+/** The bound on one open: a timed read of the largest counts on a loaded machine, still bounded. */
+const TIMED_OPEN_BOUND_MS = 120_000
+
 /** Open the harness in `page` and wait until the load has ended and the app mounted. */
-async function openHarness(page: Page): Promise<void> {
-  await page.goto(WORKSPACE_HARNESS_URL)
-  await page.waitForFunction(() => typeof window.__workspaceHarness !== 'undefined')
+async function openTimedHarness(page: Page): Promise<void> {
+  await openHarness(page, WORKSPACE_HARNESS_URL, {
+    ready: () => typeof window.__workspaceHarness !== 'undefined',
+    boundMs: TIMED_OPEN_BOUND_MS,
+  })
 }
 
 /**
@@ -136,7 +142,7 @@ async function seedProfile(
 ): Promise<void> {
   const context = await chromium.launchPersistentContext(profile)
   const page = await context.newPage()
-  await openHarness(page)
+  await openTimedHarness(page)
   const seeded = Array.from({ length: presets }, (_, index) =>
     timingPlayerPreset(index, data.withLevels),
   )
@@ -150,7 +156,7 @@ async function seedProfile(
   )
   await seedPlayerPresets(page, seeded.slice(0, PLAYER_PRESET_LIMIT))
   const secondTab = await context.newPage()
-  await openHarness(secondTab)
+  await openTimedHarness(secondTab)
   await seedPlayerPresets(secondTab, seeded.slice(PLAYER_PRESET_LIMIT))
   await context.close()
 }
@@ -159,7 +165,7 @@ async function seedProfile(
 async function timeProfile(profile: string, presets: number, sessions: number): Promise<TimingRow> {
   const context = await chromium.launchPersistentContext(profile)
   const page = await context.newPage()
-  await openHarness(page)
+  await openTimedHarness(page)
   const coldMs = await lastLoadMs(page, presets, sessions)
   const warmMs: number[] = []
   for (let load = 0; load < WARM_LOADS; load++) {

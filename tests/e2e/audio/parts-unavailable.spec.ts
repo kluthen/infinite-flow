@@ -10,10 +10,9 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import { audioMix, audioNow, generateShownPhrase } from './audio-harness-helpers'
 import { sessionAction, sessionState } from '../session/session-helpers'
-import { harnessReady, storedSettings, untilStored } from '../storage/storage-helpers'
+import { openStorageHarness, storedSettings, untilStored } from '../storage/storage-helpers'
 
 /** The note's words. */
 const NOTE_TEXT = "Their sounds didn't load. Check that you're online, then reload the page."
@@ -48,8 +47,7 @@ function partsNote(page: Page): Locator {
 /** Land on the harness with `search`, at a laptop's size, its controller loaded. */
 async function gotoHarness(page: Page, search = ''): Promise<void> {
   await page.setViewportSize(DESKTOP)
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await harnessReady(page)
+  await openStorageHarness(page, search)
 }
 
 /** The sound library's state now. */

@@ -234,7 +234,6 @@ test("the seven controls show Neutral's levels on a first visit and set each fig
 test('a level change with a preset selected makes Custom, discards every pre-generated phrase and keeps the phrase on screen', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   await untilQueueFull(page)
@@ -265,7 +264,6 @@ test('a level change with a preset selected makes Custom, discards every pre-gen
 test('during a session the group is read-only and a figure step shows as that level changing in place at its phrase', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   await queueSessionSeeds(page, [await settingsMutationSeed(page, FIGURE_STEP_ON_PHRASE_3)])
   await readyToStart(page)

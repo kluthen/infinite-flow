@@ -625,7 +625,6 @@ test.describe('a session under a network and storage spy', () => {
   test('a fresh Jam with its doodle and phrase 1 played stores its doodle and no raw doodle note while Keep my played notes is off', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await installPrivacySpy(page)
     await gotoJamIdle(page)
     await startJamByClick(page)

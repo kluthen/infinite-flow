@@ -61,7 +61,9 @@ a layer, a script, a harness seam, a fake or a fixture updates this document in 
 
 ### The `test:e2e` file list
 
-`test:e2e` names its specs one by one: `tests/e2e/startup.spec.ts`, seventeen files in
+`test:e2e` names its specs one by one: `tests/e2e/startup.spec.ts`,
+`tests/e2e/harness-open.spec.ts` (the bounded harness open of `tests/e2e/harness-open.ts`, which
+every open helper of the workspace harness goes through), seventeen files in
 `tests/e2e/workspace/`, the eleven audio specs in `tests/e2e/audio/` (`audio-transport.spec.ts`,
 `audio-transport-mix.spec.ts`, `audio-transport-real.spec.ts`, `sound-library-real.spec.ts`,
 `audio-backing.spec.ts`, `audio-guide.spec.ts`, `parts-played.spec.ts`, `mix-controls.spec.ts`,

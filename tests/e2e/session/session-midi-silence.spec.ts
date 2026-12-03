@@ -49,7 +49,6 @@ async function startByStartingNote(page: Page): Promise<number> {
 test.describe('with a controller: more than 30 s without a note ends the session', () => {
   // @test-link [[rule_silence_timeout_ends_session]]
   test('counted from the starting note: running at 29.9 s, ended by 30.1 s', async ({ page }) => {
-    test.setTimeout(90_000)
     const startedAt = await startByStartingNote(page)
 
     await clockTo(page, startedAt + 29.9)
@@ -65,7 +64,6 @@ test.describe('with a controller: more than 30 s without a note ends the session
 
   // @test-link [[rule_silence_timeout_ends_session]]
   test('any later note, even a wrong one, counts again from its onset', async ({ page }) => {
-    test.setTimeout(90_000)
     const startedAt = await startByStartingNote(page)
     await clockTo(page, startedAt + 20)
     // No phrase expects this pitch: any played note counts.
@@ -86,7 +84,6 @@ test.describe('with a controller: more than 30 s without a note ends the session
 test.describe('sessions that never time out', () => {
   // @test-link [[rule_silence_timeout_ends_session]]
   test('started with Start and no note played: still running after 61 s', async ({ page }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await connectDevice(page, KEYS)
     await readyToStart(page)
@@ -103,7 +100,6 @@ test.describe('sessions that never time out', () => {
 
   // @test-link [[rule_silence_timeout_ends_session]]
   test('with no controller: still running after 61 s', async ({ page }) => {
-    test.setTimeout(90_000)
     await gotoSessionHarness(page)
     await readyToStart(page)
     await startSession(page)

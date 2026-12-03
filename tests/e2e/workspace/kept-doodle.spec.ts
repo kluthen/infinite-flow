@@ -128,7 +128,6 @@ async function lastSessionPhraseOne(page: Page): Promise<string | undefined> {
 test('round twice on one doodle: kept at Idle, a Jam on it with no capture, kept again after its end', async ({
   page,
 }) => {
-  test.setTimeout(240_000)
   await gotoJamIdle(page)
   await expect(jamBar(page)).toHaveCount(0)
 
@@ -194,7 +193,6 @@ test('round twice on one doodle: kept at Idle, a Jam on it with no capture, kept
 test('a Jam setting changed at Idle writes phrase 1 again through Loading; the tempo does not; no out-of-date prompt', async ({
   page,
 }) => {
-  test.setTimeout(240_000)
   await gotoJamIdle(page)
   await freshJamReviewed(page)
   await closeReview(page)
@@ -244,7 +242,6 @@ test('a Jam setting changed at Idle writes phrase 1 again through Loading; the t
 test('a Jam on the kept doodle Stopped in its count-in: the same phrase 1 shows again, the doodle kept', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await freshJamReviewed(page)
   await closeReview(page)

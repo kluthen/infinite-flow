@@ -13,6 +13,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import {
   advanceAudioTo,
@@ -138,8 +139,11 @@ function placed(note: WorkspaceHarnessPartNote): PlacedPartNote {
 
 /** Land on the harness with real audio and the library in `mode`, the session controller loaded. */
 async function gotoRealHarness(page: Page, mode: WorkspaceHarnessSoundLibraryMode): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=${mode}&pregeneration=off`)
-  await page.waitForFunction(() => window.__workspaceHarness?.session.loaded() === true)
+  await openHarness(
+    page,
+    `${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=${mode}&pregeneration=off`,
+    { ready: () => window.__workspaceHarness?.session.loaded() === true },
+  )
 }
 
 /** Wait on the real audio clock until it passes `t`. */
@@ -254,8 +258,7 @@ test("a fresh Jam's parts start with its phrase 1, none before", async ({ page }
 
 // @test-link [[rule_stop_ends_session]]
 test("Stop fades the session's bus out and ends the parts' drum kit", async ({ page }) => {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=real`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness?.audio !== 'undefined')
+  await gotoAudioHarness(page, 'real')
   await generateShownPhrase(page, PHRASE_SEED)
   await switchOn(page, PARTS)
   const { countInEndsAt } = await startAudio(page)
@@ -344,8 +347,9 @@ test('a part whose sounds throw mid-session is sent nothing more and kept off', 
 test('a library ready mid-session lets the parts join at the next phrase start, the backing kept on oscillators', async ({
   page,
 }) => {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=loading`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness?.soundLibrary !== 'undefined')
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=loading`, {
+    ready: () => typeof window.__workspaceHarness?.soundLibrary !== 'undefined',
+  })
   await generateShownPhrase(page, PHRASE_SEED)
   await switchOn(page, PARTS)
   const { countInEndsAt } = await startAudio(page)

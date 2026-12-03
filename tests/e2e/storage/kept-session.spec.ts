@@ -226,7 +226,6 @@ test.describe('the session saved at its end', () => {
     test(`with ${changed ? 'a setting' : 'no setting'} changed during it: nothing from Start to the end, then ${changed ? 'the settings, then ' : ''}one transaction for the session`, async ({
       page,
     }) => {
-      test.setTimeout(90_000)
       await installTransactionSpy(page)
       await gotoStorageHarness(page)
       await readyToStart(page)
@@ -264,7 +263,6 @@ test.describe('the session saved at its end', () => {
 test('each save keeps one unpinned session under its key; a pinned one survives, a damaged one goes', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   await sessionEndedAfter(page, 1)
   const [first] = await untilKept(page, 1)
@@ -303,7 +301,6 @@ test('each save keeps one unpinned session under its key; a pinned one survives,
 
 // @test-link [[module_kept_session_save]]
 test('a session ended in its count-in changes nothing kept', async ({ page }) => {
-  test.setTimeout(90_000)
   await installTransactionSpy(page)
   await gotoStorageHarness(page)
   await sessionEndedAfter(page, 1)
@@ -336,7 +333,6 @@ test.describe("a refusal of the session's save", () => {
     test(`as ${kind}: the end and the Review as usual, ${kind === 'quota' ? 'the storage-full notice' : 'no notice'}`, async ({
       page,
     }) => {
-      test.setTimeout(90_000)
       await gotoStorageHarness(page)
       await readyToStart(page)
       await startSession(page)
@@ -384,7 +380,6 @@ test.describe('with saving off', () => {
     test(`in ${cause}: the end writes and deletes nothing, and the kept session is still there after a reload`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
       await gotoStorageHarness(page)
       await sessionEndedAfter(page, 1)
       const kept = await untilKept(page, 1)
@@ -454,7 +449,6 @@ test.describe('a session cut short by the page going away', () => {
   test('reloaded after phrase 1 has sounded: no new kept session, the kept one stays and opens', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await sessionEndedAfter(page, 1)
     const kept = await untilKept(page, 1)
@@ -476,7 +470,6 @@ test.describe('a session cut short by the page going away', () => {
   test('a pagehide that leaves the page alive: the Review reads not saved and nothing is written, then the page back saves the next session', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await installTransactionSpy(page)
     await gotoStorageHarness(page)
     await sessionEndedAfter(page, 1)

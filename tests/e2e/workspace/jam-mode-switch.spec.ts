@@ -396,7 +396,6 @@ test("Dismiss removes Jam's load-failure notice, session mode as it was", async 
 test('leaving Jam mode returns session mode with its phrase and its ready phrases', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   const queued = await untilQueueFull(page)
@@ -423,7 +422,6 @@ test('leaving Jam mode returns session mode with its phrase and its ready phrase
 test('pre-generation stops while Jam mode shows and resumes after the last ready phrase', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoPregenerationHarness(page)
   await holdBackground(page)
   await readyWithSessionSeed(page, SESSION_SEED)

@@ -33,7 +33,6 @@ test.afterEach(() => expectNoPageErrors())
 test("seventh chord symbols: the Review's staff matches its baseline for a phrase played at Always", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page, DESKTOP)
   expect(await page.evaluate(() => window.__workspaceHarness.storage.savingState())).toBe('on')
   await fixWallClock(page)

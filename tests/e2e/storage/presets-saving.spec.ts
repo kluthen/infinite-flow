@@ -20,7 +20,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { WORKSPACE_HARNESS_URL, harnessSnapshot } from '../release/harness-helpers'
+import { harnessSnapshot } from '../release/harness-helpers'
 import { playSession, summaryOf, untilKept } from '../review/review-tools-helpers'
 import { gotoSessionHarness } from '../session/session-helpers'
 import {
@@ -53,7 +53,7 @@ import { persistCalls, spyOnPersist } from './my-instrument-sheet-helpers'
 import {
   databaseRecords,
   gotoStorageHarness,
-  harnessReady,
+  openStorageHarness,
   reloadHarness,
   storedSettings,
   untilStored,
@@ -322,8 +322,7 @@ test('a visit whose saved data was not read: a preset made there is usable, noth
 }) => {
   await gotoStorageHarness(page)
   await seedAndReload(page, [LATE_NIGHT], LATE_NIGHT)
-  await page.goto(`${WORKSPACE_HARNESS_URL}?storageRead=fail`)
-  await harnessReady(page)
+  await openStorageHarness(page, '?storageRead=fail')
   expect(await savingState(page)).toBe('off-unreadable')
   expect(await yourPresetNames(page)).toEqual([])
   await expectPresetsLastForThePage(page)

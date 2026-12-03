@@ -112,7 +112,6 @@ async function storedLevel(page: Page): Promise<unknown> {
 // @test-link [[req_seventh_chords_level]]
 // @test-link [[rule_settings_saved_on_change]]
 test('the level comes back after a reload at each of its four values', async ({ page }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   expect(await generatedLevel(page)).toBe('off')
 
@@ -168,7 +167,6 @@ test("a saved level differing from the selected built-in's loads as Custom, base
 test('choosing a preset that differs only in its level saves the level with the selection, there and back', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await seedNeutralSevenths(page)
   await reloadHarness(page)
@@ -251,7 +249,6 @@ test('a visit whose read failed starts at Off and writes no level', async ({ pag
 test('a session played at Always, saving on, is kept at Always with no page error', async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoStorageHarness(page)
   expect(await setLevel(page, 'stronglyFavored')).toBe(true)
   await untilStored(page, { [LEVEL_KEY]: 'stronglyFavored' })

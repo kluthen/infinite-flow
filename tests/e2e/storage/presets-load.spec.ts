@@ -20,7 +20,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
 import {
-  WORKSPACE_HARNESS_URL,
   harnessSnapshot,
   queueSessionSeeds,
   settingsMutationSeed,
@@ -40,6 +39,7 @@ import {
   databaseRecords,
   gotoStorageHarness,
   harnessReady,
+  openStorageHarness,
   reloadHarness,
   seedSettings,
   storedSettings,
@@ -189,8 +189,7 @@ async function expectSummary(page: Page, text: string): Promise<void> {
 
 /** Open the harness at `search` (an injected read, say), the load ended and mounted. */
 async function gotoWith(page: Page, search: string): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await harnessReady(page)
+  await openStorageHarness(page, search)
 }
 
 /** The player presets and the Late night selection seeded, for the next load. */
@@ -500,7 +499,6 @@ const FIGURE_STEP_ON_PHRASE_3 = 12
 test('nothing is written during a session, and a level Vary settings moved is not saved', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await queueSessionSeeds(page, [await settingsMutationSeed(page, FIGURE_STEP_ON_PHRASE_3)])
   await readyToStart(page)

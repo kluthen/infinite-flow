@@ -14,12 +14,12 @@ import {
   firstDraw,
   gotoStorageHarness,
   harnessReady,
+  openHeldLoad,
   recordFirstDraw,
   reloadHarness,
   seedSettings,
   shownControls,
 } from './storage-helpers'
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 /** A saved value for one setting of each kind, each differing from its default. */
 const SAVED = {
@@ -111,8 +111,7 @@ test('until the load ends the page shows only its background, then the workspace
   await gotoStorageHarness(page)
   await seedSettings(page, { theme: 'Dark' })
 
-  await page.goto(`${WORKSPACE_HARNESS_URL}?storageLoad=held`)
-  await page.waitForFunction(() => window.__workspaceHarnessHeldLoad !== undefined)
+  await openHeldLoad(page)
   expect(await page.locator('#app').evaluate((app) => app.childElementCount)).toBe(0)
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/)
   const background = await page

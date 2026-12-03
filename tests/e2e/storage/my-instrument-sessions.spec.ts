@@ -512,7 +512,6 @@ test('a clef change saves with no warning and keeps the session; the kept bass-c
 test('a confirmed range change closes the Review of the session that just ended, as Delete session does, and Review last session goes', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   await createThroughSheet(page, { template: TENOR_LABEL, name: MY_NAME })
@@ -547,7 +546,6 @@ test('a confirmed range change closes the Review of the session that just ended,
 test('with only the tenor’s kept sessions, a range change saves at once, with no warning', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoStorageHarness(page)
   await sessionAt(page, startAt(1))
   const tenor = await keyStartedAt(page, startAt(1))

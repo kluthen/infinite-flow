@@ -48,7 +48,6 @@ test.describe('Delete session', () => {
   test('after its confirmation, deletes the session in one batch, and from memory with review-link; Cancel keeps it', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     const [key] = await untilKept(page, 1)
@@ -83,7 +82,6 @@ test.describe('Delete session', () => {
   test('a refused deletion keeps its sheet with its error and the session as it was', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await playSession(page)
     await untilKept(page, 1)
@@ -105,7 +103,6 @@ test.describe('Delete session', () => {
   test('is absent while saving is off; the star and the pin still work, in memory', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page, '?storageRead=fail')
     await playSession(page)
     await expect(keepLine(page)).toHaveText(NOT_SAVED)
@@ -126,7 +123,6 @@ test.describe('a session whose own save failed', () => {
   test('a favorite retries the save; once saved, the keep line takes its pinned wording', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
     await gotoStorageHarness(page)
     await readyToStart(page, 7)
     await startSession(page)

@@ -56,7 +56,6 @@ async function leaveJam(page: Page): Promise<void> {
 test('a Jam at Always asks every attempt at Always and writes seventh chords on the staff', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoJamIdle(page)
   await expect(jamControls(page).locator('.field-label')).toContainText(['Seventh chords'])
   expect(await checked(page)).toBe('Off')
@@ -81,7 +80,6 @@ test('a Jam at Always asks every attempt at Always and writes seventh chords on 
 test("Jam's level and session mode's are set apart, and both survive a reload", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await enterJam(page)
   expect(await checked(page)).toBe('Off')

@@ -58,7 +58,6 @@ test.afterEach(() => expectNoPageErrors())
 test('created from the tenor template with a name and a changed range: saved, selected, the phrase replaced in its written pitch, and back after a reload', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   const before = await harnessSnapshot(page)
@@ -246,7 +245,6 @@ test.describe('the range is refused live, never clamped', () => {
 test('a name change alone relabels the fourth segment and keeps the phrase; the saved selection still names my instrument', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   await createThroughSheet(page, { template: TENOR_LABEL, name: 'Tenor' })

@@ -17,7 +17,6 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import {
   PHONE,
   phraseAction,
@@ -29,7 +28,13 @@ import {
 } from '../session/session-helpers'
 import { clockTo, phraseStartsAt } from '../session/session-midi-helpers'
 import { radio } from '../workspace/helpers'
-import { gotoStorageHarness, harnessReady, reloadHarness, seedSettings } from './storage-helpers'
+import {
+  gotoStorageHarness,
+  openHeldLoad,
+  openStorageHarness,
+  reloadHarness,
+  seedSettings,
+} from './storage-helpers'
 
 const OUTDATED_SAVED_DATA =
   'A newer version of Infinite Flow has saved data on this device. Reload this page to use it; until then, nothing here is saved.'
@@ -90,8 +95,7 @@ function refuseSaves(page: Page, kind: 'quota' | 'other' | null): Promise<void> 
 
 /** Open the harness at `search` (an injected read, say), the load ended and mounted. */
 async function gotoWith(page: Page, search: string): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await harnessReady(page)
+  await openStorageHarness(page, search)
 }
 
 /** Change the theme to `option`, a player's change that saves. */
@@ -126,7 +130,6 @@ async function expectSameNotice(page: Page): Promise<void> {
 test('data written by a newer version: the outdated notice in its saved-data wording, held still during a session, and no write for the rest of the visit', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await openNewerVersion(page)
   await reloadHarness(page)
@@ -195,7 +198,7 @@ test('the database deleted from a second page: the outdated notice in the newer 
 
   // Another tab's Delete everything, as the browser sees it: the database deleted.
   const other = await context.newPage()
-  await other.goto(`${WORKSPACE_HARNESS_URL}?storageLoad=held`)
+  await openHeldLoad(other)
   await other.evaluate(
     () =>
       new Promise<void>((resolve, reject) => {
@@ -313,7 +316,6 @@ for (const [first, second] of [
 test('an outdated condition raised during a session shows only once it has ended, and the session keeps its timing', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page)
   await startSession(page)

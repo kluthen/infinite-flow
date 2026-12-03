@@ -8,12 +8,11 @@
 import { type Page, expect, test } from '@playwright/test'
 
 import { generateAndAwaitReady, radio } from '../workspace/helpers'
-import { WORKSPACE_HARNESS_URL, harnessSnapshot, queueSeeds } from './harness-helpers'
+import { gotoWorkspaceHarness, harnessSnapshot, queueSeeds } from './harness-helpers'
 
 /** Open the harness with the given query string and wait for its API. */
 async function gotoHarnessWith(page: Page, search: string): Promise<void> {
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness !== 'undefined')
+  await gotoWorkspaceHarness(page, search)
 }
 
 /** How many prewarms the page has posted to the real worker so far. */

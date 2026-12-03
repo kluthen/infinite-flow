@@ -77,7 +77,6 @@ async function expectNothingKept(page: Page): Promise<void> {
 test('New doodle lets the doodle go: staff-jam back, focus on Start Jam, the next Jam captures a new doodle', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await doodleKept(page)
 
@@ -96,7 +95,6 @@ test('New doodle lets the doodle go: staff-jam back, focus on Start Jam, the nex
 test('a lost controller keeps the doodle; New doodle then moves focus to controller-status', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await doodleKept(page)
 
@@ -113,7 +111,6 @@ test('a lost controller keeps the doodle; New doodle then moves focus to control
 
 // @test-link [[rule_held_doodle_dropped_on_change]]
 test('leaving Jam mode lets the doodle go, session mode exactly as left', async ({ page }) => {
-  test.setTimeout(180_000)
   await gotoControllerHarness(page, { query: { pregeneration: 'off' } })
   await connectDevice(page, KEYS)
   const left = await page.evaluate(() => window.__workspaceHarness.snapshot())
@@ -135,7 +132,6 @@ test('leaving Jam mode lets the doodle go, session mode exactly as left', async 
 test('deleting the session it comes from in the session list lets the doodle go', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await doodleKept(page)
   await untilKept(page, 1)
@@ -162,7 +158,6 @@ test('deleting the session it comes from in the session list lets the doodle go'
 test('a reload keeps nothing; the kept session offers Jam again on this doodle, which keeps it again', async ({
   page,
 }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await doodleKept(page)
   await untilKept(page, 1)
@@ -192,7 +187,6 @@ test('a reload keeps nothing; the kept session offers Jam again on this doodle, 
 
 // @test-link [[rule_suggestion_keep_mine]]
 test("Keep {key} {mode} in jam-bar moves focus to the bar's sentence", async ({ page }) => {
-  test.setTimeout(180_000)
   await gotoJamIdle(page)
   await page
     .getByRole('radiogroup', { name: 'Collection', exact: true })

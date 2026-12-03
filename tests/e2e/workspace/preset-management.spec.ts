@@ -442,7 +442,6 @@ test('Save as new under an unsupported rhythm combination stores it unchanged; c
 test('during Loading every action works, changes no setting and leaves the phrase in flight to finish', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await seedAndReload(page, [LATE_NIGHT], LATE_NIGHT)
   const controls = await shownControls(page)
@@ -473,7 +472,6 @@ test('during Loading every action works, changes no setting and leaves the phras
 test('during a session every action is disabled, the row as it was at Start, and no sheet opens; it is enabled again after', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await seedAndReload(page, [LATE_NIGHT], LATE_NIGHT)
   await gotoSessionHarness(page)
@@ -496,7 +494,6 @@ test('during a session every action is disabled, the row as it was at Start, and
 
 // @test-link [[rule_preset_management_actions]]
 test('while a preset sheet is open the starting note starts nothing', async ({ page }) => {
-  test.setTimeout(120_000)
   await gotoControllerHarness(page)
   await readyToStart(page)
   await plug(page, KEYS)

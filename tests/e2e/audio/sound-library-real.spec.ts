@@ -8,6 +8,7 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { openHarness } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 import {
   BEAT_SECONDS,
@@ -71,8 +72,9 @@ function readLibrarySpy(page: Page) {
 
 /** Land on the harness with real audio and the library in `mode`, its API ready. */
 async function gotoLibraryHarness(page: Page, mode: WorkspaceHarnessSoundLibraryMode) {
-  await page.goto(`${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=${mode}`)
-  await page.waitForFunction(() => typeof window.__workspaceHarness?.soundLibrary !== 'undefined')
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?audio=real&soundLibrary=${mode}`, {
+    ready: () => typeof window.__workspaceHarness?.soundLibrary !== 'undefined',
+  })
 }
 
 /** The library's state. */

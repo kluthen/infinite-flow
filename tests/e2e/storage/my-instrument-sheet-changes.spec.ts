@@ -78,7 +78,6 @@ test.describe('deleting my instrument', () => {
   test('while selected returns the control to its template, its record gone, the remembered controller untouched', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoControllerHarness(page, { atLoad: { permission: 'granted', devices: [KEYS] } })
     await clickControllerStatus(page)
     await expect(mySheet(page).locator('#sheet-title')).toHaveText('Check your controller')
@@ -117,7 +116,6 @@ test.describe('deleting my instrument', () => {
   test('while another profile is selected changes nothing else: the selection and the phrase stay', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await gotoStorageHarness(page)
     await readyToStart(page, 7)
     await createThroughSheet(page, { template: TENOR_LABEL, name: 'Tenor' })
@@ -161,7 +159,6 @@ test.describe('deleting my instrument', () => {
 test('a new one starts in treble clef; bass clef saved redraws the phrase without replacing it, resizes the staff and survives a reload', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)
   await openSheet(page)
@@ -247,7 +244,6 @@ async function switchToTreble(page: Page): Promise<void> {
 // @test-link [[rule_pregeneration_discarded_on_change]]
 test.describe('a clef change re-checks the phrases pre-generated at Idle', () => {
   test('one that no longer fits is discarded with every phrase after it', async ({ page }) => {
-    test.setTimeout(120_000)
     const from = await queueFullWithLowKeys(page)
     // The re-check's first two fit checks: phrase 2 fits, phrase 3 no longer does.
     await queueFitVerdicts(page, ['fits', 'notes_too_wide'])
@@ -261,7 +257,6 @@ test.describe('a clef change re-checks the phrases pre-generated at Idle', () =>
   })
 
   test('one that still fits stays', async ({ page }) => {
-    test.setTimeout(120_000)
     const from = await queueFullWithLowKeys(page)
     const checksBefore = await fitChecks(page)
 
@@ -281,7 +276,6 @@ test.describe('a clef change re-checks the phrases pre-generated at Idle', () =>
 test('the first save of my instrument asks for persistent storage once, a second save none', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await spyOnPersist(page)
   await gotoStorageHarness(page)
   await readyToStart(page, 7)

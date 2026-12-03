@@ -142,7 +142,6 @@ test.describe('the struggling notice', () => {
   test('shows from the second repeat in a row, stays through a third, and clears when a new carry-in phrase starts sounding', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     const s = await startUntilNoticeShows(page)
 
     // Phrase 4 fails through its ladder too: the third repeat keeps the notice.
@@ -166,7 +165,6 @@ test.describe('the struggling notice', () => {
   test('clears when a standalone phrase starts sounding, after its four carry-in attempts failed', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     const s = await startUntilNoticeShows(page)
 
     // Phrase 4: the four carry-in rungs fail; the standalone retry succeeds.
@@ -186,7 +184,6 @@ test.describe('the struggling notice', () => {
   test('never blocks: the mix and Stop stay usable while it shows, and it goes with the end', async ({
     page,
   }) => {
-    test.setTimeout(90_000)
     await startUntilNoticeShows(page)
 
     const backing = page.locator('.mix-controls').getByRole('button', { name: 'Backing' })

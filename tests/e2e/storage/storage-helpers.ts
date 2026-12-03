@@ -7,6 +7,7 @@
  */
 import { expect, type Page } from '@playwright/test'
 
+import { openHarness, reloadUntilReady } from '../harness-open'
 import { WORKSPACE_HARNESS_URL } from '../release/harness-helpers'
 
 /** Every control's shown value at one moment, and the theme applied to the page. */
@@ -84,16 +85,33 @@ export async function firstDraw(page: Page): Promise<ShownControls> {
   return recorded
 }
 
+/** In the page: the harness has loaded the saved data, mounted, and built its controller. */
+export const sessionLoaded = (): boolean => window.__workspaceHarness?.session.loaded() === true
+
 /** Wait until the harness has loaded the saved data, mounted, and built its controller. */
 export async function harnessReady(page: Page): Promise<void> {
-  await page.waitForFunction(() => window.__workspaceHarness?.session.loaded() === true)
+  await page.waitForFunction(sessionLoaded)
+}
+
+/** Open the harness at `search` and wait until it is ready, within the open bound. */
+export async function openStorageHarness(page: Page, search = ''): Promise<void> {
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}${search}`, { ready: sessionLoaded })
+}
+
+/**
+ * Open the harness with its load held (`?storageLoad=held`), within the open bound, and wait
+ * until the hold is published: nothing is read or mounted until the spec releases it.
+ */
+export async function openHeldLoad(page: Page): Promise<void> {
+  await openHarness(page, `${WORKSPACE_HARNESS_URL}?storageLoad=held`, {
+    ready: () => window.__workspaceHarnessHeldLoad !== undefined,
+  })
 }
 
 /** Open the harness with `search`, ready. */
 export async function gotoStorageHarness(page: Page, search = ''): Promise<void> {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto(`${WORKSPACE_HARNESS_URL}${search}`)
-  await harnessReady(page)
+  await openStorageHarness(page, search)
 }
 
 /** Seed settings records for the next load, through the harness's storage seam. */
@@ -115,10 +133,12 @@ export function seedMyInstrument(
   )
 }
 
-/** Reload the page, so the load reads what is stored, and wait until it is ready. */
+/**
+ * Reload the page, so the load reads what is stored, and wait until it is ready, within the
+ * open bound.
+ */
 export async function reloadHarness(page: Page): Promise<void> {
-  await page.reload()
-  await harnessReady(page)
+  await reloadUntilReady(page, { ready: sessionLoaded })
 }
 
 /** Every stored settings record's value, by its record key, read through the seam. */

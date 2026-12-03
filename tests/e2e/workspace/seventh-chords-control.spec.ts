@@ -149,7 +149,6 @@ async function expectNoAxeViolations(page: Page, context: string): Promise<void>
 test('sits after Harmonic motion, shows Off on a first visit and sets each level in the next request', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoWorkspaceHarness(page)
   const labels = await page
     .locator('.control-group')
@@ -198,7 +197,6 @@ test('after Delete everything the control shows Off and the next request carries
 test('a change with a preset selected makes Custom, discards every pre-generated phrase, keeps the phrase on screen and announces nothing', async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoPregenerationHarness(page)
   await readyWithSessionSeed(page, SESSION_SEED)
   await untilQueueFull(page)
@@ -270,7 +268,6 @@ test('is read-only in Loading, showing the level, and editable again once the ph
 test("during a session it is read-only with the session's level from the count-in to the end, and editable in the review mode", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
   await gotoSessionHarness(page)
   await choose(page, 'Often')
   await readyToStart(page)
@@ -303,7 +300,6 @@ test("during a session it is read-only with the session's level from the count-i
 test("after Start with this phrase it shows phrase 1's level through the count-in and phrase 1, then the session's to the end", async ({
   page,
 }) => {
-  test.setTimeout(120_000)
   await gotoSessionHarness(page)
   await readyToStart(page)
   expect(await checked(page)).toBe('Off')
