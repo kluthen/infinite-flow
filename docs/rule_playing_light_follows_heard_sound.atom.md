@@ -6,7 +6,8 @@ human_name: A Playing Light Follows the Sound as Heard
 tags: [v4, release-v4.0, session, audio, accompaniment, playing-lights]
 parents:
   - [[req_part_playing_lights]]
-dependents: []
+dependents:
+  - [[module_accompaniment_part_playback]]
 layer: BUSINESS
 version: 0.1
 priority: 1

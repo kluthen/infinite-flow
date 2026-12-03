@@ -1,19 +1,19 @@
 /**
- * The backing's timing: a phrase's rendered backing placed on the session's beat grid, and handed
- * to the look-ahead scheduler one window at a time. Phrases are four 4/4 measures, back to back
- * from phrase 1's first beat: the end of the count-in, unless phrase 1's start was handed over. It
- * is pure arithmetic on audio time, through the click track's own `beatAt`, so a backing note on a
- * beat falls at exactly that beat's click; it reads no clock.
+ * The parts' timing: where each phrase starts on the session's beat grid, and a phrase's rendered
+ * parts placed on the audio clock. Phrases are four 4/4 measures, back to back from phrase 1's
+ * first beat: the end of the count-in, unless phrase 1's start was handed over. A note may start
+ * or end anywhere (off a beat, inside a triplet): each position is placed exactly through the
+ * click track's own `beatAt`, so a note on a beat falls at exactly that beat's click. It is pure
+ * arithmetic on audio time; it reads no clock.
  */
 
-import type { BackingNote, RenderedBacking } from '../domain/backing/backing-renderer'
+import type { RenderedAccompaniment } from '../domain/backing/accompaniment-part'
 import {
   FOUR_FOUR_METER,
   PHRASE_MEASURE_COUNT,
 } from '../domain/generation/generation-request-envelope'
-import type { Rational } from '../domain/time/rational'
-import type { AudioTime } from './audio-ports'
-import type { BackingVoice, ScheduledBackingNote } from './sound-roles'
+import { addRational, type Rational } from '../domain/time/rational'
+import type { AudioTime, ScheduledPartNote } from './audio-ports'
 import { beatAt, type ClickPlan } from './click-track'
 
 /** Throw unless `phraseNumber` counts a phrase: a whole number from 1. */
@@ -77,33 +77,12 @@ export function phraseStartsAt(
 }
 
 /**
- * A whole-note time as a count of quarter-note beats. Throws off a whole beat, which the
- * backing renderer never produces, rather than placing a note between two clicks.
+ * The audio time of whole-note position `time` from `firstBeat`, through the tempo map; a
+ * position on a whole beat falls at exactly that beat's click.
  */
-function wholeBeats(time: Rational): number {
-  const beats = (time.numerator * FOUR_FOUR_METER.beatUnit) / time.denominator
-  if (!Number.isInteger(beats)) {
-    throw new Error(`backing track: ${time.numerator}/${time.denominator} is not on a whole beat`)
-  }
-  return beats
-}
-
-/**
- * One rendered note of `voice` on the session's beat grid, from its phrase's first beat.
- */
-function placeNote(
-  plan: ClickPlan,
-  firstBeat: number,
-  voice: BackingVoice,
-  note: BackingNote,
-): ScheduledBackingNote {
-  const startBeat = firstBeat + wholeBeats(note.start)
-  return {
-    voice,
-    pitch: note.pitch,
-    at: beatAt(plan, startBeat),
-    until: beatAt(plan, startBeat + wholeBeats(note.duration)),
-  }
+// @spec-link [[rule_guide_notes_placed_exactly]]
+function timeOf(plan: ClickPlan, firstBeat: number, time: Rational): AudioTime {
+  return beatAt(plan, firstBeat + (time.numerator * FOUR_FOUR_METER.beatUnit) / time.denominator)
 }
 
 /**
@@ -122,45 +101,36 @@ function assertOneTempoAcross(plan: ClickPlan, phraseNumber: number, firstBeat: 
 }
 
 /**
- * Phrase `phraseNumber`'s rendered backing as notes on the audio clock, ordered by start
- * (the bass before the chord on a shared beat). Each start and end is the time of its session
- * beat, computed exactly as that beat's click, so the notes start and last at the tempo in effect
- * for the phrase; phrase 1 starts on `phraseOneBeat`, as in `phraseFirstBeat`. Throws on a phrase
- * number that is not a whole number from 1, on a phrase 1 beat that is not a barline at or after
- * the count-in's end, on a tempo change inside the phrase, or on a note that does not start and
- * end on a whole beat.
+ * Phrase `phraseNumber`'s rendered parts as notes on the audio clock, every part's, ordered by
+ * start (in the parts' order on a shared start), each with its phrase's start. Each start and end
+ * is the time of its rational position through the tempo map, from the phrase's first beat, so
+ * the notes start and last at the tempo in effect for the phrase; phrase 1 starts on
+ * `phraseOneBeat`, as in `phraseFirstBeat`. Throws as `phraseFirstBeat` does, and on a tempo
+ * change inside the phrase.
  */
+// @spec-link [[module_accompaniment_part_playback]]
 // @spec-link [[req_session_backing_track]]
-// @spec-link [[rule_playhead_follows_audio_clock]]
+// @spec-link [[rule_guide_notes_placed_exactly]]
 // @spec-link [[module_session_transport_tempo_map]]
 // @spec-link [[module_session_start_without_phrase_one]]
-export function scheduleBacking(
+export function scheduleParts(
   plan: ClickPlan,
   phraseNumber: number,
-  backing: RenderedBacking,
+  parts: RenderedAccompaniment,
   phraseOneBeat = plan.countInBeats,
-): ScheduledBackingNote[] {
+): ScheduledPartNote[] {
   const firstBeat = phraseFirstBeat(plan, phraseNumber, phraseOneBeat)
   assertOneTempoAcross(plan, phraseNumber, firstBeat)
-  const notes = [
-    ...backing.bass.map((note) => placeNote(plan, firstBeat, 'bass', note)),
-    ...backing.chords.map((note) => placeNote(plan, firstBeat, 'chord', note)),
-  ]
+  const phraseAt = beatAt(plan, firstBeat)
+  const notes = parts.flatMap(({ voice, notes }) =>
+    notes.map(({ start, duration, sound, velocity }): ScheduledPartNote => ({
+      voice,
+      sound,
+      velocity,
+      at: timeOf(plan, firstBeat, start),
+      until: timeOf(plan, firstBeat, addRational(start, duration)),
+      phraseAt,
+    })),
+  )
   return notes.sort((a, b) => a.at - b.at)
-}
-
-/**
- * The queued notes with `from <= at < to`, in queue order. The window is half-open, like
- * the click track's, so consecutive windows never repeat or drop a note. Throws on a backwards
- * window.
- */
-// @spec-link [[req_session_backing_track]]
-// @spec-link [[rule_playhead_follows_audio_clock]]
-export function backingNotesBetween(
-  queue: readonly ScheduledBackingNote[],
-  from: AudioTime,
-  to: AudioTime,
-): ScheduledBackingNote[] {
-  if (!(to >= from)) throw new Error(`backing track: window [${from}, ${to}) runs backwards`)
-  return queue.filter((note) => from <= note.at && note.at < to)
 }

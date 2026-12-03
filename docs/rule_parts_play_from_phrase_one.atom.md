@@ -1,7 +1,8 @@
 ---
 id: rule_parts_play_from_phrase_one
 status: DRAFT
-dependents: []
+dependents:
+  - [[module_accompaniment_part_playback]]
 type: RULE
 layer: BUSINESS
 parents:

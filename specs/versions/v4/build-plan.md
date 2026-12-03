@@ -1,11 +1,19 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v3 (2026-11-25): one chunk open at a time; wave 2 runs 8, 6, 7, with chunk 7 keeping a
-part whose sounds failed off (spec D606). Approved by the owner (spec D601); carries wave 1's
-preflight corrections (spec D602, D603).
+Status: v7 (2026-12-03): gate B3 decided for lever E, built on the wave branch before wave 2
+merges, the start-up budget kept (spec D616). v6 (2026-12-03): the owner's answers to wave 2's
+report: the outdated-tab exception reworded
+at wave 2's sync (gate OT, spec D612); M5 at wave 3's gate (spec D613); gate B3, the start-up
+budget decided before chunk 9 (spec D614); branch `v4.0-c1-spike` deleted (spec D615). v5
+(2026-12-02): wave 2's preflight corrections (gate P2) written in: the captures named,
+chunks 6, 7 and 8's atoms, revisions and files; the owner accepted D609 (spec D611). v4 (2026-12-01):
+phones gate nothing (spec D607); gate SPK decided for plain Web Audio, so chunk 6 builds its
+fallback scope with no dependency, and the library's setup at Start is read (spec D608, D609).
+Approved by the owner (spec D601); carries wave 1's preflight corrections (spec D602, D603) and one
+chunk open at a time (spec D606).
 
-Written from the [v4.0 master spec](master-spec.md) v1.0.1 (approved by the owner on 2026-11-24,
-spec D596; v1.0.1 by spec D597) and the v4.0 design at the `ui_ux/` root (ux D499–D507, merged on
+Written from the [v4.0 master spec](master-spec.md) v1.0.5 (approved by the owner on 2026-11-24,
+spec D596; its patches by spec D597, D604, D605, D607–D609, D612, D616) and the v4.0 design at the `ui_ux/` root (ux D499–D507, merged on
 `main` at ade38c12): the [phrase workspace](../../../ui_ux/screens/phrase-workspace/handoff.md),
 the [last session review](../../../ui_ux/screens/last-session-review/handoff.md), and the
 [play session](../../../ui_ux/flows/play-session/handoff.md),
@@ -28,13 +36,17 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
   notation, acknowledgement, the replay keys or the guides' notes. The backing's notes and the
   guides' notes stay byte-identical to v3.4 on the recorded corpora; only the backing's sound
   changes (once the sound library is adopted).
-- **Wave 1 opens with a spike** whose prototype is never merged: it settles O322 (Tone.js 15.1.22
-  or plain Web Audio with a small AudioWorklet) by the survey's fixed decision rule, the owner's
-  acceptance by ear being its last criterion (gate SPK). Chunk 6's scope depends on the outcome;
-  the fallback's scope is written beside it, so the plan only marks which one stands.
-- **Start-up is nearly full:** 394,052 B of the 400 KiB (409,600 B) start-up budget at v3.4. The
-  sound library never enters the first load. Raising the budget is the owner's call only (spec
-  D571); an overrun takes a lever.
+- **Wave 1 opened with a spike** whose prototype is never merged. It settled O322 for plain Web
+  Audio with a small AudioWorklet (gate SPK, spec D608); chunk 6 builds that, with no dependency.
+- **Phones gate nothing** (spec D607): no figure is taken on a phone. The laptop's figures and the
+  tablet's hand check HT gate as written.
+- **Start-up:** wave 2's chunks left 409,567 B of the 400 KiB (409,600 B) start-up budget
+  (394,052 B at v3.4): chunk 7's transport called the arranger, so every part renderer was
+  start-up code. Gate B3 chose **lever E** (spec D616), built on the wave branch before wave 2
+  merges ([workflow deltas](#workflow-deltas)): measured at 396,337 B, it leaves 13,263 B for wave
+  3's controls (estimated 3.3 to 6.8 KB). The budget stays; raising it is the owner's call only
+  (spec D571), and an overrun takes a lever. The sound library and the arranger never enter the
+  first load.
 - **Contract bumps** (spec D600): none at ingestion; one MAJOR per wave sync that applies a part A
   item (the first 20.0.0); a MINOR per promotion at the release sync. `rule_no_recorded_sound`
   goes STABLE in the sync that applies A1, and the first such sync also drops "playback of the
@@ -42,33 +54,35 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 
 ## Gates
 
-| Gate    | What                                                                                                                                                                                                                                                                                                                                                                                   | Cleared by                       | Blocks                                       | Status                                  |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------- | --------------------------------------- |
-| **A0**  | This plan approved by the owner (the master spec is: spec D596).                                                                                                                                                                                                                                                                                                                      | The owner                        | Every chunk                                  | done (2026-11-24, spec D601)            |
-| **D0**  | The v4.0 design set approved and merged (ux D499–D507).                                                                                                                                                                                                                                                                                                                                | The owner, `ux-writer`           | 5, 9, 10                                     | done (2026-11-24, ade38c12, spec D601; `ux-writer` records it in `ui_ux/decisions.md`) |
-| **G0**  | The master spec's code facts read again on `main`, so the **Files** lines name real code.                                                                                                                                                                                                                                                                                             | `spec-writer`                    | Every chunk                                  | done (2026-11-24, on ade38c12)          |
-| **I0**  | `documentalist` ingests the master spec: DRAFT atoms, `changes-in-v4.0` marks, part A's wordings drafted.                                                                                                                                                                                                                                                                             | `documentalist`                  | P1                                           | done (2026-11-24, 256031e6)             |
-| **T0**  | The token-source pass ([`ui_ux/todo.md`](../../../ui_ux/todo.md), v4.0's token-source pass): the three `v3.4` comments cleared, then `mix-row`, `mix-parts`, `part-light` (`is-lit`), `mix-volume-panel`, `mix-parts-note`, `--part-light-size`, `--part-light-ring-width` and `--mix-{thirds,counter-melody,fills,drums}-volume-{min,default}` at ux D503's starting values, in `src/styles/`; `ux-critic` checks them against the handoff. On `main` before wave 1, or on the wave branch before chunk 5's branch is cut. | `ux-writer`, `ux-critic`         | 5, 9                                         | done (2026-11-24, 1fb4c406, a72daef3; ux D508, D509) |
-| **S1**  | `security-advisor` dependency check (skill `dependency-gating-protocol`, preflight) on `tone` 15.1.22 and its runtime dependencies (`standardized-audio-context`, `tslib`), before chunk 1 installs it on the spike branch.                                                                                                                                                             | `security-advisor`               | 1                                            | done (2026-11-24, clear; see the wave log) |
-| **C1**  | The owner signs off part A's STABLE wordings (A1–A6), recorded in the change set and in the commit that applies each (build workflow, contract sign-off).                                                                                                                                                                                                                             | The owner, `documentalist`       | The merges of 6 (A1), 8 (A5, A6's kept sessions), 9 (A2–A4, A6's settings) | done (2026-11-24, spec D601; recorded in the change set at each applying sync) |
-| **P1**  | Wave 1's preflight: a verdict per chunk; before any code, the captures of chunk 2 (`entity_accompaniment_part`, `module_accompaniment_arranger`); `rule_responding_part_target` and `rule_responding_part_shapes` reworded to master spec v1.0.1 (spec D597: the target's chord, the four-note turn).                                                                                     | `documentalist`                  | 1–5                                          | done (2026-11-24, d00357dd)             |
-| **SPK** | The spike's decision (O322): the measure table of [M3](#m3--the-spike) on the reference laptop and the owner's Android phone, and **hand check HS**, the owner hearing adapters A and B and accepting one. Decided by the survey's rule ([master spec §9.1](master-spec.md#91-the-library)); recorded as a decision closing O322; `spec-writer` marks chunk 6's standing scope, and `documentalist` drops the other scope's items from P2's capture of chunk 6 before chunk 6's branch is cut. Gate work: it runs while chunk 8 builds. | The wave driver, the owner       | 6                                            | open                                    |
-| **P2**  | Wave 2's preflight, before chunk 8 starts and after M4's phone figure (which may revise chunk 7's scope): a verdict per chunk, chunk 6's on both its scopes; before any code, chunk 6's capture (the sound library's loading and sounding, and the recorded-sound boundary with the library chunk's budget and the security policy), written for both scopes with each scope's own items marked, chunk 7's (a phrase's parts queued and sounded by part) and chunk 8's (the parts a session ends with). | `documentalist`                  | 6, 7, 8                                      | open                                    |
-| **S2**  | `security-advisor` dependency check after chunk 6 merges: the resolved versions in the lockfile, `.tech` brought up to date. Not run if the fallback is taken (no dependency).                                                                                                                                                                                                       | `security-advisor`               | Wave 2's gate                                | open                                    |
-| **P3**  | Wave 3's preflight: a verdict for chunks 9 and 10. No capture: neither decides an interface.                                                                                                                                                                                                                                                                                         | `documentalist`                  | 9, 10                                        | open                                    |
-| **HT**  | **Hand check on the reference tablet on its stand**, right after chunk 9 merges: Q90 (do both staff systems stay in view under the two-row toolbar at a session's start?) and the playing light's readability at 70 to 100 cm (a filled disc told from a hollow ring). `ux-writer` stands by: a failure gets its remedy, one that keeps Stop in view (Q90) or a token value (the light), built in chunk 11. | The owner; `ux-writer` on a fail | 11                                           | open                                    |
-| **L1**  | **The listening check** ([master spec §13](master-spec.md#13-definition-of-done) item 11), after wave 3 merges: every timbre (spec D591), the parts' default volumes (ux D503), the lanes' numbers, the floor and the velocities (spec D598), whether the chords' top at E4 moves down, and spec D605's three corpus facts (no Counter-melody in a low instrument's High window, low windows' undoubled lead notes, short fills). Each change is recorded as a decision; chunk 11 builds them.                                | The owner                        | 11                                           | open                                    |
-| **DP**  | Data preflight: not run. The repo has no data register, so no chunk carries a **Data** line.                                                                                                                                                                                                                                                                                         | —                                | —                                            | not needed                              |
-| **DEP** | The VPS's next deploy carries the security policy's `worker-src 'self' blob:` (chunk 6; not if the fallback is taken). The deploy is the owner's, by `scripts/vps.sh`.                                                                                                                                                                                                                | The owner                        | Nothing in the build; the deployed app's sounds | open, after the release              |
+| Gate    | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Cleared by                       | Blocks                                                                     | Status                                                                                 |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **A0**  | This plan approved by the owner (the master spec is: spec D596).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | The owner                        | Every chunk                                                                | done (2026-11-24, spec D601)                                                           |
+| **D0**  | The v4.0 design set approved and merged (ux D499–D507).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | The owner, `ux-writer`           | 5, 9, 10                                                                   | done (2026-11-24, ade38c12, spec D601; `ux-writer` records it in `ui_ux/decisions.md`) |
+| **G0**  | The master spec's code facts read again on `main`, so the **Files** lines name real code.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `spec-writer`                    | Every chunk                                                                | done (2026-11-24, on ade38c12)                                                         |
+| **I0**  | `documentalist` ingests the master spec: DRAFT atoms, `changes-in-v4.0` marks, part A's wordings drafted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `documentalist`                  | P1                                                                         | done (2026-11-24, 256031e6)                                                            |
+| **T0**  | The token-source pass ([`ui_ux/todo.md`](../../../ui_ux/todo.md), v4.0's token-source pass): the three `v3.4` comments cleared, then `mix-row`, `mix-parts`, `part-light` (`is-lit`), `mix-volume-panel`, `mix-parts-note`, `--part-light-size`, `--part-light-ring-width` and `--mix-{thirds,counter-melody,fills,drums}-volume-{min,default}` at ux D503's starting values, in `src/styles/`; `ux-critic` checks them against the handoff. On `main` before wave 1, or on the wave branch before chunk 5's branch is cut.                                                                                                                                                                                       | `ux-writer`, `ux-critic`         | 5, 9                                                                       | done (2026-11-24, 1fb4c406, a72daef3; ux D508, D509)                                   |
+| **S1**  | `security-advisor` dependency check (skill `dependency-gating-protocol`, preflight) on `tone` 15.1.22 and its runtime dependencies (`standardized-audio-context`, `tslib`), before chunk 1 installs it on the spike branch.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `security-advisor`               | 1                                                                          | done (2026-11-24, clear; see the wave log)                                             |
+| **C1**  | The owner signs off part A's STABLE wordings (A1–A6), recorded in the change set and in the commit that applies each (build workflow, contract sign-off).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | The owner, `documentalist`       | The merges of 6 (A1), 8 (A5, A6's kept sessions), 9 (A2–A4, A6's settings) | done (2026-11-24, spec D601; recorded in the change set at each applying sync)         |
+| **P1**  | Wave 1's preflight: a verdict per chunk; before any code, the captures of chunk 2 (`entity_accompaniment_part`, `module_accompaniment_arranger`); `rule_responding_part_target` and `rule_responding_part_shapes` reworded to master spec v1.0.1 (spec D597: the target's chord, the four-note turn).                                                                                                                                                                                                                                                                                                                                                                                                             | `documentalist`                  | 1–5                                                                        | done (2026-11-24, d00357dd)                                                            |
+| **SPK** | The spike's decision (O322): the measure table of [M3](#m3--the-spike) on the reference laptop and **hand check HS**, the owner hearing adapters A and B. Decided by the survey's rule ([master spec §9.1](master-spec.md#91-the-library)) for plain Web Audio with a small AudioWorklet, closing O322; chunk 6's fallback scope stands.                                                                                                                                                                                                                                                                                                                                                                          | The wave driver, the owner       | 6                                                                          | done (2026-12-01, spec D608)                                                           |
+| **P2**  | Wave 2's preflight, before chunk 8 starts: a verdict per chunk; before any code, chunk 6's capture (the sound library's loading and sounding, and the recorded-sound boundary), carrying only the fallback scope's items (spec D608: the worklet module and its setup at Start, the default chunk budget, no security policy change; none of Tone.js's lazy-chunk budget or `worker-src`), chunk 7's (a phrase's parts queued and sounded by part) and chunk 8's (the parts a session ends with). Captured as `module_sound_library_loading`, `module_sound_library_voices`, `module_recorded_sound_boundary` (chunk 6), `module_accompaniment_part_playback` (chunk 7) and `module_session_end_parts` (chunk 8). | `documentalist`                  | 6, 7, 8                                                                    | done (2026-12-01, 9cefc883)                                                            |
+| **S2**  | `security-advisor` dependency check after chunk 6 merges. Not run: chunk 6 adds no dependency (spec D608).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `security-advisor`               | —                                                                          | not needed (spec D608)                                                                 |
+| **OT**  | The outdated-tab exception (spec D612): `rule_outdated_tab_reads_what_it_can` and `rule_outdated_tab_stops_saving` reworded to state that a v3.4 tab reads a session v4.0 kept as damaged and, with saving on, can delete it ([master spec §10.4](master-spec.md#104-keeping-and-replay)). On the wave branch, inside wave 2's 20.0.0 (the contract has not left the wave branch), with the change set's record.                                                                                                                                                                                                                                                                                                  | `documentalist`                  | Wave 2's merge                                                             | done (2026-12-03, 2d9113a4)                                                            |
+| **B3**  | The start-up budget decided before chunk 9 (spec D614, spec D571): a lever study (what each lever saves, at what cost, against wave 3's expected share), then the owner's call. Decided: lever E, built on the wave branch before wave 2 merges; no raise (spec D616).                                                                                                                                                                                                                                                                                                                                                                                                                                            | The wave driver, the owner       | Lever E, so wave 2's merge                                                 | done (2026-12-03, spec D616)                                                           |
+| **P3**  | Wave 3's preflight: a verdict for chunks 9 and 10. No capture: neither decides an interface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `documentalist`                  | 9, 10                                                                      | open                                                                                   |
+| **HT**  | **Hand check on the reference tablet on its stand**, right after chunk 9 merges: Q90 (do both staff systems stay in view under the two-row toolbar at a session's start?) and the playing light's readability at 70 to 100 cm (a filled disc told from a hollow ring). `ux-writer` stands by: a failure gets its remedy, one that keeps Stop in view (Q90) or a token value (the light), built in chunk 11.                                                                                                                                                                                                                                                                                                       | The owner; `ux-writer` on a fail | 11                                                                         | open                                                                                   |
+| **L1**  | **The listening check** ([master spec §13](master-spec.md#13-definition-of-done) item 11), after wave 3 merges: every timbre (spec D591), the parts' default volumes (ux D503), the lanes' numbers, the floor and the velocities (spec D598), whether the chords' top at E4 moves down, and spec D605's three corpus facts (no Counter-melody in a low instrument's High window, low windows' undoubled lead notes, short fills). Each change is recorded as a decision; chunk 11 builds them.                                                                                                                                                                                                                    | The owner                        | 11                                                                         | open                                                                                   |
+| **DP**  | Data preflight: not run. The repo has no data register, so no chunk carries a **Data** line.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | —                                | —                                                                          | not needed                                                                             |
+| **DEP** | The VPS's next deploy carrying a security policy change. Not needed: the security policy is unchanged (spec D608).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | —                                | —                                                                          | not needed (spec D608)                                                                 |
 
 ## Waves
 
-| Wave | Chunks                                                                                                                                                               | Waits for                                                                                                                                                                                                                                                                              | Status  |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1    | 1 The sound-library spike · 2 The part shape and the arranger · 3 Thirds and Counter-melody · 4 Fills and Drums · 5 The parts' mix channels and saved settings      | A0, G0, I0, P1; S1 (1); T0 (5). In-wave 2 → 3 and 2 → 4: P1's captures fix the part shape and the arranger's per-part functions, so 3 and 4 fill files 2 creates. 1, 3, 4 and 5 have no path between them and share no source file.                                                     | merged (2026-11-25; chunk 1 waits on SPK) |
-| 2    | 8 Kept sessions and the MIDI export · 6 The sound library adopted · 7 The parts played                                                                                | Wave 1 merged; M4's phone figure, then P2 (before 8); SPK (6); C1 (merges of 6 and 8). Order 8, 6, 7: 8 needs neither SPK nor 6, so it builds while SPK is open. In-wave 6 → 7: P2's capture of the sounding fixes what 7 calls; 8 → 7: P2's capture of the parts a session ends with fixes what 7 narrows. 8 has no path to 6 and shares no source file with it. | planned |
-| 3    | 9 The part switches, lights and volumes · 10 The accompaniment tracks option                                                                                         | Wave 2 merged; T0; P3; C1 (merge of 9). Two chunks: both need wave 2's sounding and records, and nothing else is left before the owner's checks. Hand check HT follows 9's merge.                                                                                                     | planned |
-| 4    | 11 Tuning after the listening check and the tablet fit                                                                                                                | Wave 3 merged; HT; L1. One chunk: it can only be written from the owner's checks on the built app. Dropped by decision if HT and L1 change nothing; the wave sync still runs to reword any atom number L1 moved (spec D598).                                                              | planned |
+| Wave | Chunks                                                                                                                                                         | Waits for                                                                                                                                                                                                                                                                                                                                                                                           | Status                                    |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1    | 1 The sound-library spike · 2 The part shape and the arranger · 3 Thirds and Counter-melody · 4 Fills and Drums · 5 The parts' mix channels and saved settings | A0, G0, I0, P1; S1 (1); T0 (5). In-wave 2 → 3 and 2 → 4: P1's captures fix the part shape and the arranger's per-part functions, so 3 and 4 fill files 2 creates. 1, 3, 4 and 5 have no path between them and share no source file.                                                                                                                                                                 | merged (2026-11-25; chunk 1 waits on SPK) |
+| 2    | 8 Kept sessions and the MIDI export · 6 The sound library adopted · 7 The parts played                                                                         | Wave 1 merged; P2 (before 8); SPK (6, done); C1 (merges of 6 and 8); OT and lever E (B3, spec D616), with M1 taken again (the wave's merge). Order 8, 6, 7 (spec D606): 8 needs neither SPK nor 6. In-wave 6 → 7: P2's capture of the sounding fixes what 7 calls; 8 → 7: P2's capture of the parts a session ends with fixes what 7 narrows. 8 has no path to 6 and shares no source file with it. | merged (2026-12-03)                       |
+| 3    | 9 The part switches, lights and volumes · 10 The accompaniment tracks option                                                                                   | Wave 2 merged (with lever E); T0; P3; C1 (merge of 9). Two chunks: both need wave 2's sounding and records, and nothing else is left before the owner's checks. Hand check HT follows 9's merge; M5 runs at the wave's gate (spec D613).                                                                                                                                                            | planned                                   |
+| 4    | 11 Tuning after the listening check and the tablet fit                                                                                                         | Wave 3 merged; HT; L1. One chunk: it can only be written from the owner's checks on the built app. Dropped by decision if HT and L1 change nothing; the wave sync still runs to reword any atom number L1 moved (spec D598).                                                                                                                                                                        | planned                                   |
 
 The [release gate](#release-gate) follows wave 4. κ is 1, strictly (spec D606; the rule is in the
 [workflow deltas](#workflow-deltas)): exactly one chunk is open at a time, a built chunk waiting
@@ -86,8 +100,9 @@ flowchart LR
   P1{{P1: wave 1 preflight and captures}}
   SPK{{SPK: spike decided, hand check HS}}
   P2{{P2: wave 2 preflight and captures}}
-  S2{{S2: dependency check, after}}
   P3{{P3: wave 3 preflight}}
+  OT{{OT: outdated-tab rules reworded}}
+  B3{{B3: start-up budget decided}}
   HT{{HT: tablet fit and lights}}
   L1{{L1: listening check}}
   subgraph W1[Wave 1]
@@ -124,11 +139,13 @@ flowchart LR
   P2 --> K6
   K6 --> K7
   K8 --> K7
-  K6 --> S2
   C1 --> K6
   C1 --> K8
+  W2 --> OT
+  OT --> P3
   W2 --> P3
   P3 --> K9
+  B3 --> W2
   P3 --> K10
   C1 --> K9
   K9 --> HT
@@ -138,8 +155,9 @@ flowchart LR
   W4 --> RG
 ```
 
-The critical path runs P1 → 1 → SPK → 6 → 7 → wave 2's gate → 9 → HT and L1 → 11 → the release
-gate. SPK waits on the owner's listening; chunk 8 builds meanwhile.
+The critical path runs P2 → 8 → 6 → 7 → wave 2's gate, B3 and lever E, OT and the merge → 9 → HT and L1 →
+11 → the release gate: with one chunk open at a time, wave 2's chunks run one after the other, and
+SPK is decided.
 
 ## Workflow deltas
 
@@ -157,26 +175,39 @@ branches `v4.0-w<n>` in `/home/bastien/work/infinite_flow-v4.0-w<n>`, chunk bran
 - **Chunk 1 is a spike and is not merged.** It runs on `v4.0-c1-spike` and stays there: its
   record is the measure table and the listening result in the wave log (`wave-log.md`, the wave driver's), and gate
   SPK. It is the one-chunk rule's only exception: since it never merges, it closed when it was
-  built (b79c5c93), and what is left of it, M3's phone rows, hand check HS and the decision
-  closing O322, is gate SPK's work. Its branch and worktree stay for SPK and are removed once
-  that decision is recorded.
+  built (b79c5c93), and what was left of it, hand check HS and the decision closing O322, was gate
+  SPK's work (spec D608). Its worktree is removed, and branch `v4.0-c1-spike` was deleted on
+  2026-12-03 on the owner's word, chunk 6 being merged (spec D615); the wave log keeps its record.
 - **Corpus guard** (chunk level) for chunks 2, 4, 7 and 8: the v3.2 backing and file corpus
   (`tests/fixtures/sessions/v3.2-backing-and-files/`), the replay-key corpora
   (`tests/fixtures/replay-keys/`) and the cold-generation goldens run unchanged. Chunk 4's new
   stream must leave every lead draw as it was.
 - **The sweep:** `npm run test:sweep` at wave 1's gate (chunks 2 and 4 render parts for every
   phrase of the sweep).
-- **Two budgets at every wave gate** (M1, M2): all start-up JavaScript and the entry file against
-  394,052 B and the 409,600 B budget; and from wave 2, the sound library's lazy chunk against its
-  own budget, 300 KiB minified and 80 KiB compressed (spec D592). Both figures go in the wave log
-  and the wave's merge commit.
-- **Phone figures** gate only on the owner's reference phone (the Android phone in Chrome); the
-  wave driver records them with the machine and the date.
+- **Lever E** (gate B3, spec D616), a fix on wave 2's branch in its own commit, traced to chunk 7
+  and built before the wave merges; gate work, not a chunk, so it runs with no chunk open. The
+  three places a phrase is queued (`workspace-session-start.ts`,
+  `workspace-session-phrase-one-entry.ts`, `workspace-session-phrases.ts`) call
+  `arrangeAccompaniment(arrangerPhraseOf(phrase), …)` right before `audio.queuePhrase(n, parts,
+tempo)`; the transport takes the rendered parts and imports nothing from the arranger;
+  `ARRANGER_VERSION` moves to its own module, re-exported by the arranger. No behaviour changes:
+  [§10.2](master-spec.md#102-one-pure-arranger-on-the-library-side) and
+  [§10.3](master-spec.md#103-playing) hold, and the backing and the guides are still queued from
+  the arranger's parts (spec D602). Before its code, `documentalist` rewords
+  `module_accompaniment_part_playback`'s interface (and any entry naming the transport as the
+  arranger's caller) on the wave branch. Files: the three callers, `src/audio/transport-session.ts`,
+  `src/audio/audio-transport.ts`, `src/audio/audio-ports.ts`, the arranger, the new version
+  module and the files importing `ARRANGER_VERSION`, `docs/audio-transport.md`, and the tests that queue a phrase (about 65 call sites).
+  Checks: chunk checks, the corpus guard, then wave 2's gate again from the full quality command,
+  with M1 taken again (the study measured 396,337 B).
+- **The start-up budget at every wave gate** (M1): all start-up JavaScript and the entry file
+  against 394,052 B and the 409,600 B budget. The figure goes in the wave log and the wave's merge
+  commit. The sound library has no named budget (M2).
 - **Intent:** **Atoms** lines name the `release-v4.0` DRAFT atoms first, then existing atoms kept
   true; **Revisions** name the `changes-in-v4.0` atoms and the part A items. A part A item applies
   at the sync of the wave whose chunk builds it, with that wave's MAJOR bump (spec D600): wave 2
-  applies A1, A5 and A6's kept-session half (20.0.0), with `rule_no_recorded_sound` promoted and
-  spec D599's rewording; wave 3 applies A2, A3, A4 and A6's settings half, the eight mix keys chunk
+  applies A1, A5 and A6's kept-session half (20.0.0), with `rule_no_recorded_sound` promoted,
+  spec D599's rewording and the two outdated-tab rules' exception (gate OT, spec D612); wave 3 applies A2, A3, A4 and A6's settings half, the eight mix keys chunk
   5 builds (21.0.0, spec D603). Wave 4's sync rewords any number L1 moved (spec D598).
 - **The lexicon entries land with the chunks that build what they describe** (ux D501): chunk 9
   adds the four App controls entries (`Thirds`, `Counter-melody`, `Fills`, `Drums`, from the popup
@@ -188,8 +219,7 @@ branches `v4.0-w<n>` in `/home/bastien/work/infinite_flow-v4.0-w<n>`, chunk bran
 - **Area documents:** `docs/audio-transport.md` (chunks 6, 7: the library, the parts on the bus,
   the lights' timing), `docs/export.md` (chunk 8), `docs/storage.md` (chunks 5, 8),
   `docs/phrase-workspace.md` (chunks 9, 10), `docs/testing.md` (every new seam: the library loader's
-  fake, the parts' corpus), `README.md` (the quality-gate table: the recorded-sound check, the
-  library chunk's budget). `.tech` is `security-advisor`'s (gate S2).
+  fake, the parts' corpus), `README.md` (the quality-gate table: the recorded-sound check).
 - **Wave log:** `wave-log.md` beside this plan, the wave driver's (created at wave 1's start).
 
 ## Measurements and hand checks
@@ -198,47 +228,55 @@ branches `v4.0-w<n>` in `/home/bastien/work/infinite_flow-v4.0-w<n>`, chunk bran
 
 At every wave gate: all start-up JavaScript and the entry file, against 394,052 B (v3.4, wave 3's
 gate) and the 409,600 B budget. Waves 1 and 4 expect a delta of about 0; wave 2 only the loader's
-few hundred bytes; wave 3 the controls' share. The library's code in the first load is a failure.
+few hundred bytes (its chunks took 14,672 B, chunk 7's transport calling the arranger; with lever
+E the study measured 396,337 B, spec D616); wave 3 the controls' share, estimated 3.3 to 6.8 KB,
+inside the 13,263 B lever E leaves. The library's or the arranger's code in the first load is a
+failure.
 
 ### M2 — The sound library's chunk
 
-From wave 2: the library's lazy chunk, minified and compressed, against 300 KiB and 80 KiB
-(Tone.js 15.1.22 measured about 245 KiB minified for the classes used). Absent if the fallback is
-taken; its worklet file then keeps the 100 KiB default.
+Absent (spec D608): the fallback has no named budget. Its lazy chunk and worklet file keep
+`verify:boundaries`' default budget for a JavaScript chunk (100 KiB minified), checked in every
+run (the spike: about 4.5 kB for the chunk).
 
 ### M3 — The spike
 
 Chunk 1, by the [sound library survey's spike plan](../../../docs/sound-library-survey.md#spike-plan):
 chunk size, offline availability, one audio context, onset accuracy, in-graph delay, main thread,
-audio thread (5 minutes, every part and the reverb on, on the phone), playhead, start-up, stop and
-lifecycle, sound. The table goes in the wave log with the machine and the date.
+audio thread (5 minutes, every part and the reverb on), playhead, start-up, stop and lifecycle,
+sound, on the reference laptop (no phone rows, spec D607). The table is in the wave log with the
+machine and the date; it decided gate SPK (spec D608).
 
 ### M4 — The arranger's cost
 
-At wave 1's gate, on the reference phone: the longest render of one phrase's parts at queue time.
-Over 50 ms moves the render into the generation worker ([master spec §10.2](master-spec.md#102-one-pure-arranger-on-the-library-side)):
-`spec-writer` revises chunk 7's scope before wave 2's preflight.
+At wave 1's gate, on the reference laptop (no phone figure, spec D607): the longest render of one
+phrase's parts at queue time, against 50 ms. It stays well under (the wave log), so the render
+stays on the main thread at queue time ([master spec §10.2](master-spec.md#102-one-pure-arranger-on-the-library-side))
+and chunk 7's scope is unchanged.
 
 ### M5 — Timing with every part on
 
-At wave 2's gate, on the reference laptop and phone, the built app with every part and the reverb
-on at 240 BPM: the playhead within 20 ms of the audio, no main-thread task over 50 ms attributable
-to audio, no underrun over 5 minutes ([master spec §13](master-spec.md#13-definition-of-done)
-item 7). Wave 3's gate adds the lights against the playhead's tolerance (item 6).
+At wave 3's gate (spec D613: the parts are switched on in the app only from chunk 9), on the
+reference laptop (no phone figure, spec D607), the built app with every part and the reverb on at
+240 BPM: the playhead within 20 ms of the audio, no main-thread task over 50 ms attributable to
+audio, no underrun over 5 minutes ([master spec §13](master-spec.md#13-definition-of-done)
+item 7); and, in the same run, the lights against the playhead's tolerance (item 6).
 
 ### Hand checks
 
-| Check | What                                                                                                                         | Who, when                                                    |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| HS    | The owner hears the spike's adapters A and B playing the test pattern and accepts one (gate SPK).                            | The owner, with M3's phone rows; it may run while chunk 8 builds |
-| HT    | Q90 and the lights' readability on the reference tablet on its stand (gate HT).                                              | The owner, right after chunk 9 merges; `ux-writer` standing by |
-| L1    | The listening check (gate L1).                                                                                               | The owner, after wave 3 merges                               |
+| Check | What                                                                                              | Who, when                                                        |
+| ----- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| HS    | The owner hears the spike's adapters A and B playing the test pattern and accepts one (gate SPK). | The owner, on the reference laptop; done (2026-12-01, spec D608) |
+| HT    | Q90 and the lights' readability on the reference tablet on its stand (gate HT).                   | The owner, right after chunk 9 merges; `ux-writer` standing by   |
+| L1    | The listening check (gate L1).                                                                    | The owner, after wave 3 merges                                   |
 
 ## Chunks
 
 ### Chunk 1 — The sound-library spike
 
-Status: built (b79c5c93 on `v4.0-c1-spike`, never merged; waits on SPK)
+Status: built (b79c5c93 on `v4.0-c1-spike`, never merged; closed by gate SPK, spec D608)
+Record: b79c5c93, never merged (spike). M3 on the laptop and hand check HS in the wave log; O322
+closed for B (spec D608). Worktree removed 2026-12-01; branch deleted 2026-12-03 (spec D615).
 Wave: 1
 Depends on: A0, P1, S1
 Architecture capture: none (nothing is merged)
@@ -247,7 +285,7 @@ Architecture capture: none (nothing is merged)
   library, or plain Web Audio with a small AudioWorklet.
 - **Scope:** the survey's spike plan on the branch `v4.0-c1-spike`: the seam widened for the spike;
   adapter A (Tone.js, deep imports, dynamic import on the Start click, `setContext(appContext,
-  true)`, the timbres of [master spec §9.2](master-spec.md#92-timbres)) and adapter B (native
+true)`, the timbres of [master spec §9.2](master-spec.md#92-timbres)) and adapter B (native
   nodes plus one noise and drum AudioWorklet and one shared reverb) behind the same session bus;
   the fixed test pattern (four phrases, every voice, sixteenth hi-hats as the worst case, at 120
   and 240 BPM, voices joining and leaving at phrase boundaries); M3's measures. Out: anything
@@ -261,7 +299,7 @@ Architecture capture: none (nothing is merged)
   `rule_no_recorded_sound` (v4.0).
 - **Revisions:** none.
 - **Done when:** adapters A and B play the fixed test pattern on the spike branch, and M3's
-  laptop rows are in the wave log. The phone rows, HS and the decision closing O322 are gate SPK's.
+  laptop rows are in the wave log. HS and the decision closing O322 were gate SPK's (spec D608).
 - **Verification:** M3's laptop rows; the branch is not merged.
 
 ### Chunk 2 — The part shape and the arranger
@@ -419,69 +457,81 @@ Architecture capture: none
 
 ### Chunk 6 — The sound library adopted
 
-Status: planned (scope A or B by gate SPK)
+Status: merged (w2, 48b93fbe)
+Record: 560be39d (6a), b2c19f47 (6b), merged 48b93fbe. No deviation. Choices inside the chunk, for
+the sync and L1: a note past a voice's polyphony replaces the oldest (5 ms fade); each reverb-fed
+channel's send carries its own on/off and volume gain, set with the main one; the reverb's output
+fades at Stop and is restored by the next session; the library is chosen at the session's first
+scheduled backing note (phrase 1, spec D609); all three drums in the worklet.
 Wave: 2
-Depends on: SPK, P2 (its capture), C1 (merge, A1)
+Depends on: SPK (done), P2 (its capture), C1 (merge, A1)
 Architecture capture: **the sound library's loading and sounding**: the lazy chunk fetched when
-the page is idle after its first paint, kept by the service worker; one audio context, the
-library set onto it, its own transport never started; ready, loading and failed states; a voice's
-sound as one data entry behind the sound-roles seam, sounded with an exact audio time; the
-backing on oscillators when the library is late; the recorded-sound boundary, the library chunk's
-budget and the security policy's `worker-src` (part F's last item). Recorded as a new module or as
-a revision of `module_guide_playback_layers`, as P2 decides. P2 records it before SPK decides, so
-for both scopes, each scope's own items marked (A: the lazy chunk, its budget, `worker-src`; B:
-the worklet module); once SPK decides, `documentalist` drops the other scope's items before this
-chunk's branch is cut.
+the page is idle after its first paint, kept by the service worker with the worklet file; one
+audio context, the library's voices and its worklet module set up on it as the session starts
+(master spec §9.4, spec D609); ready, loading and failed states, a failed setup counting as a
+failed load; a voice's sound as one data entry behind the sound-roles seam, sounded with an exact
+audio time; the backing on oscillators when the library is late; the recorded-sound boundary
+(part F's last item), with the default chunk budget and no security policy change. Captured by P2
+as `module_sound_library_loading`, `module_sound_library_voices` and
+`module_recorded_sound_boundary`, with the fallback scope's items only (spec D608).
 
 - **Goal:** the system voices have their v4.0 sounds, loaded without touching start-up or the
   synchronous Start.
-- **Scope A (Tone.js):** `tone` 15.1.22 pinned; the loader (idle fetch, `setContext(appContext,
-  true)`, the console banner silenced, ready and failed states); the timbre table's voices and the
-  shared reverb as data entries in `sound-roles.ts`; the sounding layer playing library voices
+- **Scope (the fallback, spec D608):** no dependency; native-node voices built to §9.2's rows;
+  one noise and drum AudioWorklet emitted as a `.js` file from `'self'` (precached, no security
+  policy change); one shared convolution reverb with a generated impulse; the voices and the
+  reverb as data entries in `sound-roles.ts`; the loader (the lazy chunk's idle fetch; at Start,
+  the worklet module added and the reverb's impulse generated without delaying the count-in, as
+  §9.4 reads it; ready, loading and failed states); the sounding layer playing library voices
   beside the oscillator voices, the backing on library voices when ready; the fade cutting every
-  voice and the reverb's tail; no AudioWorklet class. `verify:boundaries`: the library chunk's
-  named budget; the recorded-sound rewording (decoding and streaming recorded audio, `new Audio(`,
-  `fetch(` and audio files stay banned; `createBufferSource` and `new AudioBuffer(` leave the ban;
-  "no recorded sound" in its messages). `docker/security-headers.conf`: `worker-src 'self' blob:`.
-- **Scope B (the fallback, if SPK takes it):** no dependency; native-node voices with §9.2's
-  intentions; one noise and drum AudioWorklet emitted as a `.js` file from `'self'` (precached, no
-  security policy change); one shared convolution reverb with a generated impulse; the loader
-  reduces to the worklet's module load. The same boundary rewording; no named budget (the
-  worklet keeps the 100 KiB default); gate S2 and DEP not run.
+  voice and the reverb's tail. `verify:boundaries`: the recorded-sound rewording (decoding and
+  streaming recorded audio, `new Audio(`, `fetch(` and audio files stay banned;
+  `createBufferSource` and `new AudioBuffer(` leave the ban; "no recorded sound" in its messages);
+  no named budget (the default 100 KiB holds). The spike's branch held the fallback's prototype
+  (the [workflow deltas](#workflow-deltas)); the Tone.js scope this chunk once carried is dropped
+  (spec D608).
 - **Out:** queuing the parts (chunk 7), the switches (chunk 9), the guides' and the click's sounds
   (unchanged).
-- **Files:** `package.json` and the lockfile (A); new `src/audio/sound-library-loader.ts`,
-  `src/audio/library-voices.ts` (A) or `src/audio/worklets/` (B); `src/audio/sound-roles.ts`,
-  `src/audio/web-audio-session-bus.ts`, `src/audio/web-audio-voices.ts`,
-  `src/audio/web-audio-output.ts`; `scripts/verify-boundaries.mjs`; `docker/security-headers.conf`
-  (A); `vite.config.ts` only if the precache needs it; their tests.
+- **Files:** new `src/audio/sound-library-loader.ts`, the native voices' module and
+  `src/audio/worklets/`; `src/audio/sound-roles.ts`, `src/audio/web-audio-session-bus.ts`,
+  `src/audio/web-audio-voices.ts`, `src/audio/web-audio-output.ts`;
+  `scripts/verify-boundaries.mjs`; `vite.config.ts` only if the precache needs it; their tests.
 - **Spec sections:** [§9.1](master-spec.md#91-the-library), [§9.2](master-spec.md#92-timbres),
   [§9.3](master-spec.md#93-sound-as-data-selection-locked), [§9.4](master-spec.md#94-loading),
   [§10.6](master-spec.md#106-budgets-security-policy-and-boundaries); items 7, 8, 9.
 - **Atoms:** `rule_voice_sounds_not_chosen`, `rule_voices_keep_lead_clear`, `rule_no_recorded_sound`,
   `rule_session_start_never_waits_for_sound_library`, `rule_parts_unavailable_without_sound_library`
-  (v4.0); `rule_audio_unlocked_by_player_click`, `rule_guide_sound_from_oscillators` (kept true).
-  Drift check: `module_guide_playback_layers`.
+  (v4.0); `rule_audio_unlocked_by_player_click`, `rule_guide_sound_from_oscillators`,
+  `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`, `req_session_audio_mix` (kept
+  true). Drift check: `module_guide_playback_layers`.
 - **Revisions:** A1, `req_session_backing_track` (gate C1); `rule_no_recorded_sound` to STABLE;
   `specification_browser_only_operation_verification` (spec D599).
 - **Done when:** one audio context in a Playwright run; the library absent from the first load
-  (M1) and within its budget (M2); a Start while the library is loading starts at once with the
-  oscillator backing; a failed load leaves the parts unavailable; the boundary check passes with
-  no audio file in the build.
-- **Verification:** chunk checks; the Playwright context count; M1 and M2 at wave 2's gate.
-- **Split rule:** 6a the loader, the boundary check, the budget and the security policy; 6b the
-  voices, the reverb and the sounding layer.
+  (M1) and within the default chunk budget; a Start while the library is loading starts at once
+  with the oscillator backing; a failed load or a failed setup leaves the parts unavailable; the
+  boundary check passes with no audio file in the build.
+- **Verification:** chunk checks; the Playwright context count; M1 at wave 2's gate.
+- **Split rule:** 6a the loader, its setup at Start and the boundary check; 6b the voices, the
+  worklet, the reverb and the sounding layer.
 
 ### Chunk 7 — The parts played
 
-Status: planned
+Status: merged (w2, 06e36efb)
+Record: f875f40e (7a), d2c13723 (7b), merged 06e36efb. No deviation from the spec or the design.
+Code shape for the sync: `src/audio/guide-track.ts` deleted, one placement function
+(`scheduleParts` in `backing-track.ts`) for the backing, guides and parts; `queuePhrase` replaces
+`queueBacking`; part sounding in `src/audio/web-audio-part-sound.ts`; within a window the bus
+receives notes in time order across kinds. Pitched part notes at their voice's peak; only drums
+use velocity. Start-up 409,567 B (33 B left).
 Wave: 2
 Depends on: 6 (P2's capture fixes the sounding), 8 (P2's capture fixes the parts a session ends
 with), wave 1 (2–5)
-Architecture capture: **a phrase's parts queued and sounded by part**: the transport queues the
-arranger's parts per phrase; the session bus sounds a note by part through the part's channel
+Architecture capture: **a phrase's parts queued and sounded by part**: the session renders a
+phrase's parts with the arranger right before it queues them, and the transport queues the
+rendered parts per phrase (lever E, spec D616); the session bus sounds a note by part through the part's channel
 gains; each part's notes as heard are available to the interface on the audio clock, corrected
-for the output latency as the playhead is (the lights' source).
+for the output latency as the playhead is (the lights' source). Captured by P2 as
+`module_accompaniment_part_playback`.
 
 - **Goal:** in a running session the four parts sound as switched, from phrase 1's first beat, in
   plain sessions and in Jam, and stop with Stop.
@@ -490,12 +540,13 @@ for the output latency as the playhead is (the lights' source).
   or a fresh Jam's capture, writing or read-in; the parts joining at the next phrase start when the
   library becomes ready mid-session; a part whose sounds failed during the session counted off in
   the parts the session ends with (chunk 8 keeps them); the heard-note signal for the lights; the
-  arranger's render where M4 put it; the backing and the guides queued from their parts, no longer
+  arranger's render on the main thread at queue time (M4); the backing and the guides queued from their parts, no longer
   from the renderers' output (spec D602). Out: the switches and lights on screen (chunk 9).
 - **Files:** `src/audio/transport-session.ts`, `src/audio/audio-transport.ts`,
   `src/audio/audio-ports.ts`, `src/audio/backing-track.ts`, `src/audio/guide-track.ts`; the
   workspace session start and phrase wiring (`src/components/workspace/workspace-session-start.ts`,
-  `workspace-session-phrases.ts`); the parts a session ends with (`workspace-session-ends.ts`);
+  `workspace-session-phrases.ts`, and `workspace-session-phrase-one-entry.ts`, the third place a
+  phrase is queued: Jam's phrase 1); the parts a session ends with (`workspace-session-ends.ts`);
   their tests.
 - **Spec sections:** [§6.1](master-spec.md#61-rules-every-part-keeps),
   [§7](master-spec.md#7-the-playing-lights), [§8](master-spec.md#8-controls),
@@ -509,25 +560,31 @@ for the output latency as the playhead is (the lights' source).
   `rule_kept_session_content` (revised with chunk 8); `rule_jam_no_backing_before_phrase_one`,
   `rule_click_volume_never_silent`, `module_session_transport_tempo_map`,
   `module_session_start_without_phrase_one`, `req_guide_playback`, `rule_melody_guide_notes`,
-  `rule_rhythm_guide_notes` (kept true). Drift check: `module_guide_playback_layers`.
+  `rule_rhythm_guide_notes` (kept true).
 - **Revisions:** `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
-  `module_guide_playback_layers`.
+  `module_guide_playback_layers` (its seam, sounding and queueing for the parts, deferring to
+  `module_accompaniment_part_playback` and `module_sound_library_voices`; its first expectation
+  reads "…apart from the mix gains each channel sets at unlock").
 - **Done when:** a harness session with every part on plays each part's notes at their audio times;
   a mid-session switch behaves as §8 states; Jam's parts start with phrase 1; Stop fades every
   voice and the reverb's tail; a session whose sounds failed is kept with every part off.
-- **Verification:** chunk checks; the corpus guard; M5 at wave 2's gate.
+- **Verification:** chunk checks; the corpus guard; M5 at wave 3's gate (spec D613).
 - **Split rule:** 7a the transport and the bus (with the backing and guide tracks); 7b the session
   wiring, Jam and the heard-note signal.
 
 ### Chunk 8 — Kept sessions and the MIDI export
 
-Status: planned
+Status: merged (w2, d905d8ce)
+Record: 27634a6e (8a), 615ede64 (8b), merged d905d8ce. No deviation; `saveEndedSession(...)`'s
+shape unchanged (the parts reach the save through the session history). Choice inside the chunk,
+to confirm at the sync: the pitched parts take the next free channels in order among the parts
+present (one-based 3, 4, 5), drums on 10.
 Wave: 2
 Depends on: wave 1 (2–5), C1 (merge, A5 and A6's kept-session half)
 Architecture capture: **the parts a session ends with**: at a session's end its save is handed
 the parts on then, read from the mix's switches, beside the arranger's version; chunk 7 narrows
 them (a part whose sounds failed counts off). The kept record's and codec's new fields are worded
-from the built code at the sync (A6).
+from the built code at the sync (A6). Captured by P2 as `module_session_end_parts`.
 
 - **Goal:** a kept session remembers which parts were on at its end, and the MIDI export carries
   them as tracks.
@@ -551,8 +608,11 @@ from the built code at the sync (A6).
   (Exports: Generated-notes export).
 - **Atoms:** `rule_accompaniment_export_parts`, `rule_accompaniment_export_tracks`,
   `rule_earlier_kept_sessions_export_backing_only` (v4.0); `rule_guide_never_exported`,
-  `rule_generated_notes_musicxml_export`, `rule_favorites_only_export`, `req_session_export` (kept
-  true).
+  `rule_generated_notes_musicxml_export`, `rule_favorites_only_export`, `req_session_export`,
+  `rule_jam_exports_open_with_doodle`, `module_kept_session_save` (kept true).
+  `module_kept_session_save` is STABLE and on the CONTRACT: if this chunk changes
+  `saveEndedSession(...)`'s shape, the owner's OK is needed at the wave sync (the change would
+  ride 20.0.0).
 - **Revisions:** A5 `rule_kept_session_content`, A6's kept-session half (the record's and codec's
   shapes, gate C1, spec D603);
   `rule_generated_notes_midi_export`, `module_review_export_pipeline`.
@@ -565,7 +625,7 @@ from the built code at the sync (A6).
 
 Status: planned
 Wave: 3
-Depends on: wave 2, T0, P3, C1 (merge, A2–A4 and A6's settings half)
+Depends on: wave 2 (with lever E, spec D616), T0, P3, C1 (merge, A2–A4 and A6's settings half)
 Architecture capture: none
 
 - **Goal:** the player sees, switches and hears the four parts, and their lights say which one is
@@ -596,7 +656,8 @@ Architecture capture: none
   C1, spec D603).
 - **Done when:** the handoff's pieces hold in the harness at every breakpoint; the lights follow the
   heard notes within the playhead's tolerance; no new part is drawn on the score.
-- **Verification:** chunk checks; the accessibility suite for the mix; hand check HT after merge.
+- **Verification:** chunk checks; the accessibility suite for the mix; hand check HT after merge;
+  M5, with the lights, at wave 3's gate (spec D613).
 - **Split rule:** 9a the rows, switches and lights; 9b the `Volume` panel and the unavailable state.
 
 ### Chunk 10 — The accompaniment tracks option
@@ -650,8 +711,8 @@ Architecture capture: none
 After wave 4 (or wave 3, if chunk 11 is dropped), on the merged code, as the
 [build workflow](../v3/build-workflow.md#release-gate) says: `docs/release/v4.0-release-notes.md`
 with one row per item of [master spec §13](master-spec.md#13-definition-of-done) and its evidence,
-then M1 to M5 with their figures; `npm run quality` on an idle machine and `npm run lint:links`;
+then M1 and M3 to M5 with their figures (M2 is absent); `npm run quality` on an idle machine and `npm run lint:links`;
 the intent change set's promotions with their MINOR bumps and the owner's agreement (spec D600),
 `specification_behavioral_quality_gates` revised for v4.0's definition of done; `package.json` at
-4.0.0; the tag only on the owner's go. Gate DEP follows the tag. After the tag, `spec-writer` and
+4.0.0; the tag only on the owner's go. After the tag, `spec-writer` and
 `ux-writer` archive v4.0's working records.

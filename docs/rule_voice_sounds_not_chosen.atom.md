@@ -3,7 +3,8 @@ id: rule_voice_sounds_not_chosen
 status: DRAFT
 human_name: No Setting Chooses a Voice's Sound
 tags: [v4, release-v4.0, session, audio, sound]
-dependents: []
+dependents:
+  - [[module_sound_library_voices]]
 type: RULE
 layer: BUSINESS
 version: 0.1

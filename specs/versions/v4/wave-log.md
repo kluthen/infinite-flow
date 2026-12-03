@@ -94,6 +94,7 @@ state.
   Compressor or FeedbackDelay from the survey's list); A's PolySynth books 12 voices and
   `lookAhead` 0.25 s. Side finding filed on `main` as ISS-021 (808a2f3d): the production Docker
   image doesn't build since v3.4 (`.dockerignore` leaves out `docs/music/lexicon.md`).
+
 - 2026-11-24: chunk 2 merged 334f9968 (48010891): part shape, arranger, lead facts, four empty
   parts, the M4 harness (`npm run measure:arranger`; phone page `arranger-cost.html` on the
   workspace harness dev server). Corpus guard green (563 tests); parts corpus: 844 replay-key
@@ -177,3 +178,215 @@ state.
   `v4.0-w1` removed. Kept: `v4.0-c1-spike` and its worktree until SPK. Open for wave 2: SPK (the
   owner's HS listening and phone rows, then the decision closing O322), M4 on the reference phone,
   P2 preflight; chunk 7 applies `module_guide_playback_layers`' wording.
+
+## Wave 2
+
+- 2026-12-01: wave branch `v4.0-w2` cut from `main` 96a12872 in
+  `/home/bastien/work/infinite_flow-v4.0-w2`. ISS-021's file removed there (2d547a3d; resolved in
+  8c002cef).
+- 2026-12-01: **the owner waives the phone.** In their words: "phone is the loser here: i don't
+  really care if it works or not. it is too troublesome and small to be realistically used.
+  maybe i'll try a tablet someday." This removes M3's phone rows, M4's phone figure (and P2's
+  wait on it), and M5's phone figures. Sent to `spec-writer` to record and to revise the plan.
+- 2026-12-01: **hand check HS**, run by the owner on the laptop (Chrome, 48 kHz, output latency
+  40 ms) at 120 BPM in join-leave mode, each adapter for about 80 s, with the page's diagnostics
+  copied:
+
+  | Figure                       | A (Tone.js)        | B (Web Audio)                                |
+  | ---------------------------- | ------------------ | -------------------------------------------- |
+  | Audio nodes created / live   | 19,148 / 1,067     | 3,339 / 162                                  |
+  | JS heap                      | 17.3 MB            | 3.5 MB                                       |
+  | Start click to adapter ready | 125.4 ms           | 34.4 ms                                      |
+  | Underruns                    | 0                  | 0                                            |
+  | Playhead, worst              | 16 ms              | 242.8 ms, once                               |
+  | Long animation frames        | 1 (57 ms, on load) | 3 (168–330 ms, at 74–77 s, just before Stop) |
+
+  B's long frames come with no long task and no underrun, just before the owner stopped. They
+  read as the owner's own action, not B's; the 30-min laptop run gave B 0 frames over 50 ms.
+  **What the owner heard:** B plays every part. A, on the live page, plays only the melody
+  guide, the click and "the background": no accompaniment part. A still created 8,869 native
+  oscillators on the page's context, and its offline renders passed onset accuracy, so the
+  fault shows only in live play. The cause was not found by reading the code, and A will not be
+  fixed.
+
+- 2026-12-01: **the owner chose B** ("ok you may go B"), after weighing what leaving Tone.js
+  costs for the endgame. B's cost is authoring time: later effects that need a worklet (pitch
+  shift, a Karplus-Strong pluck, a comb-network reverb, a flanger). Tone.js's cost is a leak in a
+  game meant for long sessions. To revisit when the palette grows for the next step (musical
+  identity): re-check Tone.js 15.5.x or Faust behind `audio-ports.ts`. Input to that step: the
+  owner's earlier prototype `~/work/vue_beat/beat` (dead, "taken with a grain of salt"), surveyed
+  read-only. Sent to `spec-writer`: the decision closing O322, the survey rule's missing branch
+  (A failing a laptop row), chunk 6's standing scope (the fallback), the plan revision.
+- 2026-12-01: gate SPK done. `spec-writer` 18bad24b: spec D607 (phones gate nothing), D608 (O322
+  closed for B, with the survey rule's missing branch and the revisit note), D609 (its reading of
+  §9.4: the library's setup at Start; not yet told to the owner), D610 reserved and unused; master
+  spec v1.0.3; plan v4; the owner's earlier prototype survey in
+  `specs/versions/v5-plus/vue-beat-prototype-survey.md`. Driver 994ad55c: chunk 1's execution
+  state, the survey's outcome line. Spike worktree removed; branch `v4.0-c1-spike` kept until
+  chunk 6 merges.
+- 2026-12-01: **gate P2 done** (`documentalist` 9cefc883). Verdicts: chunk 8 proceed, sign-off
+  pending; chunk 6 proceed, sign-off pending; chunk 7 proceed with notes. Captures (DRAFT 0.1):
+  `module_sound_library_loading`, `module_sound_library_voices`, `module_recorded_sound_boundary`
+  (chunk 6), `module_accompaniment_part_playback` (chunk 7), `module_session_end_parts`
+  (chunk 8). Change set edited: part F for B, `rule_playhead_follows_audio_clock` without the
+  library's own clock, `module_guide_playback_layers`' wave-1 wording. A1 and A2 hold under B;
+  nothing signed at C1 needs signing again.
+  - **Plan corrections, for `spec-writer` before chunk 8's branch is cut** (not yet sent; the
+    owner stopped the session here):
+    1. Chunk 7 Revisions: `module_guide_playback_layers` (its seam, sounding and queueing for the
+       parts, deferring to `module_accompaniment_part_playback` and
+       `module_sound_library_voices`; first expectation "…apart from the mix gains each channel
+       sets at unlock").
+    2. Chunk 7 Files: add `src/components/workspace/workspace-session-phrase-one-entry.ts`, the
+       third place a phrase is queued (Jam's phrase 1).
+    3. Name the capture IDs in gate P2's row and the chunks' Architecture capture lines (P2's
+       status the driver already set).
+    4. Chunk 6 Atoms, kept true: `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
+       `req_session_audio_mix`.
+    5. Chunk 8 Atoms, kept true: `rule_jam_exports_open_with_doodle`, `module_kept_session_save`.
+  - **For the owner** (relay):
+    - D609 itself, with the rewording it brings to two DRAFT rules:
+      `rule_session_start_never_waits_for_sound_library` (setup ended before phrase 1) and
+      `rule_parts_unavailable_without_sound_library` (a failed setup; a part counts as off
+      while unavailable).
+    - `module_kept_session_save` is STABLE and on the CONTRACT. If chunk 8 changes
+      `saveEndedSession(...)`'s shape, the owner's OK is needed at the sync (riding 20.0.0).
+      Chunk 8's brief must say so.
+- 2026-12-01: session stopped by the owner after P2. **Next session:** send the five corrections
+  to `spec-writer` on `v4.0-w2`, relay D609 and the two rule rewordings to the owner, then cut
+  chunk 8's branch and brief it, with the `module_kept_session_save` note.
+- 2026-12-02: session resumed. Owner told D609 and the rewordings of
+  `rule_session_start_never_waits_for_sound_library` and
+  `rule_parts_unavailable_without_sound_library`; accepted ("ok you may continue working on wave
+  2"), recorded as spec D611. `spec-writer` 688fb8e2: P2's five corrections applied, plan v5.
+  Chunk 8 dispatched (`coding-leader`, chunk mode, branch `v4.0-c8-kept-parts-midi`), its brief
+  carrying the `module_kept_session_save` note.
+- 2026-12-02: **chunk 8 merged** (d905d8ce; 8a 27634a6e, 8b 615ede64). Done when met (v3.4 bodies
+  read as `accompaniment: null` and export byte-identically; parts' tracks per phrase under both
+  scopes; backing-only MIDI unchanged; v3.2 corpus, replay-key corpora, goldens unchanged, 394
+  tests in the guard). `saveEndedSession(...)` unchanged: no owner OK needed. For the sync: A5,
+  A6's kept-session half (optional `accompaniment` key, strict reading, absent = before v4.0),
+  `rule_generated_notes_midi_export`, `module_review_export_pipeline` (`accompanimentForExport`
+  replaces `backingForExport`); confirm the channel packing (pitched parts on the next free
+  channels among those present). Risks for the sync: no data version bump, so a v3.4 tab still
+  open beside v4.0 that opens a v4.0 kept session reads the new key as damage and deletes it; every
+  backing export now renders all four parts (no throw on any corpus). Figures: 3 agents, 214 tool
+  calls, 27.1M tokens in / 147k out, max context 232k, $12.31 at API prices.
+  Chunk 6 dispatched (branch `v4.0-c6-sound-library`).
+- 2026-12-02: **chunk 6 merged** (48b93fbe; 6a 560be39d, 6b b2c19f47). Done when met: one
+  AudioContext and the worklet added once in `tests/e2e/audio/sound-library-real.spec.ts`; library
+  chunk 3,768 B, worklet 3,166 B, both lazy and precached, no audio file in the build
+  (`verify:boundaries` passes); a Start while loading starts at once on oscillators; a failed load
+  or setup stays failed, oscillator backing kept. Checks: typecheck, lint, format, link lint;
+  vitest audio + boundaries 707; Playwright tests/e2e/audio 52 passed. **Start-up 409,059 B of
+  409,600 B (541 B left)**: chunk 7's brief carries it; a lever is the owner's call. For L1:
+  every peak, envelope, filter sweep, FM/AM setting, reverb send and drum sound still to tune by
+  ear. For the sync: A1, `req_session_backing_track`, `rule_no_recorded_sound` STABLE, D599's
+  rewording; the three DRAFT module atoms worded from `createSoundLibraryLoader`/`loadWhenIdle`,
+  `SoundLibraryInstance` (`playNote`, `openDrumKit`, `connectReverb`),
+  `src/audio/worklets/drum-kit.worklet.ts`. Risks: a session opened within ~1.5 s of Stop may hear
+  a faint reverb tail; `tests/e2e/workspace-harness/main.ts` over the 400-line warning. Figures: 3
+  agents, 214 tool calls, 30.1M tokens in / 231k out, max context 268k, $14.18 at API prices.
+  Branch `v4.0-c1-spike` may now go (the plan kept it until chunk 6 merged); left for the owner's
+  word. Chunk 7 dispatched (branch `v4.0-c7-parts-played`).
+- 2026-12-02: **chunk 7 merged** (06e36efb; 7a f875f40e, 7b d2c13723). Done when met: parts'
+  notes at their audio times (`tests/e2e/audio/parts-played.spec.ts` a), mid-session switch per
+  §8 (b), Jam's parts from phrase 1 (c), Stop fades every route, wet fade and the reverb return and
+  ends the drum kit (d), failed library or a part failing mid-session kept off (e1, e2), parts
+  joining at the next phrase once the library is ready (f). Checks: typecheck, lint, format, link
+  lint, health 0 errors; corpus guard green, new backing/guide identity test green before and after;
+  1,985 unit tests; Playwright 76/76. **Start-up 409,567 B of 409,600 B (33 B left)**: the
+  transport now calls the arranger, so every part renderer is start-up code, and
+  `accompaniment-part.ts` became its own shared start-up chunk; wave 3 will overrun: owner's call
+  (spec D571) needed before chunk 9. For the sync: `module_accompaniment_part_playback`'s interface
+  (no `guide-track.ts`; `scheduleParts`, `web-audio-part-sound.ts`, `queuePhrase`,
+  `setPartOn`/`setPartVolume`, `heardPartNotes`, `failedParts`, `forParts`/`reportFailure`),
+  `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`, `module_guide_playback_layers`
+  (Revisions wording, `queuePhrase`), `module_sound_library_loading`/`_voices` (`forParts`,
+  `reportFailure`, `playPart`, `endDrums`), `module_session_end_parts` (`audio.failedParts()`).
+  Left: `docs/phrase-workspace.md` MixControls (chunk 9). Risks: one real-Chromium guide test failed
+  once under parallel load, then 30/30 and 76/76; a drum-worklet processor error is not caught as a
+  part failure. Figures: 3 agents, 305 tool calls, 57.0M tokens in / 254k out, max context 336k
+  (over 300k: two executor halves' verification plus a 56 B overrun to claw back), $21.54 at API
+  prices. Every wave 2 chunk merged: wave gate starts.
+- 2026-12-02: **wave 2 gate** (this machine, 2026-12-02, on 947ab016). `npm run quality`: format,
+  lint, link lint, health lint 0 errors; 693 files / 10,690 unit tests passed; build;
+  `verify:boundaries` passed; e2e 794 passed, 1 skipped, 3 failed. The 3 failures (review-doodle
+  :223, kept-sessions-carried-over :90 and :277) traced to chunk 8: the e2e helper that turns a
+  freshly kept body into "v3.0–v3.2" data kept the new `accompaniment` key, which the data version 4
+  reader refuses as designed. No code fault; real v3.x bodies never hold the key. Fix 7601aa46 (the
+  helper drops the key); tests/e2e/storage + tests/e2e/review 249 passed; typecheck, lint, format
+  clean. **M1**: start-up JavaScript 409,567 B (+14,672 B on wave 1's 394,895 B; 20 chunks, was
+  19), entry 352,034 B (+12,431 B); budget 409,600 B, 33 B left. Far above M1's "the loader's few
+  hundred bytes": chunk 7's transport calls the arranger, so every part renderer is start-up code
+  (§10.3: the render on the main thread at queue time). Wave 3's controls cannot fit: owner's call
+  (spec D571). **M5** (240 BPM, every part and the reverb, reference laptop, 5 min): open, the
+  owner's. Wave sync dispatched (`documentalist`).
+- 2026-12-02: **wave 2 sync** (`documentalist` 009cfa90). Contract 19.1.0 → 20.0.0
+  (`rule_no_recorded_sound` STABLE on the surface line); C1 sign-off recorded in the change set.
+  STABLE: A1 `req_session_backing_track`, A5 `rule_kept_session_content`, A6 kept-session half
+  (`entity_kept_session_record`, `module_kept_session_codec`),
+  `specification_browser_only_operation_verification` (D599). REVIEW: `rule_generated_notes_midi_export`,
+  `module_review_export_pipeline`, `rule_stop_ends_session`, `rule_playhead_follows_audio_clock`,
+  `module_guide_playback_layers`. D609/D611 rewordings and the five captures at DRAFT 0.2. MIDI
+  channel packing matches `rule_accompaniment_export_tracks`. **Drift, open:** (1) contract-level:
+  v4.0 bodies stay at data version 5 with a new key, so a v3.4 tab reads them as damaged and
+  deletes them, against `rule_outdated_tab_reads_what_it_can` / `rule_outdated_tab_stops_saving`
+  (fix: data version 6 + upgrade step, or accept with a contract change): owner; (2) a drum-worklet
+  processor error isn't counted as a part failure; (3) a session started within ~1.5 s of Stop can
+  hear the old reverb tail; (4) `module_session_transport_tempo_map`, `service_session_controller`
+  still name `queueBacking`; (5) `service_session_history` lacks `recordAccompaniment` and the
+  request; (6) `rule_voice_sounds_not_chosen` has no test link. Owner's calls also: a "Version
+  20.0" paragraph in the contract; the start-up budget before wave 3 (33 B left); M5 needs the parts
+  on in the app (switches come with chunk 9). Wave figures: 16 agents, 1,100 tool calls, 158.2M
+  tokens in / 881k out, max context 336k (chunk 7's owner), $68.00 at API prices.
+- 2026-12-03: **owner's rulings on the wave 2 report.** Outdated-tab risk accepted (spec D612; the
+  two STABLE rules reworded, riding 20.0.0, gate OT, `documentalist`, before the merge); M5 at wave
+  3's gate (D613); start-up budget: lever study first, then the owner's call (D614, gate B3, blocks
+  chunk 9); branch `v4.0-c1-spike` deleted (D615). `spec-writer` 71d7be29: plan v6, master spec
+  v1.0.4 (§10.4's exception). Sync drift items 2 and 3 (drum worklet error not counted as a part
+  failure; old reverb tail after a quick restart) sent to a `coding-executor` on branch
+  `v4.0-w2-gate-fixes`.
+- 2026-12-03: gate fixes 3216154c (merged 889d2027): a drum-kit `processorerror` counts Drums as
+  failed; a reverb gate shuts at each session's fade end and reopens 1.5 s later (`endSession`),
+  so a quick restart hears no old tail. For L1: reverb sent within 1.5 s of a Stop is muted.
+  Start-up 409,559 B. **Gate OT done** (`documentalist` 2d9113a4): both outdated-tab rules reworded,
+  STABLE, riding 20.0.0; the wording notes a v3.4 tab's own save can also delete an unpinned v4.0
+  session (its usual pruning). Records worded (`queuePhrase`, session history). Still open for the
+  owner (not blocking): the contract's "Version 20.0" paragraph; optional MIDI-channel wording.
+  `docs/session-engine.md` brought to `queuePhrase` by the driver. B3 study running.
+- 2026-12-03: **B3 lever study** (`coding-executor`, scratch worktree, nothing committed; patches in
+  the session scratchpad). Wave 2's +14,664 B: arranger, four part renderers, lead facts and
+  randomness 8,597 B; `accompaniment-part` chunk 1,690 B; audio playback 2,853 B; kept-session
+  records 1,009 B; glue ≈ 514 B. Cause: `ARRANGER_VERSION` imported from the arranger by three
+  start-up files, and the transport calling the arranger. Wave 3 estimated 3.3–6.8 KB (plan on 7.5
+  KB). Levers measured: **E** (the three callers, already in the lazy session-controller chunk, call
+  the arranger; `queuePhrase` takes rendered parts; `ARRANGER_VERSION` in its own module) 396,337 B
+  (−13,222 B), keeps §10.2/§10.3/D602, needs `module_accompaniment_part_playback`'s interface
+  reworded and ~65 test call sites; A (lazy renderers) −7,382 B, departs §10.3; B (merge shared
+  start-up chunks) −303 to −2,728 B; C (Volume panel async) −3,188 B, design risk on its instant
+  open; D-a (voice data out of `sound-roles.ts`) −916 B, departs §9.3. No lever: a raise to 410
+  KiB. Recommended to the owner: E.
+- 2026-12-03: owner chose lever E, built in wave 2 before the merge (spec D616, `spec-writer`
+  7b8634fb: plan v7, master spec v1.0.5; gate B3 done a57eb242). Lever E d8fd766b, merged c05ae979:
+  `phrasePartsOf` in the phrase steps, `queuePhrase` takes rendered parts, `ARRANGER_VERSION` in its
+  own module, a first-load check that the arranger stays out. `documentalist` 231c51b8: five atoms
+  reworded (interface only). Open, low priority: `module_accompaniment_arranger` says rendering
+  never fails while an unrenderable phrase throws (defect guard or rule wording?); optional path in
+  `entity_kept_session_record`. **Gate run again** (this machine, 2026-12-03): 694 files / 10,697
+  unit tests passed; **M1 396,337 B in 18 chunks** (−13,230 B on the chunks' 409,567 B; +1,442 B on
+  wave 1's 394,895 B), entry 341,090 B (+1,487 B on wave 1's 339,603 B); e2e 796 passed, 1 skipped,
+  1 failed: `audio-guide.spec.ts:359` (240 BPM, backing on then off; 19 backing notes heard for 15
+  expected), the flake chunk 7 saw once; under `--workers=8 --repeat-each=3` it fails 2 in 177. Sent
+  to a `coding-executor` (new in wave 2 or not, root cause, fix) before the merge.
+- 2026-12-03: gate failure traced: `audio-guide.spec.ts:359` read the scheduled and the heard
+  backing in two page tasks while the look-ahead kept scheduling (the 4 extra notes were the next
+  beat's chord); present on `main` too (1 in 50 under stress), from chunk 40b. Test fix 4491dfef,
+  merged 217da9ee: one snapshot; tests/e2e/audio `--repeat-each=10 --workers=8` 590 passed. **Wave
+  2 gate passed.** Wave 2 merged into `main` on the owner's word (given with lever E, 2026-12-03).
+  Wave figures: 24 agents, 1,434 tool calls, 186.8M tokens in / 1.1M out, max context 336k (chunk
+  7's owner), $84.57 at API prices. Open for wave 3 (fresh session): P3 preflight for chunks 9, 10;
+  M5 with the lights at wave 3's gate (D613); L1 notes (every timbre, reverb sends, drums; reverb
+  muted 1.5 s after Stop; the three sound choices of chunk 6); owner's small questions: the
+  contract's "Version 20.0" paragraph, the MIDI-channel wording, the arranger's "never fails";
+  propose cutting chunk 9's phone lights (D607); options-panel worktree and v3.4.1 tag questions.

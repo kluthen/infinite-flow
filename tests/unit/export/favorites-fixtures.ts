@@ -72,7 +72,12 @@ export const SEVEN_STARTED_AT = new Date(2026, 9, 4, 7, 5, 9).getTime()
 export function sevenPhraseHistory(
   records: readonly SessionHistoryRecord[] = sevenPhraseRecords(),
 ) {
-  return { phrases: () => records, startedAt: SEVEN_STARTED_AT, comment: DISTINCTIVE_COMMENT }
+  return {
+    phrases: () => records,
+    startedAt: SEVEN_STARTED_AT,
+    accompaniment: () => null,
+    comment: DISTINCTIVE_COMMENT,
+  }
 }
 
 /** A comment no exported file may hold. */

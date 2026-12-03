@@ -52,9 +52,10 @@ const storageOutsideStorageDirectory =
 const alwaysForbidden =
   'browser-only boundary: network, cookie, microphone or media-element API found'
 const persistence = 'ephemeral-state boundary: browser persistence API found'
-const sampledAudio =
-  'synthesized-backing boundary: sampled or decoded audio API found (voices are oscillators and gains only)'
-const audioAsset = 'synthesized-backing boundary: audio or sample asset found in the build output'
+const recordedSound =
+  'recorded-sound boundary: recorded audio decoded, streamed or played (no recorded sound)'
+const audioAsset =
+  'recorded-sound boundary: audio, MIDI or sample file found in the build output (no recorded sound)'
 const packageImport = 'library boundary: package import'
 
 /** The library-boundary label of an import that resolves to `target` (relative to `src/`). */
@@ -174,7 +175,6 @@ describe('verify-boundaries per-file check of every always-forbidden API', () =>
     'document.cookie',
     "cookieStore.set('k', 'v')",
     "window.cookieStore.get('k')",
-    "new Audio('note.mp3')",
   ]
   const storageCalls = [
     "localStorage.setItem('k', 'v')",
@@ -202,22 +202,65 @@ describe('verify-boundaries per-file check of every always-forbidden API', () =>
     ).toEqual([persistence])
   })
 
-  const sampledAudioCalls = [
+  const recordedSoundCalls = [
     'context.decodeAudioData(bytes)',
-    'context.createBufferSource()',
     'context.createMediaElementSource(element)',
-    'new AudioBuffer({ length: 1, sampleRate: 44100 })',
   ]
 
-  // @test-link [[req_session_backing_track]]
+  // @test-link [[module_recorded_sound_boundary]]
+  // @test-link [[rule_no_recorded_sound]]
   test.each(
     probedDirectories.flatMap((directory) =>
-      sampledAudioCalls.map((call) => ({ directory, call })),
+      recordedSoundCalls.map((call) => ({ directory, call })),
     ),
   )('$call is rejected in $directory/', ({ directory, call }) => {
     expect(
       sourceBoundaryViolations(`${directory}/probe.ts`, `export const probe = ${call}\n`),
-    ).toEqual([sampledAudio])
+    ).toEqual([recordedSound])
+  })
+
+  // @test-link [[module_recorded_sound_boundary]]
+  // @test-link [[rule_no_recorded_sound]]
+  // @test-link [[specification_browser_only_operation_verification]]
+  test.each(probedDirectories)(
+    'new Audio() is rejected in %s/, as media-element playback and as recorded sound',
+    (directory) => {
+      expect(
+        sourceBoundaryViolations(
+          `${directory}/probe.ts`,
+          "export const probe = new Audio('note.mp3')\n",
+        ),
+      ).toEqual([alwaysForbidden, recordedSound])
+    },
+  )
+
+  const generatedSoundCalls = [
+    'context.createBufferSource()',
+    'new AudioBuffer({ length: 1, sampleRate: 44100 })',
+    'context.createBuffer(2, 48000, 48000)',
+    "context.audioWorklet.addModule(new URL('./worklets/noise.js', import.meta.url).href)",
+    'context.createConvolver()',
+  ]
+
+  // @test-link [[module_recorded_sound_boundary]]
+  // @test-link [[rule_no_recorded_sound]]
+  test.each(
+    probedDirectories.flatMap((directory) =>
+      generatedSoundCalls.map((call) => ({ directory, call })),
+    ),
+  )('$call is allowed in $directory/', ({ directory, call }) => {
+    expect(
+      sourceBoundaryViolations(`${directory}/probe.ts`, `export const probe = ${call}\n`),
+    ).toEqual([])
+  })
+
+  // @test-link [[module_recorded_sound_boundary]]
+  test('an audio worklet file and a dynamic import of the library are allowed under audio/', () => {
+    const worklet =
+      "registerProcessor('noise', class extends AudioWorkletProcessor {\n  process() {\n    return true\n  }\n})\n"
+    const loader = "export const load = () => import('./sound-library')\n"
+    expect(sourceBoundaryViolations('audio/worklets/noise.js', worklet)).toEqual([])
+    expect(sourceBoundaryViolations('audio/sound-library-loader.ts', loader)).toEqual([])
   })
 
   const storageDirectoryCalls = [
@@ -249,7 +292,7 @@ describe('verify-boundaries per-file check of every always-forbidden API', () =>
     ).toEqual([storageOutsideStorageDirectory])
   })
 
-  // @test-link [[req_session_backing_track]]
+  // @test-link [[module_recorded_sound_boundary]]
   test('oscillators and gains are allowed under the audio directory', () => {
     const voice = 'const tone = context.createOscillator()\nconst level = context.createGain()\n'
     expect(sourceBoundaryViolations('audio/voice.ts', voice)).toEqual([])
@@ -518,23 +561,26 @@ describe('verify-boundaries build-output check for audio and sample assets', () 
     'assets/TONE.WAV',
   ]
 
-  // @test-link [[req_session_backing_track]]
+  // @test-link [[module_recorded_sound_boundary]]
+  // @test-link [[rule_no_recorded_sound]]
   test.each(audioAssets)('%s is rejected in the build output', (file) => {
     expect(buildOutputBoundaryViolations(file)).toEqual([audioAsset])
   })
 
-  // @test-link [[req_session_backing_track]]
+  // @test-link [[module_recorded_sound_boundary]]
   test.each([
     'index.html',
     'sw.js',
     'assets/index-abc.js',
+    'assets/sound-library-abc.js',
+    'assets/noise-processor-abc.js',
     'assets/font.woff2',
     'manifest.webmanifest',
   ])('%s is allowed in the build output', (file) => {
     expect(buildOutputBoundaryViolations(file)).toEqual([])
   })
 
-  // @test-link [[req_session_backing_track]]
+  // @test-link [[module_recorded_sound_boundary]]
   test('the scan walks nested build-output directories', async () => {
     const root = await mkdtemp(join(tmpdir(), 'verify-boundaries-'))
     try {

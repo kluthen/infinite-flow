@@ -4,15 +4,23 @@
  * `AudioContext`, reading the window's width through `matchMedia` (a jsdom stand-in here), and
  * posting a prewarm to its generation worker only when prewarm is enabled; the worker is created
  * once the client's module, loaded on demand, has loaded. No real browser `Worker` is ever
- * constructed.
+ * constructed. The sound library's chunk (a stand-in here) is imported only from the idle callback
+ * the session asks for.
  */
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createWorkspaceSession } from '@/components/workspace/create-workspace-session'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'
 import { createBrowserGenerationWorker } from '@/generation-worker/browser-generation-worker'
 import { themeDesign, themeMixTokens } from '../../audio/transport-rig'
 import { fakeSavedData } from './fake-workspace-dependencies'
+
+const soundLibraryImports = vi.hoisted(() => ({ count: 0 }))
+
+vi.mock('@/audio/sound-library', () => {
+  soundLibraryImports.count += 1
+  return { soundLibrary: { setUp: () => Promise.reject(new Error('never set up here')) } }
+})
 
 vi.mock('@/generation-worker/browser-generation-worker', () => ({
   createBrowserGenerationWorker: vi.fn(() => ({
@@ -59,8 +67,32 @@ describe('createWorkspaceSession', () => {
     await import('@/components/workspace/browser-session-ports')
   })
 
+  /** The idle callbacks the session asked for, not run until a test runs them. */
+  let idleCallbacks: (() => void)[] = []
+
+  beforeEach(() => {
+    idleCallbacks = []
+    vi.stubGlobal('requestIdleCallback', (callback: () => void) => idleCallbacks.push(callback))
+  })
+
   afterEach(() => {
     vi.unstubAllGlobals()
+  })
+
+  // @test-link [[module_sound_library_loading]]
+  it("imports the sound library's chunk only once the page is idle", async () => {
+    stubMatchMedia(false)
+    const workspace = createWorkspaceSession({
+      prewarmPolicy: 'disabled',
+      pregenerationPolicy: 'disabled',
+      savedData: fakeSavedData(),
+    })
+
+    expect(idleCallbacks).toHaveLength(1)
+    expect(soundLibraryImports.count).toBe(0)
+    idleCallbacks[0]!()
+    await vi.waitFor(() => expect(soundLibraryImports.count).toBe(1))
+    workspace.dispose()
   })
 
   it('builds a production session without ever calling crypto.getRandomValues eagerly', () => {

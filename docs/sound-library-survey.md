@@ -1,6 +1,10 @@
 # Sound Library Survey (v4)
 
 Status: research (2026-10-11), groundwork for the v4 sound-library spike; not a decision.
+Outcome (2026-12-01): the spike closed O322 for the fallback, plain Web Audio with a small
+AudioWorklet ([spec D608](../specs/decisions.md)). Tone.js failed the 30-minute lifecycle
+check on the laptop. D608 also settles the case the rule below leaves out: A failing a laptop
+row.
 
 ## Purpose
 

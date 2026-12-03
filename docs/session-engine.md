@@ -59,17 +59,17 @@ ahead of it (the read-ahead), so the player always sees what comes next.
 The session controller's pure pieces live here too, under the same boundary (see
 [The session controller](#the-session-controller)):
 
-| File                          | Holds                                                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `session-start-conditions.ts` | `sessionStartBlocker(facts)`: the first start condition that fails, or `null`.                                              |
+| File                          | Holds                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `session-start-conditions.ts` | `sessionStartBlocker(facts)`: the first start condition that fails, or `null`. |
 
-| `session-agenda.ts`           | `createAudioTimeAgenda()`: actions due at audio times, fired when the clock reaches them.                                   |
-| `session-window.ts`           | The session window rule: the layout a session holds, and whether a window change ends it.                                   |
-| `rolling-display.ts`          | The rolling display as a pure plan: the playhead's measure, what each system shows, what waits.                             |
-| `session-browser-ports.ts`    | The ports of the browser capabilities a session uses: the two screen locks, page visibility, window.                        |
-| `starting-note.ts`            | `startingNoteOf(timeline, written)`: the note that starts a session from a MIDI controller, and its label.                  |
-| `session-acknowledgement.ts`  | `createSessionAcknowledgement(options)`: one session's acknowledgement, phrase by phrase, and its compensated played notes. |
-| `session-midi-timers.ts`      | The silence timeout and the reconnection countdown as pure arithmetic on the audio clock.                                   |
+| `session-agenda.ts` | `createAudioTimeAgenda()`: actions due at audio times, fired when the clock reaches them. |
+| `session-window.ts` | The session window rule: the layout a session holds, and whether a window change ends it. |
+| `rolling-display.ts` | The rolling display as a pure plan: the playhead's measure, what each system shows, what waits. |
+| `session-browser-ports.ts` | The ports of the browser capabilities a session uses: the two screen locks, page visibility, window. |
+| `starting-note.ts` | `startingNoteOf(timeline, written)`: the note that starts a session from a MIDI controller, and its label. |
+| `session-acknowledgement.ts` | `createSessionAcknowledgement(options)`: one session's acknowledgement, phrase by phrase, and its compensated played notes. |
+| `session-midi-timers.ts` | The silence timeout and the reconnection countdown as pure arithmetic on the audio clock. |
 
 The count-in display, `countInDisplayAt(startAt, tempo, now)` (each count-in beat's state, and when
 the display changes), reads its beat times from the click track, so it sits on the app side, beside
@@ -799,8 +799,10 @@ due by then, earliest first, ties in scheduling order. The agenda holds:
 - **each phrase's start, at its own tempo.** The phrase steps
   (`src/components/workspace/workspace-session-phrases.ts`) take phrases 2 on in two steps. On
   `phrase-ready` the phrase goes to the rolling display as read-ahead and is kept. On
-  `phrase-tempo`, once the engine has fixed its tempo, the kept phrase's backing is queued with
-  `audio.queueBacking(n, harmony, tempo)` (a repeat included), its expected notes go to the MIDI
+  `phrase-tempo`, once the engine has fixed its tempo, the kept phrase's parts are queued with
+  `audio.queuePhrase(n, phrasePartsOf(phrase), tempo)` (a repeat included; `phrasePartsOf`, in
+  `src/session/phrase-parts.ts`, has the arranger render the parts synchronously right before the
+  call, so the arranger loads with this chunk and not at start-up), its expected notes go to the MIDI
   side at that tempo, the display's playhead takes the tempo, and `phrase-started-sounding` is
   scheduled at `audio.phraseStartsAt(n)`. Both steps must come in order; one out of order, or a
   tempo for a phrase never readied, throws. On `phrase-sounding` the controller's `sessionTempo`

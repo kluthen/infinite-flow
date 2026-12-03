@@ -7,6 +7,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 
+import { phrasePartsOf } from '@/session/phrase-parts'
 import {
   alwaysFail,
   alwaysSucceed,
@@ -39,18 +40,13 @@ describe('session controller: phrases', () => {
   // @test-link [[req_session_backing_track]]
   it('queues each readied phrase and sends it as started sounding at its start, in order', async () => {
     const rig = controllerRig()
-    const queueBacking = vi.spyOn(rig.transport, 'queueBacking')
+    const queuePhrase = vi.spyOn(rig.transport, 'queuePhrase')
     rig.controller.start()
 
     await playTo(rig, phraseStart(2) - 0.05)
     const ready = outputsOf(rig, 'phrase-ready').map((o) => o.phrase)
     expect(ready.map((phrase) => phrase.phraseNumber)).toEqual([2])
-    expect(queueBacking.mock.calls[1]).toEqual([
-      2,
-      ready[0]!.outcome.provenance.harmony.events,
-      ready[0]!.outcome.result.timeline,
-      RIG_TEMPO,
-    ])
+    expect(queuePhrase.mock.calls[1]).toEqual([2, phrasePartsOf(ready[0]!), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([])
 
     await playTo(rig, phraseStart(2))
@@ -63,12 +59,7 @@ describe('session controller: phrases', () => {
     await playTo(rig, phraseStart(3))
     const third = outputsOf(rig, 'phrase-ready')[1]!.phrase
     expect(third.phraseNumber).toBe(3)
-    expect(queueBacking.mock.calls[2]).toEqual([
-      3,
-      third.outcome.provenance.harmony.events,
-      third.outcome.result.timeline,
-      RIG_TEMPO,
-    ])
+    expect(queuePhrase.mock.calls[2]).toEqual([3, phrasePartsOf(third), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([2, 3])
     expect(rig.events.at(-1)).toMatchObject({ at: phraseStart(3), phraseNumber: 3 })
   })
@@ -91,19 +82,14 @@ describe('session controller: phrases', () => {
   // @test-link [[req_session_backing_track]]
   it('queues a repeat like any readied phrase', async () => {
     const rig = controllerRig(alwaysFail)
-    const queueBacking = vi.spyOn(rig.transport, 'queueBacking')
+    const queuePhrase = vi.spyOn(rig.transport, 'queuePhrase')
     rig.controller.start()
 
     await playTo(rig, phraseStart(2))
 
     const repeat = outputsOf(rig, 'phrase-ready')[0]!.phrase
     expect(repeat).toMatchObject({ phraseNumber: 2, origin: 'repeat', repeatOf: 1 })
-    expect(queueBacking.mock.calls[1]).toEqual([
-      2,
-      rig.phraseOne.outcome.provenance.harmony.events,
-      rig.phraseOne.outcome.result.timeline,
-      RIG_TEMPO,
-    ])
+    expect(queuePhrase.mock.calls[1]).toEqual([2, phrasePartsOf(rig.phraseOne), RIG_TEMPO])
     expect(soundingEvents(rig)).toEqual([2])
   })
 })

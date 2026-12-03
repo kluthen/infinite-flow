@@ -13,6 +13,7 @@
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import type { WrittenPhrase } from '@/domain/notation/written-phrase-types'
 import type { StaffLayout } from '@/domain/notation/staff-layout'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import { createAudioTimeAgenda } from '@/session/session-agenda'
 import { createSessionHistory } from '@/session/session-history'
 import type { ReadyPhrase } from '@/session/session-ready-phrases'
@@ -166,12 +167,7 @@ export function createStartFromPhraseOne(
       void browser.wakeLock.request()
       void browser.orientationLock.lock()
       const timeline = audio.start({ tempo })
-      audio.queueBacking(
-        1,
-        phraseOne.outcome.provenance.harmony.events,
-        phraseOne.outcome.result.timeline,
-        tempo,
-      )
+      audio.queuePhrase(1, phrasePartsOf(phraseOne), tempo)
       session = {
         timeline,
         startingTempo: tempo,

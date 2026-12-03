@@ -27,6 +27,14 @@ we will have to review this later" (D553, a direction, not ruled;
     rule, so the rule has to be revisited for this view. Not designed here; `ux-writer` owns the
     view itself.
 
+## Research inputs
+
+- [The earlier prototype's survey](vue-beat-prototype-survey.md) (2026-12-01): the owner's
+  earlier, abandoned attempt at the game (`~/work/vue_beat/beat`), read for its musical identity
+  model and its timbre catalogue, as input to the step after v4.0 (musical identity). In the
+  owner's words, a dead project taken "with a grain of salt": a source of intent, not a design to
+  port. With it, D608's revisit note: when the palette grows, check Tone.js or Faust again.
+
 ## Moved from v4 (D553)
 
 The owner, 2026-11-22: "ok move rhythm ratio and editors, etc to v5", the "etc" confirmed the

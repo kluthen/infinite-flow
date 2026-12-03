@@ -11,11 +11,13 @@
  */
 
 import { parseQuantizedDoodle } from '@/domain/doodle/quantized-doodle'
+import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import { deepFreeze } from '@/domain/events/deep-freeze'
 import {
   parseGenerationRequest,
   parseGenerationRequestTakingSeventh,
 } from '@/domain/generation/generation-request'
+import { isPartsOnList } from '@/session/session-accompaniment'
 
 import { parseKeptIntent, parseKeptIntentV4 } from './kept-intent-parsers'
 import { parseKeptHarmony } from './kept-phrase-parsers'
@@ -24,6 +26,7 @@ import {
   KEPT_SESSION_BODY_KEYS,
   parseKeptPhrases,
   parseKeptTriadHarmony,
+  type KeptAccompaniment,
   type KeptBodyJamParts,
   type KeptDoodle,
   type KeptPlayedNotesClock,
@@ -41,6 +44,10 @@ export const KEPT_PLAYED_NOTES_CLOCK_KEYS = Object.freeze([
   'doodleFirstBarline',
   'phraseOneStart',
 ] as const)
+
+/** Every key a kept accompaniment holds, and no other. */
+// @spec-link [[entity_kept_session_record]]
+export const KEPT_ACCOMPANIMENT_KEYS = Object.freeze(['arrangerVersion', 'partsOn'] as const)
 
 /**
  * Data version 5's phrases: the request with a carried chord that may hold its seventh, the
@@ -108,16 +115,54 @@ function parseJamParts(record: Record<string, unknown>): KeptBodyJamParts {
 }
 
 /**
- * A body holding Jam parts read back, its phrases through `readers`: exactly its keys
- * (the doodle only for a Jam session, the clock only beside it), its phrases, and its Jam parts.
+ * A stored accompaniment entry: exactly its keys, the arranger's version 1 and the parts on,
+ * part voices each once in the arranger's part order (none when every part was off); or a
+ * refusal.
  */
-function parseBodyOfShape(value: unknown, readers: PhraseReaders): ParsedKeptBody {
-  const record = exactRecord(value, KEPT_SESSION_BODY_KEYS, 'Kept session body', [
-    'doodle',
-    'playedNotesClock',
-  ])
+// @spec-link [[module_session_end_parts]]
+// @spec-link [[rule_kept_session_content]]
+function parseKeptAccompaniment(value: unknown): KeptAccompaniment {
+  const context = 'Kept session body.accompaniment'
+  const record = exactRecord(value, KEPT_ACCOMPANIMENT_KEYS, context)
+  const { arrangerVersion, partsOn } = record
+  if (arrangerVersion !== ARRANGER_VERSION)
+    throw new KeptRecordError(`${context}.arrangerVersion must be ${ARRANGER_VERSION}.`)
+  if (!Array.isArray(partsOn) || !isPartsOnList(partsOn))
+    throw new KeptRecordError(`${context}.partsOn must be distinct parts in order.`)
+  return { arrangerVersion, partsOn: [...partsOn] }
+}
+
+/**
+ * A stored body's parts on at its end, or null when it holds none: a session kept before
+ * v4.0, whose accompaniment is the backing only.
+ */
+// @spec-link [[module_session_end_parts]]
+// @spec-link [[rule_earlier_kept_sessions_export_backing_only]]
+function parseAccompanimentEntry(record: Record<string, unknown>): KeptAccompaniment | null {
+  return Object.hasOwn(record, 'accompaniment')
+    ? parseKeptAccompaniment(record.accompaniment)
+    : null
+}
+
+/**
+ * A body holding Jam parts read back, its phrases through `readers`: exactly its keys
+ * (the doodle only for a Jam session, the clock only beside it, the accompaniment only when
+ * `accompaniment` allows it), its phrases, its Jam parts and its accompaniment, null without one.
+ */
+function parseBodyOfShape(
+  value: unknown,
+  readers: PhraseReaders,
+  accompaniment: 'allowed' | 'refused',
+): ParsedKeptBody {
+  const optional = ['doodle', 'playedNotesClock']
+  if (accompaniment === 'allowed') optional.push('accompaniment')
+  const record = exactRecord(value, KEPT_SESSION_BODY_KEYS, 'Kept session body', optional)
   const phrases = parseKeptPhrases(record, readers)
-  return deepFreeze({ phrases, ...parseJamParts(record) })
+  return deepFreeze({
+    phrases,
+    ...parseJamParts(record),
+    accompaniment: parseAccompanimentEntry(record),
+  })
 }
 
 /**
@@ -129,14 +174,16 @@ function parseBodyOfShape(value: unknown, readers: PhraseReaders): ParsedKeptBod
  * steering block and carry-in when it holds them, the carried chord with its seventh or not) with
  * its request and intent agreeing, a carry-in from no phrase only on phrase 1, numbers and starts
  * strictly increasing from the first phrase at 0, the doodle through the doodle's own parser, and
- * the clock's two moments finite, at least 0, phrase 1's start after the first barline. Returns a
- * fresh deep-frozen body, its doodle and clock null when it holds none; throws a refusal for
- * anything invalid, never repairing it.
+ * the clock's two moments finite, at least 0, phrase 1's start after the first barline, and the
+ * accompaniment exactly its keys, the arranger's version 1 and distinct parts in the arranger's
+ * order. Returns a fresh deep-frozen body, its doodle, clock and accompaniment null when it holds
+ * none (no accompaniment: a session kept before v4.0); throws a refusal for anything invalid,
+ * never repairing it.
  */
 // @spec-link [[module_kept_session_codec]]
 // @spec-link [[rule_kept_session_content]]
 export function parseKeptSessionBody(value: unknown): ParsedKeptBody {
-  return parseBodyOfShape(value, PHRASE_V5)
+  return parseBodyOfShape(value, PHRASE_V5, 'allowed')
 }
 
 /**
@@ -144,11 +191,12 @@ export function parseKeptSessionBody(value: unknown): ParsedKeptBody {
  * clock, as the upgrade step to data version 5 reads it: as `parseKeptSessionBody` reads a
  * current body, but each intent with v3.2's keys (a `chordFamilies` key refused as an unknown
  * field) read at Off, and every chord a triad: a seventh in a harmony event, or a carried seventh
- * in a request's or an intent's carry-in, refused. Returns a fresh deep-frozen body; throws a
+ * in a request's or an intent's carry-in, refused, and an accompaniment, which v3.2 never kept,
+ * refused as an unknown field. Returns a fresh deep-frozen body, its accompaniment null; throws a
  * refusal for anything invalid, never repairing it.
  */
 // @spec-link [[module_presets_and_kept_sessions_upgrade_step]]
 // @spec-link [[rule_earlier_kept_sessions_read_at_off]]
 export function parseKeptSessionBodyV4(value: unknown): ParsedKeptBody {
-  return parseBodyOfShape(value, PHRASE_V4)
+  return parseBodyOfShape(value, PHRASE_V4, 'refused')
 }

@@ -89,6 +89,7 @@ function jamRecords(records: readonly SessionHistoryRecord[]): StoredKeptSession
     records,
     new Set([2]),
     { doodle: KEPT_DOODLE, playedNotesClock: null },
+    null,
     APP_VERSION,
   )
   const summary = edited(edited(stored.summary, ['isJam'], true), ['suggestionDeclined'], false)
@@ -373,6 +374,7 @@ describe("a body's intents and the Seventh chords level, by the data version wri
       records,
       new Set([2]),
       { doodle: null, playedNotesClock: null },
+      null,
       APP_VERSION,
     )
   }

@@ -35,7 +35,7 @@ import { metaTexts, notesOf, readSmf } from './midi/smf-reader'
 
 /** A history over `records`, started at `startedAt`, as the export reads it. */
 function historyOf(records: readonly SessionHistoryRecord[], startedAt = SESSION_START_EPOCH_MS) {
-  return { phrases: () => records, startedAt }
+  return { phrases: () => records, startedAt, accompaniment: () => null }
 }
 
 // @test-link [[req_played_notes_export]]

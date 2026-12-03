@@ -7,6 +7,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { UNSUPPORTED_RHYTHM_SETTINGS } from '@/domain/controls/unsupported-rhythm-settings'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import type { SessionStartBlocker } from '@/session/session-start-conditions'
 import {
   controllerRig,
@@ -82,22 +83,17 @@ describe('session controller: start', () => {
     const request = vi.spyOn(rig.browser.wakeLock, 'request')
     const lock = vi.spyOn(rig.browser.orientationLock, 'lock')
     const start = vi.spyOn(rig.transport, 'start')
-    const queueBacking = vi.spyOn(rig.transport, 'queueBacking')
+    const queuePhrase = vi.spyOn(rig.transport, 'queuePhrase')
     expect(rig.controller.state.canStart).toBe(true)
 
     rig.controller.start()
 
-    const order = [unlock, request, lock, start, queueBacking].map(
+    const order = [unlock, request, lock, start, queuePhrase].map(
       (spy) => spy.mock.invocationCallOrder[0] ?? Number.NaN,
     )
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(start).toHaveBeenCalledExactlyOnceWith({ tempo: 240 })
-    expect(queueBacking).toHaveBeenCalledExactlyOnceWith(
-      1,
-      rig.phraseOne.outcome.provenance.harmony.events,
-      rig.phraseOne.outcome.result.timeline,
-      240,
-    )
+    expect(queuePhrase).toHaveBeenCalledExactlyOnceWith(1, phrasePartsOf(rig.phraseOne), 240)
     expect(rig.controller.state.phase).toBe('count-in')
     expect(rig.controller.state.sessionTempo).toBe(240)
     expect(rig.controller.state.canStart).toBe(false)
@@ -214,8 +210,8 @@ describe('session controller: a start that fails part-way', () => {
   // @test-link [[rule_landscape_lock_during_session]]
   it("undoes the start and throws on when phrase 1's backing fails to queue; a later start works", async () => {
     const rig = controllerRig()
-    const failure = new Error('queueBacking exploded')
-    vi.spyOn(rig.transport, 'queueBacking').mockImplementationOnce(() => {
+    const failure = new Error('queuePhrase exploded')
+    vi.spyOn(rig.transport, 'queuePhrase').mockImplementationOnce(() => {
       throw failure
     })
 

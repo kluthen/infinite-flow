@@ -82,9 +82,9 @@ function withoutV32Inputs(stored: Record<string, unknown>): Record<string, unkno
 }
 
 /**
- * A stored session this version kept, as a fresh copy without what only v3.2 keeps: no
- * Jam mark or declined suggestion in its session-wide record; no doodle or played-notes clock in
- * its body; in each phrase's request and intent, no rhythm lock group, no steering block, no
+ * A stored session this version kept, as a fresh copy without what only v3.2 and later keep: no
+ * Jam mark or declined suggestion in its session-wide record; no doodle, played-notes clock or
+ * accompaniment (the parts on at its end, kept from v4.0 on) in its body; in each phrase's request and intent, no rhythm lock group, no steering block, no
  * Seventh chords level and no carry-in from no phrase (a carry-in from a phrase, v3.1's, stays);
  * its played notes as stored.
  * Its data versions are left as stored. Throws for a Jam session, which v3.1 never kept.
@@ -95,9 +95,10 @@ function withoutV32Parts(stored: StoredSession): StoredSession {
   const { isJam, suggestionDeclined, ...summary } = structuredClone(stored.summary)
   void isJam
   void suggestionDeclined
-  const { doodle, playedNotesClock, ...body } = structuredClone(stored.body)
+  const { doodle, playedNotesClock, accompaniment, ...body } = structuredClone(stored.body)
   void doodle
   void playedNotesClock
+  void accompaniment
   for (const phrase of storedPhrases(body)) {
     phrase.request = withoutV32Inputs(phrase.request as Record<string, unknown>)
     phrase.intent = withoutV32Inputs(phrase.intent)
@@ -241,7 +242,8 @@ function v32Intent(intent: StoredIntent): StoredIntent {
 /**
  * The stored values a session this version kept had when v3.2 kept them: its session-wide
  * record as stored (data version 4 since v3.2), its body at data version 4, written by v3.2
- * (`3.2.0`), every field in the same order, each phrase's intent without the Seventh chords level;
+ * (`3.2.0`), every field in the same order but the accompaniment (the parts on at its end, kept
+ * from v4.0 on), which it does not hold, each phrase's intent without the Seventh chords level;
  * its played notes as stored. Throws for a body holding a seventh chord or a level above Off,
  * which no v3.2 body held; the harness's v3.2 seam checks the same.
  */
@@ -249,7 +251,8 @@ export function v32Session(stored: StoredSession): StoredSession {
   if (JSON.stringify(stored.body).includes('"seventh"')) {
     throw new Error('v3.2 never kept a seventh chord')
   }
-  const body = structuredClone(stored.body)
+  const { accompaniment, ...body } = structuredClone(stored.body)
+  void accompaniment
   for (const phrase of storedPhrases(body)) phrase.intent = v32Intent(phrase.intent)
   const entries = Object.entries(body).map(([key, value]): [string, unknown] => {
     if (key === 'dataVersion') return [key, 4]

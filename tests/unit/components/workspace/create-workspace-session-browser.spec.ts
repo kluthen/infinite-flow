@@ -7,7 +7,7 @@
  */
 import { countingSessionSeeds } from '../../composables/fake-session-seed'
 import { countingPresetIds } from './quiet-saved-data'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   composeWorkspaceSession,
@@ -113,6 +113,11 @@ describe('composeWorkspaceSession: the session browser ports', () => {
 
 // @test-link [[service_session_controller]]
 describe('createWorkspaceSession: the browser adapters', () => {
+  // jsdom has no idle callbacks; the session's sound-library load waits for one that never comes.
+  beforeEach(() => {
+    vi.stubGlobal('requestIdleCallback', () => 0)
+  })
+
   afterEach(() => {
     vi.unstubAllGlobals()
     vi.restoreAllMocks()

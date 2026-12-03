@@ -101,6 +101,7 @@ function closed(): never {
 
 /**
  * A closed session history for a Review: `records` as its phrases, no doodle, no skipped mutation,
+ * no parts on at its end,
  * the fixed test start time, the harness's session settings' preset selection, and the session's
  * instrument profile (the B-flat tenor unless given).
  */
@@ -115,9 +116,11 @@ export function fakeReviewHistory(
     recordAcknowledgement: closed,
     recordDoodle: closed,
     recordSuggestion: closed,
+    recordAccompaniment: closed,
     phrases: () => records,
     doodle: () => null,
     suggestion: () => null,
+    accompaniment: () => null,
     skippedMutations: () => [],
     tempoReached: () => records.at(-1)?.tempo ?? null,
     phraseCount: records.length,

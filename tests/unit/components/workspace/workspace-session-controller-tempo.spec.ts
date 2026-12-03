@@ -10,8 +10,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { deriveExpectedNotes } from '@/domain/acknowledgement/expected-note'
-import type { ConcertEventTimeline } from '@/domain/events/timeline'
-import type { HarmonyEvent } from '@/domain/harmony/harmony-types'
+import type { RenderedAccompaniment } from '@/domain/backing/accompaniment-part'
+import { phrasePartsOf } from '@/session/phrase-parts'
 import { measureSeconds } from '@/session/session-timing'
 import type { SessionOutput } from '@/session/session-types'
 import {
@@ -35,10 +35,10 @@ async function risingRig(): Promise<ControllerRig> {
   return rig
 }
 
-/** One call the controller made to queue a phrase's backing, and the output it acted on. */
+/** One call the controller made to queue a phrase's parts, and the output it acted on. */
 interface QueuedBacking {
   readonly phraseNumber: number
-  readonly harmony: readonly HarmonyEvent[]
+  readonly parts: RenderedAccompaniment
   readonly tempo: number
   readonly onOutput: SessionOutput | undefined
 }
@@ -46,16 +46,16 @@ interface QueuedBacking {
 /** Log every backing the controller queues, with the runner output it was acting on. */
 function logQueuedBacking(rig: ControllerRig): QueuedBacking[] {
   const queued: QueuedBacking[] = []
-  const queue = rig.transport.queueBacking
+  const queue = rig.transport.queuePhrase
   Object.assign(rig.transport, {
-    queueBacking: (
-      phraseNumber: number,
-      harmony: readonly HarmonyEvent[],
-      timeline: ConcertEventTimeline,
-      tempo: number,
-    ) => {
-      queued.push({ phraseNumber, harmony, tempo, onOutput: rig.outputs.at(-1) })
-      queue(phraseNumber, harmony, timeline, tempo)
+    queuePhrase: (phraseNumber: number, parts: RenderedAccompaniment, tempo: number) => {
+      queued.push({
+        phraseNumber,
+        parts,
+        tempo,
+        onOutput: rig.outputs.at(-1),
+      })
+      queue(phraseNumber, parts, tempo)
     },
   })
   return queued
@@ -88,14 +88,14 @@ describe('session controller: each phrase at its own tempo', () => {
     expect(queued.map((call) => [call.phraseNumber, call.tempo])).toEqual(
       PHRASE_TEMPOS.map((tempo, index) => [index + 1, tempo]),
     )
-    expect(queued[0]!.harmony).toBe(rig.phraseOne.outcome.provenance.harmony.events)
+    expect(queued[0]!.parts).toEqual(phrasePartsOf(rig.phraseOne))
     queued.slice(1).forEach((call) => {
       expect(call.onOutput).toEqual({
         kind: 'phrase-tempo',
         phraseNumber: call.phraseNumber,
         tempo: call.tempo,
       })
-      expect(call.harmony).toBe(ready[call.phraseNumber - 2]!.outcome.provenance.harmony.events)
+      expect(call.parts).toEqual(phrasePartsOf(ready[call.phraseNumber - 2]!))
     })
   })
 

@@ -55,6 +55,13 @@ function historyPhrasesOf(history: SessionHistory): WorkspaceHarnessHistoryPhras
   }))
 }
 
+/** The parts on that a history recorded at its end, as plain JSON; null with none recorded. */
+function partsOnOf(
+  accompaniment: { readonly partsOn: readonly WorkspaceHarnessPartVoice[] } | null,
+): WorkspaceHarnessPartVoice[] | null {
+  return accompaniment === null ? null : [...accompaniment.partsOn]
+}
+
 /** The session staff as plain JSON: the playhead, the shown and the waiting slot keys. */
 function rollingDisplayOf(state: SessionControllerState) {
   const staff = state.sessionStaff
@@ -84,7 +91,13 @@ function inflatedHistory(real: ReviewedHistory, phraseCount: number): ReviewedHi
       phraseNumber: index + 1,
     })),
   )
-  return Object.freeze({ phrases: () => inflated, phraseCount, startedAt: real.startedAt })
+  const accompaniment = real.accompaniment()
+  return Object.freeze({
+    phrases: () => inflated,
+    phraseCount,
+    startedAt: real.startedAt,
+    accompaniment: () => accompaniment,
+  })
 }
 
 /**
@@ -175,6 +188,7 @@ function snapshotOf(state: SessionControllerState): WorkspaceHarnessSessionState
     lastEnd: state.lastEnd === null ? null : { ...state.lastEnd },
     lastHistoryPhraseCount: state.lastHistory === null ? null : state.lastHistory.phraseCount,
     lastHistoryPhrases: state.lastHistory === null ? null : historyPhrasesOf(state.lastHistory),
+    lastHistoryPartsOn: partsOnOf(state.lastHistory?.accompaniment() ?? null),
     review:
       state.review === null
         ? null

@@ -6,7 +6,8 @@ human_name: A Part's Switch and Volume Take Effect at Once
 tags: [v4, release-v4.0, session, audio, accompaniment]
 parents:
   - [[req_accompaniment_parts]]
-dependents: []
+dependents:
+  - [[module_accompaniment_part_playback]]
 layer: BUSINESS
 version: 0.1
 priority: 1

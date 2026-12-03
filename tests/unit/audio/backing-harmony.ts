@@ -1,10 +1,16 @@
 /**
  * Real phrase harmony for the backing specs, taken from the harmony planner, the attacks the
- * backing renderer says each phrase plays, counted in beats from the phrase's start, and a
- * rest-only concert timeline for specs whose guides play nothing.
+ * backing renderer says each phrase plays, counted in beats from the phrase's start, a rest-only
+ * concert timeline for specs whose guides play nothing, and a phrase as the arranger takes it
+ * from a harmony and a timeline, with the parts the transport queues for it.
  */
 
+import { arrangeAccompaniment, ARRANGER_VERSION } from '@/domain/backing/accompaniment-arranger'
+import type { ArrangerPhrase, RenderedAccompaniment } from '@/domain/backing/accompaniment-part'
 import { renderBacking } from '@/domain/backing/backing-renderer'
+import { makeHarmonyCollection } from '@/domain/harmony/collection'
+import { makeRegisterWindow } from '@/domain/profile/register-window'
+import { makeSeed } from '@/domain/random/seed'
 import { FOUR_FOUR_METER } from '@/domain/generation/generation-request'
 import { isNoLegalHarmonyPlan, makeHarmonyCandidateDomain } from '@/domain/harmony/harmony-planner'
 import type { HarmonyEvent } from '@/domain/harmony/harmony-types'
@@ -67,6 +73,36 @@ export function renderedAttacks(harmony: readonly HarmonyEvent[]): RenderedAttac
       endBeat: beatsOf(note.start) + beatsOf(note.duration),
     }))
   return [...attacks('bass', rendered.bass), ...attacks('chord', rendered.chords)]
+}
+
+/**
+ * The phrase the arranger renders for `harmony` and `timeline`: in C major, in a middle
+ * window around the treble staff, with a fixed seed. Its parts other than the backing and the
+ * guides are rendered too; the specs leave them switched off.
+ */
+export function phraseOf(
+  harmony: readonly HarmonyEvent[],
+  timeline: ConcertEventTimeline,
+): ArrangerPhrase {
+  return {
+    timeline,
+    harmony,
+    window: { register: 'Middle', range: makeRegisterWindow(55, 84) },
+    scale: makeHarmonyCollection('C', 'Major'),
+    seed: makeSeed(1),
+  }
+}
+
+/**
+ * The parts the transport queues for `harmony` and `timeline`: the arranger's parts of
+ * `phraseOf(harmony, timeline)`, at the current arranger version, as a session's phrase steps
+ * render them before queuing.
+ */
+export function partsOf(
+  harmony: readonly HarmonyEvent[],
+  timeline: ConcertEventTimeline,
+): RenderedAccompaniment {
+  return arrangeAccompaniment(phraseOf(harmony, timeline), { arrangerVersion: ARRANGER_VERSION })
 }
 
 /**

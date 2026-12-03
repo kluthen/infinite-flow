@@ -43,7 +43,7 @@ import {
 export function endedSession(
   history: Pick<
     SessionHistory,
-    'phrases' | 'phraseCount' | 'startedAt' | 'tempoReached' | 'selection'
+    'phrases' | 'phraseCount' | 'startedAt' | 'tempoReached' | 'selection' | 'accompaniment'
   >,
   keeping: SessionKeeping,
   saving: EndedSessionSave,
@@ -101,18 +101,21 @@ export function withPlayedNotesKept(session: ReviewedSession): ReviewedSession {
 
 /**
  * The session once its played notes are deleted, from memory too: a history of the same
- * phrases, each holding no played note, its played notes no longer kept, and, for a Jam, its Jam
- * part holding no raw doodle note, its quantized doodle and everything else kept.
+ * phrases, each holding no played note, with the same start and parts on at its end, its played
+ * notes no longer kept, and, for a Jam, its Jam part holding no raw doodle note, its quantized
+ * doodle and everything else kept.
  */
 // @spec-link [[rule_kept_played_notes_deletable]]
 export function withoutPlayedNotes(session: ReviewedSession): ReviewedSession {
   const phrases = Object.freeze(
     session.history.phrases().map((phrase) => Object.freeze({ ...phrase, playedNotes: [] })),
   )
+  const accompaniment = session.history.accompaniment()
   const history = Object.freeze({
     phrases: () => phrases,
     phraseCount: session.history.phraseCount,
     startedAt: session.history.startedAt,
+    accompaniment: () => accompaniment,
   })
   const { jam } = session
   return Object.freeze({

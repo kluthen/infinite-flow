@@ -34,7 +34,10 @@ import { makeRequestId } from '@/domain/generation/generation-request-envelope'
 import { makeSeed } from '@/domain/random/seed'
 import { createBrowserGenerationWorker } from '@/generation-worker/browser-generation-worker'
 import type { GenerationWorkerClient } from '@/generation-worker/generation-worker-client'
-import { createBrowserAudioTransport } from '@/audio/browser-audio-transport'
+import {
+  createBrowserAudioTransport,
+  createBrowserSoundLibraryLoader,
+} from '@/audio/browser-audio-transport'
 import type { SavedDataLoad } from '@/storage-bootstrap'
 import { APP_VERSION } from '@/storage/app-version'
 import { decodeRememberedController } from '@/storage/records/controller-record'
@@ -408,7 +411,8 @@ export interface ProductionWorkspaceSessionOptions {
  * that policy, the cryptographic
  * seed provider (for phrase seeds and, drawn separately, session seeds), the browser's random UUIDs
  * for new player presets' ids, a monotonic request-id provider, the window's own `matchMedia` width provider, the Web Audio transport, still locked: no
- * audio context exists until a player click unlocks it, the Web MIDI controller on that transport's
+ * audio context exists until a player click unlocks it, with the page's one sound-library loader,
+ * whose chunk is imported once the page is idle, the Web MIDI controller on that transport's
  * clock, which requests no MIDI access until `connect()`, and the browser adapters of the session's
  * wake lock, orientation lock, page visibility and window shape, none of which asks or listens for
  * anything until used (loaded on demand, with the page leaving, before the session controller is
@@ -433,7 +437,10 @@ export function createWorkspaceSession(
         }),
     ),
   )
-  const audio = createBrowserAudioTransport({ loadedMix: () => options.savedData.settings.mix })
+  const audio = createBrowserAudioTransport({
+    loadedMix: () => options.savedData.settings.mix,
+    soundLibrary: createBrowserSoundLibraryLoader(),
+  })
   const midi = createMidiController({
     provider: createWebMidiAccessProvider(navigator),
     // No audio clock until the audio is unlocked: a note then waits for the starting note's unlock.

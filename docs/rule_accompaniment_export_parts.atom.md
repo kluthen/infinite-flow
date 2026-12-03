@@ -6,7 +6,8 @@ tags: [v4, release-v4.0, export, accompaniment, review]
 parents:
   - [[req_accompaniment_parts]]
   - [[req_session_export]]
-dependents: []
+dependents:
+  - [[module_session_end_parts]]
 type: RULE
 layer: BUSINESS
 version: 0.1

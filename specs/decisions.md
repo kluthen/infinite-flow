@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.154
+Status: draft v2.157
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -371,3 +371,59 @@ archive notice lists.
   moves from 8 to 7, which follows 6, under P2's capture. Rejected: 6, 7, 8, leaving the wave idle
   on SPK. Now in: [workflow deltas](versions/v4/build-plan.md#workflow-deltas),
   [waves](versions/v4/build-plan.md#waves), chunks 1, 6, 7 and 8.
+- **D607 (2026-12-01, the owner, during v4.0's wave 2): phones gate nothing in v4.0.** "phone is
+  the loser here: i don't really care if it works or not. it is too troublesome and small to be
+  realistically used. maybe i'll try a tablet someday." No figure is taken on a phone (M3's phone
+  rows, M4's and M5's phone figures); the laptop's figures still gate, and the tablet's hand check
+  HT stands. It applies D414 (phones a third-rate client) to v4.0's measures. Now in:
+  [master spec §13](versions/v4/master-spec.md#13-definition-of-done) item 7,
+  [§9.1](versions/v4/master-spec.md#91-the-library), [personas](personas.md#context-of-use),
+  [build plan](versions/v4/build-plan.md#measurements-and-hand-checks).
+- **D608 (2026-12-01, the owner, during v4.0's wave 2): the sound library is plain Web Audio with
+  a small AudioWorklet (B).** "ok you may go B". Closes O322. On the reference laptop, Tone.js (A)
+  leaks (M3's Lifecycle row, and through it the playhead and main thread over 30 minutes) and at
+  hand check HS plays no part live; B passes every row (figures in the wave log). The survey's
+  rule had no branch for A failing a laptop row: A then does not pass everything, and B is taken
+  if it passes every row and the owner accepts it. The owner weighed the endgame: B costs
+  authoring time for effects needing our own worklet (pitch shift, a Karplus-Strong pluck, a
+  comb-network reverb, a flanger); Tone.js, a leak in a game of long sessions. Revisit, not a
+  v4.0 task: when the palette grows for musical identity, check Tone.js 15.5.x or Faust again
+  behind `audio-ports.ts`. Now in:
+  [§9.1](versions/v4/master-spec.md#91-the-library),
+  [chunk 6](versions/v4/build-plan.md#chunk-6--the-sound-library-adopted).
+- **D609 (2026-12-01, `spec-writer` under the owner's design delegation): the library's setup at
+  Start.** The library is ready when its chunk has loaded; its setup on the audio context (the
+  worklet module, the reverb's impulse) runs as the session starts, and a setup unfinished at
+  phrase 1 is treated as a library still loading. Why: a worklet module needs the context the
+  click makes, so read literally §9.4 would leave the backing on oscillators in every session.
+  Now in: [§9.4](versions/v4/master-spec.md#94-loading).
+- **D611 (2026-12-02, the owner, during v4.0's wave 2): D609 told to the owner and accepted.** The
+  owner was told D609 (the library's setup at Start) and the rewording it brings to two DRAFT rules,
+  `rule_session_start_never_waits_for_sound_library` (setup ended before phrase 1) and
+  `rule_parts_unavailable_without_sound_library` (a failed setup; a part counts as off while
+  unavailable), and accepted it: "ok you may continue working on wave 2". The atoms are reworded by
+  `documentalist` at wave 2's sync. Now in: [build plan](versions/v4/build-plan.md) status line.
+- **D612 (2026-12-03, the owner, answering wave 2's report): a v3.4 tab beside v4.0's kept
+  sessions, risk accepted.** v4.0 keeps sessions at data version 5 with a new key, so a v3.4 tab
+  still open reads one as damaged and, saving on, can delete it. Why: only a v3.4 tab left open
+  beside v4.0 that opens a v4.0-kept session; owner's choice over data version 6 and an upgrade
+  step. `documentalist` rewords `rule_outdated_tab_reads_what_it_can` and
+  `rule_outdated_tab_stops_saving` with the exception inside wave 2's 20.0.0 (not yet off the wave
+  branch, one MAJOR per wave sync, spec D600). Now in:
+  [§10.4](versions/v4/master-spec.md#104-keeping-and-replay), [gate OT](versions/v4/build-plan.md#gates).
+- **D613 (2026-12-03, the owner): M5 runs at wave 3's gate.** The parts switch on in the app only
+  with chunk 9, so M5 joins the lights' check there. Now in:
+  [M5](versions/v4/build-plan.md#m5--timing-with-every-part-on), chunks 7 and 9.
+- **D614 (2026-12-03, the owner): the start-up budget is studied before it is decided.** Start-up
+  is 409,567 B of 409,600 B after wave 2, and wave 3 will overrun; a lever study comes first, then
+  the owner's call (spec D571). Gate B3 blocks chunk 9, and 10 if it adds start-up code. Now in:
+  [gate B3](versions/v4/build-plan.md#gates).
+- **D615 (2026-12-03, the owner): branch `v4.0-c1-spike` deleted.** Chunk 6 merged; the spike's
+  record stays in the wave log. Now in: [workflow deltas](versions/v4/build-plan.md#workflow-deltas).
+- **D616 (2026-12-03, the owner): gate B3 closed with lever E, built on wave 2; the budget stays.**
+  The session's three queuing callers render a phrase's parts with the arranger right before
+  `queuePhrase`, which takes the rendered parts; `ARRANGER_VERSION` gets its own module. Why: the
+  lever study's largest saving, start-up 396,337 B (−13,222 B), keeping §10.2, §10.3 and D602;
+  no raise, D571 untouched. Built on the wave branch before wave 2 merges, not in wave 3. Closes
+  B3 (D614). Now in: [§10.2](versions/v4/master-spec.md#102-one-pure-arranger-on-the-library-side),
+  [build plan](versions/v4/build-plan.md#read-first).

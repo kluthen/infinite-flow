@@ -35,7 +35,7 @@ import { SESSION_START_EPOCH_MS } from '../../session/session-harness'
 /** The recorded three-phrase session's history, started at the fixed test time. */
 function history(startedAt = SESSION_START_EPOCH_MS): ExportableHistory {
   const records = recordedRecords()
-  return { phrases: () => records, startedAt }
+  return { phrases: () => records, startedAt, accompaniment: () => null }
 }
 
 /** Ports over the real lazy export code, recording every file handed to the browser. */
@@ -187,7 +187,7 @@ const DEFAULT_REQUEST = { includeVeryShortNotes: false, scope: WHOLE_SESSION } a
 /** The recorded session's history with every played note taken out. */
 function silentHistory(): ExportableHistory {
   const records = recordedRecords().map((record) => ({ ...record, playedNotes: [] }))
-  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS }
+  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS, accompaniment: () => null }
 }
 
 // @test-link [[req_played_notes_export]]
@@ -256,7 +256,7 @@ describe('the Review played-notes export', () => {
 
 /** A history over `records`, started at the fixed test time. */
 function historyOver(records: ReturnType<ExportableHistory['phrases']>): ExportableHistory {
-  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS }
+  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS, accompaniment: () => null }
 }
 
 /**
@@ -272,7 +272,7 @@ function veryShortHistory(pitch = 50): ExportableHistory {
       releaseAt: note.onsetAt + 0.012,
     })),
   }))
-  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS }
+  return { phrases: () => records, startedAt: SESSION_START_EPOCH_MS, accompaniment: () => null }
 }
 
 // @test-link [[rule_played_notes_export_omits_stray_notes]]
