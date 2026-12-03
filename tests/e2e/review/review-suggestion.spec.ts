@@ -36,7 +36,7 @@ import { clockTo } from '../session/session-midi-helpers'
 import { reloadHarness } from '../storage/storage-helpers'
 import { expectChecked, modeSegment } from '../workspace/jam-mode-helpers'
 import { keepPlayedNotesToggle, reviewLink, reviewPanel, reviewTitle } from './review-helpers'
-import { untilKept } from './review-tools-helpers'
+import { summaryOf, untilKept } from './review-tools-helpers'
 
 /** A doodle plainly in G major, in concert pitch: G A B C D E F-sharp G. */
 const G_MAJOR = [67, 69, 71, 72, 74, 76, 78, 79] as const
@@ -160,7 +160,7 @@ test.describe('the suggestion in the review of the Jam just played', () => {
     await gotoJamInCMajor(page)
     await jamReviewed(page, G_MAJOR)
     await expectOffered(page)
-    await untilKept(page, 1)
+    const [key] = await untilKept(page, 1)
 
     await suggestionRow(page).getByRole('button', { name: 'Keep C Major' }).click()
 
@@ -168,6 +168,8 @@ test.describe('the suggestion in the review of the Jam just played', () => {
     await expect(jamAgain(page)).toBeFocused()
     // Jam's key and mode are unchanged.
     await expect(checkedIn(page, 'Written key')).toHaveAccessibleName('C')
+    // The decline is saved after the row leaves: the reload reads it rather than racing its write.
+    await expect.poll(() => summaryOf(page, key!)).toMatchObject({ suggestionDeclined: true })
 
     await reloadHarness(page)
     await expectChecked(page, 'Session')
