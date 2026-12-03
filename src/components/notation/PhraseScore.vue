@@ -59,6 +59,7 @@ import { NotationError } from '@/notation/notation-error'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import { NO_SCORE_OVERLAYS, type ScoreOverlays } from '@/notation/score-overlay-state'
 import { loadVexflowEngraver, type VexflowEngraverModule } from '@/notation/vexflow-engraver-loader'
+import { reportStaffDrawn } from '@/notation/first-staff-drawn'
 import type { SessionStaff } from './session-staff'
 import { createLoadingStaffDrawing } from './load-staff-drawing'
 import { readStaffViewport, staffPositionBlockPx } from './staff-viewport-reading'
@@ -228,6 +229,7 @@ function engrave(phrase: WrittenPhrase, inputs: StaffLayoutInputs): void {
     state.value = 'ready'
     shownScore = { svgs: result.svgs, phrase, phraseNumber: props.phraseNumber }
     drawOverlays()
+    reportStaffDrawn()
     emit('engraved', {
       staffSpacePx: result.staffSpacePx,
       widthPx: result.widthPx,

@@ -230,10 +230,11 @@ const footer = ref<InstanceType<typeof LayoutFooter> | null>(null)
 const mixPopover = createMixVolumePopover('mix-volume-popover')
 
 /**
- * Warm the lazy VexFlow engraver chunk as soon as the workspace mounts, well before the first
- * phrase exists to notate, so the first Generate is not slowed by its fetch. A failure here is not
- * reported: `PhraseScore` retries the same memoized loader once a phrase actually needs engraving,
- * and surfaces any real failure through its own typed notation-error path at that point.
+ * Warm the lazy VexFlow engraver chunk when the workspace mounts. main.ts already starts the import
+ * before the app mounts, so this call only re-enters the memoized load; it is kept so the shell
+ * also warms the chunk when mounted outside main.ts (the test harnesses, for example). A failure
+ * here is not reported: `PhraseScore` retries the same memoized loader once a phrase actually needs
+ * engraving, and surfaces any real failure through its own typed notation-error path at that point.
  */
 onMounted(() => {
   void loadVexflowEngraver().catch(() => {})
