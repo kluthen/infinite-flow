@@ -390,3 +390,12 @@ state.
   muted 1.5 s after Stop; the three sound choices of chunk 6); owner's small questions: the
   contract's "Version 20.0" paragraph, the MIDI-channel wording, the arranger's "never fails";
   propose cutting chunk 9's phone lights (D607); options-panel worktree and v3.4.1 tag questions.
+
+## Wave 3
+
+- 2026-12-03: **wave 3 started** (owner: "push and continue"; main pushed 4b018a98). Wave worktree
+  /home/bastien/work/infinite_flow-v4.0-w3, branch `v4.0-w3` from 4b018a98. Chunks 9, 10 (κ = 1,
+  order 9, 10). Before P3: chunk 9's phone lights dropped by the driver under the owner's phone
+  waiver (D607) and design delegation: `spec-writer` 091b0907 (spec D617, master spec v1.0.6, plan
+  v8), `ux-writer` 42c88551 (ux D511). P3 dispatched (`documentalist`), with the D617 rewordings of
+  `req_part_playing_lights` and `req_accompaniment_parts`.
