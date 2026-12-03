@@ -367,3 +367,15 @@ state.
   start-up chunks) −303 to −2,728 B; C (Volume panel async) −3,188 B, design risk on its instant
   open; D-a (voice data out of `sound-roles.ts`) −916 B, departs §9.3. No lever: a raise to 410
   KiB. Recommended to the owner: E.
+- 2026-12-03: owner chose lever E, built in wave 2 before the merge (spec D616, `spec-writer`
+  7b8634fb: plan v7, master spec v1.0.5; gate B3 done a57eb242). Lever E d8fd766b, merged c05ae979:
+  `phrasePartsOf` in the phrase steps, `queuePhrase` takes rendered parts, `ARRANGER_VERSION` in its
+  own module, a first-load check that the arranger stays out. `documentalist` 231c51b8: five atoms
+  reworded (interface only). Open, low priority: `module_accompaniment_arranger` says rendering
+  never fails while an unrenderable phrase throws (defect guard or rule wording?); optional path in
+  `entity_kept_session_record`. **Gate run again** (this machine, 2026-12-03): 694 files / 10,697
+  unit tests passed; **M1 396,337 B in 18 chunks** (−13,230 B on the chunks' 409,567 B; +1,442 B on
+  wave 1's 394,895 B), entry 341,090 B (+1,487 B on wave 1's 339,603 B); e2e 796 passed, 1 skipped,
+  1 failed: `audio-guide.spec.ts:359` (240 BPM, backing on then off; 19 backing notes heard for 15
+  expected), the flake chunk 7 saw once; under `--workers=8 --repeat-each=3` it fails 2 in 177. Sent
+  to a `coding-executor` (new in wave 2 or not, root cause, fix) before the merge.
