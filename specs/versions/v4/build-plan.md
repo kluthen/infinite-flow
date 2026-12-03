@@ -1,6 +1,8 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v10 (2026-12-03): Q90 settled by wave 3's gate measurement, its remedy (ux D512) built in
+Status: v11 (2026-12-03): chunk 11 split into 11a, the lights' off-timing, run now, and 11b,
+tuning after HT and L1; gate P4 added; gate HT's device to be settled with the owner (spec D619).
+v10 (2026-12-03): Q90 settled by wave 3's gate measurement, its remedy (ux D512) built in
 wave 3; gate HT checks only the playing light; chunk 11 loses Q90's remedy (spec D618).
 v9 (2026-12-03): wave 3's preflight corrections (gate P3) written in: chunk 9's and
 chunk 10's atoms, chunk 9's two watch points, chunk 10's saved review-preference key kept.
@@ -76,8 +78,9 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 | **OT**  | The outdated-tab exception (spec D612): `rule_outdated_tab_reads_what_it_can` and `rule_outdated_tab_stops_saving` reworded to state that a v3.4 tab reads a session v4.0 kept as damaged and, with saving on, can delete it ([master spec §10.4](master-spec.md#104-keeping-and-replay)). On the wave branch, inside wave 2's 20.0.0 (the contract has not left the wave branch), with the change set's record.                                                                                                                                                                                                                                                                                                  | `documentalist`                  | Wave 2's merge                                                             | done (2026-12-03, 2d9113a4)                                                            |
 | **B3**  | The start-up budget decided before chunk 9 (spec D614, spec D571): a lever study (what each lever saves, at what cost, against wave 3's expected share), then the owner's call. Decided: lever E, built on the wave branch before wave 2 merges; no raise (spec D616).                                                                                                                                                                                                                                                                                                                                                                                                                                            | The wave driver, the owner       | Lever E, so wave 2's merge                                                 | done (2026-12-03, spec D616)                                                           |
 | **P3**  | Wave 3's preflight: a verdict for chunks 9 and 10. No capture: neither decides an interface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `documentalist`                  | 9, 10                                                                      | done (2026-12-03, 24b4615d)                                                            |
-| **HT**  | **Hand check on the reference tablet on its stand**, right after chunk 9 merges: the playing light's readability at 70 to 100 cm (a filled disc told from a hollow ring). Q90 is settled by wave 3's gate measurement, its remedy (ux D512) built in wave 3 (spec D618). `ux-writer` stands by: a failure gets a token value, built in chunk 11.                                                                                                                                                                                                                                                                                                                                                                  | The owner; `ux-writer` on a fail | 11                                                                         | open                                                                                   |
-| **L1**  | **The listening check** ([master spec §13](master-spec.md#13-definition-of-done) item 11), after wave 3 merges: every timbre (spec D591), the parts' default volumes (ux D503), the lanes' numbers, the floor and the velocities (spec D598), whether the chords' top at E4 moves down, and spec D605's three corpus facts (no Counter-melody in a low instrument's High window, low windows' undoubled lead notes, short fills). Each change is recorded as a decision; chunk 11 builds them.                                                                                                                                                                                                                    | The owner                        | 11                                                                         | open                                                                                   |
+| **HT**  | **Hand check on the reference tablet on its stand**, right after chunk 9 merges: the playing light's readability at 70 to 100 cm (a filled disc told from a hollow ring). Q90 is settled by wave 3's gate measurement, its remedy (ux D512) built in wave 3 (spec D618). `ux-writer` stands by: a failure gets a token value, built in chunk 11b. The device is not settled (spec D619): the owner's only tablet is an iPad, which v4.0 does not support (WebKit, no Web MIDI), and it is not at hand; which device stands in for the reference tablet is the owner's to settle.                                                                                                                                  | The owner; `ux-writer` on a fail | 11b                                                                        | open: device to be settled with the owner                                              |
+| **L1**  | **The listening check** ([master spec §13](master-spec.md#13-definition-of-done) item 11), after wave 3 merges: every timbre (spec D591), the parts' default volumes (ux D503), the lanes' numbers, the floor and the velocities (spec D598), whether the chords' top at E4 moves down, and spec D605's three corpus facts (no Counter-melody in a low instrument's High window, low windows' undoubled lead notes, short fills). Each change is recorded as a decision; chunk 11b builds them.                                                                                                                                                                                                                   | The owner                        | 11b                                                                        | open                                                                                   |
+| **P4**  | Wave 4's preflight: a verdict for chunk 11a before it starts; chunk 11b's atoms peeked once HT and L1 have decided what it builds. No capture: neither decides an interface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `documentalist`                  | 11a, 11b                                                                   | open                                                                                   |
 | **DP**  | Data preflight: not run. The repo has no data register, so no chunk carries a **Data** line.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | —                                | —                                                                          | not needed                                                                             |
 | **DEP** | The VPS's next deploy carrying a security policy change. Not needed: the security policy is unchanged (spec D608).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | —                                | —                                                                          | not needed (spec D608)                                                                 |
 
@@ -88,12 +91,12 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 | 1    | 1 The sound-library spike · 2 The part shape and the arranger · 3 Thirds and Counter-melody · 4 Fills and Drums · 5 The parts' mix channels and saved settings | A0, G0, I0, P1; S1 (1); T0 (5). In-wave 2 → 3 and 2 → 4: P1's captures fix the part shape and the arranger's per-part functions, so 3 and 4 fill files 2 creates. 1, 3, 4 and 5 have no path between them and share no source file.                                                                                                                                                                 | merged (2026-11-25; chunk 1 waits on SPK) |
 | 2    | 8 Kept sessions and the MIDI export · 6 The sound library adopted · 7 The parts played                                                                         | Wave 1 merged; P2 (before 8); SPK (6, done); C1 (merges of 6 and 8); OT and lever E (B3, spec D616), with M1 taken again (the wave's merge). Order 8, 6, 7 (spec D606): 8 needs neither SPK nor 6. In-wave 6 → 7: P2's capture of the sounding fixes what 7 calls; 8 → 7: P2's capture of the parts a session ends with fixes what 7 narrows. 8 has no path to 6 and shares no source file with it. | merged (2026-12-03)                       |
 | 3    | 9 The part switches, lights and volumes · 10 The accompaniment tracks option                                                                                   | Wave 2 merged (with lever E); T0; P3; C1 (merge of 9). Two chunks: both need wave 2's sounding and records, and nothing else is left before the owner's checks. Hand check HT follows 9's merge; M5 runs at the wave's gate (spec D613); Q90's remedy (ux D512) is built at the wave's gate (spec D618).                                                                                            | merged (2026-12-03)                       |
-| 4    | 11 Tuning after the owner's checks                                                                                                                             | Wave 3 merged; HT; L1. One chunk: it can only be written from the owner's checks on the built app. Dropped by decision if HT and L1 change nothing; the wave sync still runs to reword any atom number L1 moved (spec D598).                                                                                                                                                                        | planned                                   |
+| 4    | 11a The lights' off-timing · 11b Tuning after the owner's checks                                                                                               | Wave 3 merged; P4; HT and L1 (11b only). Two chunks, the halves of chunk 11 (spec D619): nothing else is left before the release gate. Order 11a, then 11b once 11a merges and HT and L1 are in. 11b is dropped by decision if HT and L1 change nothing; the wave sync still runs to reword any atom number L1 moved (spec D598).                                                                   | planned                                   |
 
 The [release gate](#release-gate) follows wave 4. κ is 1, strictly (spec D606; the rule is in the
 [workflow deltas](#workflow-deltas)): exactly one chunk is open at a time, a built chunk waiting
 on a merge gate or an owner check still counts, and only gate work runs beside it. Inside wave 1
-the order was 1, 2, 3, 4, 5; inside wave 2 it is 8, 6, 7; inside wave 3, 9, then 10.
+the order was 1, 2, 3, 4, 5; inside wave 2 it is 8, 6, 7; inside wave 3, 9, then 10; inside wave 4, 11a, then 11b.
 
 ```mermaid
 flowchart LR
@@ -107,6 +110,7 @@ flowchart LR
   SPK{{SPK: spike decided, hand check HS}}
   P2{{P2: wave 2 preflight and captures}}
   P3{{P3: wave 3 preflight}}
+  P4{{P4: wave 4 preflight}}
   OT{{OT: outdated-tab rules reworded}}
   B3{{B3: start-up budget decided}}
   HT{{HT: lights readable}}
@@ -128,7 +132,8 @@ flowchart LR
     K10[10 Accompaniment tracks option]
   end
   subgraph W4[Wave 4]
-    K11[11 Tuning]
+    K11a[11a Lights' off-timing]
+    K11b[11b Tuning]
   end
   RG[Release gate]
   A0 --> P1
@@ -156,13 +161,16 @@ flowchart LR
   C1 --> K9
   K9 --> HT
   W3 --> L1
-  HT --> K11
-  L1 --> K11
+  W3 --> P4
+  P4 --> K11a
+  K11a --> K11b
+  HT --> K11b
+  L1 --> K11b
   W4 --> RG
 ```
 
 The critical path runs P2 → 8 → 6 → 7 → wave 2's gate, B3 and lever E, OT and the merge → 9 → HT and L1 →
-11 → the release gate: with one chunk open at a time, wave 2's chunks run one after the other, and
+11b → the release gate (11a runs while HT and L1 wait): with one chunk open at a time, wave 2's chunks run one after the other, and
 SPK is decided.
 
 ## Workflow deltas
@@ -270,11 +278,11 @@ item 7); and, in the same run, the lights against the playhead's tolerance (item
 
 ### Hand checks
 
-| Check | What                                                                                              | Who, when                                                        |
-| ----- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| HS    | The owner hears the spike's adapters A and B playing the test pattern and accepts one (gate SPK). | The owner, on the reference laptop; done (2026-12-01, spec D608) |
-| HT    | The lights' readability on the reference tablet on its stand (gate HT; spec D618).                | The owner, right after chunk 9 merges; `ux-writer` standing by   |
-| L1    | The listening check (gate L1).                                                                    | The owner, after wave 3 merges                                   |
+| Check | What                                                                                              | Who, when                                                            |
+| ----- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| HS    | The owner hears the spike's adapters A and B playing the test pattern and accepts one (gate SPK). | The owner, on the reference laptop; done (2026-12-01, spec D608)     |
+| HT    | The lights' readability on the reference tablet on its stand (gate HT; spec D618).                | The owner, device to be settled (spec D619); `ux-writer` standing by |
+| L1    | The listening check (gate L1).                                                                    | The owner, after wave 3 merges                                       |
 
 ## Chunks
 
@@ -651,7 +659,7 @@ Architecture capture: none
   CONTRACT); "switches disabled, reading off" while sounds are unavailable is a display state only
   and never overwrites the player's saved part choices (`rule_saved_setting_is_players_choice`,
   STABLE, on the CONTRACT). The lexicon entries of the workflow deltas. Out: tuning
-  (chunk 11), the light's remedy (chunk 11, if HT fails), any light, rule, style or test for a phone
+  (chunk 11b), the light's remedy (chunk 11b, if HT fails), any light, rule, style or test for a phone
   (below `bp-tablet-landscape`, spec D617).
 - **Files:** `src/components/workspace/MixControls.vue`, `MixVolumePanel.vue`, `MixVolumeButton.vue`,
   `mix-volume-popover.ts`, a new part-switch component; `docs/music/lexicon.md` (by its owners);
@@ -713,11 +721,41 @@ Architecture capture: none
   for one with parts; a saved `Backing track` choice shows as `Accompaniment tracks`.
 - **Verification:** chunk checks.
 
-### Chunk 11 — Tuning after the owner's checks
+### Chunk 11a — The lights' off-timing
 
 Status: planned
 Wave: 4
-Depends on: HT, L1
+Depends on: wave 3, P4
+Architecture capture: none
+
+- **Goal:** a part's light turns off within the playhead's tolerance of the audio, not up to a
+  frame early (spec D619).
+- **Scope:** the cause wave 3's headless M5 trial named (lights max 22.0 ms against 20 ms; wave
+  log, wave 3's last entry): the hold measured from the last frame that saw the part sounding
+  rather than from the end of its last heard note, plus the lead of the heard-notes clock the
+  lights read against the playhead's. The light's on-timing, its one-beat hold across silences
+  and the switch's immediate dark stay as built. Out: any token or look (chunk 11b, after HT), any
+  phone (spec D617), the M5 page's measuring itself unless it misreads the light.
+- **Files:** `src/components/workspace/part-lights.ts`, its reading in `MixControls.vue`; the
+  heard-notes reading in `src/audio/audio-transport.ts` or `transport-session.ts` only if the
+  clock's lead is fixed there; `tests/unit/components/workspace/part-lights.spec.ts`,
+  `tests/e2e/audio/mix-controls.spec.ts`.
+- **Spec sections:** [§7](master-spec.md#7-the-playing-lights); item 6.
+- **Atoms:** `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`,
+  `rule_playing_light_steady` (v4.0; kept true, no rewording).
+- **Revisions:** none.
+- **Done when:** a unit test pins the light's off-time to the end of the last heard note plus the
+  hold, within the playhead's tolerance, at 240 BPM; the existing lights tests pass unchanged in
+  intent.
+- **Verification:** chunk checks; the M5 page's headless lights row (`docs/testing.md`, "The M5
+  measurement page") as a figure that never gates; the owner's M5 on the reference laptop (still open)
+  confirms it.
+
+### Chunk 11b — Tuning after the owner's checks
+
+Status: planned
+Wave: 4
+Depends on: 11a, HT, L1
 Architecture capture: none
 
 - **Goal:** the values the owner's checks moved, and the light's remedy if HT failed.
@@ -736,7 +774,7 @@ Architecture capture: none
 
 ## Release gate
 
-After wave 4 (or wave 3, if chunk 11 is dropped), on the merged code, as the
+After wave 4 (chunk 11b dropped or not), on the merged code, as the
 [build workflow](../v3/build-workflow.md#release-gate) says: `docs/release/v4.0-release-notes.md`
 with one row per item of [master spec §13](master-spec.md#13-definition-of-done) and its evidence,
 then M1 and M3 to M5 with their figures (M2 is absent); `npm run quality` on an idle machine and `npm run lint:links`;
