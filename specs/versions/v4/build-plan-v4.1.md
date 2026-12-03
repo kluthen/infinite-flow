@@ -1,6 +1,8 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
+Status: approved, v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
+chunks 8–10's capture atoms, completes chunks 9 and 10's atoms and chunk 10's files, and moves
+`quantized-doodle`'s exit from the first load to chunk 9. v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
 weight, not file counts; new M1 and M3 baselines after chunk 1 (spec D634). v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
 and revisions, names chunks 5 and 6's architecture-capture atoms and tightens chunk 5's revisions.
 v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
@@ -44,7 +46,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 8b's VexFlow, chunk 11's nginx image | `security-advisor` | chunks 1, 8b, 11 | open |
 | O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
 | NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
-| JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
+| JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | done (2026-12-04, drift; preflight 178d711d) |
 | PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
@@ -439,9 +441,10 @@ Architecture capture: none
 Status: planned
 Wave: 3
 Depends on: wave 2, SEC (8b), NB
-Architecture capture: how the engraver loads its fonts: `vexflow/core`, the woff2 assets through
-`FontFace`, the music font's subset and how it is produced, and what "the fonts are loaded" means
-for the layout preflight.
+Architecture capture: DRAFT atom `module_notation_font_loading`: how the engraver loads its fonts:
+`vexflow/core`, the woff2 assets through `FontFace`, the music font's subset and how it is
+produced, and what "the fonts are loaded" means for the layout preflight. The chunk owner settles
+its open points and captures it before code.
 
 - **Goal:** the music font travels as a small woff2 subset instead of base64 inside the engraver
   (review §1.1).
@@ -470,23 +473,32 @@ for the layout preflight.
 Status: planned
 Wave: 3
 Depends on: wave 2
-Architecture capture: the database's upgrade-step loading: the stored version read first, the
-steps imported only below the current version, and how that holds against `versionchange` and
-the outdated-tab rules.
+Architecture capture: DRAFT atom `module_database_upgrade_step_loading`: the database's
+upgrade-step loading: the stored version read first, the steps imported only below the current
+version, and how that holds against `versionchange` and the outdated-tab rules. The chunk owner
+settles its open points and captures it before code.
 
 - **Goal:** the kept-session readers leave the first load (review §1.2).
 - **Scope:** `database.ts` reads the stored version and `import()`s the four steps only when an
   upgrade is due; a fresh install and a current database never load them. Out: any data version,
-  lazy per-body upgrades (master spec §5).
+  lazy per-body upgrades (master spec §5). `quantized-doodle` reaches the first load through the
+  v5 step's body reader, so it leaves the first load with this chunk, not chunk 10.
 - **Files:** `src/storage/database.ts`, `src/storage/migrations/kept-sessions-v2.ts`,
   `kept-sessions-v4.ts`, `presets-and-kept-sessions-v5.ts`, `settings-v3.ts` (only if their export
   shape changes), the storage unit tests, `docs/storage.md`.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 3, 10.
 - **Atoms:** `module_kept_session_codec`, `module_on_device_database`, `entity_kept_session_record`,
-  `rule_outdated_tab_reads_what_it_can`, `rule_outdated_tab_stops_saving`.
+  `rule_outdated_tab_reads_what_it_can`, `rule_outdated_tab_stops_saving`, the four upgrade-step
+  atoms `module_kept_session_upgrade_step` (STABLE), `module_settings_upgrade_step` (STABLE),
+  `module_kept_session_jam_upgrade_step`, `module_presets_and_kept_sessions_upgrade_step` (the
+  STABLE two name `PRODUCTION_MIGRATIONS`).
 - **Revisions:** `module_kept_session_codec` ("loads at start-up" becomes: loads when an upgrade is
-  due or a kept session is read); `module_on_device_database` if it names the steps' loading.
-- **Done when:** M1 drops by 25 kB or more against M0, the readers absent from the start-up files;
+  due or a kept session is read); `module_on_device_database` if it names the steps' loading; the
+  four upgrade-step atoms where they name `PRODUCTION_MIGRATIONS` or the step list. The STABLE
+  atoms in CONTRACT (codec, database) change interface wording only: no CONTRACT bump (the
+  preflight's view).
+- **Done when:** M1 drops by 25 kB or more against M0, the readers and `quantized-doodle` absent
+  from the start-up files (this gain overlaps chunk 10's);
   unit tests open a v2, v3, v4 and v5 database and a current one and find the same records as
   before; the outdated-tab specs pass; startup read time with 500 sessions recorded against
   `docs/storage.md`'s 23–37 ms.
@@ -497,25 +509,35 @@ the outdated-tab rules.
 Status: planned
 Wave: 3
 Depends on: wave 2, JD (Revisions only)
-Architecture capture: the Jam host's seam: what the shell keeps (the mode switch) and what moves
-behind `loadJamMode`.
+Architecture capture: DRAFT atom `module_jam_host_seam`: the Jam host's seam: what the shell keeps
+(the mode switch) and what moves behind `loadJamMode`. The chunk owner settles its open points
+and captures it before code.
 
 - **Goal:** the first load holds the mode switch and nothing else of Jam's (review §1.3, spec
   D623).
 - **Scope:** the host and doodle wiring (`use-jam-host`, `use-kept-doodle-phrase`,
   `use-jam-idle-cue`, `use-fresh-jam`, `KeptDoodleStaff`, `use-jam-settings`, and the smaller
-  modules the review names) loaded behind `loadJamMode`; `quantized-doodle` out of the start-up
-  files. Out: moving the files to the application layer (chunk 12); the boundary check's extension
-  (chunk 12c).
+  modules the review names) loaded behind `loadJamMode`. Out: `quantized-doodle`, which leaves the
+  first load with chunk 9 (the v5 upgrade step's body reader brings it); moving the files to the
+  application layer (chunk 12); the boundary check's extension (chunk 12c).
 - **Files:** `src/components/workspace/load-jam-mode.ts`, `use-jam-host.ts`,
   `use-kept-doodle-phrase.ts`, `use-jam-idle-cue.ts`, `use-fresh-jam.ts`, `use-jam-settings.ts`,
-  `KeptDoodleStaff.vue`, `WorkspaceShell.vue`, `src/components/review/ReviewArea.vue` (its
-  `loadJamMode` use), their unit tests.
+  `KeptDoodleStaff.vue`, `WorkspaceShell.vue`, `ScorePanel.vue`, `use-workspace-mode.ts`,
+  `use-review-jam-code.ts`, `src/components/workspace/ReviewArea.vue` (its `loadJamMode` use), the
+  smaller modules the capture rules Jam's (candidates: `use-jam-bar.ts`, `review-jam-ports.ts`,
+  `use-jam-pregeneration.ts`, `jam-pregeneration.ts`, `use-kept-doodle-host.ts`,
+  `use-kept-doodle-jam.ts`, `use-jam-view-props.ts`, `jam-session-cue.ts`, the tap-in host), their
+  unit tests.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load); items 3, 10.
-- **Atoms:** `rule_jam_code_loaded_on_demand`, `module_jam_code_boundary`.
-- **Revisions:** per gate JD: none if the wiring was drift (the chunk restores the atoms' truth),
-  else the two atoms' "nothing else of Jam's" made explicit about host wiring.
-- **Done when:** M1 drops by 18 kB or more against wave 2's figure; no module of the list is in the
+- **Atoms:** `rule_jam_code_loaded_on_demand`, `module_jam_code_boundary`,
+  `module_saved_data_loader` (STABLE, in CONTRACT, names `useJamSettings`), `module_workspace_mode`,
+  `module_jam_settings`.
+- **Revisions:** none: gate JD found drift, and the chunk restores the atoms' truth. Wording at the
+  sync: `module_saved_data_loader`, `module_workspace_mode`, `module_jam_settings`, and
+  `module_kept_doodle`, `module_jam_session_end`, `module_jam_idle_notes` where they name
+  `use-jam-host` or `use-fresh-jam`.
+- **Done when:** M1 drops by 18 kB or more against wave 2's figure, `quantized-doodle` excluded
+  (chunk 9's gain; the two overlap); no module of the list is in the
   start-up files (build manifest); the Jam end-to-end specs pass.
 - **Verification:** chunk checks; the Jam end-to-end specs; M1.
 - **Split rule:** 10a the host composables; 10b the kept doodle's staff and phrase.
