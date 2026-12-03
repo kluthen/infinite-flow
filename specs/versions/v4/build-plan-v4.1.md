@@ -219,7 +219,12 @@ Architecture capture: none
 
 ### Chunk 2 — The harness opens or fails fast
 
-Status: in progress (w1)
+Status: merged (w1, 415f4149)
+Record: 6ddb6ece (2a), 661efed2 (2b), merged 415f4149. No deviation; no product code. New
+`tests/e2e/harness-open.ts` (`openHarness`, `reloadUntilReady`) and `harness-open.spec.ts`;
+`tests/e2e/storage-idle.ts` (`untilStorageIdle`, `untilWorkspaceSettled`, `untilNextFrame`);
+190 long timeouts removed, 48 kept (measured over 5 s), 16 unmeasured listed in
+`docs/testing.md`. ISS-016/017/018 resolved, files removed.
 Wave: 1
 Depends on: M0
 Architecture capture: none

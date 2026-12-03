@@ -37,3 +37,16 @@ last.
   `ERR_NETWORK_CHANGED` 4 / 1 / 1, harness-open timeout only 8 / 4 / 3, other 1 / 1 / 0; no
   failure repeated across runs; no flaky report (retries off). M5, M6, M7: by chunks 5, 6, 11
   (D633). Chunk 2 dispatched.
+- 2026-12-03: **chunk 2 merged** (415f4149; 2a 6ddb6ece, 2b 661efed2). The first owner paused
+  at a WIP after 2a; a second owner resumed (the first owner's 2b executor, still alive, was told
+  to report only: 236/236 default and pregeneration at the WIP). Done when met: the dead-URL test
+  fails within its bound with the network log (`harness-open.spec.ts`); no `waitForTimeout(300)`
+  in the storage specs; long timeouts only on tests M0 measured over 5 s (190 removed, 48 kept, 16
+  unmeasured kept and listed in `docs/testing.md`); ISS-016, ISS-017, ISS-018 resolved (files
+  removed by the driver). P5 checked: no write in `src/` runs on a timer, and the idle helper now
+  throws on a page with no storage activity (a negative check can't pass silently). Checks: e2e
+  tsc, eslint, prettier, link lint, `verify:boundaries` (harness symbols absent from `dist/`);
+  71 spec files three times: 548 passed, 1 skipped, 0 failed each. M8 at the wave gate. Risks:
+  `untilStorageIdle` uses expect's 5 s default under load; the idle signal relies on
+  `requestAnimationFrame` in headless Chromium. Figures: 4 agents, 210 tool calls, 22.8M tokens
+  in / 136k out, max context 197k, $10.65 at API prices. Chunk 3 next.
