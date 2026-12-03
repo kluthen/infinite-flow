@@ -191,29 +191,25 @@ test("the lights follow the parts' notes as heard within the playhead's toleranc
   expect(notes.length).toBeGreaterThan(0)
 
   // Read each note just after it starts and just before it ends, then just inside and just past
-  // one beat after that, every heard time inside phrase 1.
+  // one beat after its end, every heard time inside phrase 1.
   const samples = [
     ...new Set(
       notes.flatMap(({ at, until }) => {
         const last = Math.max(at + PAST_BARLINE, until - BEFORE_END)
-        return [at + PAST_BARLINE, last, last + BEAT - PAST_BARLINE, last + BEAT + PAST_BARLINE]
+        return [at + PAST_BARLINE, last, until + BEAT - PAST_BARLINE, until + BEAT + PAST_BARLINE]
       }),
     ),
   ]
     .filter((heard) => heard + latency < phraseEnds)
     .sort((a, b) => a - b)
 
-  // The reference: a part is lit at a reading when a reading less than one beat before it, or
-  // itself, fell inside one of its notes.
+  // The reference: a part is lit at a reading when one of its notes has started by then and
+  // ends less than one beat before it (or is still sounding).
   const expectedAt = (index: number): boolean[] =>
     PARTS.map(({ part }) =>
-      samples
-        .slice(0, index + 1)
-        .some(
-          (reading) =>
-            samples[index]! - reading < BEAT &&
-            notes.some((n) => n.voice === part && n.at <= reading && reading <= n.until),
-        ),
+      notes.some(
+        (n) => n.voice === part && n.at <= samples[index]! && samples[index]! - n.until < BEAT,
+      ),
     )
 
   const shownLit = PARTS.map(() => new Set<boolean>())
