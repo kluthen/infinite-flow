@@ -1,6 +1,6 @@
 # v4.0 — Master Spec: Accompaniment with Roles and a Sound Library
 
-Status: v1.0.3 (2026-12-01), consolidated from the v4.0 drafts after the owner's rulings of the same
+Status: v1.0.5 (2026-12-03), consolidated from the v4.0 drafts after the owner's rulings of the same
 day. **Approved by the owner on 2026-11-24** (v1.0). v1.0.1, the same day, after the intent
 ingestion: the fill's chord named, the turn made four notes, the P1.G2 row's wording (§3, §6.5);
 the intent record's values and wording (§11, §14); no behaviour the owner approved changes.
@@ -9,7 +9,9 @@ and the readings of chunks 3 and 4 (§6.5, §6.7, §14; spec D604, D605). v1.0.3
 during wave 2: phones gate nothing in v4.0, and the spike chose plain Web Audio with a small
 AudioWorklet, its setup at Start read (§2, §9.1, §9.2, §9.4, §10.2, §10.6, §11, §13 item 7, §14;
 spec D607–D609). v1.0.4 (2026-12-03), during wave 2: a v3.4 tab left open beside v4.0 and the
-sessions v4.0 keeps, an accepted exception to the outdated-tab rules (§10.4; spec D612). Its
+sessions v4.0 keeps, an accepted exception to the outdated-tab rules (§10.4; spec D612). v1.0.5
+(2026-12-03), during wave 2: where the arranger is called, the session's code rather than the
+transport, so it stays out of the first load (§10.2, §10.6; spec D616). Its
 build plan waits for the design set (§12). Where it differs from the drafts
 ([accompaniment roles](accompaniment-roles.md), [arranger](arranger.md),
 [sound library](sound-library.md)) or from the [prerequisites](../prerequisites.md), this document
@@ -51,7 +53,7 @@ gives every part a distinct software-synthesized sound.
      on [guide tones](../../../docs/music/lexicon.md#guide-tone);
    - **Fills** (responding): short [fills](../../../docs/music/lexicon.md#fill) in the lead's rests;
    - **Drums** (foundation): one simple [groove](../../../docs/music/lexicon.md#groove).
-   The names are working names; the player-facing labels are the design's (§12).
+     The names are working names; the player-facing labels are the design's (§12).
 2. The backing (bass and chords) plays the same notes as in v3.4, with a new sound.
 3. A sound library for the system voices' sounds: our own plain Web Audio voices with a small
    AudioWorklet, chosen by the spike (§9.1).
@@ -82,12 +84,12 @@ The [personas](../../personas.md) are unchanged for v4.0.
 - **P2, the Speed Builder** (secondary): wants to read and play faster.
 - **P3, the Fledgling Composer** (secondary): uses the generator as a source of ideas.
 
-| Goal                                                                                     | v4.0                                                                                                                                                         |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **P1.G1, vocabulary by exposure:** play whatever gets generated and feel how ideas sound | Served partly: the player hears, on demand, how a line is doubled, countered and answered, and the playing lights say which part they are hearing           |
+| Goal                                                                                     | v4.0                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P1.G1, vocabulary by exposure:** play whatever gets generated and feel how ideas sound | Served partly: the player hears, on demand, how a line is doubled, countered and answered, and the playing lights say which part they are hearing                                                                                                          |
 | **P1.G2, real-time reading and dexterity**                                               | Protected, not advanced: the score is unchanged, every new part is off by default, and no new part sounds the lead's own pitch with it: Thirds stay a third or sixth below, the counter-melody keeps its own lane, and fills play only in the lead's rests |
-| **P2.S1, endless fresh material read at a higher BPM**                                   | Neutral: nothing changes unless a part is switched on                                                                                                       |
-| **P3.C2, take it out** to a widely known format                                          | Served partly: the MIDI export carries each part switched on as its own track                                                                               |
+| **P2.S1, endless fresh material read at a higher BPM**                                   | Neutral: nothing changes unless a part is switched on                                                                                                                                                                                                      |
+| **P3.C2, take it out** to a widely known format                                          | Served partly: the MIDI export carries each part switched on as its own track                                                                                                                                                                              |
 
 **Tension settled:** more sound against reading load. The parts are heard only, off by default,
 and limited to two relation parts sounding at once (§6.6); the lights are small and the score is
@@ -273,16 +275,16 @@ away from the melody guide's pure, quick-starting sine at the lead's own pitch. 
 chosen as Tone.js voices before the spike; the library builds each from native nodes (§9.1) to the
 sound its row describes, and the class names stay as the reference, not as code.
 
-| Voice          | Reference voice                                                                 | Why                                                                                                     |
-| -------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Bass           | `MonoSynth`: square wave through a low-pass filter (about 700 Hz), short filter envelope, dry | A round, defined low note that does not reach the lead's register; one voice, cheap                    |
-| Chords         | `PolySynth` of `FMSynth`, electric-piano setting (harmonicity 3, low modulation index), up to 8 voices, reverb send | A soft, warm keyboard sound that sits under the lead without the sine's hollowness                     |
-| Thirds         | `AMSynth`, mellow, 25 ms attack, quieter than the lead's guide, dry             | Blends with the lead it doubles (fusion is the point) but starts softer than the melody guide's sine   |
-| Counter-melody | `MonoSynth`: sawtooth through a low-pass filter (about 1.2 kHz), 60 ms attack, reverb send | A bowed, horn-like line in its own lane; the slow attack suits a slow tune and keeps it behind the lead |
-| Fills          | `FMSynth`, mallet setting (bright attack, fast decay), reverb send              | A marked, short timbre that stands apart and gets out of the way before the lead returns               |
-| Kick           | `MembraneSynth`                                                                 | The standard synthesized kick; one voice, cheap                                                         |
-| Snare          | `NoiseSynth`, white noise, short envelope                                       | A noise burst reads as a snare; cheap                                                                   |
-| Hi-hat         | `MetalSynth`, short decay, quiet                                                | A metallic tick for the eighths                                                                         |
+| Voice          | Reference voice                                                                                                     | Why                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Bass           | `MonoSynth`: square wave through a low-pass filter (about 700 Hz), short filter envelope, dry                       | A round, defined low note that does not reach the lead's register; one voice, cheap                     |
+| Chords         | `PolySynth` of `FMSynth`, electric-piano setting (harmonicity 3, low modulation index), up to 8 voices, reverb send | A soft, warm keyboard sound that sits under the lead without the sine's hollowness                      |
+| Thirds         | `AMSynth`, mellow, 25 ms attack, quieter than the lead's guide, dry                                                 | Blends with the lead it doubles (fusion is the point) but starts softer than the melody guide's sine    |
+| Counter-melody | `MonoSynth`: sawtooth through a low-pass filter (about 1.2 kHz), 60 ms attack, reverb send                          | A bowed, horn-like line in its own lane; the slow attack suits a slow tune and keeps it behind the lead |
+| Fills          | `FMSynth`, mallet setting (bright attack, fast decay), reverb send                                                  | A marked, short timbre that stands apart and gets out of the way before the lead returns                |
+| Kick           | `MembraneSynth`                                                                                                     | The standard synthesized kick; one voice, cheap                                                         |
+| Snare          | `NoiseSynth`, white noise, short envelope                                                                           | A noise burst reads as a snare; cheap                                                                   |
+| Hi-hat         | `MetalSynth`, short decay, quiet                                                                                    | A metallic tick for the eighths                                                                         |
 
 - **Effects:** one shared, short convolution reverb (about 1.5 s, low wet level, its impulse
   generated when the library loads), fed by the chords, the counter-melody and the fills. No
@@ -345,7 +347,9 @@ change to the session engine, not taken.
 
 **Where it runs:** at queue time on the main thread, as the renderers do. Its longest render
 measured about 2 ms on the reference laptop at wave 1's gate, far under the 50 ms that would have
-moved it into the generation worker.
+moved it into the generation worker. The session's code calls it right before it queues a phrase,
+and the transport takes the rendered parts, never calling the arranger itself: the session's code
+is a lazy chunk, so the arranger and its renderers stay out of the first load (spec D616).
 
 ### 10.3 Playing
 
@@ -384,7 +388,7 @@ outdated tab deletes nothing), chosen by the owner over a new data version and i
 ### 10.6 Budgets, security policy and boundaries
 
 - **Start-up:** the 400 KiB start-up budget is unchanged and untouched; the library is never in the
-  first load.
+  first load, nor is the arranger (§10.2, spec D616).
 - **The library's chunk** and its worklet file keep `verify:boundaries`' default budget for a
   JavaScript chunk (100 KiB minified); no named budget (spec D608).
 - **Security policy:** unchanged; the worklet loads from `'self'`.
@@ -400,20 +404,21 @@ outdated tab deletes nothing), chosen by the owner over a new data version and i
 
 Grounded on `main` at 6d4c33c3.
 
-| Area                                   | What exists                                                                                                     | What v4.0 does                                                                 |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `src/domain/backing/`                  | `renderBacking(harmony, meter)` gives bass and chords; `renderGuide(timeline, harmony)` gives the two guides   | The arranger; the part shape; both renderers' outputs reshaped                 |
-| `src/domain/random/`                   | Named streams, a versioned registry                                                                             | One new stream; registry version bump                                          |
-| `src/audio/sound-roles.ts`             | Four sound roles, four mix channels, each role's oscillator voice as data                                      | Seven more voices (four parts, three drum sounds) and four channels; library voices as data |
-| `src/audio/transport-session.ts`       | Renders backing and guides when a phrase is queued                                                             | Queues parts                                                                    |
-| `src/audio/web-audio-voices.ts`, `web-audio-session-bus.ts` | The only code that knows how a note sounds                                                   | Gains the library adapter beside the oscillator voices                         |
-| `src/audio/audio-mix.ts`, `src/components/workspace/MixControls.vue`, `MixVolumePanel.vue` | Eight mix values, four switches, four sliders | Sixteen values; the controls and lights as the design places them              |
-| `src/storage/records/`                 | Mix settings keys; kept sessions store timeline and harmony                                                     | Eight mix keys; the parts' end state and arranger version per kept session     |
-| `src/export/midi/`                     | Generated notes, optional Backing track                                                                         | One track per part                                                              |
-| `scripts/verify-boundaries.mjs`, `docker/security-headers.conf` | Oscillators-only wording; `worker-src 'self'`                                         | §10.6                                                                           |
-| Generator, `src/domain/events/`, notation, acknowledgement | Unchanged                                                                                     | Unchanged                                                                       |
+| Area                                                                                       | What exists                                                                                                  | What v4.0 does                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `src/domain/backing/`                                                                      | `renderBacking(harmony, meter)` gives bass and chords; `renderGuide(timeline, harmony)` gives the two guides | The arranger; the part shape; both renderers' outputs reshaped                              |
+| `src/domain/random/`                                                                       | Named streams, a versioned registry                                                                          | One new stream; registry version bump                                                       |
+| `src/audio/sound-roles.ts`                                                                 | Four sound roles, four mix channels, each role's oscillator voice as data                                    | Seven more voices (four parts, three drum sounds) and four channels; library voices as data |
+| `src/audio/transport-session.ts`                                                           | Renders backing and guides when a phrase is queued                                                           | Queues parts                                                                                |
+| `src/audio/web-audio-voices.ts`, `web-audio-session-bus.ts`                                | The only code that knows how a note sounds                                                                   | Gains the library adapter beside the oscillator voices                                      |
+| `src/audio/audio-mix.ts`, `src/components/workspace/MixControls.vue`, `MixVolumePanel.vue` | Eight mix values, four switches, four sliders                                                                | Sixteen values; the controls and lights as the design places them                           |
+| `src/storage/records/`                                                                     | Mix settings keys; kept sessions store timeline and harmony                                                  | Eight mix keys; the parts' end state and arranger version per kept session                  |
+| `src/export/midi/`                                                                         | Generated notes, optional Backing track                                                                      | One track per part                                                                          |
+| `scripts/verify-boundaries.mjs`, `docker/security-headers.conf`                            | Oscillators-only wording; `worker-src 'self'`                                                                | §10.6                                                                                       |
+| Generator, `src/domain/events/`, notation, acknowledgement                                 | Unchanged                                                                                                    | Unchanged                                                                                   |
 
 **At risk:**
+
 - **Start-up.** The audio code is in the first load; the library must stay a lazy chunk, and
   start-up JavaScript is 15.5 KB under its budget.
 - **Timing.** More nodes per note; the spike's audio-thread measures and the playhead check must

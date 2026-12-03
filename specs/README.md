@@ -105,7 +105,9 @@ Status: draft v0.105
   AudioWorklet over Tone.js (D608, master spec v1.0.3 with D609; build plan v4). After wave 2 the
   owner accepted the outdated-tab risk for v3.4 tabs (D612, master spec v1.0.4), moved M5 to wave
   3's gate (D613) and asked for a start-up lever study before chunk 9 (D614, gate B3; build plan
-  v6). Drafts: [accompaniment roles](versions/v4/accompaniment-roles.md),
+  v6), then chose lever E, built on wave 2 before it merges: the session's code calls the
+  arranger, the transport takes the rendered parts, the 400 KiB budget stays (D616, master spec
+  v1.0.5, build plan v7). Drafts: [accompaniment roles](versions/v4/accompaniment-roles.md),
   [arranger](versions/v4/arranger.md), [sound library](versions/v4/sound-library.md).
   - **The owner's direction** (2026-11-22): the endgame's game is a separate app, with a
     three-way split (a library, this app, the game; D551); its form, folders with enforced

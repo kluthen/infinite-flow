@@ -420,3 +420,10 @@ archive notice lists.
   [gate B3](versions/v4/build-plan.md#gates).
 - **D615 (2026-12-03, the owner): branch `v4.0-c1-spike` deleted.** Chunk 6 merged; the spike's
   record stays in the wave log. Now in: [workflow deltas](versions/v4/build-plan.md#workflow-deltas).
+- **D616 (2026-12-03, the owner): gate B3 closed with lever E, built on wave 2; the budget stays.**
+  The session's three queuing callers render a phrase's parts with the arranger right before
+  `queuePhrase`, which takes the rendered parts; `ARRANGER_VERSION` gets its own module. Why: the
+  lever study's largest saving, start-up 396,337 B (−13,222 B), keeping §10.2, §10.3 and D602;
+  no raise, D571 untouched. Built on the wave branch before wave 2 merges, not in wave 3. Closes
+  B3 (D614). Now in: [§10.2](versions/v4/master-spec.md#102-one-pure-arranger-on-the-library-side),
+  [build plan](versions/v4/build-plan.md#read-first).
