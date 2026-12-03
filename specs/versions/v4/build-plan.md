@@ -1,6 +1,7 @@
 # Infinite Flow v4.0 — Build Plan
 
-Status: v7 (2026-12-03): gate B3 decided for lever E, built on the wave branch before wave 2
+Status: v8 (2026-12-03): no playing lights on a phone, chunk 9's scope, design docs and done-when
+narrowed (spec D617). v7 (2026-12-03): gate B3 decided for lever E, built on the wave branch before wave 2
 merges, the start-up budget kept (spec D616). v6 (2026-12-03): the owner's answers to wave 2's
 report: the outdated-tab exception reworded
 at wave 2's sync (gate OT, spec D612); M5 at wave 3's gate (spec D613); gate B3, the start-up
@@ -12,8 +13,8 @@ fallback scope with no dependency, and the library's setup at Start is read (spe
 Approved by the owner (spec D601); carries wave 1's preflight corrections (spec D602, D603) and one
 chunk open at a time (spec D606).
 
-Written from the [v4.0 master spec](master-spec.md) v1.0.5 (approved by the owner on 2026-11-24,
-spec D596; its patches by spec D597, D604, D605, D607–D609, D612, D616) and the v4.0 design at the `ui_ux/` root (ux D499–D507, merged on
+Written from the [v4.0 master spec](master-spec.md) v1.0.6 (approved by the owner on 2026-11-24,
+spec D596; its patches by spec D597, D604, D605, D607–D609, D612, D616, D617) and the v4.0 design at the `ui_ux/` root (ux D499–D507, merged on
 `main` at ade38c12): the [phrase workspace](../../../ui_ux/screens/phrase-workspace/handoff.md),
 the [last session review](../../../ui_ux/screens/last-session-review/handoff.md), and the
 [play session](../../../ui_ux/flows/play-session/handoff.md),
@@ -39,7 +40,8 @@ again on ade38c12 for this plan (gate G0). The plan follows the build-plan model
 - **Wave 1 opened with a spike** whose prototype is never merged. It settled O322 for plain Web
   Audio with a small AudioWorklet (gate SPK, spec D608); chunk 6 builds that, with no dependency.
 - **Phones gate nothing** (spec D607): no figure is taken on a phone. The laptop's figures and the
-  tablet's hand check HT gate as written.
+  tablet's hand check HT gate as written. No playing lights on a phone (spec D617): a phone keeps
+  what the shared mix gives, nothing phone-only is built or checked, and nothing breaks there.
 - **Start-up:** wave 2's chunks left 409,567 B of the 400 KiB (409,600 B) start-up budget
   (394,052 B at v3.4): chunk 7's transport called the arranger, so every part renderer was
   start-up code. Gate B3 chose **lever E** (spec D616), built on the wave branch before wave 2
@@ -635,8 +637,9 @@ Architecture capture: none
   silences under a beat, only while a part can sound, not colour alone, not announced; the
   `Volume` panel's eight sliders in two columns from `bp-tablet-landscape`; sounds still loading
   (nothing shown) and sounds unavailable (switches disabled, reading off, the one line; a failure
-  mid-session waiting for the end); the phone's lights where the toolbar is. The lexicon entries of
-  the workflow deltas. Out: tuning (chunk 11), Q90's remedy (chunk 11, if HT fails).
+  mid-session waiting for the end). The lexicon entries of the workflow deltas. Out: tuning
+  (chunk 11), Q90's remedy (chunk 11, if HT fails), any light, rule, style or test for a phone
+  (below `bp-tablet-landscape`, spec D617).
 - **Files:** `src/components/workspace/MixControls.vue`, `MixVolumePanel.vue`, `MixVolumeButton.vue`,
   `mix-volume-popover.ts`, a new part-switch component; `docs/music/lexicon.md` (by its owners);
   their unit and Playwright tests.
@@ -645,8 +648,7 @@ Architecture capture: none
 - **Design docs:** [phrase workspace](../../../ui_ux/screens/phrase-workspace/handoff.md)
   (Audio mix: Two lines; Audio mix: The part switches; Audio mix: The playing light; Audio mix:
   Sounds unavailable; Audio mix: Sounds still loading; Audio mix: Volume popover; Audio mix: The
-  parts' lexicon words; Cue row: Playing lights on a phone;
-  Responsive Behavior: The mix's lines; Volume panel columns; Edge cases: Sounds unavailable).
+  parts' lexicon words; Responsive Behavior: The mix's lines; Volume panel columns; Edge cases: Sounds unavailable).
 - **Atoms:** `req_part_playing_lights`, `rule_playing_light_follows_heard_sound`,
   `rule_playing_light_steady`, `rule_playing_light_only_while_part_can_sound`,
   `rule_playing_light_not_colour_alone`, `rule_parts_never_drawn`, `rule_parts_off_by_default`,
@@ -654,8 +656,9 @@ Architecture capture: none
 - **Revisions:** A2 `req_session_audio_mix`, A3 `rule_settings_saved_on_change`, A4
   `rule_saved_settings_load_tolerantly`, A6's settings half (the eight mix keys chunk 5 built; gate
   C1, spec D603).
-- **Done when:** the handoff's pieces hold in the harness at every breakpoint; the lights follow the
-  heard notes within the playhead's tolerance; no new part is drawn on the score.
+- **Done when:** the handoff's pieces hold in the harness at the breakpoints that show the mix's
+  lights (`bp-tablet-landscape` and up); below it the switches and `Volume` still work; the lights
+  follow the heard notes within the playhead's tolerance; no new part is drawn on the score.
 - **Verification:** chunk checks; the accessibility suite for the mix; hand check HT after merge;
   M5, with the lights, at wave 3's gate (spec D613).
 - **Split rule:** 9a the rows, switches and lights; 9b the `Volume` panel and the unavailable state.
