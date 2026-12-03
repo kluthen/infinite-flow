@@ -1,6 +1,6 @@
 ---
 id: api_generation_worker_reply
-status: DRAFT
+status: REVIEW
 parents:
   - [[entity_generation_diagnostics]]
   - [[module_generation_worker_protocol]]
@@ -8,7 +8,7 @@ parents:
 dependents: []
 type: API
 layer: ARCHITECTURE
-version: 0.2
+version: 0.3
 priority: 1
 human_name: Generation Worker Reply Shape
 tags: generation
@@ -33,7 +33,7 @@ The replay report reads the full outcome before the wire, so its provenance, dia
 - `src/generation-worker/generation.worker.ts`: the worker entry posts `toGenerationWorkerReply` of the runtime's response.
 - `src/domain/generation/orchestration/orchestration-types.ts`: `GenerationProvenance` and `GenerationDiagnostics` keep their identities; derived type `GenerationReplyOutcome` is the outcome with those identity fields omitted, accepted by page modules and by the carry-in derivation and notation input helpers.
 - References kept in the reply: `provenance.harmony.candidateIndex`, `provenance.rhythm.candidateIndex`, `provenance.tensionBinding.bindingIndex`, `diagnostics.windows[i].harmonyCandidateIndex`, `rhythmCandidateIndex`, `bindingIndex`. Kept unchanged: `provenance.harmony.identity`, `provenance.rhythm.bars`, `rhythmLockOutcome`, `rhythmChange`.
-- `src/generation-worker/phrase-replay-report.ts`: calls the worker runtime's message handler, which returns the full domain response, before any trim.
+- `src/generation-worker/phrase-replay.ts`: calls the worker runtime's message handler, which returns the full domain response, before any trim, and `src/generation-worker/phrase-replay-report.ts` builds the report from that full response.
 - `src/session/rhythm-lock-session.ts` reads `provenance.rhythm.bars` from the reply.
 
 ## EXPECTATION
