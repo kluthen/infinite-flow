@@ -214,3 +214,36 @@ last.
   accepted by the driver, no ruling needed. M3 58 files. Checks pass; unit 10,772. Figures: 2
   agents, 52 tool calls, 3.8M tokens in / 35k out, max context 109k, $2.09 at API prices. Every
   wave 2 chunk merged; gate next.
+- 2026-12-04: **wave 2 gate passed** at e064c8c3 (armenelos, shared; another project's database
+  job running, 1-min load 6.6 / 12.0 / 11.9 at the starts, 13.0 at the end). Three runs, every
+  step rc 0. M4: whole run 768 / 744 / 800 s (wave 1 694–727); unit 186 / 174 / 194 s, 10,772
+  tests, 703 files; harness builds 2; lanes 500 / 492 / 513 s. **M8: 0 failed; flaky 0 / 1 / 2**,
+  all `ERR_NETWORK_CHANGED` on 127.0.0.1:4175, passed on retry (run 2 e2e
+  `deterministic-replay.spec.ts:48`, harness open failed fast in 645 ms after its retry; run 3 e2e
+  `kept-session.spec.ts:224`, a mid-test dynamic import of `ReviewPanel-*.js` failed and
+  `expectNoPageErrors` caught it; run 3 pregeneration `review-doodle.spec.ts:201`, same pattern);
+  none traces to a wave 2 chunk; the two tests flaky once in the fix run passed first time in all
+  runs. No harness open past its bound. **M1 400,663 B** (1 chunk); M2 734,873 / 392,808 /
+  372,787 B (Vite 8.4); **M3 58 files**, 2,142,163 / 879,946 / 803,061 B (wave 1 2,147,020 /
+  887,183 / 810,601). **M5** 75.3 MiB at the end, 145.9 MiB highest retained (bound 215.8);
+  the memo-heap script's own "peak" line (257.5 / 254.4 MiB) counts readings before garbage
+  collection and is not the gated figure — easy to misread, worth relabelling in a later chunk
+  (wave 4's tooling work or the post-v4.1 list). **M6** heaviest 30,385 B, median 15,498 B.
+  Figures: /tmp/claude-1001/s/188198475201/scratchpad/w2gate/figures.md (volatile).
+- 2026-12-04: **wave 2 sync**: `spec-writer` 2e0f98e2 (generative-process.md §8: size-bounded LRU
+  replaces "the memo never evicts"; D442 left unmarked, D622 records the supersession, as D44,
+  D45, D60 do); `documentalist` 25188208: `module_generation_prewarm` 0.5,
+  `entity_rhythm_candidate_domain` 0.5, `module_rhythm_domain_memo_bound` DRAFT→REVIEW,
+  `api_generation_worker_reply` 0.3 DRAFT→REVIEW, `module_generation_worker_protocol` 0.16,
+  `service_session_runner` 0.9 (type name); unchanged and true: `entity_generation_diagnostics`,
+  `service_headless_phrase_replay`, `service_generation_window_search`, `module_saved_data_loader`,
+  the precache atoms. **For the owner:** STABLE `module_generation_worker_cancellation` still says
+  `generate(...): Promise<GenerationOutcome>`; the code returns `GenerationReplyOutcome` (type
+  rename only); a STABLE atom changes only with the owner's OK. Security: chunk 1's post-change
+  check already covered the wave's only dependency change (clear). `doc-ids compare`: 0
+  collisions.
+- 2026-12-04: **wave 2 merged into main** (owner's standing word; not pushed). Wave figures: 19
+  agents, 502 tool calls, 43.3M tokens in / 282k out, max context 175k, $21.52 at API prices; by
+  chunk 1 $1.52, 5 $3.68, 6 $7.05, 7 $2.09, outside chunks $7.18; no agent over 300k. Rulings:
+  D634. Open: the STABLE atom OK above; ISS-022; gates SEC (8b, 11), NB, JD, M7 (chunk 11), DEP.
+  Next: wave 3 (chunks 8a/8b, 9, 10, 11) from main after this merge.
