@@ -4,7 +4,7 @@
 **Ref:** `ISS-022`
 **Date:** 2026-12-03
 **Severity:** Medium
-**Status:** Open
+**Status:** Resolved
 **Component:** `tests/sweep-my-instrument/my-instrument-range-sweep.spec.ts`
 **Affects:** `npm run sweep:my-instrument` (Vitest project `my-instrument-sweep`), the generator half of the v3.0 my-instrument measurement recorded in `docs/generation-latency.md` ("My instrument ranges (2026-10-11)"); `src/domain/profile/my-instrument.ts` (`makeMyInstrument`, `findClefBoundRefusal`)
 **Seen on:** local host (`armenelos`), Node v22.23.5, branch `v4.1-w1` at e1e947a2 (v4.1 wave 1 gate); chunk 4's owner saw the same failure under the old `vitest.my-instrument-sweep.config.ts`, so it predates v4.1
@@ -148,3 +148,8 @@ seven cases (568 each), 25 s in all.
 ## Change log
 
 - **2026-12-03**: filed (v4.1 wave 1 gate).
+- **2026-12-04**: resolved on branch `fix-iss-022-023` (the commit that carries this line): the
+  sweep builds each case's profile with `makeMyInstrumentProfile` (no clef, so no clef bound),
+  keeping all seven cases; product code and the bound unchanged; `docs/generation-latency.md`
+  says so. Covered by `npm run sweep:my-instrument` itself: 7 cases x 568 generations, 0
+  failures, 94.7 s, exit 0. The long-term check inside `test:unit` was not added.

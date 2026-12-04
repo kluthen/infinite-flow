@@ -4,7 +4,7 @@
 **Ref:** `ISS-023`
 **Date:** 2026-12-04
 **Severity:** Low
-**Status:** Open
+**Status:** Resolved
 **Component:** `docs/music/lexicon.md`
 **Affects:** the lexicon page (entries Chord extension, Extended chord, Diatonic, Collection); coding agents that take the lexicon's app meanings as fact
 **Seen on:** not seen yet (found by reading the lexicon during the v4.1 wave 4 sync, branch `v4.1-w4`)
@@ -110,3 +110,11 @@ None.
 ## Change log
 
 - **2026-12-04**: filed.
+- **2026-12-04**: resolved on branch `fix-iss-022-023` (the commit that carries this line).
+  Confirmed against the code: seventh chords are built (Seventh chords level, Off at first in
+  Session, every built-in preset and Jam; four diatonic qualities), no chord goes past the
+  seventh, every chord is diatonic to the collection, and v4.0's Thirds, Counter-melody, Fills
+  and Drums parts are built. Documentalist rewrote the app meanings (`in_infinite_flow`) of the
+  four entries and of fifteen more found with the same stale facts (triad-only, or v3.3 or v4
+  parts "planned"), meanings and popups unchanged. Covered by the lexicon unit specs (shown-text
+  green); no test checks app meanings against the app.

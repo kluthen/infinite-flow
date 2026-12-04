@@ -1667,7 +1667,7 @@ diatonic enclosure are off).
 
 Measurement M3's generator half: whether a player-made instrument whose range is exactly two
 octaves, sits at an extreme of the MIDI note range, or is very wide makes phrase generation fail
-more often. `npm run sweep:my-instrument` (`tests/sweep-my-instrument/`, its own Vitest config,
+more often. `npm run sweep:my-instrument` (`tests/sweep-my-instrument/`, its own Vitest project,
 outside `test:unit`, `test:sweep` and `quality`) builds my instrument from the C MIDI keyboard
 template with no transposition, so the written range is the concert range, and calls
 `generatePhrase` directly for every supported rhythm setting (284) with seeds 7 and 13; every
@@ -1680,7 +1680,9 @@ this run is M3's recorded generator figure. His range ruling the same day (spec 
 instrument's written range to C2–C7 (MIDI 36–96) in treble clef and E0–E5 (MIDI 16–76) in bass
 clef, both ends included. The two-octave middle case and the four-octave case lie inside the
 treble bound; the other cases can no longer be saved, and stay as evidence that the generator
-does not fail even at the extremes of the MIDI note range:
+does not fail even at the extremes of the MIDI note range. Since then the sweep builds each case's
+generator profile with `makeMyInstrumentProfile`, which carries no clef and so applies every rule
+but the clef's bound, so the out-of-bound cases still run:
 
 | Range case                    | Written range | Generations | Failures | Share | Failures by code |
 | ----------------------------- | ------------- | ----------- | -------- | ----- | ---------------- |
