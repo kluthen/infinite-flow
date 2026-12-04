@@ -55,7 +55,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical cue, cue notes
 - **popup:** A signal telling a musician when to come in or what happens next: a gesture, a written hint or a sound.
 - **definition:** A cue is a signal that helps musicians stay together. It can be a gesture (a nod, a raised hand), a written hint in a part (small "cue notes" showing what another instrument plays just before an entrance after a long rest), or something played, such as a drum pattern announcing a break. Cues matter most after long silences and at changes in the music.
-- **in_infinite_flow:** The app uses the word for its session cue row, where the app speaks to the player: the starting-note line, the count-in and notices. A pattern the player plays to steer the app is called a played signal instead (spec decision D214), so the two directions stay apart.
+- **in_infinite_flow:** The app uses the word for its session cue row, where the app speaks to the player: the starting-note line, the count-in and notices. A pattern the player plays to steer the app is called a played signal instead, so the two directions stay apart.
 - **related:** `played-signal`, `call-and-response`, `rest`
 - **sources:** S82, S84, S86, src/components/workspace/SessionCueRow.vue, specs/decisions.md
 
@@ -156,7 +156,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A sharp, flat or natural sign written just before a note to raise it, lower it, or cancel an earlier change.
 - **definition:** An accidental is a sign placed right before a note to change its pitch: a sharp raises it a half step, a flat lowers it a half step, and a natural cancels an earlier sharp or flat. Rarer double sharps and double flats move a note by two half steps. An accidental lasts to the end of its measure for notes on that same line or space. Accidentals are written only when the key signature doesn't already give the right note.
-- **in_infinite_flow:** The score shows an accidental only when the key signature and earlier signs in the measure don't already give the right pitch. With both chromatic figures (the chromatic approach and the chromatic enclosure) Off, as in Neutral, phrases use only notes of the chosen collection, which the key signature covers, so they normally show none. A chromatic figure adds outside notes, which do need accidentals. Jazz, Speed drill and Bebop turn the chromatic figures on, and a player can turn them on from any preset (spec decision D233), so any preset may bring accidentals.
+- **in_infinite_flow:** The score shows an accidental only when the key signature and earlier signs in the measure don't already give the right pitch. With both chromatic figures (the chromatic approach and the chromatic enclosure) Off, as in Neutral, phrases use only notes of the chosen collection, which the key signature covers, so they normally show none. A chromatic figure adds outside notes, which do need accidentals. Jazz, Speed drill and Bebop turn the chromatic figures on, and a player can turn them on from any preset, so any preset may bring accidentals.
 - **related:** `sharp`, `flat`, `natural`, `double-sharp-and-double-flat`, `key-signature`
 - **sources:** S14
 
@@ -166,7 +166,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** staccato, legato, accent
 - **popup:** How a note starts and ends: short and detached, stressed, or smoothly joined to the next note.
 - **definition:** Articulation is the way each note is attacked and released. Staccato notes are short and detached, marked with a dot; an accent (>) makes a note stand out by stressing its start; legato notes are joined smoothly, often shown by a curved line called a slur. The same pitches and rhythm sound quite different played all staccato or all legato, so articulation carries much of a line's character.
-- **in_infinite_flow:** Not written today: the generated phrase carries no articulation marks. The endgame research lists articulation as a possible part of a character's musical identity, for example short, accented high notes (docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** Not written today: the generated phrase carries no articulation marks. The endgame research lists articulation as a possible part of a character's musical identity, for example short, accented high notes; endgame groundwork, not built.
 - **related:** `jazz-articulation`, `ornament`, `dynamics`, `note`, `musical-identity`
 - **sources:** S225, S156, docs/music/musical-identity.md
 
@@ -185,7 +185,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** F clef
 - **popup:** The clef used for low instruments. Its two dots sit on either side of the line where the F below middle C sits.
 - **definition:** The bass clef, or F clef, starts on the fourth line from the bottom of the staff and marks it as F3, the F just below middle C; its two dots sit on either side of that line. From there the lines read G, B, D, F, A from bottom to top, and the spaces A, C, E, G. Middle C sits on one ledger line above the bass staff. Bass guitar, double bass, cello, bassoon, trombone, tuba and the left hand of piano music are usually written in bass clef.
-- **in_infinite_flow:** My instrument can be written in bass clef instead of treble clef (spec decision D293); the built-in instruments always use treble clef. The clef changes only where notes are drawn: the written notes, the transposition and the phrases generated stay the same, and an exported MusicXML file names the bass clef.
+- **in_infinite_flow:** My instrument can be written in bass clef instead of treble clef; the built-in instruments always use treble clef. The clef changes only where notes are drawn: the written notes, the transposition and the phrases generated stay the same, and an exported MusicXML file names the bass clef.
 - **related:** `clef`, `treble-clef`, `staff`, `ledger-line`, `middle-c`
 - **sources:** S14, S15, specs/decisions.md
 
@@ -195,7 +195,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** The symbol at the start of the staff that tells you which note each line and space stands for.
 - **definition:** A clef is the large symbol at the left end of every staff. Without it, the five lines are just lines; the clef ties one of them to a named pitch, and all the other lines and spaces follow in order. The treble (G) clef suits high instruments, the bass (F) clef low ones, and C clefs some middle-range instruments. The same written spot means a different note under a different clef.
-- **in_infinite_flow:** The three built-in instruments are written in treble clef. My instrument can be written in treble clef or bass clef, as the player chooses (spec decision D293). The clef changes only where the notes are drawn, never which notes they are.
+- **in_infinite_flow:** The three built-in instruments are written in treble clef. My instrument can be written in treble clef or bass clef, as the player chooses. The clef changes only where the notes are drawn, never which notes they are.
 - **related:** `treble-clef`, `bass-clef`, `staff`, `ledger-line`, `octave-sign`
 - **sources:** S14
 
@@ -225,7 +225,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** loudness, dynamic marks
 - **popup:** How loud or soft the music is, and how that changes, written with signs such as p (soft) and f (loud).
 - **definition:** Dynamics are the loudness levels of music and the changes between them. Musicians write them with Italian abbreviations under the staff: p (piano, soft), mf (mezzo forte, moderately loud), f (forte, loud), and wedge-shaped "hairpins" for growing louder (crescendo) or softer (diminuendo). Dynamics shape a phrase: a line that swells toward its high point and fades at its end sounds more alive than one played at a single level.
-- **in_infinite_flow:** Not written today: the phrase carries no dynamic marks and the backing plays at one level. The endgame research names dynamics as part of a system voice's "performer" layer, which adds life more than recognition (docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** Not written today: the phrase carries no dynamic marks and the backing plays at one level. The endgame research names dynamics as part of a system voice's "performer" layer, which adds life more than recognition; endgame groundwork, not built.
 - **related:** `articulation`, `phrase`, `accompaniment`
 - **sources:** S226, S202, S203, docs/music/musical-identity.md
 
@@ -255,7 +255,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** hold, pause
 - **popup:** A sign over a note or rest meaning: hold it longer than written, until the player or conductor moves on.
 - **definition:** A fermata is a curved sign with a dot placed over a note or a rest. It tells the performer to hold it longer than its written value; how much longer is left to the player or the conductor. In chorales and hymns a fermata often marks the end of each line of text, where the singers breathe, rather than a long dramatic hold.
-- **in_infinite_flow:** Not built; style atlas research: the app keeps strict time on a fixed grid, so a held line end is one of the chorale's stated losses (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the app keeps strict time on a fixed grid, so a held line end is one of the chorale's stated losses.
 - **related:** `chorale`, `rest`, `tempo`, `cadence`
 - **sources:** S304, docs/music/styles/art-music.md
 
@@ -274,7 +274,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** gamakam
 - **popup:** An Indian ornament: a shake, slide or swing on or between notes that is part of what makes a raga recognisable.
 - **definition:** In Indian classical music a gamaka is an ornament: an oscillation around a note, a slide from one note to another, or a quick touch of a neighbouring note. In Carnatic (South Indian) music gamakas are so central that how a note is ornamented helps tell one raga from another. They move through the space between fixed pitches, so staff notation can show them only roughly.
-- **in_infinite_flow:** Not built; style atlas research: the app writes fixed pitches only, so slides and oscillations are a stated loss of a raga sketch (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes fixed pitches only, so slides and oscillations are a stated loss of a raga sketch.
 - **related:** `raga`, `ornament`, `glissando`, `slide`
 - **sources:** S403, S401, docs/music/styles/folk-and-world.md
 
@@ -294,7 +294,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** acciaccatura, crushed note
 - **popup:** A tiny extra note written small, played very quickly just before the main note.
 - **definition:** A grace note is printed smaller than the other notes to show that it only decorates the note after it. The common quick kind, the acciaccatura, has a slash through its stem and is squeezed in just before the main note, taking almost no time. Over a C chord, a tiny D-sharp right before E is a grace note. It does not count in the bar's rhythm.
-- **in_infinite_flow:** Not used. It is planned as the first ornament, in a release of its own after v3.2 (spec decision D233); only the main note would be expected, and playing the grace note is optional.
+- **in_infinite_flow:** Not used. It is planned as the first ornament, in a release of its own after v3.2; only the main note would be expected, and playing the grace note is optional.
 - **related:** `ornament`, `appoggiatura`, `note`, `half-step`
 - **sources:** S30, S37
 
@@ -314,7 +314,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** brass articulation, jazz ornament
 - **popup:** Small jazz signs that bend a note's pitch at its start or end: scoops, plops, falls and doits.
 - **definition:** Jazz articulations are signs that tell the player to bend into or out of a note rather than play it plainly. Scoops and plops slide into the note from below or above; falls and doits slide away from it, down or up, at its end. Unlike staccato or accents, they change pitch, not length or attack, so notation programs often treat them as ornaments.
-- **in_infinite_flow:** Not used. The embellishment research proposes them as ornaments written as signs, with only the main note expected. Ornaments are not part of v3.1's figure levels: they get a release of their own after v3.2 (spec decision D233).
+- **in_infinite_flow:** Not used. The embellishment research proposes them as ornaments written as signs, with only the main note expected. Ornaments are not part of v3.1's figure levels: they get a release of their own after v3.2.
 - **related:** `fall`, `doit`, `scoop`, `plop`, `glissando`, `ornament`
 - **sources:** S31, S33, docs/music/embellishment-catalogue.md
 
@@ -413,7 +413,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ottava, 8va, 8vb, 15ma
 - **popup:** A dashed line marked 8va or 8vb over or under some notes: play them an octave higher or lower than written.
 - **definition:** An octave sign saves ledger lines. Notes under a dashed line marked 8va (from the Italian ottava) are played one octave higher than written; marked 8vb, one octave lower; marked 15ma, two octaves higher. Where the line ends, normal reading resumes. A related sign is the octave clef: a clef with a small 8 above or below it, which moves the whole staff by an octave, as in tenor voice parts written in treble clef with an 8 below.
-- **in_infinite_flow:** Not used: the app writes every note at its own written pitch. Octave signs and octave clefs may come in a later version, if a player's range needs them (spec question O180).
+- **in_infinite_flow:** Not used: the app writes every note at its own written pitch. Octave signs and octave clefs may come in a later version, if a player's range needs them.
 - **related:** `octave`, `octave-number`, `ledger-line`, `clef`, `bass-clef`
 - **sources:** S14, S15, specs/open-questions.md
 
@@ -423,7 +423,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ornamentation, grace
 - **popup:** A decoration written as a small sign or small notes, which the player turns into a few quick extra notes.
 - **definition:** An ornament is a decoration that the score shows in shorthand, as a sign above a note or as small notes, rather than writing every note out. Trills, mordents, turns and grace notes are the classic ornaments; jazz adds bends such as scoops and falls. How exactly to play one depends on the style and period.
-- **in_infinite_flow:** None are written today. Their representation is settled (spec decision D216: a sign with playback expansion, only the main note expected), but they are not part of v3.1's figure levels: ornaments get a release of their own after v3.2, starting with the grace note (D233).
+- **in_infinite_flow:** None are written today. Their representation is settled: a sign on the score, played back as its full notes, with only the main note expected. But they are not part of v3.1's figure levels: ornaments get a release of their own after v3.2, starting with the grace note.
 - **related:** `embellishment`, `grace-note`, `mordent`, `trill`, `turn`, `jazz-articulation`
 - **sources:** S29, S34, specs/decisions.md, docs/music/embellishment-catalogue.md
 
@@ -433,7 +433,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** octave-free note name
 - **popup:** A note name without its octave: every C on the keyboard, high or low, belongs to the one pitch class C. There are 12.
 - **definition:** A pitch class groups every pitch that shares a note name, whatever its octave: C2, C4 and C6 all belong to pitch class C. Notes that sound the same under different names, such as C-sharp and D-flat, count as one pitch class too, so there are exactly 12. Musicians use the idea whenever the octave does not matter, for example when asking which notes a melody uses, or which scale contains them all.
-- **in_infinite_flow:** The Written key control offers the 12 pitch classes as home notes. The key and mode suggestion (v3.2) works with pitch classes: it suggests nothing for a doodle with fewer than 5 different ones (spec decision D216).
+- **in_infinite_flow:** The Written key control offers the 12 pitch classes as home notes. The key and mode suggestion (v3.2) works with pitch classes: it suggests nothing for a doodle with fewer than 5 different ones.
 - **related:** `note-name`, `pitch`, `octave`, `enharmonic`, `key-finding`, `key-profile`, `key-and-mode-suggestion`
 - **sources:** S78, S14, docs/music/key-and-mode-estimation.md, specs/archive/v3/key-and-mode-suggestion.md
 
@@ -453,7 +453,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** quarter step
 - **popup:** A pitch about halfway between two neighbouring piano keys. Arabic music uses such in-between notes.
 - **definition:** A quarter tone is half of a half step, so it falls between two neighbouring keys of a piano and cannot be played on one. Arabic notation writes some notes with a "half-flat" sign, for example a slightly lowered E or B in the maqams Rast and Bayati. The name is an approximation: in practice these notes are tuned by ear, and their exact height varies between regions, maqams and musicians.
-- **in_infinite_flow:** Not built; style atlas research: the app uses the twelve notes of the piano only, so a maqam sketch has to round such notes to a neighbour (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app uses the twelve notes of the piano only, so a maqam sketch has to round such notes to a neighbour.
 - **related:** `half-step`, `maqam`, `jins`, `pitch`, `flat`
 - **sources:** S397, S398, docs/music/styles/folk-and-world.md
 
@@ -502,7 +502,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** G clef
 - **popup:** The curly clef used for higher instruments. Its curl wraps around the line where the G above middle C sits.
 - **definition:** The treble clef, or G clef, curls around the second line from the bottom of the staff and marks it as G4, the G just above middle C. From there the lines read E, G, B, D, F from bottom to top, and the spaces F, A, C, E. Flute, violin, saxophone and the right hand of piano music are usually written in treble clef.
-- **in_infinite_flow:** Every built-in instrument profile, the C MIDI keyboard included, is written in treble clef, and so is my instrument unless the player chooses bass clef (spec decision D293).
+- **in_infinite_flow:** Every built-in instrument profile, the C MIDI keyboard included, is written in treble clef, and so is my instrument unless the player chooses bass clef.
 - **related:** `clef`, `bass-clef`, `staff`, `ledger-line`, `middle-c`
 - **sources:** S14
 
@@ -534,7 +534,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** limping rhythm, asymmetric meter
 - **popup:** A "limping" meter with beats of unequal length, made of quick groups of two and three, such as 2+2+3 in 7/8.
 - **definition:** Aksak is a Turkish word meaning "limping", used for meters built from short groups of two and three quick pulses, so that the beats are not all the same length. A bar of 7/8 counted 2+2+3 has three beats, the last one longer. Balkan dances use many such meters, such as 7/8, 9/8 (2+2+2+3) and 11/8. Within a tune the grouping usually stays the same, which gives the music its lopsided swing.
-- **in_infinite_flow:** Not built; style atlas research: the app writes four bars of 4/4, so aksak meters need a new meter capability (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes four bars of 4/4, so aksak meters need a new meter capability.
 - **related:** `meter`, `time-signature`, `beat`, `subdivision`, `compound-meter`
 - **sources:** S379, S380, docs/music/styles/folk-and-world.md
 
@@ -544,7 +544,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** push, anticipatory syncopation
 - **popup:** A note that arrives a little early: it starts just before the beat or the chord it belongs to.
 - **definition:** The word has two linked meanings. In rhythm, an anticipation is a note that starts shortly before a strong beat, an eighth or a sixteenth early, and is held over it, giving a forward push; pop, rock and jazz use it constantly. In harmony, it is a note of the coming chord sounded just before that chord arrives, then usually repeated or held when it does. Moving from a G chord to a C chord, a C on the last offbeat of the G bar, then C again on beat 1, anticipates the C chord. The two often happen together.
-- **in_infinite_flow:** Not written today. Under Active displacement the app can start a note just before beat 2, 3 or 4, but not as a held push, and never into the next measure's first beat. The harmonic kind is ruled out too: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it touches the rhythm and tie rules (spec decision D233), nor among v3.2's allowed rhythm changes, since the rhythm grammar cannot write a held push as one edit; later.
+- **in_infinite_flow:** Not written today. Under Active displacement the app can start a note just before beat 2, 3 or 4, but not as a held push, and never into the next measure's first beat. The harmonic kind is ruled out too: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it touches the rhythm and tie rules, nor among v3.2's allowed rhythm changes, since the rhythm grammar cannot write a held push as one edit; later.
 - **related:** `syncopation`, `offbeat`, `tie`, `non-chord-tone`, `chord`, `metric-displacement`
 - **sources:** S21, S44, S25, S46, docs/music/rhythm-phrase-structure.md
 
@@ -583,7 +583,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** son clave, rumba clave, 3-2 clave, 2-3 clave
 - **popup:** A five-stroke rhythm spread over two bars that holds Cuban music together; also the pair of wooden sticks that play it.
 - **definition:** The clave is a two-bar rhythm of five strokes, three in one half and two in the other. In Cuban son and salsa every part, from the piano pattern to the bass and the melody, is shaped to fit it, and musicians say a tune is in 3-2 or 2-3 clave depending on which half comes first. Rumba clave places one stroke a little later. The word also names the two hardwood sticks that play the rhythm.
-- **in_infinite_flow:** Not built; style atlas research: clave patterns would be stored timelines that the drums and the line align with (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: clave patterns would be stored timelines that the drums and the line align with.
 - **related:** `timeline`, `tresillo`, `syncopation`, `montuno`, `tumbao`, `bossa-nova`
 - **sources:** S387, S380, docs/music/styles/folk-and-world.md
 
@@ -593,7 +593,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** compas
 - **popup:** In flamenco, the cycle of beats and accents a song form is built on, often twelve beats long.
 - **definition:** Compás is the Spanish word for a bar or meter. In flamenco it means the rhythmic cycle of a song form, with its own pattern of accents. Soleá and bulerías use a twelve-beat cycle accented on beats 3, 6, 8, 10 and 12, which sounds like groups of three followed by groups of two; siguiriya groups its beats 2+2+3+3+2. Hand-claps (palmas) and the guitar mark the compás, and every part lines up with it.
-- **in_infinite_flow:** Not built; style atlas research: a twelve-beat cycle does not fit four bars of 4/4; the research treats compás as an accent template over a longer cycle (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: a twelve-beat cycle does not fit four bars of 4/4; the research treats compás as an accent template over a longer cycle.
 - **related:** `meter`, `aksak`, `hemiola`, `strong-and-weak-beats`, `andalusian-cadence`
 - **sources:** S383, S381, docs/music/styles/folk-and-world.md
 
@@ -603,7 +603,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** compound time, 6/8, 12/8
 - **popup:** A meter whose beats each split into three, such as 6/8: two beats per bar, each made of three quick notes.
 - **definition:** In a compound meter each beat divides into three equal parts instead of two. A bar of 6/8 holds six eighth notes felt as two beats of three (ONE-two-three, TWO-two-three); 9/8 has three such beats and 12/8 four. Jigs, many lullabies and slow blues use compound meters. A meter whose beats divide in two, such as 2/4 or 4/4, is called simple.
-- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only, and its swing just lengthens the first eighth of a pair; jigs need a compound-meter capability (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only, and its swing just lengthens the first eighth of a pair; jigs need a compound-meter capability.
 - **related:** `meter`, `time-signature`, `subdivision`, `jig`, `swing`, `shuffle`
 - **sources:** S373, docs/music/styles/folk-and-world.md
 
@@ -613,7 +613,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** count-off, counting in, lead-in
 - **popup:** A measure of clicks or counted beats before the music starts, so you know the speed and where beat 1 falls.
 - **definition:** A count-in is a short stretch of counted beats before the music begins, usually one or two measures: "one, two, three, four". It sets the tempo and shows where beat 1 falls, so everyone starts together and in time. A band leader counts off a tune out loud; recording software plays a measure of metronome clicks before it starts recording.
-- **in_infinite_flow:** Every session starts with one measure of count-in, heard as clicks (even with the click switched off) and counted on screen, while phrase 1 is already shown so you can read ahead. A Start click or the starting note begins it. Since v3.0 (spec decision D297), if you changed a setting after the phrase on screen was made, so the phrase is out of date, Start and the starting note first ask whether to make a new phrase or start with this one, and the count-in begins only if you start with this one. In a fresh Jam, built in v3.2, the doodle is played only after the count-in, and the click goes on through the doodle and the two measures before phrase 1 (spec decision D234); a Jam on a kept doodle plays no doodle, so its count-in leads straight into phrase 1.
+- **in_infinite_flow:** Every session starts with one measure of count-in, heard as clicks (even with the click switched off) and counted on screen, while phrase 1 is already shown so you can read ahead. A Start click or the starting note begins it. Since v3.0, if you changed a setting after the phrase on screen was made, so the phrase is out of date, Start and the starting note first ask whether to make a new phrase or start with this one, and the count-in begins only if you start with this one. In a fresh Jam, built in v3.2, the doodle is played only after the count-in, and the click goes on through the doodle and the two measures before phrase 1; a Jam on a kept doodle plays no doodle, so its count-in leads straight into phrase 1.
 - **related:** `tempo`, `beat`, `measure`, `cue`, `starting-note`, `jam`
 - **sources:** specs/versions/v2/master-spec.md, specs/versions/v3/master-spec.md, specs/archive/v3/jam.md
 
@@ -663,7 +663,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** four to the floor
 - **popup:** A drum pattern with the bass drum on every beat of a 4/4 bar: the steady thump of disco and house music.
 - **definition:** Four on the floor is a drum pattern in which the bass drum (kick) plays on all four beats of a 4/4 bar, usually with a hi-hat on the offbeats between them and a snare or hand-clap on beats 2 and 4. It became widespread with disco in the 1970s and is the basis of house and techno. The even pulse makes the beat very easy to follow.
-- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, needed by the house and techno entries (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, needed by the house and techno entries.
 - **related:** `beat`, `backbeat`, `offbeat`, `groove`
 - **sources:** S355, S353, docs/music/styles/popular-electronic-game.md
 
@@ -673,7 +673,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** galloping rhythm
 - **popup:** A repeated rhythm of one longer note and two quick ones, like a horse's gallop; common in heavy metal.
 - **definition:** A gallop is a rhythm cell of one eighth note followed by two sixteenth notes (long, short-short), repeated without a break, so it sounds like hooves. Heavy metal guitarists and bass players drive songs with it, often on one low note; Iron Maiden's bassist Steve Harris made it a trademark.
-- **in_infinite_flow:** Not built; style atlas research: the gallop would be a stored rhythm cell for a metal style (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the gallop would be a stored rhythm cell for a metal style.
 - **related:** `rhythm`, `eighth-note`, `sixteenth-note`, `riff`
 - **sources:** S345, S346, docs/music/styles/popular-electronic-game.md
 
@@ -693,7 +693,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ghosted note
 - **popup:** A very quiet, almost unpitched note, felt more than heard, that adds rhythm between the main notes.
 - **definition:** A ghost note is played so softly, or so damped, that it is felt more than heard. Funk drummers fill the gaps between loud backbeats with ghost notes on the snare drum; bass players and guitarists add muted, nearly pitchless notes. Notation shows a ghost note with its note head in brackets, or sometimes with an x. Ghost notes give a groove its busy, rolling surface.
-- **in_infinite_flow:** Not built; style atlas research: the app has no loudness levels within a phrase; the funk entry lists ghost notes for the drums and the line (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app has no loudness levels within a phrase; the funk entry lists ghost notes for the drums and the line.
 - **related:** `dynamics`, `groove`, `backbeat`, `articulation`
 - **sources:** docs/music/styles/jazz-blues-soul.md
 
@@ -723,7 +723,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** Two bars of three beats heard for a moment as three groups of two, a brief shift of the beat often heard at cadences.
 - **definition:** A hemiola regroups six equal beats: instead of two groups of three (two bars of 3/4), the accents fall as three groups of two. The music seems to slow and stretch for a moment, then the normal meter returns. Baroque dances such as the courante and the minuet often use a hemiola just before a cadence. The reverse, three-beat groups heard across a duple meter, also appears, for example in jazz.
-- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the Baroque, waltz and jazz-waltz entries list hemiola as a rhythm manipulation (docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the Baroque, waltz and jazz-waltz entries list hemiola as a rhythm manipulation.
 - **related:** `meter`, `strong-and-weak-beats`, `metric-displacement`, `cadence`, `waltz`
 - **sources:** S275, S273, docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md
 
@@ -763,7 +763,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** one-drop rhythm
 - **popup:** A reggae drum pattern that leaves beat 1 empty and lands the bass drum and snare together on beat 3.
 - **definition:** The one drop is the classic reggae drum pattern. The drummer leaves the first beat of the bar empty and plays the bass drum together with a rim-shot or snare on beat 3, with the hi-hat keeping steady eighths or a light shuffle. The empty downbeat and heavy third beat give reggae its laid-back, half-time feel. Variants called rockers and steppers add the bass drum on other beats.
-- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, together with the offbeat skank (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, together with the offbeat skank.
 - **related:** `backbeat`, `downbeat`, `groove`, `skank`
 - **sources:** S351, S350, docs/music/styles/popular-electronic-game.md
 
@@ -773,7 +773,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** phase music, phase shifting
 - **popup:** Two players repeat the same short figure, one slowly pulling ahead, so the two copies drift apart and form new patterns.
 - **definition:** Phasing is a technique of minimalist music. Two players (or two tape loops) start a short repeated figure together; one gradually moves ahead until the copies are one note apart, then two, and so on, until they line up again. The shifting overlaps create rhythms and melodies neither part plays alone. Steve Reich's Piano Phase (1967) uses a twelve-note figure this way. A simpler variant shifts the figure by inserting or removing a note.
-- **in_infinite_flow:** Not built; style atlas research: the minimalism entry proposes phase steps as a manipulation of a repeated figure (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the minimalism entry proposes phase steps as a manipulation of a repeated figure.
 - **related:** `additive-process`, `riff`, `metric-displacement`, `imitation`
 - **sources:** S291, S292, S115, docs/music/styles/art-music.md
 
@@ -783,7 +783,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** quantise, quantizing, quantising, quantization, snapping to the grid
 - **popup:** Moving played notes onto the nearest point of a time grid, so notes played a little early or late line up with the beat.
 - **definition:** Nobody plays exactly on the beat: real notes land a little early or late. Quantizing moves each note's start, and often its end, to the nearest point of a chosen grid, such as every sixteenth note, so the timing lines up neatly. Recording software and MIDI sequencers use it to tidy a performance or to turn it into readable notation. A fine grid keeps more of the player's timing; a coarse one tidies more but can move a note onto the wrong beat.
-- **in_infinite_flow:** Built in v3.2 for Jam (spec decision D234). The app quantizes the doodle once, when it ends, to its sixteenth-note grid (the tick) at every tempo, so a note moves at most half a sixteenth (about 42 ms at 180 BPM, Jam's top tempo; spec decision D506). Starts and ends both snap, and every note keeps at least one tick. Overlapping notes become one line: a later start ends the earlier note, and when two notes snap to the same tick the longer stays (on equal length, the higher). The quantized doodle is what the app uses and shows in the review; the raw notes stay private played notes.
+- **in_infinite_flow:** Built in v3.2 for Jam. The app quantizes the doodle once, when it ends, to its sixteenth-note grid (the tick) at every tempo, so a note moves at most half a sixteenth (about 42 ms at 180 BPM, Jam's top tempo). Starts and ends both snap, and every note keeps at least one tick. Overlapping notes become one line: a later start ends the earlier note, and when two notes snap to the same tick the longer stays (on equal length, the higher). The quantized doodle is what the app uses and shows in the review; the raw notes stay private played notes.
 - **related:** `tick`, `sixteenth-note`, `subdivision`, `doodle`, `jam`
 - **sources:** specs/archive/v3/jam.md, specs/decisions.md
 
@@ -813,7 +813,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** shuffle rhythm, shuffle feel
 - **popup:** A rolling long-short rhythm, close to the first and last notes of a triplet, that drives much blues and early rock and roll.
 - **definition:** A shuffle splits each beat into a long note and a short one, close to the first and last notes of a three-note triplet (a triplet quarter plus a triplet eighth). It is a strong, bouncy form of swing, often played by the whole band at once: drums, bass, guitar and piano. The shuffle is the typical beat of the blues and of boogie-woogie, and it carried over into rhythm and blues before early rock and roll straightened it.
-- **in_infinite_flow:** Not built; style atlas research: the app's swing control lengthens the first eighth of a pair, which approaches a shuffle in the line; a shuffled backing needs v4's accompaniment (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app's swing control lengthens the first eighth of a pair, which approaches a shuffle in the line; a shuffled backing needs v4's accompaniment.
 - **related:** `swing`, `eighth-note`, `subdivision`, `compound-meter`, `twelve-bar-blues`, `boogie-woogie`
 - **sources:** S317, S313, S336, docs/music/styles/jazz-blues-soul.md
 
@@ -833,7 +833,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** stop-time breaks, stop chorus
 - **popup:** The band plays only short hits on chosen beats, often the first of each bar, while the soloist keeps going in between.
 - **definition:** In stop time the accompaniment stops playing continuously and plays only short, sharp hits on chosen beats, usually the first beat of each bar or of every other bar, while the singer or soloist continues through the gaps. It is common in blues, early jazz and rock and roll, often in the first bars of a verse. A full stop of a bar or two, with the soloist alone, is a break.
-- **in_infinite_flow:** Not built; style atlas research: the research proposes a stop-time-and-breaks capability for the accompaniment (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the research proposes a stop-time-and-breaks capability for the accompaniment.
 - **related:** `break`, `accompaniment`, `stab`, `rest`
 - **sources:** docs/music/styles/jazz-blues-soul.md
 
@@ -883,7 +883,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** taal, tāla
 - **popup:** An Indian rhythmic cycle with a fixed number of beats, grouped in sections, such as teental with 16 beats.
 - **definition:** A tala is a rhythmic cycle in Indian classical music: a fixed number of beats, divided into sections, that repeats throughout a piece. Teental, the most common Hindustani tala, has 16 beats grouped 4+4+4+4; its first beat (sam) is the strongest, and one section (khali, "empty") is marked by a wave of the hand rather than a clap. Carnatic music has its own talas, such as adi with 8 beats. Musicians aim to land phrases on sam.
-- **in_infinite_flow:** Not built; style atlas research: a tala cycle would be a long rhythmic frame; the raga entry can only sketch it within the app's short phrases (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: a tala cycle would be a long rhythmic frame; the raga entry can only sketch it within the app's short phrases.
 - **related:** `meter`, `raga`, `downbeat`, `aksak`
 - **sources:** S402, S85, docs/music/styles/folk-and-world.md
 
@@ -903,7 +903,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** on the one
 - **popup:** Funk's heavy accent on the first beat of the bar, where the whole band hits together.
 - **definition:** In funk, "the One" is the first beat of the bar, which James Brown's bands stressed far more heavily than the backbeat on 2 and 4 that rhythm and blues favoured. Bass, drums and horns hit it together; between those hits, interlocking parts (often in sixteenth notes) leave plenty of space. Musicians talk about being "on the one" when the whole groove locks to that beat.
-- **in_infinite_flow:** Not built; style atlas research: the funk entry asks for a strong downbeat accent in the drums and the bass (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the funk entry asks for a strong downbeat accent in the drums and the bass.
 - **related:** `downbeat`, `strong-and-weak-beats`, `groove`, `backbeat`
 - **sources:** S334, S335, docs/music/styles/jazz-blues-soul.md
 
@@ -923,7 +923,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** timeline pattern, bell pattern, standard pattern
 - **popup:** A fixed rhythm, often played on a bell, repeated without change so that every other part can line up with it.
 - **definition:** A timeline is a short rhythm repeated throughout a piece without change, usually by a bell or sticks, that the other players use as their reference. West African music is built on such patterns, such as the seven-stroke "standard pattern" spread over twelve quick pulses; the Cuban clave is another timeline. Many timelines spread their strokes as evenly as possible over the cycle, which lets a computer generate them with a simple rule (Euclidean rhythms).
-- **in_infinite_flow:** Not built; style atlas research: the research proposes stored timelines (clave, bell pattern, tresillo) as a shared rhythm capability (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the research proposes stored timelines (clave, bell pattern, tresillo) as a shared rhythm capability.
 - **related:** `clave`, `tresillo`, `rhythm`, `groove`
 - **sources:** S394, S380, S387, docs/music/styles/folk-and-world.md
 
@@ -942,7 +942,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** 3+3+2, three-three-two
 - **popup:** A rhythm cell of three notes over eight quick pulses, grouped 3+3+2; heard in Cuban music, tango, pop and rock.
 - **definition:** The tresillo ("little triplet" in Spanish) places three notes on eight quick pulses, at positions 1, 4 and 7, so the gaps measure 3+3+2. It is the first half of the son clave and the basis of the habanera rhythm, and it runs through Latin American music, tango and much pop music, where it is often felt as a pushed, syncopated eighth-note pattern.
-- **in_infinite_flow:** Not built; style atlas research: the tresillo would be a stored rhythm cell or timeline (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the tresillo would be a stored rhythm cell or timeline.
 - **related:** `clave`, `timeline`, `syncopation`, `tumbao`
 - **sources:** S387, S386, S380, docs/music/styles/folk-and-world.md
 
@@ -964,7 +964,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** 32-bar form, thirty-two-bar form, song form
 - **popup:** A song form of four eight-bar sections: a tune (A) played twice, a contrasting bridge (B), then the tune again.
 - **definition:** AABA form is the classic layout of American popular songs and jazz standards. It has four sections, usually eight bars each, so 32 bars in all: the main tune (A), the tune again (A), a contrasting middle section called the bridge (B), and the tune a last time (A). The bridge often moves to another key or chord area. Jazz musicians play the whole form as one chorus and repeat it for each solo.
-- **in_infinite_flow:** Not built; style atlas research: the app writes one four-bar phrase at a time, so a style's form beyond four bars is an open question of the research (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes one four-bar phrase at a time, so a style's form beyond four bars is an open question of the research.
 - **related:** `phrase`, `head`, `rhythm-changes`, `strain`
 - **sources:** S324, docs/music/styles/jazz-blues-soul.md
 
@@ -974,7 +974,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** strong-beat passing tone
 - **popup:** A passing note placed on a strong beat, so its clash with the chord is heard before it moves on.
 - **definition:** A passing tone usually sits on a weak part of the beat, between two chord notes. When it falls on the strong part instead, the out-of-chord note arrives exactly where the ear expects a stable note, which makes it sound tense and expressive. It still moves on by step in the same direction. Over a C chord, G, then F on beat 1, then E, makes F an accented passing tone.
-- **in_infinite_flow:** A passing tone landing on beat 1 or 3. It has a figure level of its own, separate from the plain passing tone's because it sounds much tenser (spec decision D233): Rarely in most presets, Off in Gentle, Often in Speed drill. At Rarely the generator can write one by chance, but never aims for it: it ranks other notes first on beat 1 and at a chord change. At Often or Very often it tries one first at some of the notes where it fits.
+- **in_infinite_flow:** A passing tone landing on beat 1 or 3. It has a figure level of its own, separate from the plain passing tone's because it sounds much tenser: Rarely in most presets, Off in Gentle, Often in Speed drill. At Rarely the generator can write one by chance, but never aims for it: it ranks other notes first on beat 1 and at a chord change. At Often or Very often it tries one first at some of the notes where it fits.
 - **related:** `passing-tone`, `non-chord-tone`, `strong-and-weak-beats`, `appoggiatura`
 - **sources:** S25, src/domain/pitch/pitch-ranking.ts, docs/music/embellishment-catalogue.md
 
@@ -984,7 +984,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** additive technique
 - **popup:** Changing a repeated figure slowly by adding a note (or later removing one) at each repetition.
 - **definition:** An additive process is a minimalist technique: a short figure is repeated many times, and at regular points one note is added to it, so it grows step by step; later, notes may be taken away again. Philip Glass built his pieces of 1969 on this idea. The listener follows the slow change because everything else stays the same.
-- **in_infinite_flow:** Not built; style atlas research: the minimalism entry proposes it as a manipulation of a repeated figure (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the minimalism entry proposes it as a manipulation of a repeated figure.
 - **related:** `phasing`, `riff`, `motivic-development`, `sequence`
 - **sources:** S293, S115, docs/music/styles/art-music.md
 
@@ -994,7 +994,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A note that clashes with the chord, reached by a jump and placed on a strong beat, then slipping one step to a note that fits.
 - **definition:** An appoggiatura is a tense note, outside the chord, that is entered by leap, usually lands on a strong beat, and then resolves by step to a chord tone. Because it arrives where the ear expects stability, it creates a clear, expressive tension, which the stepwise move then releases. Example over a C major chord: leap from G up to D on beat 1, then step down to C.
-- **in_infinite_flow:** The app's strongest diatonic tension figure: a collection note outside the chord, entered by a jump of 3 or more half steps (a skip or a leap in the app's terms), starting on beat 1 or 3, then resolving by one collection step to a chord tone. It comes in two ways. As the one figure the Tension control schedules (Settled, Lift or Edge), every preset's rules allow it, but the generator's search tries chord tones first, and other choices for the Tension figure before it, so in practice it rarely or never appears that way (a sample of about 5,200 phrases had none). As a free figure it has its own figure level (spec decision D233): Often in Speed drill and Pop song, Off in the other built-in presets. Turning the level Off never removes the Tension control's own appoggiatura.
+- **in_infinite_flow:** The app's strongest diatonic tension figure: a collection note outside the chord, entered by a jump of 3 or more half steps (a skip or a leap in the app's terms), starting on beat 1 or 3, then resolving by one collection step to a chord tone. It comes in two ways. As the one figure the Tension control schedules (Settled, Lift or Edge), every preset's rules allow it, but the generator's search tries chord tones first, and other choices for the Tension figure before it, so in practice it rarely or never appears that way (a sample of about 5,200 phrases had none). As a free figure it has its own figure level: Often in Speed drill and Pop song, Off in the other built-in presets. Turning the level Off never removes the Tension control's own appoggiatura.
 - **related:** `non-chord-tone`, `chord-tone`, `leap`, `step`, `tension-and-resolution`, `strong-and-weak-beats`
 - **sources:** S6, S4, S14, docs/music/embellishment-catalogue.md
 
@@ -1004,7 +1004,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** approach tone, diatonic approach
 - **popup:** A note placed right before an important note, leading into it from close by.
 - **definition:** An approach note leads directly into a target note, usually from a step or a half step away, so the ear hears it as being on the way to that target. Jazz players use approach notes constantly to steer a line onto chord tones. An approach note from inside the key is called diatonic; one from outside the key is called chromatic.
-- **in_infinite_flow:** The app's "diatonic approach" is always two collection notes moving by step in one direction straight into a chord tone. It appears only as the Tension figure under Build, where exactly one is required, whatever the figure levels: it has no figure level of its own. The one-note chromatic approach and the enclosures are separate figures, each with a figure level any preset can raise (spec decision D233).
+- **in_infinite_flow:** The app's "diatonic approach" is always two collection notes moving by step in one direction straight into a chord tone. It appears only as the Tension figure under Build, where exactly one is required, whatever the figure levels: it has no figure level of its own. The one-note chromatic approach and the enclosures are separate figures, each with a figure level any preset can raise.
 - **related:** `chromatic-approach`, `enclosure`, `chord-tone`, `step`, `control-tension`
 - **sources:** S4, S9, S14, docs/music/neutral-profile.md
 
@@ -1044,7 +1044,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic approach note, chromatic approach tone
 - **popup:** A note just a half step above or below an important note, usually from outside the key, played right before it.
 - **definition:** A chromatic approach is a note one half step above or below a target note, played just before the target and moving straight into it. It is usually outside the key, and that quick flash of outside color makes the arrival feel sharper. It is a staple of jazz lines; for example, D-sharp moving up to E over a C major chord.
-- **in_infinite_flow:** One note outside the collection, a half step above or below a chord tone, followed at once by that chord tone: no rest in between, no chord change, and not longer than the target. It has its own figure level, which any preset can turn on (spec decision D233): Rarely in Jazz, Often in Speed drill, Very often in Bebop, Off in the other built-in presets. That level also covers what theory calls a chromatic passing tone (F, F-sharp, G) or a chromatic neighbor (G, F-sharp, G): in this generator both are a chromatic approach seen from the note before it.
+- **in_infinite_flow:** One note outside the collection, a half step above or below a chord tone, followed at once by that chord tone: no rest in between, no chord change, and not longer than the target. It has its own figure level, which any preset can turn on: Rarely in Jazz, Often in Speed drill, Very often in Bebop, Off in the other built-in presets. That level also covers what theory calls a chromatic passing tone (F, F-sharp, G) or a chromatic neighbor (G, F-sharp, G): in this generator both are a chromatic approach seen from the note before it.
 - **related:** `approach-note`, `enclosure`, `chromatic`, `chord-tone`, `chromatic-passing-tone`, `control-figure-level`
 - **sources:** S5, S9, S14, docs/music/jazz-profile.md
 
@@ -1054,7 +1054,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic passing note
 - **popup:** A note from outside the key that fills a whole step with two half steps, like F-sharp between F and G.
 - **definition:** A chromatic passing tone is a passing tone taken from outside the key. It splits a whole step into two half steps, so the melody slides through it on its way to a chord note. In C major, F, F-sharp, G uses F-sharp this way. It is usually short and on a weak position, and it does not change the chord.
-- **in_infinite_flow:** Written only by chance: a chromatic approach whose previous note is a step away in the same direction, so it can appear whenever the chromatic approach's level is not Off (in Jazz, Speed drill and Bebop among the built-in presets). It has no figure level of its own (spec decision D233): the chromatic approach's level governs it, since the generator writes it as a chromatic approach.
+- **in_infinite_flow:** Written only by chance: a chromatic approach whose previous note is a step away in the same direction, so it can appear whenever the chromatic approach's level is not Off (in Jazz, Speed drill and Bebop among the built-in presets). It has no figure level of its own: the chromatic approach's level governs it, since the generator writes it as a chromatic approach.
 - **related:** `passing-tone`, `chromatic`, `chromatic-approach`, `half-step`
 - **sources:** S5, S26, src/domain/pitch/pitch-candidates.ts
 
@@ -1074,7 +1074,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** changing tones, neighbor group
 - **popup:** A main note decorated by the note above and the note below in turn, before coming back to it.
 - **definition:** A double neighbor leaves a main note, visits its upper neighbor and its lower neighbor one after the other (either order), then returns to the main note. Over a C chord, E, F, D, E is a double neighbor around E. Jazz players use the same shape, without the first main note, as an enclosure.
-- **in_infinite_flow:** Its scale-note form is the diatonic enclosure, a figure with its own level (spec decision D233): Often in Speed drill and Bebop, Off in the other built-in presets. With that level Off the generator never writes it, since it never places two outside notes in a row on its own. Its half-step form appears when a chromatic enclosure follows its own target.
+- **in_infinite_flow:** Its scale-note form is the diatonic enclosure, a figure with its own level: Often in Speed drill and Bebop, Off in the other built-in presets. With that level Off the generator never writes it, since it never places two outside notes in a row on its own. Its half-step form appears when a chromatic enclosure follows its own target.
 - **related:** `neighbor-tone`, `enclosure`, `non-chord-tone`, `step`
 - **sources:** S20, src/domain/pitch/pitch-figures.ts
 
@@ -1084,7 +1084,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** decoration, embellishing figure
 - **popup:** A note or small group of notes that decorates a more important note without changing the chord.
 - **definition:** An embellishment adds interest to a melody around its main notes: passing and neighbor notes, approach notes, enclosures, or ornaments such as trills and grace notes. Take it away and the tune's outline and its harmony stay the same. Some are written as ordinary notes; others are written as a sign or a small note and left to the player to perform.
-- **in_infinite_flow:** The generator writes seven kinds of embellishment as ordinary notes. Each kind is a figure, and every preset holds a figure level for each (spec decisions D210, D233): Off, Rarely, Often or Very often, set in the Embellishments group of the controls. Levels are preferences, not quotas. Ornaments written as signs come in a later release.
+- **in_infinite_flow:** The generator writes seven kinds of embellishment as ordinary notes. Each kind is a figure, and every preset holds a figure level for each: Off, Rarely, Often or Very often, set in the Embellishments group of the controls. Levels are preferences, not quotas. Ornaments written as signs come in a later release.
 - **related:** `non-chord-tone`, `passing-tone`, `neighbor-tone`, `enclosure`, `ornament`, `control-figure-level`
 - **sources:** S25, specs/archive/v3/embellishment-flags.md, docs/music/embellishment-catalogue.md
 
@@ -1094,7 +1094,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic enclosure, diatonic enclosure, surround
 - **popup:** Two notes that circle an important note, one just above it and one just below, before landing on it.
 - **definition:** An enclosure surrounds a target note before landing on it: typically two short notes, one above the target and one below (in either order), then the target itself. Players often use the scale note above and the half step below, or half steps on both sides. It is a signature sound of bebop. Example over a C major chord: F, then D-sharp, then E. Classical theory calls a similar diatonic figure a double neighbor.
-- **in_infinite_flow:** Narrower than general jazz usage, and in two figures, each with a figure level any preset can turn on (spec decision D233). The **chromatic enclosure** uses the half step above and the half step below the target chord tone, in either order, then the target; at least one of the two surrounding notes is outside the collection, and all three notes follow each other directly under one chord. It is Rarely in Jazz and Speed drill, Very often in Bebop, Off in the other built-in presets. The **diatonic enclosure** uses the scale notes above and below the target, then the target (the double neighbor's shape): Often in Speed drill and Bebop, Off elsewhere. Either needs three back-to-back notes under one chord, so it stays rare in slow rhythms whatever its level.
+- **in_infinite_flow:** Narrower than general jazz usage, and in two figures, each with a figure level any preset can turn on. The **chromatic enclosure** uses the half step above and the half step below the target chord tone, in either order, then the target; at least one of the two surrounding notes is outside the collection, and all three notes follow each other directly under one chord. It is Rarely in Jazz and Speed drill, Very often in Bebop, Off in the other built-in presets. The **diatonic enclosure** uses the scale notes above and below the target, then the target (the double neighbor's shape): Often in Speed drill and Bebop, Off elsewhere. Either needs three back-to-back notes under one chord, so it stays rare in slow rhythms whatever its level.
 - **related:** `chromatic-approach`, `approach-note`, `neighbor-tone`, `double-neighbor`, `chromatic`, `chord-tone`, `control-figure-level`
 - **sources:** S9, S14, docs/music/jazz-profile.md
 
@@ -1104,7 +1104,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** échappée, escape note
 - **popup:** A note that steps away from a chord note, then jumps back the other way instead of stepping on.
 - **definition:** An escape tone is a short note outside the chord. The melody reaches it by one step from a chord note, then leaves it with a jump in the opposite direction onto another chord note. Over a C chord, E stepping up to F, then jumping down to C, makes F an escape tone. It usually sits on a weak part of the beat, often just before a cadence.
-- **in_infinite_flow:** Not written today: the generator makes every outside note leave by step. Not among v3.1's figure levels either, since it would change that rule (spec decision D233); later.
+- **in_infinite_flow:** Not written today: the generator makes every outside note leave by step. Not among v3.1's figure levels either, since it would change that rule; later.
 - **related:** `non-chord-tone`, `neighbor-tone`, `appoggiatura`, `step`, `leap`
 - **sources:** S19, S25
 
@@ -1114,7 +1114,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** spinning out
 - **popup:** German for "spinning out": a Baroque way of growing a melody from one short idea by sequences and variation.
 - **definition:** Fortspinnung is a Baroque way of building a melody. An opening idea is stated, then "spun out": repeated on other notes in a sequence, varied and extended, until the phrase arrives at a cadence. Many Bach and Vivaldi movements follow this opening, spinning-out and cadence shape instead of the balanced four-bar question and answer of the later Classical style.
-- **in_infinite_flow:** Not built; style atlas research: the Baroque entry asks for a stored motif spun out by sequence (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Baroque entry asks for a stored motif spun out by sequence.
 - **related:** `motif`, `sequence`, `motivic-development`, `cadence`, `sentence`
 - **sources:** S109, S110, docs/music/styles/art-music.md
 
@@ -1172,7 +1172,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** melismatic
 - **popup:** Many notes sung on one syllable of text, as in the long flowing phrases of plainchant or gospel runs.
 - **definition:** A melisma is a group of several notes sung on a single syllable. Gregorian chant has plain (syllabic) chants with one note per syllable and ornate (melismatic) chants with long melismas, especially on words such as "Alleluia". Gospel, soul and pop singers also decorate a syllable with a quick run of notes.
-- **in_infinite_flow:** Not built; style atlas research: the app has no text, but a melismatic style would favour long stepwise runs (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the app has no text, but a melismatic style would favour long stepwise runs.
 - **related:** `scale-run`, `ornament`, `gregorian-chant`, `phrase`
 - **sources:** S267, docs/music/styles/art-music.md
 
@@ -1212,7 +1212,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** developing a motif, motive development, melodic alteration
 - **popup:** Growing a short idea into longer music by repeating it with changes: moving it, flipping it, stretching it or decorating it.
 - **definition:** Motivic development is the craft of making music from a small idea by changing some of its features while keeping others, so each new version sounds both fresh and related. The usual tools are repetition, sequence (the idea moved higher or lower), inversion (upside down), changes of rhythm, augmentation and diminution (slower or faster), fragmentation (using only a piece of it) and ornamentation (added decorating notes). Change too much and the link to the original is lost.
-- **in_infinite_flow:** Jam, built in v3.2, develops the player's doodle only loosely: its phrases match the doodle's shape (a rhythm close to it, the same ups and downs), never quoting its notes, and Drift sets how close they stay (spec decision D234). Developing it by named tools, such as a sequence or an inversion, is later work. The mutation catalogue (docs/music/mutation-catalogue.md) lists the tools and how far each one drifts from the original.
+- **in_infinite_flow:** Jam, built in v3.2, develops the player's doodle only loosely: its phrases match the doodle's shape (a rhythm close to it, the same ups and downs), never quoting its notes, and Drift sets how close they stay. Developing it by named tools, such as a sequence or an inversion, is later work. The project's mutation research lists the tools and how far each one drifts from the original.
 - **related:** `motif`, `sequence`, `melodic-inversion`, `fragmentation`, `augmentation`, `doodle`, `control-drift`
 - **sources:** S41, S49, docs/music/mutation-catalogue.md, specs/archive/v3/jam.md
 
@@ -1222,7 +1222,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** neighbor note, auxiliary note, neighbour tone
 - **popup:** A decorating note one step above or below a main note, which then steps straight back to the main note.
 - **definition:** A neighbor tone decorates a stable note by stepping away from it, up or down, and then stepping straight back. The pattern is main note, neighbor, main note, as in E-F-E over a C major chord. An upper neighbor sits above the main note, a lower neighbor below. Like a passing tone, it usually falls on a weaker beat and adds only gentle tension.
-- **in_infinite_flow:** A collection note outside the current chord, one collection step away from a chord tone, that steps straight back to that same chord tone. It is allowed anywhere except the phrase's first and last note, and it can also be the one figure the Tension control schedules. Its figure level, one for upper and lower neighbors together (spec decision D233), sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so a neighbor tone appears only when chord tones lead to a dead end: it is the app's most common outside note, yet most phrases have none (about 1 in 7 at Neutral's defaults) unless the Edge tension setting requires a figure. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more. The tense scale tone a session phrase generated from the phrase before it may end on, resolved by the next phrase's first note, is a separate case, not a neighbor tone on the last note.
+- **in_infinite_flow:** A collection note outside the current chord, one collection step away from a chord tone, that steps straight back to that same chord tone. It is allowed anywhere except the phrase's first and last note, and it can also be the one figure the Tension control schedules. Its figure level, one for upper and lower neighbors together, sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so a neighbor tone appears only when chord tones lead to a dead end: it is the app's most common outside note, yet most phrases have none (about 1 in 7 at Neutral's defaults) unless the Edge tension setting requires a figure. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more. The tense scale tone a session phrase generated from the phrase before it may end on, resolved by the next phrase's first note, is a separate case, not a neighbor tone on the last note.
 - **related:** `passing-tone`, `non-chord-tone`, `chord-tone`, `step`, `enclosure`
 - **sources:** S4, S14, S18, src/domain/generation/carry-in/phrase-ending-debt.ts, docs/music/embellishment-catalogue.md
 
@@ -1252,7 +1252,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** passing note
 - **popup:** A note that fills the gap between two chord notes by step, like D between C and E.
 - **definition:** A passing tone is a note outside the chord that links two other notes by step while moving in one direction: a stepwise note between two pitches, going the same way on both sides. Over a C major chord, the line C-D-E uses D as a passing tone. It usually falls on a weaker beat and sounds natural and unforced.
-- **in_infinite_flow:** A collection note outside the current chord that moves by step and resolves by one collection step into a chord tone. Its figure level sets how often it is aimed for (spec decision D233). At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so it rarely appears: in about 1 phrase in 100 at Neutral's defaults, a few more at high Leapiness, or as the Tension figure that the Edge setting requires. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more.
+- **in_infinite_flow:** A collection note outside the current chord that moves by step and resolves by one collection step into a chord tone. Its figure level sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so it rarely appears: in about 1 phrase in 100 at Neutral's defaults, a few more at high Leapiness, or as the Tension figure that the Edge setting requires. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more.
 - **related:** `neighbor-tone`, `non-chord-tone`, `chord-tone`, `step`, `accented-passing-tone`, `chromatic-passing-tone`
 - **sources:** S5, S4, S14, docs/music/embellishment-catalogue.md
 
@@ -1262,7 +1262,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical period, antecedent and consequent
 - **popup:** Two phrases that answer each other: the first ends open, the second, starting the same way, ends closed.
 - **definition:** A period is a pair of phrases that work as question and answer. The first (antecedent) ends on an open, unfinished-sounding cadence, often on the dominant; the second (consequent) starts with the same idea and ends with a closed cadence on the tonic. Classical-era melodies, such as many Mozart themes, are often built this way, usually as two four-bar phrases.
-- **in_infinite_flow:** Not built; style atlas research: every phrase the app writes ends open (spec decision D28), so a closed answer would need a style-scoped exception; the Classical entry asks for it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: every phrase the app writes ends open, so a closed answer would need a style-scoped exception; the style atlas's Classical entry asks for it.
 - **related:** `phrase`, `cadence`, `open-ending`, `sentence`, `gesture-and-answer`
 - **sources:** S45, docs/music/styles/art-music.md
 
@@ -1272,7 +1272,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** tenor, recitation tone
 - **popup:** In plainchant, the one note that most of the words are sung on, with short formulas leading to and away from it.
 - **definition:** A reciting tone is the pitch on which a chant sings most of its text, repeating it for many syllables. Short melodic formulas lead up to it at the start and away from it at the end of each verse. In the church modes the reciting tone usually lies a fifth above the final note, or a sixth in some modes. In that sense it is also called the tenor or the dominant of the mode, an older meaning of "dominant" than the chord on the fifth degree.
-- **in_infinite_flow:** Not built; style atlas research: a chant style would favour one repeated pitch above the final (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: a chant style would favour one repeated pitch above the final.
 - **related:** `final`, `mode`, `gregorian-chant`, `pedal-point`
 - **sources:** S269, S268, docs/music/styles/art-music.md
 
@@ -1312,7 +1312,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** upward suspension
 - **popup:** A note held over from the previous chord that clashes with the new chord, then rises one step to fit.
 - **definition:** A retardation works like a suspension but resolves upward. A note that fits the old chord is held while the chord changes; it clashes with the new chord on the strong beat, then moves up one step. Moving from a G chord to a C chord, B held over into the C bar and then rising to C is a retardation.
-- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change (spec decision D233); later.
+- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change; later.
 - **related:** `suspension`, `tie`, `non-chord-tone`, `tension-and-resolution`
 - **sources:** S23, S25
 
@@ -1361,7 +1361,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical sentence
 - **popup:** A phrase made of a short idea, its repetition, then a faster, more continuous run to the cadence.
 - **definition:** A sentence is a common phrase plan of the Classical era. It opens with a short idea (often two bars), repeats or varies it, then continues with faster, fragmented and more continuous music that drives to a cadence. In an eight-bar sentence the proportions are often 2+2+4. Unlike a period, it is one phrase rather than a question and answer.
-- **in_infinite_flow:** Not built; style atlas research: the Classical entry proposes the sentence as planned material within a phrase (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Classical entry proposes the sentence as planned material within a phrase.
 - **related:** `phrase`, `period`, `motif`, `fragmentation`, `cadence`
 - **sources:** S43, S45, docs/music/styles/art-music.md
 
@@ -1371,7 +1371,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** melodic sequence, diatonic sequence, tonal sequence, real sequence
 - **popup:** The same short pattern played again, starting higher or lower, usually two or three times in a row.
 - **definition:** A sequence repeats a melodic pattern at a different pitch, step after step in the same direction, like walking up a staircase with the same stride. In a diatonic (or tonal) sequence the copy stays in the key, so a whole step may become a half step. In a real sequence every interval is copied exactly, which brings in notes from outside the key. Sequences rarely go beyond three or four statements before the music moves on.
-- **in_infinite_flow:** Not generated. The mutation research proposed it for Jam as a diatonic sequence, but Jam, built in v3.2, matches the doodle's shape without developing it by named tools; a sequence is later work (spec decision D234).
+- **in_infinite_flow:** Not generated. The mutation research proposed it for Jam as a diatonic sequence, but Jam, built in v3.2, matches the doodle's shape without developing it by named tools; a sequence is later work.
 - **related:** `motif`, `motivic-development`, `transposition`, `diatonic`, `chromatic`
 - **sources:** S50, S43, S45
 
@@ -1401,7 +1401,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** One section of a march or a ragtime piece, usually sixteen bars, often repeated before the next one starts.
 - **definition:** A strain is one self-contained section of a march or a rag, usually sixteen bars long and played twice. A typical rag strings several strains together, such as AABBACCDD, and the later ones (the trio) often move to the key a fourth higher (the subdominant). Marches use the same plan, sometimes with a loud, contrasting "dogfight" strain.
-- **in_infinite_flow:** Not built; style atlas research: the app writes four-bar phrases, so strains belong to the research's open question on longer forms (docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes four-bar phrases, so strains belong to the research's open question on longer forms.
 - **related:** `march`, `phrase`, `aaba-form`
 - **sources:** S319, S299, docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md
 
@@ -1411,7 +1411,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A note held over from the previous chord that clashes with the new chord, then falls one step to fit.
 - **definition:** A suspension keeps a note of one chord sounding while the harmony moves to the next. On the new chord's strong beat the held note clashes, then it drops one step to a note that fits. Theory names the three stages preparation, suspension and resolution. Moving from an F chord to a C chord, F held over the bar line and then falling to E is a suspension.
-- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change (spec decision D233); later.
+- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change; later.
 - **related:** `retardation`, `tie`, `non-chord-tone`, `tension-and-resolution`, `strong-and-weak-beats`
 - **sources:** S22, S25
 
@@ -1421,7 +1421,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** main theme, character theme, theme transformation
 - **popup:** The main tune a piece is built on and keeps coming back to; a character theme is one tied to a character.
 - **definition:** A theme is a melody that a piece, or a whole film or game score, treats as its main material: it is stated clearly, then returns, often changed. A theme is usually longer than a motif and may be built from one or two motifs. When a theme comes back with a new harmony, instrument, tempo or mood but keeps its shape and rhythm, musicians speak of theme transformation: a hero's theme in a sad minor version, or a village tune re-orchestrated for night.
-- **in_infinite_flow:** Endgame groundwork, not built. The musical-identity research proposes that a character keep a "core" (its theme's contour and rhythm, its timbre) while the situation changes the "surface" (harmony, mode, tempo, accompaniment) (docs/music/musical-identity.md). The app cannot store or place a theme today.
+- **in_infinite_flow:** Endgame groundwork, not built. The musical-identity research proposes that a character keep a "core" (its theme's contour and rhythm, its timbre) while the situation changes the "surface" (harmony, mode, tempo, accompaniment). The app cannot store or place a theme today.
 - **related:** `leitmotif`, `motif`, `melody`, `motivic-development`, `musical-identity`
 - **sources:** S206, S155, S212, S214, docs/music/musical-identity.md
 
@@ -1443,7 +1443,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Mario cadence, ♭VI–♭VII–I
 - **popup:** The chord ending ♭VI–♭VII–I (or i), rising by whole steps to the home chord; the triumphant close of many game themes.
 - **definition:** The Aeolian cadence moves from the chord on the lowered sixth degree to the chord on the lowered seventh and then to the tonic: in C, A-flat major, B-flat major, C. Both approach chords come from the minor (Aeolian) mode, so the ending sounds bold and modal rather than classical. Rock uses it, and when it ends on a major tonic it is nicknamed the "Mario cadence", after its use in Super Mario level-clear and victory music.
-- **in_infinite_flow:** Not built; style atlas research: the victory-fanfare and overworld entries ask for it as a stored cadence formula (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the victory-fanfare and overworld entries ask for it as a stored cadence formula.
 - **related:** `cadence`, `aeolian`, `modal-mixture`, `subtonic`, `fanfare`
 - **sources:** S338, S370, docs/music/styles/popular-electronic-game.md
 
@@ -1453,7 +1453,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** altered dominant, altered extension, alt chord
 - **popup:** A jazz chord, usually a dominant seventh, with its fifth or ninth pushed up or down a half step for extra bite, as in G7♭9.
 - **definition:** An altered chord changes one or more of a chord's notes by a half step away from where the scale puts them. Most often it is a dominant seventh whose fifth or ninth is raised or lowered: G7♭9, G7♯9, G7♯5, G7♯11. The altered notes come from outside the key, so they add tension and colour just before the chord resolves. "G7alt" asks the player to alter freely. Altered dominants are a staple of bebop and later jazz.
-- **in_infinite_flow:** Not used. Every chord is built from the selected collection, and v3.3's research proposes keeping it that way (docs/music/chord-research.md); altered dominants were deferred in v1 (D12).
+- **in_infinite_flow:** Not used. Every chord is built from the selected collection, and v3.3's chord research proposes keeping it that way; altered dominants were deferred in v1.
 - **related:** `dominant-seventh-chord`, `chord-extension`, `extended-chord`, `chromatic`, `chord-symbol`
 - **sources:** S417, S428, S103
 
@@ -1463,7 +1463,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** i–♭VII–♭VI–V
 - **popup:** A falling chord sequence of four chords, such as Am–G–F–E, typical of flamenco.
 - **definition:** The Andalusian cadence is a sequence of four chords stepping down: in A minor, A minor, G major, F major, E major (i–♭VII–♭VI–V). The bass falls by step and the last chord is major, which gives a strong pull back to A. Flamenco hears that final E major chord as its home, in a Phrygian-based mode; in other music it sounds like an open ending on the dominant.
-- **in_infinite_flow:** Not built; style atlas research: the flamenco entry asks for it as a stored progression (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the flamenco entry asks for it as a stored progression.
 - **related:** `chord-progression`, `cadence`, `phrygian`, `phrygian-dominant-scale`
 - **sources:** S382, S381, docs/music/styles/folk-and-world.md
 
@@ -1473,7 +1473,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** avoid tone, unavailable tension
 - **popup:** A scale note that clashes when held against a chord, usually because it sits a half step above one of the chord's notes, like F over C major.
 - **definition:** In jazz teaching, an avoid note is a note of a chord's scale that sounds harsh when sustained against that chord. The usual test: a note a half step above a chord note clashes (it forms a minor ninth), while a note a whole step above fits. Over a C major chord, F is the classic avoid note, a half step above E. The note is not forbidden: played briefly in passing, it is fine. Writers disagree on some cases, such as the sixth over a Dorian minor chord.
-- **in_infinite_flow:** Not used today, because the app's chords are triads. The v3.3 research marks the avoid notes of each diatonic seventh chord (docs/music/chord-research.md).
+- **in_infinite_flow:** Not used today, because the app's chords are triads. The v3.3 research marks the avoid notes of each diatonic seventh chord.
 - **related:** `chord-extension`, `chord-scale`, `non-chord-tone`, `half-step`, `interval`
 - **sources:** S442, S445, S439
 
@@ -1503,7 +1503,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extension, tension, upper extension, available tension
 - **popup:** An extra note stacked above a chord's seventh, such as the 9th, 11th or 13th, that adds colour.
 - **definition:** A chord extension is a note added above the seventh when thirds keep being stacked: the ninth, the eleventh and the thirteenth. Over C7 (C–E–G–B♭) the ninth is D, the eleventh F and the thirteenth A, each named by its distance above the root. Extensions are major or perfect unless the symbol says otherwise (C7♭9), and a symbol with an extension implies the notes below it. Jazz players also call them tensions, and sort them into available ones and avoid notes.
-- **in_infinite_flow:** Not used: the app's chords are triads, and v3.3 (planned, not built; D261) starts with seventh chords. The notes that would be extensions are today ordinary scale notes outside the chord.
+- **in_infinite_flow:** Not used: the app's chords are triads, and v3.3 (planned, not built) starts with seventh chords. The notes that would be extensions are today ordinary scale notes outside the chord.
 - **related:** `extended-chord`, `seventh-chord`, `avoid-note`, `chord-symbol`, `altered-chord`
 - **sources:** S417, S425, S437
 
@@ -1513,7 +1513,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** inverted chord, first inversion, second inversion, root position
 - **popup:** A chord with a note other than its root in the bass, such as C major with E at the bottom.
 - **definition:** A chord is in root position when its root is the lowest note: C–E–G for C major. When another chord note is the lowest, the chord is inverted. With the third at the bottom (E–G–C) it is in first inversion; with the fifth at the bottom (G–C–E), second inversion. An inverted chord keeps its name and function but sounds lighter or less settled, and inversions let a bass line move by step.
-- **in_infinite_flow:** Not built: every chord is in root position, and the backing's bass plays the root. The backing's block chords already use inversions above that bass, to keep their top note at or below E4. A seventh chord has a third inversion too, with the seventh in the bass. Style atlas research: several style entries (Baroque, Classical, chorale) ask for inversions in the bass (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built: every chord is in root position, and the backing's bass plays the root. The backing's block chords already use inversions above that bass, to keep their top note at or below E4. A seventh chord has a third inversion too, with the seventh in the bass. Style atlas research: several style entries (Baroque, Classical, chorale) ask for inversions in the bass.
 - **related:** `chord`, `root`, `voicing`, `triad`, `basso-continuo`
 - **sources:** S14, S276, S416, src/domain/backing/backing-renderer.ts, docs/music/styles/art-music.md
 
@@ -1563,7 +1563,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** Using notes from outside the current key or scale, or moving by half steps.
 - **definition:** Chromatic describes notes, chords or motion that go outside the current key or scale. The chromatic scale uses all twelve notes, each a half step apart. In a C major piece, an F-sharp or a B-flat is a chromatic note. The opposite is diatonic. Chromatic notes add color and bite, and are especially common as quick decorations in jazz.
-- **in_infinite_flow:** Phrases use chromatic notes only through the two chromatic melodic figures, the chromatic approach and the chromatic enclosure, whose figure levels any preset can turn on (spec decision D233). Both are Off in Neutral, so Neutral phrases use no chromatic notes; Jazz, Speed drill and Bebop turn them on. "Neutral is diatonic" is a property of Neutral's levels, not a rule. Chords stay diatonic in every preset.
+- **in_infinite_flow:** Phrases use chromatic notes only through the two chromatic melodic figures, the chromatic approach and the chromatic enclosure, whose figure levels any preset can turn on. Both are Off in Neutral, so Neutral phrases use no chromatic notes; Jazz, Speed drill and Bebop turn them on. "Neutral is diatonic" is a property of Neutral's levels, not a rule. Chords stay diatonic in every preset.
 - **related:** `diatonic`, `half-step`, `chromatic-approach`, `enclosure`, `accidental`, `control-figure-level`
 - **sources:** S14, S15, S4
 
@@ -1573,7 +1573,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** third relation, chromatic third relation
 - **popup:** A chord a third away from another, borrowed from outside the key, giving a sudden, colourful shift.
 - **definition:** A mediant relation is a move between two chords whose roots are a third apart, such as C major to E major or C major to A-flat major. When one of the chords lies outside the key, the move is a chromatic mediant: it shares only one note (or none) with the first chord and sounds like a sudden change of light. Rare in Baroque and Classical music, it is common in Romantic music and in film scores.
-- **in_infinite_flow:** Not built; style atlas research: the Romantic and epic-film entries ask for it as a chord choice beyond the key (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Romantic and epic-film entries ask for it as a chord choice beyond the key.
 - **related:** `chord`, `chromatic`, `modal-mixture`, `chord-progression`
 - **sources:** S283, S282, docs/music/styles/art-music.md
 
@@ -1583,7 +1583,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** in the key
 - **popup:** Using only the notes of the current key or scale, with no outside notes.
 - **definition:** Diatonic means belonging to the current key or scale. A diatonic scale has seven notes, five whole steps and two half steps, with the two half steps spaced as far apart as possible; the major scale, the natural minor scale and the seven modes are all diatonic. A diatonic chord uses only notes of the key: in C major these are C, Dm, Em, F, G, Am and Bdim.
-- **in_infinite_flow:** All the app's chords are diatonic triads of the chosen collection. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset (spec decision D233).
+- **in_infinite_flow:** All the app's chords are diatonic triads of the chosen collection. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset.
 - **related:** `chromatic`, `scale`, `mode`, `triad`, `key`
 - **sources:** S14
 
@@ -1613,7 +1613,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** dominant seventh, major-minor seventh chord, 7 chord, V7
 - **popup:** A major chord with a lower seventh on top, such as G, B, D, F (G7). It pulls strongly home, and it is the basic chord of the blues.
 - **definition:** A dominant seventh chord is a major triad plus a minor seventh: G–B–D–F is G7, written with a bare 7. It sits naturally on the fifth degree of a major key, where its third and seventh, a tritone apart, pull toward the home chord: in classical practice the seventh falls by step and the third rises to the tonic. Blues uses dominant sevenths on I, IV and V, where they need not pull anywhere.
-- **in_infinite_flow:** Used when the Seventh chords level is above Off. In each of the app's seven modes, exactly one degree carries it: degree 5 in Major, degree 1 in Mixolydian, degree 7 in natural Minor (docs/music/chord-research.md). Its symbol is a bare 7, as in G7.
+- **in_infinite_flow:** Used when the Seventh chords level is above Off. In each of the app's seven modes, exactly one degree carries it: degree 5 in Major, degree 1 in Mixolydian, degree 7 in natural Minor. Its symbol is a bare 7, as in G7.
 - **related:** `dominant`, `seventh-chord`, `twelve-bar-blues`, `mixolydian`, `chord-symbol`
 - **sources:** S430, S416, S420
 
@@ -1623,7 +1623,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** double plagal cadence, ♭VII–IV–I
 - **popup:** The rock progression ♭VII–IV–I, two "four to one" steps in a row, as in D–A–E in the key of E.
 - **definition:** The double plagal progression goes from the chord on the lowered seventh degree to the chord on the fourth, then to the tonic: in C, B-flat major, F major, C major. Each step moves the same way as the plagal cadence IV–I (down a fourth or up a fifth), so it is "plagal twice". It is a hallmark of classic rock and also appears in gospel.
-- **in_infinite_flow:** Not built; style atlas research: the classic-rock entry asks for it as a stored progression (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the classic-rock entry asks for it as a stored progression.
 - **related:** `plagal-cadence`, `subtonic`, `modal-mixture`, `chord-progression`
 - **sources:** S338, S341, S312, docs/music/styles/popular-electronic-game.md
 
@@ -1633,7 +1633,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extended harmony, ninth chord, eleventh chord, thirteenth chord
 - **popup:** A chord built past the seventh: a ninth, eleventh or thirteenth chord, typical of jazz.
 - **definition:** An extended chord keeps stacking thirds beyond the seventh, giving ninth, eleventh and thirteenth chords. C9 is C–E–G–B♭–D. A thirteenth chord contains all seven notes of a scale, so players leave some out, usually the fifth and often the eleventh. Before the 20th century these chords were mostly dominant chords whose top notes acted as clashes that resolved; in jazz they are everyday colours.
-- **in_infinite_flow:** Not used. v3.3 (planned, not built; D261) may allow seventh chords first; extended chords would come later, behind their own flag.
+- **in_infinite_flow:** Not used. v3.3 (planned, not built) may allow seventh chords first; extended chords would come later, behind their own flag.
 - **related:** `chord-extension`, `seventh-chord`, `chord`, `altered-chord`
 - **sources:** S437, S417, S425
 
@@ -1643,7 +1643,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** schema, partimento schema, Prinner
 - **popup:** A stock pattern of melody and bass used again and again by 18th-century composers, such as the Prinner.
 - **definition:** Galant schemas are short, standard pairings of a melody line and a bass line that 18th-century composers learned as stock patterns and reused in many pieces. The Prinner, for example, has the melody fall 6–5–4–3 (scale degrees) over a bass falling 4–3–2–1, and often answers an opening idea. Recognising schemas helps explain why music of that era sounds so consistent.
-- **in_infinite_flow:** Not built; style atlas research: the Classical entry proposes schemas as planned material for melody and backing (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Classical entry proposes schemas as planned material for melody and backing.
 - **related:** `chord-progression`, `scale-degree`, `cadence`, `sentence`
 - **sources:** S279, docs/music/styles/art-music.md
 
@@ -1713,7 +1713,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** mode mixture, borrowed chord, borrowing
 - **popup:** Borrowing a chord from the parallel key, such as a minor iv or a ♭VI in a major key.
 - **definition:** Modal mixture means using, in one key, chords that belong to its parallel key (the other mode on the same tonic). In C major the most common borrowed chords come from C minor: F minor (iv), A-flat major (♭VI) and B-flat major (♭VII). They add shade and drama without leaving the key. Mixture is more common in major keys; Romantic composers, film scores and rock all use it.
-- **in_infinite_flow:** Not built; style atlas research: the Romantic, film and rock entries ask for borrowed chords as a harmony capability (docs/music/styles/art-music.md, docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the Romantic, film and rock entries ask for borrowed chords as a harmony capability.
 - **related:** `parallel-keys`, `chromatic`, `chromatic-mediant`, `subtonic`, `picardy-third`
 - **sources:** S281, S338, docs/music/styles/art-music.md, docs/music/styles/popular-electronic-game.md
 
@@ -1743,7 +1743,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic passing chord
 - **popup:** A quick chord slipped between two main chords to make the move from one to the other smoother.
 - **definition:** A passing chord connects two more important chords, usually so that the bass or an inner part can move by step between them. It is brief and weakly placed in the bar; the ear hears it as a bridge rather than a destination. Gospel and jazz pianists often insert chromatic passing chords, a half step away from the next chord.
-- **in_infinite_flow:** Not built; style atlas research: the gospel and bebop entries propose inserting passing chords between template chords (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the gospel and bebop entries propose inserting passing chords between template chords.
 - **related:** `chord`, `passing-tone`, `chord-progression`, `chromatic`
 - **sources:** docs/music/styles/jazz-blues-soul.md
 
@@ -1753,7 +1753,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** tierce de Picardie
 - **popup:** A major tonic chord ending a piece or section in a minor key, giving a sudden brightness at the close.
 - **definition:** A Picardy third is the use of a major tonic chord for the last chord of a passage in a minor key or a minor-sounding mode: a piece in A minor ending on A major. The raised third brightens the final moment. It was common in the Renaissance and Baroque, for example at the close of many Bach chorales in minor.
-- **in_infinite_flow:** Not built; style atlas research: the app's phrases always end open (spec decision D28), so the closed endings of chorales are a stated loss; a style-scoped exception would allow it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the app's phrases always end open, so the closed endings of chorales are a stated loss; a style-scoped exception would allow it.
 - **related:** `cadence`, `tonic`, `minor`, `modal-mixture`, `chorale`
 - **sources:** S306, docs/music/styles/art-music.md
 
@@ -1763,7 +1763,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Amen cadence, IV–I
 - **popup:** The chord ending IV–I, the "Amen" at the end of hymns; common in gospel and blues.
 - **definition:** A plagal cadence moves from the chord on the fourth degree to the tonic: in C, F major to C major. It sounds softer than the dominant-to-tonic ending and is known as the "Amen" cadence because hymns traditionally set the final "Amen" to it. Gospel and blues use IV–I often, also in the middle of sections; a minor plagal cadence (iv–I) borrows a minor iv chord.
-- **in_infinite_flow:** Not built; style atlas research: the gospel, hard-bop and blues entries ask for IV–I endings; every phrase the app writes ends open today (spec decision D28) (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the gospel, hard-bop and blues entries ask for IV–I endings; every phrase the app writes ends open today.
 - **related:** `cadence`, `predominant`, `tonic`, `double-plagal`, `open-ending`
 - **sources:** S330, S312, docs/music/styles/jazz-blues-soul.md
 
@@ -1773,7 +1773,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** parallel harmony, parallel chords
 - **popup:** Moving a whole chord shape up or down note for note, so every voice moves in parallel.
 - **definition:** Planing moves a chord shape in parallel: every note slides by the same interval, so a stack of notes glides up or down as a block. It ignores the usual rule that voices should move independently, and it weakens the sense of chord progression in favour of colour. Debussy and other Impressionist composers used it often; it is also common in jazz and film music.
-- **in_infinite_flow:** Not built; style atlas research: the Impressionism entry asks for planed chords in the backing (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Impressionism entry asks for planed chords in the backing.
 - **related:** `types-of-motion`, `parallel-fifths-and-octaves`, `voicing`, `chord`
 - **sources:** S286, S284, docs/music/styles/art-music.md
 
@@ -1783,7 +1783,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** fifth chord, 5 chord
 - **popup:** A two-note guitar chord of a root and the fifth above it, with no third, so it is neither major nor minor.
 - **definition:** A power chord sounds only the root and the fifth (often with the root doubled an octave higher), leaving out the third that would make the chord major or minor. Written C5, it is the basic chord of rock, punk and metal guitar. With heavy distortion, a full triad sounds muddy, while the plain fifth stays clear and powerful.
-- **in_infinite_flow:** Not built; style atlas research: the rock, punk and metal entries ask for fifth-only chords in the backing (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the rock, punk and metal entries ask for fifth-only chords in the backing.
 - **related:** `chord`, `chord-quality`, `interval`, `triad`
 - **sources:** S339, S341, S343, docs/music/styles/popular-electronic-game.md
 
@@ -1803,7 +1803,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** quartal chord, quartal voicing, chord in fourths, So What chord
 - **popup:** Chords built from stacked fourths instead of thirds, sounding open and modern.
 - **definition:** Most Western chords stack thirds (C–E–G). Quartal harmony stacks fourths instead (D–G–C–F), which gives an open, unresolved sound without a clear major or minor quality, and any note of the chord can act as its root. 20th-century composers and modal jazz pianists use it; the "So What chord" from Miles Davis's tune is three fourths topped by a third.
-- **in_infinite_flow:** Not built; style atlas research: the neoclassical and modal-jazz entries ask for quartal voicings in the backing (docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the neoclassical and modal-jazz entries ask for quartal voicings in the backing.
 - **related:** `chord`, `voicing`, `triad`, `interval`
 - **sources:** S296, S324, docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md
 
@@ -1813,7 +1813,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** quick four, quick-change blues
 - **popup:** A twelve-bar blues that moves to the IV chord in bar 2 and back to I in bar 3, instead of staying on I for four bars.
 - **definition:** In the standard twelve-bar blues the first four bars stay on the tonic (I). The quick change replaces bar 2 with the IV chord, then returns to I for bars 3 and 4. The early move to IV adds variety to the opening line and is very common in blues and jazz blues.
-- **in_infinite_flow:** Not built; style atlas research: the Chicago-blues entry asks for it as a variant of a twelve-bar plan (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the Chicago-blues entry asks for it as a variant of a twelve-bar plan.
 - **related:** `twelve-bar-blues`, `predominant`, `turnaround`
 - **sources:** S309, docs/music/styles/jazz-blues-soul.md
 
@@ -1823,7 +1823,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** I Got Rhythm changes
 - **popup:** The chord progression of Gershwin's "I Got Rhythm", reused for countless jazz tunes in AABA form.
 - **definition:** Rhythm changes are the chords of George Gershwin's song "I Got Rhythm" (1930). Jazz musicians wrote many new melodies over them, so "rhythm changes" became, with the twelve-bar blues, one of the two most common forms in jazz. It is a 32-bar AABA form: the A sections cycle quickly around the tonic (I–vi–ii–V and similar), and the bridge moves through a chain of dominant seventh chords.
-- **in_infinite_flow:** Not built; style atlas research: the bebop entry lists it with the open question of forms longer than four bars (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the bebop entry lists it with the open question of forms longer than four bars.
 - **related:** `aaba-form`, `chord-progression`, `twelve-bar-blues`, `two-five-one`
 - **sources:** docs/music/styles/jazz-blues-soul.md
 
@@ -1863,7 +1863,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** added sixth chord, 6 chord, C6, m6, 6/9
 - **popup:** A three-note chord plus the sixth note above its root, such as C, E, G, A (C6). A sweet alternative to a seventh chord.
 - **definition:** A sixth chord adds the sixth above the root to a triad: C6 is C–E–G–A; Cm6 is C–E♭–G–A. It is written "6" only when no seventh is present; with a seventh, the same note is called the 13th. C6 has the same notes as Am7, so the bass and context decide which chord it is. Jazz often puts a 6 chord on the home chord in place of a major seventh, and bossa nova guitar adds the sixth and ninth to major chords. In classical theory "sixth chord" can also mean a first-inversion triad.
-- **in_infinite_flow:** Not used. Built from the app's collections, a sixth chord would hold exactly the notes of another degree's seventh chord (docs/music/chord-research.md).
+- **in_infinite_flow:** Not used. Built from the app's collections, a sixth chord would hold exactly the notes of another degree's seventh chord.
 - **related:** `seventh-chord`, `major-seventh-chord`, `minor-seventh-chord`, `chord-inversion`, `chord-symbol`
 - **sources:** S435, S426, S421, S112
 
@@ -1873,7 +1873,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ♭VII, flat seven chord
 - **popup:** The note or chord a whole step below the tonic, written ♭VII; common in rock, folk and modal music.
 - **definition:** In a major key the seventh note is a half step below the tonic and is called the leading tone. When it is lowered to a whole step below, as in the Mixolydian mode or natural minor, it is called the subtonic. The chord built on it, ♭VII (B-flat major in C), is common in rock, folk and game music, where it often replaces the dominant (V) before the tonic.
-- **in_infinite_flow:** Not built; style atlas research: several rock and game-music entries ask for ♭VII in the progression templates (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: several rock and game-music entries ask for ♭VII in the progression templates.
 - **related:** `scale-degree`, `mixolydian`, `aeolian`, `dominant`, `double-plagal`, `aeolian-cadence`
 - **sources:** S338, S341, docs/music/styles/popular-electronic-game.md
 
@@ -1923,7 +1923,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** tritone sub, tritone substitute
 - **popup:** In jazz, replacing a dominant chord with another dominant chord a tritone (six half steps) away.
 - **definition:** A tritone substitution swaps a dominant seventh chord for the dominant seventh whose root lies a tritone away: D-flat7 in place of G7 before C. The two chords share their two most active notes (the third and the seventh, B and F), so the substitute still leads home, and the bass now slides down by a half step (D-flat to C). Bebop and later jazz use it constantly.
-- **in_infinite_flow:** Not built; style atlas research: the bebop entry proposes chord substitutions in the progression templates (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the bebop entry proposes chord substitutions in the progression templates.
 - **related:** `dominant`, `seventh-chord`, `two-five-one`, `guide-tone`, `chromatic`
 - **sources:** S103, docs/music/styles/jazz-blues-soul.md
 
@@ -1933,7 +1933,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** turnback
 - **popup:** The last bar or two of a form, with chords that lead back to the start for the next time through.
 - **definition:** A turnaround is a short chord progression at the end of a section or form that leads back to its beginning instead of coming to rest. In a twelve-bar blues it fills bars 11 and 12, often moving to V so that the next chorus can start on I. In jazz the I–vi–ii–V turnaround is common. A band can also loop a turnaround to vamp before a song starts.
-- **in_infinite_flow:** Not built; style atlas research: the blues entries ask for it as a stored cadence formula; it fits the app's open endings (spec decision D28) (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the blues entries ask for it as a stored cadence formula; it fits the app's open endings.
 - **related:** `twelve-bar-blues`, `cadence`, `open-ending`, `vamp`, `quick-change`
 - **sources:** S309, docs/music/styles/jazz-blues-soul.md
 
@@ -1953,7 +1953,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ii–V–I, ii-V-I, 2-5-1
 - **popup:** The basic jazz chord move: the chord on degree 2, then the dominant, then the home chord, as Dm7–G7–Cmaj7 in C.
 - **definition:** The two-five-one (ii–V–I) chains the chord on the second degree, the dominant and the tonic. In C major it is D minor 7, G7, C major 7; in minor it is usually a half-diminished ii, a dominant V and a minor i. Each root falls a fifth to the next, so the progression pulls strongly home. It is one of the most important progressions in jazz, and players practise it in every key.
-- **in_infinite_flow:** Not built; style atlas research: the bebop and swing entries ask for it as a progression template (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the bebop and swing entries ask for it as a progression template.
 - **related:** `chord-progression`, `predominant`, `dominant`, `tonic`, `seventh-chord`, `tritone-substitution`
 - **sources:** S308, docs/music/styles/jazz-blues-soul.md
 
@@ -1983,7 +1983,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** part-writing
 - **popup:** How each part moves from one note to the next as the chords change, ideally by small, smooth steps.
 - **definition:** Voice leading is how each single part moves as the harmony changes. Good voice leading keeps each part easy to follow: it moves by small steps, keeps shared notes where they are, does not cross another part and does not melt into another part. Many classical rules about it can be explained by how hearing sorts sounds into lines, which is why they still help when writing several parts in any style.
-- **in_infinite_flow:** Not built. The backing places each chord by its top note (the highest it can be at or below E4), not by a smooth move from the previous chord. The v4 research proposes a short minimum rule set for system voices (docs/music/arranging-and-roles.md).
+- **in_infinite_flow:** Not built. The backing places each chord by its top note (the highest it can be at or below E4), not by a smooth move from the previous chord. The v4 research proposes a short minimum rule set for system voices.
 - **related:** `voice`, `voicing`, `types-of-motion`, `parallel-fifths-and-octaves`, `chord`, `step`
 - **sources:** S148, S144, S145, src/domain/backing/backing-renderer.ts
 
@@ -2015,7 +2015,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A gap of three half steps between two neighbouring scale notes, heard as one wide, exotic-sounding step.
 - **definition:** An augmented second spans three half steps, the same distance as a minor third, but it is written between neighbouring letter names, so it acts as one step of a scale: A-flat to B in C harmonic minor. That unusually wide step gives harmonic minor, the Phrygian dominant scale (klezmer's Freygish), maqam Hijaz and flamenco their distinctive colour.
-- **in_infinite_flow:** Not built; style atlas research: the klezmer, flamenco and maqam entries ask for scales that contain it (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the klezmer, flamenco and maqam entries ask for scales that contain it.
 - **related:** `interval`, `harmonic-minor`, `phrygian-dominant-scale`, `maqam`, `enharmonic`
 - **sources:** S378, docs/music/styles/folk-and-world.md
 
@@ -2095,7 +2095,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** six-note scale, hexatonic
 - **popup:** A scale of six notes, for example a seven-note scale with one note left out.
 - **definition:** A hexatonic scale has six different notes in each octave. Some are well-known shapes of their own: the whole-tone scale (C D E F♯ G♯ A♯, every step a whole step) and the blues scale both have six notes. Others come from leaving one note out of a seven-note scale: A minor without its seventh note, G, gives A B C D E F. One step becomes wider, so the result sounds a little more open than its seven-note parent.
-- **in_infinite_flow:** Not available: the Collection control offers seven-note scales and modes only. The endgame research uses it for a character that "hates G" in A minor, whose own line would then use six notes (docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** Not available: the Collection control offers seven-note scales and modes only. The endgame research uses it for a character that "hates G" in A minor, whose own line would then use six notes; endgame groundwork, not built.
 - **related:** `scale`, `pentatonic-scale`, `blues-scale`, `aeolian`, `control-collection`, `musical-identity`
 - **sources:** S241, docs/music/musical-identity.md
 
@@ -2115,7 +2115,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ajnas, jins (plural ajnas)
 - **popup:** A group of three to five notes, the building block of an Arabic maqam.
 - **definition:** A jins (plural ajnas) is a small group of three to five neighbouring notes with a fixed pattern of steps, which may include a quarter tone. An Arabic maqam is built from two or more ajnas, one at the bottom and one or more above, and a melody often explores the lower jins first before climbing to the upper one. Swapping the upper jins is one way a performer changes maqam.
-- **in_infinite_flow:** Not built; style atlas research: a maqam sketch would treat ajnas as note groups the line moves through (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: a maqam sketch would treat ajnas as note groups the line moves through.
 - **related:** `maqam`, `quarter-tone`, `scale`
 - **sources:** S397, S398, docs/music/styles/folk-and-world.md
 
@@ -2185,7 +2185,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** makam, maqamat (plural)
 - **popup:** An Arabic melodic mode: a set of notes built from small groups, with its own path, focal notes and intonation.
 - **definition:** A maqam (plural maqamat) is the melodic system of Arabic music. Like a Western mode it has a set of notes, but it also carries habits: which note to start from, which notes to stress, how to move from the lower note group (jins) to the upper ones, and how to tune notes that fall between the piano keys. Hijaz, Rast and Bayati are among the best known. Performers often modulate from one maqam to another within a piece.
-- **in_infinite_flow:** Not built; style atlas research: the twelve-note generator can only approximate a maqam, rounding its quarter tones; Hijaz comes closest (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the twelve-note generator can only approximate a maqam, rounding its quarter tones; Hijaz comes closest.
 - **related:** `mode`, `jins`, `quarter-tone`, `phrygian-dominant-scale`, `raga`
 - **sources:** S397, S398, S399, docs/music/styles/folk-and-world.md
 
@@ -2225,7 +2225,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** diminished scale, half-whole scale, whole-half scale
 - **popup:** An eight-note scale that alternates whole steps and half steps, giving a tense, symmetrical sound.
 - **definition:** The octatonic scale has eight notes per octave and alternates whole steps and half steps, for example C, D, E-flat, F, G-flat, A-flat, A, B. Because the pattern repeats every three half steps, there are only three different octatonic scales. Rimsky-Korsakov, Stravinsky and many film composers used it for strange or menacing colours; jazz players know it as the diminished scale.
-- **in_infinite_flow:** Not built; style atlas research: the Collection control offers seven-note scales only; the modernist and epic-film entries ask for it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Collection control offers seven-note scales only; the modernist and epic-film entries ask for it.
 - **related:** `scale`, `whole-tone-scale`, `hexatonic-scale`, `control-collection`
 - **sources:** S297, S285, docs/music/styles/art-music.md
 
@@ -2265,7 +2265,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Freygish, Spanish Phrygian, Hijaz scale
 - **popup:** The Phrygian mode with a major third: 1, ♭2, 3, 4, 5, ♭6, ♭7. Called Freygish in klezmer and close to maqam Hijaz.
 - **definition:** The Phrygian dominant scale is the Phrygian mode with its third raised: on E, the notes E, F, G-sharp, A, B, C, D. The step from F to G-sharp is an augmented second, which gives the scale its strong, "Eastern" flavour. It is the fifth mode of harmonic minor. Klezmer calls it Freygish, Arabic music uses a closely related maqam Hijaz, and flamenco melodies over the Andalusian cadence often use it.
-- **in_infinite_flow:** Not built; style atlas research: the Collection control has no such scale yet; the klezmer, flamenco and maqam entries ask for it (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the Collection control has no such scale yet; the klezmer, flamenco and maqam entries ask for it.
 - **related:** `phrygian`, `harmonic-minor`, `augmented-second`, `maqam`, `andalusian-cadence`, `control-collection`
 - **sources:** S378, S377, docs/music/styles/folk-and-world.md
 
@@ -2275,7 +2275,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** rāga, raag
 - **popup:** An Indian melodic framework: allowed notes, important notes, typical phrases and ornaments, all together.
 - **definition:** A raga is the melodic framework of Indian classical music. It is more than a scale: it fixes which notes may be used going up and coming down, which notes are most important (vadi and samvadi), characteristic phrases (pakad) that identify it, and how notes are ornamented. Performers improvise within a raga for a long time, often over a rhythmic cycle (tala). Hindustani music groups ragas by parent scales called thaats.
-- **in_infinite_flow:** Not built; style atlas research: a seeded four-bar phrase can only sketch a raga: its note set, focal notes and a stored phrase or two (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: a seeded four-bar phrase can only sketch a raga: its note set, focal notes and a stored phrase or two.
 - **related:** `mode`, `scale`, `tala`, `gamaka`, `maqam`, `characteristic-note`
 - **sources:** S401, S404, docs/music/styles/folk-and-world.md
 
@@ -2315,7 +2315,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** slendro, pelog, laras
 - **popup:** The two tuning families of Indonesian gamelan: slendro with five nearly equal steps, pelog with seven unequal ones.
 - **definition:** Gamelan music uses two tuning systems. Slendro divides the octave into five steps of nearly equal size; pelog has seven unequal steps, of which a piece usually uses a five-note subset. Neither matches the piano's twelve notes, and each gamelan set is tuned in its own way, so Western notation and piano versions are only approximations.
-- **in_infinite_flow:** Not built; style atlas research: the gamelan entry can only round these tunings to the nearest piano notes, a pentatonic sketch (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the gamelan entry can only round these tunings to the nearest piano notes, a pentatonic sketch.
 - **related:** `gamelan`, `pentatonic-scale`, `scale`, `quarter-tone`
 - **sources:** S410, docs/music/styles/folk-and-world.md
 
@@ -2335,7 +2335,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** whole-tone collection
 - **popup:** A six-note scale made only of whole steps; it has no clear home note and sounds vague and dreamlike.
 - **definition:** The whole-tone scale divides the octave into six equal whole steps, for example C, D, E, F-sharp, G-sharp, A-sharp. Since every step is the same, no note stands out as home, and the only chords it contains are augmented triads. There are just two different whole-tone scales. Debussy used it for misty, floating passages, and film music uses it for dream sequences.
-- **in_infinite_flow:** Not built; style atlas research: the Collection control offers seven-note scales only; the Impressionism entry asks for it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Collection control offers seven-note scales only; the Impressionism entry asks for it.
 - **related:** `scale`, `hexatonic-scale`, `octatonic-scale`, `whole-step`, `control-collection`
 - **sources:** S287, S285, docs/music/styles/art-music.md
 
@@ -2347,7 +2347,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** boogie, boogie-woogie bass, eight to the bar
 - **popup:** A driving blues piano style with a repeated eighth-note bass pattern in the left hand, moved with the chords.
 - **definition:** Boogie-woogie is a blues piano style that became a craze in the late 1930s and the 1940s. The left hand plays a repeated eighth-note pattern ("eight to the bar"), usually on the twelve-bar blues, moving it to each new chord, while the right hand plays riffs and rhythmic figures above. Its energetic shuffle passed into rhythm and blues and early rock and roll.
-- **in_infinite_flow:** Not built; style atlas research: the boogie-woogie entry asks for the left-hand pattern as a stored bass figure (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the boogie-woogie entry asks for the left-hand pattern as a stored bass figure.
 - **related:** `twelve-bar-blues`, `shuffle`, `riff`, `walking-bass`
 - **sources:** S318, docs/music/styles/jazz-blues-soul.md
 
@@ -2357,7 +2357,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A hip-hop drum style with a hard kick ("boom") and a sharp snare ("bap") on beats 2 and 4, over a sampled loop.
 - **definition:** Boom bap is a style of hip-hop production named after its drum sound: a heavy kick drum ("boom") and a cracking snare on beats 2 and 4 ("bap"). Producers built beats from short loops sampled from vinyl records, with the drum machine's swing nudging off-beats late. It defined East Coast hip-hop of the late 1980s and 1990s.
-- **in_infinite_flow:** Not built; style atlas research: without drums and samples a melodic line gives only a hint of it; the style lives in v4's planned drums (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: without drums and samples a melodic line gives only a hint of it; the style lives in v4's planned drums.
 - **related:** `backbeat`, `groove`, `swing`
 - **sources:** S352, docs/music/styles/popular-electronic-game.md
 
@@ -2367,7 +2367,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** bossa
 - **popup:** A gentle, syncopated Brazilian style from the late 1950s, played without swing, with rich jazz-like chords.
 - **definition:** Bossa nova is a Brazilian style that began in Rio de Janeiro in the late 1950s. Its guitar pattern plays bass notes on the beats while the chords fall partly between them, giving a light, swaying syncopation. Unlike jazz, its eighth notes are played evenly, without swing, and its chords are often sevenths and richer.
-- **in_infinite_flow:** Not a preset in v3.1: without its rhythm pattern and chords, settings alone give only a thin imitation (docs/music/preset-catalogue.md). Its syncopation and even eighths are within reach of the controls.
+- **in_infinite_flow:** Not a preset in v3.1: without its rhythm pattern and chords, settings alone give only a thin imitation. Its syncopation and even eighths are within reach of the controls.
 - **related:** `syncopation`, `swing`, `seventh-chord`, `anticipation`
 - **sources:** S112
 
@@ -2377,7 +2377,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** 8-bit music, chip music
 - **popup:** Music made with, or imitating, the sound chips of old game consoles and home computers: bleepy square waves and quick arpeggios.
 - **definition:** Chiptune is music made with the sound chips of early game consoles and computers, or in imitation of them. Those chips had very few channels and simple waveforms: the NES had two pulse waves, a triangle wave, a noise channel and a sample channel. Composers used fast arpeggios to suggest chords on one channel and looped short sections. The style is defined more by its sound than by any harmony.
-- **in_infinite_flow:** Not built; style atlas research: the chiptune entry needs pulse-wave timbres and fast arpeggios from v4's system voices; its melodies are close to what the app writes today (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the chiptune entry needs pulse-wave timbres and fast arpeggios from v4's system voices; its melodies are close to what the app writes today.
 - **related:** `pulse-wave`, `arpeggio`, `timbre`, `overworld-theme`
 - **sources:** S361, S362, S363, docs/music/styles/popular-electronic-game.md
 
@@ -2387,7 +2387,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** hymn tune, four-part chorale
 - **popup:** A hymn tune harmonised in four voices, usually one chord per melody note, as in Bach's chorales.
 - **definition:** A chorale is a Lutheran hymn tune. Composers such as J. S. Bach harmonised chorales for four voices (soprano, alto, tenor, bass), usually with a new chord on almost every note of the slow, steady melody, and with a clear cadence at the end of each line. Four-part chorale writing is still the standard exercise for learning harmony and voice leading.
-- **in_infinite_flow:** Not built; style atlas research: the chorale entry asks for four-part, one-chord-per-note backing and closed line endings (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the chorale entry asks for four-part, one-chord-per-note backing and closed line endings.
 - **related:** `homophony`, `voice-leading`, `harmonic-rhythm`, `cadence`, `fermata`, `picardy-third`
 - **sources:** S304, S305, S143, docs/music/styles/art-music.md
 
@@ -2397,7 +2397,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** gamelan orchestra
 - **popup:** An Indonesian ensemble of tuned gongs, metallophones and drums, playing layered parts in long cycles.
 - **definition:** A gamelan is a traditional ensemble from Java and Bali, made mostly of tuned bronze gongs and metallophones, with drums and sometimes flutes, strings and voices. A core melody (balungan) is played in several versions at different speeds at once, while gongs of different sizes mark the cycle (colotomic structure). In Balinese gamelan, pairs of players split fast figures between them (kotekan, a kind of hocket).
-- **in_infinite_flow:** Not built; style atlas research: the twelve-note generator can only give a sketch, with rounded tunings and short cycles (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the twelve-note generator can only give a sketch, with rounded tunings and short cycles.
 - **related:** `slendro-and-pelog`, `colotomic-structure`, `hocket`, `heterophony`
 - **sources:** S408, S409, S410, docs/music/styles/folk-and-world.md
 
@@ -2407,7 +2407,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** plainchant, plainsong, chant
 - **popup:** The Roman Catholic Church's unaccompanied Latin song: one melody, no harmony and no fixed beat.
 - **definition:** Gregorian chant is the traditional sung prayer of the Roman Catholic Church, in Latin. It is monophonic: one melody, sung in unison, with no harmony or accompaniment, and it flows with the words rather than a regular beat (how its old notation was timed is still debated). Chants range from simple recitation on one note to long, ornate melismas, and they are organised in the eight church modes.
-- **in_infinite_flow:** Not built; style atlas research: the chant entry needs a free, unmetered line on a single voice; today's backing and 4/4 grid are its main losses (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the chant entry needs a free, unmetered line on a single voice; today's backing and 4/4 grid are its main losses.
 - **related:** `monophony`, `mode`, `final`, `reciting-tone`, `melisma`, `organum`
 - **sources:** S267, S268, S70, docs/music/styles/art-music.md
 
@@ -2417,7 +2417,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** double jig, single jig, slip jig
 - **popup:** An Irish or Scottish dance tune in 6/8, each beat split in three; the slip jig is in 9/8.
 - **definition:** A jig is a lively dance tune from Ireland and Scotland in a compound meter. The double jig, the most common, runs in 6/8 with steady groups of three eighth notes; the single jig mixes long-short (quarter-eighth) pairs; the slip jig is in 9/8, three beats per bar. Like a reel, a jig usually has two eight-bar parts, each played twice, decorated with cuts and rolls.
-- **in_infinite_flow:** Not built; style atlas research: the app cannot write 6/8 or 9/8 yet; the jig entry asks for a compound-meter capability (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app cannot write 6/8 or 9/8 yet; the jig entry asks for a compound-meter capability.
 - **related:** `compound-meter`, `reel`, `ornament`, `meter`
 - **sources:** S373, S108, docs/music/styles/folk-and-world.md
 
@@ -2427,7 +2427,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** military march, march music
 - **popup:** Music for marching: a steady two- or four-beat pulse, crisp rhythms, brass and drums, in repeated sections called strains.
 - **definition:** A march is music for soldiers or a procession to walk to. It has a steady duple meter (2/4, 2/2, 4/4 or 6/8), often at about 120 beats per minute (funeral marches much slower), with crisp dotted rhythms, brass, woodwinds and snare drum. The form strings together repeated strains, with a trio that often moves to the subdominant key. The bass often plays "oom-pah": a low note on the beat, a chord off it.
-- **in_infinite_flow:** Not built; style atlas research: the march entry is close to what the app can do today in 4/4; it asks for an oom-pah backing and longer forms (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the march entry is close to what the app can do today in 4/4; it asks for an oom-pah backing and longer forms.
 - **related:** `strain`, `oom-pah`, `fanfare`, `meter`, `dotted-note`
 - **sources:** S299, S300, docs/music/styles/art-music.md
 
@@ -2437,7 +2437,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A Nordic couple dance in 3/4, often with beats of unequal length, played on fiddles.
 - **definition:** The polska is a couple dance from Sweden, Norway and Finland, in 3/4 time. Regional styles divide the beat differently: sixteenth-note, eighth-note and triplet polskas. Many are played with uneven beats, for example with the second beat arriving early, so the bar does not divide into three equal parts. Fiddles lead, sometimes with drone strings such as those of the Norwegian Hardanger fiddle.
-- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the polska entry asks for 3/4 and, for the uneven beats, a microtiming capability (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the polska entry asks for 3/4 and, for the uneven beats, a microtiming capability.
 - **related:** `meter`, `waltz`, `drone`, `swing`
 - **sources:** S376, docs/music/styles/folk-and-world.md
 
@@ -2447,7 +2447,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A fast folk dance tune from Ireland and Scotland, made of running eighth notes played evenly.
 - **definition:** A reel is a dance tune in 4/4 or 2/2 from the Irish and Scottish traditions. It runs mostly in eighth notes, played evenly rather than swung, with accents on beats 1 and 3. A tune usually has two eight-bar parts, each played twice, and players decorate it freely with short ornaments such as cuts and rolls.
-- **in_infinite_flow:** The built-in preset Reel (spec decision D233) imitates its steady even eighths in four-bar phrases. Its key and mode restriction is Mixolydian or Dorian, in any key: choosing it keeps Mixolydian or Dorian if one is already selected, and otherwise moves to Mixolydian. Reels are often in major too; a player who wants that chooses Ionian, which leaves the preset (the selection becomes Custom). The ornaments and the two-part form are not available.
+- **in_infinite_flow:** The built-in preset Reel imitates its steady even eighths in four-bar phrases. Its key and mode restriction is Mixolydian or Dorian, in any key: choosing it keeps Mixolydian or Dorian if one is already selected, and otherwise moves to Mixolydian. Reels are often in major too; a player who wants that chooses Ionian, which leaves the preset (the selection becomes Custom). The ornaments and the two-part form are not available.
 - **related:** `eighth-note`, `phrase`, `mixolydian`, `dorian`, `ornament`, `built-in-preset`, `key-and-mode-restriction`
 - **sources:** S106, S107, S108, specs/archive/v3/presets.md
 
@@ -2457,7 +2457,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** valse, jazz waltz, Viennese waltz
 - **popup:** A dance in 3/4 with a strong first beat: a bass note on beat 1 and chords on beats 2 and 3.
 - **definition:** A waltz is a dance in triple meter (3/4), usually with one chord per bar: the bass plays the root on beat 1 and the upper notes of the chord follow on beats 2 and 3 ("oom-pah-pah"). Slow waltzes run at about 90 beats per minute; the Viennese waltz of the Strauss family is much faster, about 180. Jazz musicians also play swung "jazz waltzes" in 3/4.
-- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the waltz and jazz-waltz entries ask for 3/4 and an oom-pah-pah backing (docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the app writes 4/4 only; the waltz and jazz-waltz entries ask for 3/4 and an oom-pah-pah backing.
 - **related:** `meter`, `oom-pah`, `hemiola`, `polska`
 - **sources:** S301, S302, S327, docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md
 
@@ -2469,7 +2469,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** flourish, victory fanfare
 - **popup:** A short, bright, festive burst of music, traditionally for trumpets, that announces someone or celebrates a victory.
 - **definition:** A fanfare is a short, brilliant flourish, traditionally played by trumpets and other brass, often with drums, to announce an important person or event. Fanfares tend to use the notes of a major chord, repeated notes and crisp rhythms, which brass instruments play easily and which sound bold. Video games borrowed the idea: many role-playing games play the same short victory fanfare after every won battle, until it becomes a signature of the series.
-- **in_infinite_flow:** Endgame groundwork, not built: the research proposes a victory event as a fixed fanfare-like stinger, the one place where exact repetition is the point (docs/music/musical-identity.md).
+- **in_infinite_flow:** Endgame groundwork, not built: the research proposes a victory event as a fixed fanfare-like stinger, the one place where exact repetition is the point.
 - **related:** `stinger`, `arpeggio`, `leitmotif`, `musical-topic`
 - **sources:** S223, S210, docs/music/musical-identity.md
 
@@ -2479,7 +2479,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** personal style, personal voice
 - **popup:** One musician's personal style: the habits that make them recognisable inside a style they share with others.
 - **definition:** An idiolect is one person's own way of making music, a word borrowed from linguistics, where it means one person's way of speaking. Two bebop saxophonists share a style, yet each has favourite phrases, rhythms and sounds that let fans recognise them. Jazz players build an idiolect by learning stock phrases (licks) from others, then reshaping them into a voice of their own; a study of Charlie Parker's solos found that much of each solo was made of recurring patterns.
-- **in_infinite_flow:** Endgame groundwork, not built: the research reads a character's musical identity as an idiolect, personal habits layered over a style rather than a style of its own (docs/music/musical-identity.md, docs/music/generation-breadth-review.md).
+- **in_infinite_flow:** Endgame groundwork, not built: the research reads a character's musical identity as an idiolect, personal habits layered over a style rather than a style of its own.
 - **related:** `musical-style`, `lick`, `signature-figure`, `musical-identity`
 - **sources:** S196, S197, S198, S200, docs/music/musical-identity.md
 
@@ -2489,7 +2489,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** dialect
 - **popup:** The recognisable habits shared by a group, a period or a place, such as bebop or Baroque music.
 - **definition:** A style is a set of musical habits that repeat often enough to be recognised: which scales and chords, which rhythms, which ornaments, which instruments. The music theorist Leonard B. Meyer described style as patterns that come from choices made within limits, and nested it in levels: the style of a period or culture, the dialect of a group or school inside it (French Baroque), one composer's own idiom, and the habits of a single piece. In everyday speech "idiom" often means a shared style too.
-- **in_infinite_flow:** The Preset box uses style names (Jazz, Bebop, Pop song, Reel and Modal (Dorian); see Built-in preset), but a preset only chooses settings within one fixed vocabulary, so it is not a style in full. Style packs and character identities are research proposals (docs/music/generation-breadth-review.md, docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** The Preset box uses style names (Jazz, Bebop, Pop song, Reel and Modal (Dorian); see Built-in preset), but a preset only chooses settings within one fixed vocabulary, so it is not a style in full. Style packs and character identities are research proposals; endgame groundwork, not built.
 - **related:** `idiolect`, `musical-topic`, `built-in-preset`, `musical-identity`, `reel`, `bossa-nova`
 - **sources:** S195, S196, S197, docs/music/generation-breadth-review.md, docs/music/musical-identity.md
 
@@ -2499,7 +2499,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** topic, topos
 - **popup:** A musical type with an agreed meaning, such as horn calls for a hunt, or drones and a lilting rhythm for the countryside.
 - **definition:** A topic is a familiar musical type that listeners connect with a meaning. Music theorists first described topics in 18th-century music: the pastoral (drones, gentle lilting rhythms) suggests shepherds and countryside; the military (drums, fanfares) suggests soldiers; the hunt (horn calls) suggests hunting. Film and game music use topics too. A study of "winter" music in video games found it marked by heavy reverb, bell-like metallic sounds and arpeggios, not by major or minor mode.
-- **in_infinite_flow:** Endgame groundwork, not built: the research suggests a location's identity rests mostly on topic-like markers, its timbres, effects and texture, more than on its mode (docs/music/musical-identity.md).
+- **in_infinite_flow:** Endgame groundwork, not built: the research suggests a location's identity rests mostly on topic-like markers, its timbres, effects and texture, more than on its mode.
 - **related:** `musical-style`, `timbre`, `audio-effect`, `drone`, `fanfare`
 - **sources:** S221, S222, docs/music/musical-identity.md
 
@@ -2509,7 +2509,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** field theme, field music, overworld music
 - **popup:** In role-playing games, the music that plays while the hero travels between towns and dungeons.
 - **definition:** In role-playing games (RPGs) the overworld is the large map that connects towns, dungeons and other places, and the overworld or field theme plays while the player travels across it. It is heard for hours, so composers usually make it adventurous but not tiring, with a broad, memorable melody that loops smoothly. Since Dragon Quest, Japanese RPGs give the overworld its own theme alongside town, dungeon and battle music.
-- **in_infinite_flow:** Not built; style atlas research: the overworld entry describes it as one context in the game-music context system (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the overworld entry describes it as one context in the game-music context system.
 - **related:** `musical-topic`, `leitmotif`, `fanfare`, `chiptune`
 - **sources:** S364, S92, docs/music/styles/popular-electronic-game.md
 
@@ -2541,7 +2541,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** role, foundation, highlighting, contrasting, responding
 - **popup:** The job an accompanying part does for the melody: support it, reinforce it, contrast with it or answer it.
 - **definition:** An accompaniment role is the job one part does, as opposed to the instrument that plays it: a saxophone can accompany and a piano can lead. Arrangers name roles by technique, such as doubling, counter-melody, pad, comping or fill. Grouped by how they relate to the melody, roles fall into four families: foundation (bass, chords, groove), highlighting (reinforcing the melody), contrasting (a second, independent line) and responding (answering the melody in its gaps).
-- **in_infinite_flow:** Since v4.0 each family has a part, with a switch of its own: Thirds highlight (some of the phrase's notes doubled a third or a sixth below), Counter-melody contrasts (a slower tune in its own lane), Fills respond (short answers in the phrase's rests), and Drums join the backing's bass and chords in the foundation. The owner's three words, highlighting, contrasting and responding, name the first three; the research added the fourth (docs/music/arranging-and-roles.md). Every part follows the phrase as written, never the notes you play.
+- **in_infinite_flow:** Since v4.0 each family has a part, with a switch of its own: Thirds highlight (some of the phrase's notes doubled a third or a sixth below), Counter-melody contrasts (a slower tune in its own lane), Fills respond (short answers in the phrase's rests), and Drums join the backing's bass and chords in the foundation. The owner's three words, highlighting, contrasting and responding, name the first three; the research added the fourth. Every part follows the phrase as written, never the notes you play.
 - **related:** `accompaniment`, `doubling`, `counter-melody`, `fill`, `comping`, `system-voice`, `functional-layer`, `control-thirds`, `control-counter-melody`, `control-fills`, `control-drums`
 - **sources:** S127, S128, docs/music/arranging-and-roles.md, docs/music/accompaniment-systems.md, specs/versions/v4/master-spec.md
 
@@ -2551,7 +2551,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A broken-chord accompaniment playing the lowest, highest, middle, then highest note of a chord, over and over.
 - **definition:** An Alberti bass is a left-hand accompaniment pattern for keyboard that breaks a chord into a steady stream of notes in the order lowest, highest, middle, highest: C–G–E–G for C major. It is named after the Italian composer Domenico Alberti and is a hallmark of the Classical style, heard in many Mozart and Haydn piano sonatas.
-- **in_infinite_flow:** Not built; style atlas research: the Classical entry asks for it as an accompaniment pattern in v4's backing (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Classical entry asks for it as an accompaniment pattern in v4's backing.
 - **related:** `arpeggio`, `accompaniment`, `homophony`, `chord`
 - **sources:** S278, S277, docs/music/styles/art-music.md
 
@@ -2571,7 +2571,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** continuo, figured bass, thoroughbass
 - **popup:** The Baroque accompaniment: a written bass line, with chords that a keyboard player fills in above it.
 - **definition:** Basso continuo ("continuous bass") is the standard accompaniment of Baroque music. The composer writes only the bass line, often with small figures (numbers) showing which chords to play. A cello or bassoon plays the bass, and a harpsichord, organ or lute "realises" the chords above it, improvising their exact layout. It runs under almost every Baroque piece, from solo sonatas to operas.
-- **in_infinite_flow:** Not built; style atlas research: the Baroque entry maps it onto v4's bass and chord roles (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the Baroque entry maps it onto v4's bass and chord roles.
 - **related:** `accompaniment`, `chord-inversion`, `walking-bass`, `homophony`
 - **sources:** S272, docs/music/styles/art-music.md
 
@@ -2581,7 +2581,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** solo break
 - **popup:** A bar or two where the band stops completely and one player fills the gap alone.
 - **definition:** A break is a short stop of the whole band, usually one or two bars, during which a soloist (or the drummer) plays alone before the band comes back in. Early jazz used breaks at the ends of sections to show off a player; rock, funk and hip-hop use them too (the hip-hop "breakbeat" began as a looped drum break). A band that keeps playing short hits instead is playing stop time.
-- **in_infinite_flow:** Not built; style atlas research: the research proposes a stop-time-and-breaks capability for the accompaniment (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the research proposes a stop-time-and-breaks capability for the accompaniment.
 - **related:** `stop-time`, `fill`, `accompaniment`, `rest`
 - **sources:** S321, docs/music/styles/jazz-blues-soul.md
 
@@ -2591,7 +2591,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** polyphonic improvisation
 - **popup:** Several players improvising at the same time around one tune, each with their own part, as in New Orleans jazz.
 - **definition:** In collective improvisation several musicians improvise together instead of taking turns. In New Orleans jazz (Dixieland), the trumpet plays the tune with variations, the clarinet weaves fast lines above it, and the trombone adds slides and lines below, while the rhythm section keeps time. The result is a lively polyphony that still keeps the melody in front.
-- **in_infinite_flow:** Not built; style atlas research: the New Orleans entry maps it onto several of v4's roles at once (lead, counter-melody, bass line), and lists true collective improvisation as a loss (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the New Orleans entry maps it onto several of v4's roles at once (lead, counter-melody, bass line), and lists true collective improvisation as a loss.
 - **related:** `polyphony`, `counter-melody`, `accompaniment-role`, `call-and-response`
 - **sources:** S321, docs/music/styles/jazz-blues-soul.md
 
@@ -2601,7 +2601,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** colotomy
 - **popup:** In gamelan, gongs of different sizes marking nested points of a repeating cycle, the largest gong ending it.
 - **definition:** Colotomic structure is the way gamelan music marks time. A cycle of beats is punctuated by gongs of different sizes, each on its own schedule: small gongs often, middle ones less often, and the largest gong once, at the end of the cycle, which is also its most important point. Cycles have fixed lengths, such as 16 beats (lancaran) or 32 (ladrang). Melodies are heard as heading towards the gong stroke.
-- **in_infinite_flow:** Not built; style atlas research: the gamelan entry proposes it as a percussion pattern over a long cycle (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the gamelan entry proposes it as a percussion pattern over a long cycle.
 - **related:** `gamelan`, `meter`, `downbeat`, `timeline`
 - **sources:** S408, docs/music/styles/folk-and-world.md
 
@@ -2691,7 +2691,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** hoquetus, interlocking parts
 - **popup:** One melody shared between two or more players who take turns, each playing only some of its notes.
 - **definition:** In a hocket a melody is split between players: one plays a note, the other the next, so neither part makes sense alone but together they form a continuous line. Medieval European music used it, and it is central to Andean panpipe playing (siku, where two players share the notes of one scale) and to Balinese gamelan, where interlocking parts are called kotekan.
-- **in_infinite_flow:** Not built; style atlas research: the huayno and gamelan entries propose an interlocking role between the player and a system voice (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the huayno and gamelan entries propose an interlocking role between the player and a system voice.
 - **related:** `call-and-response`, `accompaniment-role`, `gamelan`, `texture`
 - **sources:** S393, S409, docs/music/styles/folk-and-world.md
 
@@ -2731,7 +2731,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** guajeo, piano montuno
 - **popup:** The vamping section of a son or salsa tune, with a repeated sung refrain and a looping, syncopated piano pattern.
 - **definition:** In Cuban son and salsa, the montuno is the later, livelier section of a tune, where a short chorus refrain alternates with a lead singer's improvised lines over a repeating chord vamp. The repeating, syncopated figure the piano or tres plays there, locked to the clave, is called a guajeo and is also often called a montuno.
-- **in_infinite_flow:** Not built; style atlas research: the son entry asks for a stored, clave-aligned piano pattern in v4's backing (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the son entry asks for a stored, clave-aligned piano pattern in v4's backing.
 - **related:** `vamp`, `clave`, `call-and-response`, `tumbao`, `riff`
 - **sources:** S389, S390, docs/music/styles/folk-and-world.md
 
@@ -2741,7 +2741,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** oompah, boom-chick, stride bass
 - **popup:** A backing of a low bass note on the strong beats answered by chords on the weak ones: "oom-pah, oom-pah".
 - **definition:** Oom-pah is an accompaniment in which a low bass note on the strong beat ("oom") alternates with a chord on the weak beat ("pah"). Brass bands, polkas and marches give the bass to a tuba; ragtime and stride piano play it with the left hand alone, a bass note or octave on beats 1 and 3 and a chord on 2 and 4. In a waltz it becomes "oom-pah-pah".
-- **in_infinite_flow:** Not built; style atlas research: the march, waltz and ragtime entries ask for it as a backing pattern (docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the march, waltz and ragtime entries ask for it as a backing pattern.
 - **related:** `accompaniment`, `strong-and-weak-beats`, `march`, `waltz`, `walking-bass`
 - **sources:** S300, S319, S320, docs/music/styles/art-music.md, docs/music/styles/jazz-blues-soul.md
 
@@ -2751,7 +2751,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** parallel organum
 - **popup:** Medieval chant with an added voice, often moving in parallel fourths or fifths: the earliest written harmony in Europe.
 - **definition:** Organum is the earliest written form of European polyphony. A second voice is added to a plainchant melody, at first moving in parallel a fourth or a fifth below or above it, usually starting and ending on the same note (a unison). Later forms let the added voice move more freely or hold the chant's notes as a long sustained bass.
-- **in_infinite_flow:** Not built; style atlas research: the chant entry proposes a parallel-fifth or fourth voice as a v4 role (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the chant entry proposes a parallel-fifth or fourth voice as a v4 role.
 - **related:** `gregorian-chant`, `polyphony`, `parallel-fifths-and-octaves`, `drone`, `doubling`
 - **sources:** S270, docs/music/styles/art-music.md
 
@@ -2801,7 +2801,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** offbeat chop, chop
 - **popup:** Short, damped guitar or keyboard chords on the offbeats, the core of reggae and ska.
 - **definition:** In reggae and ska, the skank is the rhythm guitar or keyboard playing short, choked chords on the offbeats, on the "and" of each beat, while the bass and drums hold the beat below. "Skank" is also the name of the dance done to this music.
-- **in_infinite_flow:** Not built; style atlas research: the reggae entry asks for it as an offbeat chord pattern in v4's backing (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the reggae entry asks for it as an offbeat chord pattern in v4's backing.
 - **related:** `offbeat`, `comping`, `stab`, `one-drop`, `groove`
 - **sources:** S350, docs/music/styles/popular-electronic-game.md
 
@@ -2841,7 +2841,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** bass tumbao
 - **popup:** The Cuban bass pattern that anticipates the beat: it lands just before beat 3 and on beat 4, and skips the downbeat.
 - **definition:** The tumbao is the typical bass pattern of son and salsa. Built on the tresillo, it plays on the "and" of beat 2 and on beat 4 and usually leaves the downbeat empty, so the bass anticipates the next chord instead of confirming the current one. The name also covers the basic conga pattern.
-- **in_infinite_flow:** Not built; style atlas research: the son entry asks for it as a stored bass pattern in v4's backing (docs/music/styles/folk-and-world.md).
+- **in_infinite_flow:** Not built; style atlas research: the son entry asks for it as a stored bass pattern in v4's backing.
 - **related:** `tresillo`, `clave`, `anticipation`, `montuno`, `walking-bass`
 - **sources:** S388, docs/music/styles/folk-and-world.md
 
@@ -2861,7 +2861,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** part, line
 - **popup:** One line of music played by one instrument or singer, such as the melody or the bass line.
 - **definition:** A voice, or part, is one line of notes played by one instrument or sung by one singer; musicians use the word for instruments too. A piano piece might have a melody voice on top, a bass voice at the bottom and inner voices in between. Thinking in voices helps describe how a piece is built: how many lines there are and how each one moves.
-- **in_infinite_flow:** The player's phrase is one voice. The backing has two, bass and chords (BackingVoice in src/audio/audio-ports.ts); v4 plans more, each with a role.
+- **in_infinite_flow:** The player's phrase is one voice. The backing has two, bass and chords; v4 plans more, each with a role.
 - **related:** `melody`, `texture`, `voice-leading`, `system-voice`, `accompaniment`
 - **sources:** S148, S124, src/audio/audio-ports.ts
 
@@ -2883,7 +2883,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** effect, effects, reverb, filter, distortion
 - **popup:** A treatment that changes how a sound comes out, such as reverb (a room's echo), a filter (duller or brighter) or distortion (gritty).
 - **definition:** An audio effect processes a sound after it is made. Reverb adds the echo of a room or a hall; delay repeats the sound a moment later; a filter removes high or low frequencies, making the sound duller or thinner; distortion makes it gritty. Effects do not change which notes are played, only how they sound, so they go together with timbre. Game music uses them heavily: a study of "winter" game music found heavy reverb in most tracks.
-- **in_infinite_flow:** The app plays its click and backing without effects today. v4 plans a synth-based sound library with effects (docs/sound-library-survey.md), and the endgame research proposes effects as part of a location's or character's identity, together with timbre what the owner calls "tone" (docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** The app plays its click and backing without effects today. v4 plans a synth-based sound library with effects, and the endgame research proposes effects as part of a location's or character's identity, together with timbre what the owner calls "tone"; endgame groundwork, not built.
 - **related:** `timbre`, `musical-topic`, `system-voice`
 - **sources:** S222, docs/sound-library-survey.md, docs/music/musical-identity.md
 
@@ -2943,7 +2943,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** square wave, duty cycle
 - **popup:** The buzzy, square-like tone of old game consoles; changing the width of its pulse (its duty cycle) changes its colour.
 - **definition:** A pulse wave switches abruptly between two levels, giving a bright, hollow, buzzy tone. Its duty cycle is the fraction of each cycle spent "on": at 50 % it is a square wave, and at 12.5 % or 25 % it sounds thinner and more nasal. The NES console had two pulse channels with selectable duty cycles, which is why its melodies sound the way they do.
-- **in_infinite_flow:** Not built; style atlas research: the chiptune entry needs it as a system-voice timbre (docs/music/styles/popular-electronic-game.md).
+- **in_infinite_flow:** Not built; style atlas research: the chiptune entry needs it as a system-voice timbre.
 - **related:** `timbre`, `chiptune`, `audio-effect`
 - **sources:** S362, S361, docs/music/styles/popular-electronic-game.md
 
@@ -2953,7 +2953,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** tone colour, tone color, sound colour
 - **popup:** The colour of a sound: what makes a flute and a violin sound different on the same note. Said "TAM-ber".
 - **definition:** Timbre is the quality of a sound that is neither its pitch, its loudness nor its length. A flute, a violin and a voice can play the same note equally loud and still be told apart at once, because each makes a different mix of overtones and starts and fades in its own way. People often call it "tone", but in music that word also means a pitched sound or a whole step. Listeners recognise timbre very fast: a fraction of a second of a familiar recording can be enough.
-- **in_infinite_flow:** The player's own instrument gives the lead its timbre; the app's backing uses fixed placeholder synth waves (a triangle-wave bass, sine-wave chords). v4 plans a synth library for system voices, and the endgame research names a distinct timbre per character voice as the cheapest strong identity cue (docs/music/musical-identity.md); endgame groundwork, not built.
+- **in_infinite_flow:** The player's own instrument gives the lead its timbre; the app's backing uses fixed placeholder synth waves (a triangle-wave bass, sine-wave chords). v4 plans a synth library for system voices, and the endgame research names a distinct timbre per character voice as the cheapest strong identity cue; endgame groundwork, not built.
 - **related:** `audio-effect`, `instrument-range`, `system-voice`, `musical-identity`
 - **sources:** S224, S227, S228, src/audio/web-audio-session-bus.ts, docs/music/musical-identity.md
 
@@ -3005,7 +3005,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** style preset
 - **popup:** A ready-made set of settings that ships with the app, such as Neutral or Jazz.
 - **definition:** A built-in preset is a named group of starting settings provided by the app. Choosing one fills in several controls at once, so a player can try a style or a practice purpose with one choice and then adjust from there. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Eight, chosen in the Preset box at the top of the controls (spec decisions D228–D231, D233, D235): under Practice, **Neutral** (the default), **Gentle** and **Speed drill**; under Styles, **Jazz**, **Bebop**, **Pop song**, **Reel** and **Modal (Dorian)**. Neutral and Jazz sound as they did before v3.1. Every preset holds the ten generation controls (Harmonic motion, Tension, Note density, Rhythmic variety, Syncopation, Silence density, Contour, Register, Leapiness, Arpeggio chaos), the seven figure levels and a key and mode restriction; never the instrument, tempo or session options. So choosing Neutral or Jazz also sets Tension, Leapiness and Arpeggio chaos, which v3.0's musical profile left alone. Most restrictions are "any", but Reel allows Mixolydian or Dorian, Bebop and Pop song Major, and Modal (Dorian) Dorian, so choosing one of these can change the Collection (the mode) while keeping the Written key. The restriction guides and never blocks. A built-in preset can be changed and saved as a player preset, but never overwritten, renamed or deleted; the app knows each by a fixed internal identifier, so its name may change.
+- **in_infinite_flow:** Eight, chosen in the Preset box at the top of the controls: under Practice, **Neutral** (the default), **Gentle** and **Speed drill**; under Styles, **Jazz**, **Bebop**, **Pop song**, **Reel** and **Modal (Dorian)**. Neutral and Jazz sound as they did before v3.1. Every preset holds the ten generation controls (Harmonic motion, Tension, Note density, Rhythmic variety, Syncopation, Silence density, Contour, Register, Leapiness, Arpeggio chaos), the seven figure levels and a key and mode restriction; never the instrument, tempo or session options. So choosing Neutral or Jazz also sets Tension, Leapiness and Arpeggio chaos, which v3.0's musical profile left alone. Most restrictions are "any", but Reel allows Mixolydian or Dorian, Bebop and Pop song Major, and Modal (Dorian) Dorian, so choosing one of these can change the Collection (the mode) while keeping the Written key. The restriction guides and never blocks. A built-in preset can be changed and saved as a player preset, but never overwritten, renamed or deleted; the app knows each by a fixed internal identifier, so its name may change.
 - **related:** `player-preset`, `custom`, `key-and-mode-restriction`, `control-figure-level`, `control-musical-profile-preset`, `reel`
 - **sources:** src/domain/controls/profile-selection.ts, specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3015,7 +3015,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** scale, mode
 - **popup:** The scale or mode that the phrase's notes and chords come from, such as Major, Minor or Dorian.
 - **definition:** Collection picks the set of seven notes the phrase is built from. Most musicians would simply say "scale" or "mode". Theorists do use "collection" for the group of pitches a piece draws on, but as a control label it is the app's choice. Together with Written key it makes the key: Written key names the home note, and Collection the step pattern built on it.
-- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are triads of the collection. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction (spec decisions D229–D231, D233): choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
+- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are triads of the collection. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction: choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
 - **related:** `scale`, `mode`, `major`, `minor`, `ionian`, `aeolian`, `characteristic-note`, `control-written-key`, `control-harmonic-motion`, `key-and-mode-restriction`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, docs/music/harmony-planner-policy.md, specs/archive/v3/presets.md
 
@@ -3045,7 +3045,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Custom state, customized, Custom based on a preset
 - **popup:** Shown when your settings no longer match the preset you chose. It names that preset, and you can save what you have as your own.
 - **definition:** Custom is the app's label for settings you changed after choosing a preset. It is not a preset of its own: it means "what you have now is not a saved preset". It remembers the preset it started from, called its base, so you can tell where you came from. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Custom begins when, with a preset selected, you change a preset-held setting (one of the ten controls or a figure level) or choose a key or mode outside its key and mode restriction (spec decisions D231, D233, D235). Values are not compared: setting a value back by hand stays Custom, and only choosing a preset leaves it. Tempo, instrument, a key or mode inside the restriction, and Tension across phrases never cause it. The Preset box names its base ("Custom, based on Bebop"), or shows "Custom" alone when there is none; deleting the base leaves Custom with no base and no restriction. During a session, a Vary settings move marks Custom for that session only. From Custom you can save a new player preset, or save the changes into your own player preset.
+- **in_infinite_flow:** Custom begins when, with a preset selected, you change a preset-held setting (one of the ten controls or a figure level) or choose a key or mode outside its key and mode restriction. Values are not compared: setting a value back by hand stays Custom, and only choosing a preset leaves it. Tempo, instrument, a key or mode inside the restriction, and Tension across phrases never cause it. The Preset box names its base ("Custom, based on Bebop"), or shows "Custom" alone when there is none; deleting the base leaves Custom with no base and no restriction. During a session, a Vary settings move marks Custom for that session only. From Custom you can save a new player preset, or save the changes into your own player preset.
 - **related:** `built-in-preset`, `player-preset`, `key-and-mode-restriction`, `control-musical-profile-preset`, `grammar`, `control-vary-settings`
 - **sources:** src/domain/controls/profile-selection.ts, specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3085,7 +3085,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** level, figure levels, embellishment flags
 - **popup:** For each kind of decorating figure, how often the app uses it: Off, Rarely, Often or Very often.
 - **definition:** In this app a figure is one kind of embellishment, such as a passing tone or an enclosure, and a figure level says how much the app uses that figure. Musicians build a vocabulary by hearing such decorations often; raising a level makes the app try that figure earlier, so it is actually heard. A level is a preference, never a quota: no phrase is refused for lacking a figure.
-- **in_infinite_flow:** Set in the Embellishments group of the controls (spec decisions D210, D233, D235). Seven figures, each with its own level: passing tone, accented passing tone, neighbor tone, appoggiatura, diatonic enclosure, chromatic approach, chromatic enclosure. **Off**: never written as a free figure. **Rarely**: tried only after the chord tones, so it appears only when they lead nowhere, as the figures behaved before v3.1. **Often**: tried before the chord tones at about 1 in 4 of the notes where it could start. **Very often**: about 1 in 2. The spec's working names for the four are Off, As today, Favored and Strongly favored. A level cannot add notes, so the rhythm decides where a figure fits. Levels govern free figures only: Tension's scheduled figure is kept whatever the levels. The chromatic figures can be turned on from any preset. Every preset holds all seven levels; Neutral and Jazz keep their earlier sound (the newer figures Off, Jazz's chromatic figures Rarely). Set at Idle and saved like the controls; with a preset selected, changing a level makes the selection Custom. Vary settings can move one level one step.
+- **in_infinite_flow:** Set in the Embellishments group of the controls. Seven figures, each with its own level: passing tone, accented passing tone, neighbor tone, appoggiatura, diatonic enclosure, chromatic approach, chromatic enclosure. **Off**: never written as a free figure. **Rarely**: tried only after the chord tones, so it appears only when they lead nowhere, as the figures behaved before v3.1. **Often**: tried before the chord tones at about 1 in 4 of the notes where it could start. **Very often**: about 1 in 2. The spec's working names for the four are Off, As today, Favored and Strongly favored. A level cannot add notes, so the rhythm decides where a figure fits. Levels govern free figures only: Tension's scheduled figure is kept whatever the levels. The chromatic figures can be turned on from any preset. Every preset holds all seven levels; Neutral and Jazz keep their earlier sound (the newer figures Off, Jazz's chromatic figures Rarely). Set at Idle and saved like the controls; with a preset selected, changing a level makes the selection Custom. Vary settings can move one level one step.
 - **related:** `embellishment`, `passing-tone`, `accented-passing-tone`, `neighbor-tone`, `appoggiatura`, `enclosure`, `chromatic-approach`, `control-tension`, `built-in-preset`
 - **sources:** specs/archive/v3/embellishment-flags.md, specs/versions/v3/master-spec.md, specs/decisions.md, docs/music/embellishment-catalogue.md
 
@@ -3135,7 +3135,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** the doodle Jam mode keeps, held doodle (its earlier name), Jam again on this doodle
 - **popup:** After a Jam, Jam mode keeps your doodle, so the next Jam continues it without you playing it again.
 - **definition:** The kept doodle is the doodle Jam mode keeps waiting at Idle after a Jam. The next Jam skips playing the doodle and goes straight to phrases grown from it, so you can hear the same idea continued once more, perhaps in the key and mode the app suggested. When you want a fresh idea, you ask for a new doodle. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Built in v3.2 (spec decisions D408, D410, D411, D413; ux D336). After every Jam, Jam mode keeps its doodle: at Idle, phrase 1 is already written from it and on screen; the starting note is phrase 1's first note, as in an ordinary session; Start skips the capture and its 30-second wait for a first note. Changing one of Jam's settings that phrase 1 is written from (all but the tempo), or the shared instrument, writes phrase 1 again from the kept doodle at once; Regenerate writes a new phrase 1 from it; accepting the suggestion keeps it and writes phrase 1 again in the new key and mode. It goes only when you press New doodle, leave Jam mode, or delete the latest kept Jam session played on it (Delete everything included, and a deletion of my instrument, or a change to its range or transposition, that erases that session; spec decision D503). "Jam again on this doodle", in a kept Jam session's review, opens Jam mode with that doodle kept. It lives in memory only: after a reload it is gone, but the kept Jam session's review offers it again.
+- **in_infinite_flow:** Built in v3.2. After every Jam, Jam mode keeps its doodle: at Idle, phrase 1 is already written from it and on screen; the starting note is phrase 1's first note, as in an ordinary session; Start skips the capture and its 30-second wait for a first note. Changing one of Jam's settings that phrase 1 is written from (all but the tempo), or the shared instrument, writes phrase 1 again from the kept doodle at once; Regenerate writes a new phrase 1 from it; accepting the suggestion keeps it and writes phrase 1 again in the new key and mode. It goes only when you press New doodle, leave Jam mode, or delete the latest kept Jam session played on it (Delete everything included, and a deletion of my instrument, or a change to its range or transposition, that erases that session). "Jam again on this doodle", in a kept Jam session's review, opens Jam mode with that doodle kept. It lives in memory only: after a reload it is gone, but the kept Jam session's review offers it again.
 - **related:** `doodle`, `jam`, `key-and-mode-suggestion`, `starting-note`
 - **sources:** specs/versions/v3/master-spec.md, specs/versions/v3/jam-mode.md, specs/decisions.md, ui_ux/flows/jam/handoff.md
 
@@ -3145,7 +3145,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** restriction, restriction in force
 - **popup:** The keys and modes a preset is meant for. Choosing the preset moves you inside them; the key and mode controls then highlight them, and nothing is blocked.
 - **definition:** Some styles live in particular modes: a folk reel sounds most like itself in Mixolydian or Dorian. A key and mode restriction is the app's way for a preset to say which keys and modes it is meant for. It guides rather than forbids: you can still pick any key and mode. Here "key" means the Written key (the home note) and "mode" the Collection value, one of nine.
-- **in_infinite_flow:** Each half, keys and modes, is "any" or an ordered list (spec decisions D229–D231, D233, D235). Built-ins: Reel any key, Mixolydian or Dorian; Bebop and Pop song any key, Major; Modal (Dorian) any key, Dorian; the other four any. No built-in restricts keys. Choosing a restricted preset keeps each half if it is allowed, else takes the first listed (A Aeolian becomes A Mixolydian under Reel); a one-key, one-mode restriction sets both. The phrase on screen stays until you regenerate. The **restriction in force** is the selected preset's, or Custom's base's, while the current key and mode are inside it; the two controls highlight it, not by color alone. Choosing a key or mode outside it opts out: the selection becomes Custom and nothing else changes. Vary settings' key and mode moves stay inside the restriction in force at the session's start. Saving a player preset offers three choices: as now (the default), only this key and mode, or any. Major and Ionian are separate entries (same notes, different chord plans), as are Minor and Aeolian.
+- **in_infinite_flow:** Each half, keys and modes, is "any" or an ordered list. Built-ins: Reel any key, Mixolydian or Dorian; Bebop and Pop song any key, Major; Modal (Dorian) any key, Dorian; the other four any. No built-in restricts keys. Choosing a restricted preset keeps each half if it is allowed, else takes the first listed (A Aeolian becomes A Mixolydian under Reel); a one-key, one-mode restriction sets both. The phrase on screen stays until you regenerate. The **restriction in force** is the selected preset's, or Custom's base's, while the current key and mode are inside it; the two controls highlight it, not by color alone. Choosing a key or mode outside it opts out: the selection becomes Custom and nothing else changes. Vary settings' key and mode moves stay inside the restriction in force at the session's start. Saving a player preset offers three choices: as now (the default), only this key and mode, or any. Major and Ionian are separate entries (same notes, different chord plans), as are Minor and Aeolian.
 - **related:** `built-in-preset`, `player-preset`, `custom`, `control-written-key`, `control-collection`, `mode`, `control-vary-settings`
 - **sources:** specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3175,7 +3175,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical profile, profile, style
 - **popup:** The control that chose Neutral or Jazz up to v3.0. Since v3.1 it is the Preset box, with eight built-in presets and your own.
 - **definition:** The musical profile preset was the app's control, up to v3.0, for picking a style and loading a matching set of starting values. It did two jobs. It set the note vocabulary, which the app called the grammar: which decorating figures were allowed. And it filled in seven other controls at once, which you could then change. "Preset" and "profile" are app words, not music-theory terms.
-- **in_infinite_flow:** Replaced in v3.1 (spec decisions D228, D233, D235): "musical profile" left the player's vocabulary, the control became the Preset box, and Neutral and Jazz became two of eight built-in presets (see Built-in preset). Each preset sets ten controls and seven figure levels instead of seven controls and a hidden grammar, and Custom names its base preset instead of a retained grammar. The name lives on only internally, to read v3.0's saved settings and older phrase replay keys: Neutral then stands for its figure levels (the chromatic figures Off), Jazz for its own (the chromatic approach and the chromatic enclosure Rarely).
+- **in_infinite_flow:** Replaced in v3.1: "musical profile" left the player's vocabulary, the control became the Preset box, and Neutral and Jazz became two of eight built-in presets (see Built-in preset). Each preset sets ten controls and seven figure levels instead of seven controls and a hidden grammar, and Custom names its base preset instead of a retained grammar. The name lives on only internally, to read v3.0's saved settings and older phrase replay keys: Neutral then stands for its figure levels (the chromatic figures Off), Jazz for its own (the chromatic approach and the chromatic enclosure Rarely).
 - **related:** `built-in-preset`, `player-preset`, `custom`, `grammar`, `chromatic-approach`, `enclosure`, `approach-note`, `passing-tone`, `swing`, `control-harmonic-motion`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, src/domain/controls/profile-selection.ts, docs/music/neutral-profile.md, docs/music/jazz-profile.md, specs/archive/v3/presets.md, specs/decisions.md
 
@@ -3195,7 +3195,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** saved preset, my preset
 - **popup:** A set of settings you named and saved yourself, to get them back later.
 - **definition:** A player preset is a group of settings the player saves under a name of their own, so the same setup can be recalled in one step instead of being rebuilt control by control. Musicians do the same with the presets of a synthesizer or an effects unit. It is an app term.
-- **in_infinite_flow:** Saved automatically on the device with v3.0's storage (spec decisions D228, D233, D235). The player selects a preset, changes settings (the selection then shows Custom) and saves the result under a name of 1 to 40 characters, unique and not "Custom"; at most 50. It holds what a built-in preset holds: the ten controls, the seven figure levels and a key and mode restriction, never the instrument or tempo. Saving asks which restriction to keep: as now (the default, so a reel stays a reel), only the current key and mode, or any. A player preset, unlike a built-in, can take saved changes, be renamed, or be deleted after a confirmation. None of this can happen during a session, and no preset leaves the device.
+- **in_infinite_flow:** Saved automatically on the device with v3.0's storage. The player selects a preset, changes settings (the selection then shows Custom) and saves the result under a name of 1 to 40 characters, unique and not "Custom"; at most 50. It holds what a built-in preset holds: the ten controls, the seven figure levels and a key and mode restriction, never the instrument or tempo. Saving asks which restriction to keep: as now (the default, so a reel stays a reel), only the current key and mode, or any. A player preset, unlike a built-in, can take saved changes, be renamed, or be deleted after a confirmation. None of this can happen during a session, and no preset leaves the device.
 - **related:** `built-in-preset`, `custom`, `key-and-mode-restriction`, `control-figure-level`, `control-musical-profile-preset`
 - **sources:** specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3325,7 +3325,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** key, home note
 - **popup:** The home note of the phrase, as your instrument reads it. Together with Collection it gives the key, such as C Ionian.
 - **definition:** Written key picks the tonal center, the home note, of the phrase. It is chosen in your instrument's written pitch, the notes you read on the page, not in concert pitch. So "C" means the C written in your part, whatever it sounds like. Internally the app calls it the written tonal center.
-- **in_infinite_flow:** Twelve options, C through B, with black-key notes shown under both names (for example "F-sharp/G-flat"); default C. The app converts the choice to concert pitch before generating: written C is concert B-flat on tenor saxophone, concert E-flat on alto, and concert C on keyboard. Switching instrument keeps the written key, so the sounding key changes. The score spells the key with the fewest sharps or flats, choosing sharps on a tie. Choosing a player preset kept to one key and mode (see Key and mode restriction) sets it (spec decisions D230, D231); no built-in preset restricts keys. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
+- **in_infinite_flow:** Twelve options, C through B, with black-key notes shown under both names (for example "F-sharp/G-flat"); default C. The app converts the choice to concert pitch before generating: written C is concert B-flat on tenor saxophone, concert E-flat on alto, and concert C on keyboard. Switching instrument keeps the written key, so the sounding key changes. The score spells the key with the fewest sharps or flats, choosing sharps on a tie. Choosing a player preset kept to one key and mode (see Key and mode restriction) sets it; no built-in preset restricts keys. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
 - **related:** `tonal-center`, `key`, `key-signature`, `enharmonic`, `written-pitch`, `control-collection`, `control-instrument-profile`, `key-and-mode-restriction`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, src/domain/generation/generation-intent.ts, src/domain/notation/pitch-spelling.ts
 
