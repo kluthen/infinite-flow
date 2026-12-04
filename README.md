@@ -8,6 +8,14 @@ context. The player explicitly regenerates the whole phrase to hear and see a ne
 product's value is a musically legible proposal, not playback, accompaniment, or an endless
 autonomous session.
 
+**Paused after v4.x.** Development of this app stops after the v4.x releases (decision D637 in
+[`specs/decisions.md`](specs/decisions.md)); only v4.x fixes still land here. Its library code
+(`src/domain/`, `src/generation-worker/`, `src/export/midi/`, `src/export/musicxml/`) is a frozen
+copy as at tag `v4.1.0`: library changes are made in the separate library repository,
+`kluthen/infinite-flow-lib`, and a v4.x fix that needs one is ported here by hand and recorded by
+decision. Later versions continue in a separate game repository, `kluthen/infinite-flow-game`. Both
+are private.
+
 ## Prerequisites
 
 - Node.js `>=22.12.0`

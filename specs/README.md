@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.109
+Status: draft v0.111
 
 ## Status Snapshot
 
@@ -28,8 +28,8 @@ Status: draft v0.109
   19.0.0. Master spec [Part D](versions/v3/master-spec.md#part-d--v33), richer chords (one
   Seventh chords level, Off by default, diatonic sevenths only; Jam mode has its own), is with
   Parts A, B and C the contract for the running code. The owner skipped L1, so v3.3 ships the
-  triad reading for endings and the join (D540); endings on the seventh are a
-  [roadmap candidate](roadmap.md#candidates-not-committed). The milestone's working record is in
+  triad reading for endings and the join (D540); endings on the seventh went to the game's
+  backlog (D640). The milestone's working record is in
   [archive/v3/](archive/v3/README.md#v33-release-archived-2026-11-22) (D544). Still to come after
   the tag, as [v3.3.x follow-ups](versions/v3/README.md#v33x-notes-after-the-tag): L2 (v3.3 H2,
   not yet written in `HARDWARE-CHECKLIST.md`, and any share tuning as a 3.3.x patch), U1b, H3–H6,
@@ -133,16 +133,14 @@ Status: draft v0.109
   - **v3.x:** learning from positive signals, with recognising played signals (D213, D214);
     likely to move or go. Rhythm ratios and the rhythm editor are v5 (D553); the chord-fit check,
     review tooling and the two controller-connection ideas are dropped (D211).
-- **Open:** 16 questions: O48 and O49 (later
-  and governance), O100–O102 (v5 rhythm), O115 and
-  O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later), O183
+- **Open:** 8 questions: O49 (governance), O180 (octave signs, later), O183
   (pre-generation's cancellation cost), O190 (a newer version's database whose read-only
-  reopening fails), O313 and O316 (the
-  personas once the game is separate; the lexicon backend), O267 (a doodle note
+  reopening fails), O316 (the lexicon backend), O267 (a doodle note
   played before the
   doodle's first barline, v3.2 wave 6), O269 (a legato doodle read as Heavily varied, at v3.2
   H5) and O271 (a note start off the doodle's grid, at v3.2 H4); the last three after the `3.2.0`
-  tag (D521). No v3.3 or v3.4 question is open. See the [register](open-questions.md).
+  tag (D521). No v3.3 or v3.4 question is open. O48, O100–O102, O115, O116, O176 and O313
+  moved to the game's spec tree with v5+ (D639). See the [register](open-questions.md).
 - The snapshots this index kept through v2's design and build, through v3.0's, v3.1's, v3.2's,
   v3.3's, v3.4's and v4.1's are archived verbatim at
   [archive/v2/readme-status-snapshot.md](archive/v2/readme-status-snapshot.md),

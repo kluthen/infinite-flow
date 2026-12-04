@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.163
+Status: draft v2.165
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -491,3 +491,20 @@ archive notice lists.
   `export/musicxml` move; the lexicon stays here and the game may read it; the library MIT) and
   confirms the unversioned candidates (style packs, v3.x learning, the Firefox and Safari
   widening) go to the game with v5+. Now in: [split plan gates](versions/split/split-plan.md#gates).
+- **D639 (2026-12-04, split plan chunk 4, under D637 and D638): the v5+ items and their questions
+  move to the game's spec tree.** The private repository `infinite-flow-game` starts a spec tree
+  of its own; its backlog holds every v5+ item and the unversioned candidates carried with them
+  (style packs, v3.x learning, the Firefox and Safari widening), and its register holds O48,
+  O100–O102, O115, O116, O176 and O313, renumbered there with their old IDs noted. They close here
+  by this pointer. This app's personas, far vision, endgame and v5+ folder keep their wording as
+  this app's record. Now in: [split plan](versions/split/split-plan.md#the-games-start).
+- **D640 (2026-12-04, the owner, answering split wave 1's report; parts are the driver's reading,
+  marked): the library holds music generation and its configuration; where three candidates go.**
+  The owner: "presets are for the app, but musical identity will carry similar informations in
+  the game. Mostly what i expect in the lib is everything related to music generation and its
+  configuration." Presets with gimmicks and stored rhythm patterns (D217) stay this app's
+  candidate; the game's backlog notes its musical identity carries similar information. Sequence
+  writing (D210) and endings on the seventh (D540, D539 standing) go to the game's backlog, built
+  in the library when the game takes them (driver's reading). The library's full root entry
+  stands for v1.0.0 with its six duplicate-name picks (driver's reading); gate V is unchanged.
+  Now in: [roadmap candidates](roadmap.md#candidates-not-committed).

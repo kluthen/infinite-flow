@@ -1,6 +1,6 @@
 # Infinite Flow Roadmap
 
-Status: draft v1.22 (rewritten 2026-09-25 after the persona and vision session; browser scope
+Status: draft v1.23 (rewritten 2026-09-25 after the persona and vision session; browser scope
 added 2026-09-28, D127; review candidates added 2026-09-28, D128; session-keeping candidates and
 export by content added 2026-09-28, D129; favorites moved to v3 2026-09-28, D130; staff-only
 session view placed in v5 2026-09-28, D133; v2 replanned 2026-10-03: real-hardware checks as
@@ -27,7 +27,9 @@ and bounds ruled 2026-11-22, D545–D548; the three-way split and the v4.0 horiz
 2026-11-22, D551, D552; v4.0's scope ruled, its other items moved to v5 and microphone input
 ruled out 2026-11-22, D553, D554; the lexicon API moved into v3.4 2026-11-22, D555; a lexicon
 backend noted as a direction 2026-11-22, D561; v3.4 released as 3.4.0 2026-11-24, D578, D579;
-this app paused after v4.x, v5 and later moved to the game, three repositories, 2026-12-04, D637)
+this app paused after v4.x, v5 and later moved to the game, three repositories, 2026-12-04, D637;
+sequence writing and endings on the seventh moved to the game's backlog, presets kept here,
+2026-12-04, D640)
 
 This is an ordered timeline with no dates. Each version's scope lives in its folder under
 [versions/](versions/README.md). The principles every version follows are in the
@@ -126,8 +128,9 @@ record is archived at [archive/v2/](archive/v2/README.md).
     [style packs](#planned-version-not-yet-assigned--style-packs) D259 plans. **v3.3 master
     spec: [Part D](versions/v3/master-spec.md#part-d--v33), approved by the owner** (D264–D274, D520):
     one Seventh chords level, Off by default, diatonic sevenths only. Released before the owner's
-    hand and listening checks, which follow the tag (D541); endings on the seventh, not built, are
-    a [candidate](#candidates-not-committed) (D540). Open: O176, for style packs.
+    hand and listening checks, which follow the tag (D541); endings on the seventh, not built, went
+    to the game's backlog (D540, D640). O176, for style packs, moved to the game's spec tree
+    (D639).
   - **v3.4, structural review (D389), released as version 3.4.0 on 2026-11-24 (D579):** the last
     v3 milestone, after v3.3: a clear view of the code
     before v4 (soundness for expansion, the entry budget, refactors worth taking, a split into
@@ -295,23 +298,20 @@ The owner's ideas, recorded so they are not lost. None of them is scope for any 
   note value is, from the whole note to the sixteenth note, and a rhythm editor (copy a bar's
   rhythm, or enter one by hand), reached by a new note-density value, Custom. The rhythm lock,
   recorded with them, is v3.2. Recorded in [v5+](versions/v5-plus/README.md#moved-from-v4-d553).
-  Open: O100–O102.
+  O100–O102 moved to the game's spec tree with it (D639).
 - **Tone.js for the backing (D185; v4.0 since D553).** Using the Tone.js audio library, mainly to
   add more accompaniment voices; v2 synthesizes its backing with plain Web Audio and bundles no
   audio library. Now v4.0 scope, with accompaniment with roles
   ([v4](versions/v4/README.md#settled-direction)).
 - **Presets that carry gimmicks and stored rhythm patterns (later; D217).** The owner expects
   most presets to carry gimmicks and specific rhythm patterns the app does not store today, and
-  mentions storing rhythms and "favorites cues"; later features, not v3.
-- **Sequence writing with an up-front rhythm grammar (v4, v5 or v6; D210).** Writing whole
-  sequences from requirements set before generation, for example "double beat 1 of every third
-  measure". Beyond v3's embellishment weights, which stay preferences. Noted in
-  [v3](versions/v3/README.md#embellishment-flags).
+  mentions storing rhythms and "favorites cues"; later features, not v3. Presets stay with this
+  app; in the game, its musical identity carries similar information (D640).
 - **Cross-device review by export, then import (no earlier than v6; D128).** A player exports a
   phone session and reopens it for review on a larger screen. It serves P3. Recorded in
   [v5+](versions/v5-plus/README.md#candidates-not-committed).
-- **Endings on the seventh (version open; D540).** A phrase may end on its final chord's seventh,
-  and the next phrase land on the tonic chord's seventh: v3.3's skipped
-  [chunk 21](versions/v3/build-plan-v3.3.md#chunk-21--endings-on-the-seventh-second-option-conditional),
-  after a listening check (v3.3's L1, skipped by the owner). What a phrase may end owing keeps
-  reading the tonic triad (D539).
+- **Moved to the game (D640).** Sequence writing with an up-front rhythm grammar (D210) and
+  endings on the seventh (D540, D539 standing) are generation features: they went to the game's
+  backlog, their code to be built in the library when the game takes them. Their record here is
+  [v3's embellishment flags](versions/v3/README.md#embellishment-flags) and v3.3's skipped
+  [chunk 21](versions/v3/build-plan-v3.3.md#chunk-21--endings-on-the-seventh-second-option-conditional).

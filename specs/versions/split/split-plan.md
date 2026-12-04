@@ -195,7 +195,7 @@ a v4.x fix it needs, ported by hand and recorded by decision.
 | X | What of the lexicon and `docs/music/` the game may use (O330). Ruled: anything, read from this public repository at a tag and copied into the game when a feature needs it; not in the library (D574) | owner | chunk 4 | done 2026-12-04 (D638) |
 | L | The private repositories' licences (O331). Ruled: the library MIT (its code is MIT already), the game no licence (all rights reserved) while private | owner | chunks 3, 7 | done 2026-12-04 (D638) |
 | K | SSH access: `git ls-remote` on both private repositories from the owner's machine | driver, owner | wave 1 | done 2026-12-04: the driver's `git ls-remote` on both succeeded; both still empty |
-| P | The owner's go to push each repository (this app's chunk 1, the library, the game) | owner | each wave's merge | open |
+| P | The owner's go to push each repository (this app's chunk 1, the library, the game) | owner | each wave's merge | done 2026-12-04: "do merge and push, you may proceed up until the split is complete" (covers wave 2 and the split gate) |
 
 Gates N to L were ruled in one message with the plan's approval (D638); the unversioned
 candidates' placement with v5+ in the game was confirmed with them.
@@ -204,7 +204,7 @@ candidates' placement with v5+ in the game was confirmed with them.
 
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
-| 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | planned |
+| 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | merged 2026-12-04 in all three repositories; lib `v1.0.0-rc.1` |
 | 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | planned |
 
 ```
@@ -239,10 +239,11 @@ plan, which serves as its capture. Wave 2 has three independent chunks.
 
 ### Chunk 1 — This app: the pause and the frozen copy
 
-Status: planned
+Status: merged (w1, 2ec71edc)
 Wave: 1
 Depends on: A
 Architecture capture: none
+Record: d8599840, merged 2ec71edc; no deviation.
 
 - Goal: this repository says it is paused and that its library code is a frozen copy.
 - Scope: a `CLAUDE.md` section "After the split" (the rule: library changes go to the library
@@ -257,7 +258,7 @@ Architecture capture: none
 
 ### Chunk 2 — Library: the seed with its history
 
-Status: planned
+Status: merged (w1, library main 801999be)
 Wave: 1
 Depends on: N, H, V, K
 Architecture capture: the library's layout: the four folders, their tests and fixtures at their
@@ -275,9 +276,14 @@ current paths; the worker entry at `src/generation-worker/generation.worker.ts`.
   the listed paths plus `LICENSE`; a grep finds no import outside the set.
 - Verification: chunk checks (no test run yet: no `package.json` until chunk 3).
 
+Record: library `main` 801999be (drop commit) over the filtered v4.1.0 7eb6084b, tagged
+`seed-app-v4.1.0`. Paths beyond the plan's list: `tests/fixtures/stray-notes/`,
+`tests/sweep/figure-census.ts`. Dropped: `browser-generation-worker.ts`, 12 spec files and 2
+v3.2 corpus case helpers that reach outside the set (wave log).
+
 ### Chunk 3 — Library: tooling, build and quality
 
-Status: planned
+Status: merged (w1, library split-w1 eda60a88)
 Wave: 1
 Depends on: 2, C, L
 Architecture capture: the package's public surface: `exports` (root, `./worker`), `dist/` output.
@@ -298,9 +304,14 @@ Architecture capture: the package's public surface: `exports` (root, `./worker`)
 - Split rule: 3a package, build, tests, quality; 3b `CLAUDE.md`, `.tech`, `verify-boundaries`,
   licences.
 
+Record: 3a 3d03887c, 3b 20857eb4, merged eda60a88 (library). Differs from the plan (wave log,
+D1–D5): build lib ES2023 + WebWorker for all of `src/generation-worker/`; root barrel
+`src/index.ts`; 18 `@/domain` imports in `src/export/` made relative; a post-`tsc` step adds
+`.js` extensions in `dist/`; extra config and script files.
+
 ### Chunk 4 — Game: its spec tree
 
-Status: planned
+Status: merged (w1, 09d1ce4c; game split-w1 91eeddd)
 Wave: 1
 Depends on: X
 Architecture capture: none
@@ -317,6 +328,10 @@ Architecture capture: none
 - Done when: every v5+ item and every carried question has one home in the game's tree; this
   register no longer lists them; link lint passes in both.
 - Verification: chunk checks.
+
+Record: game 91eeddd; app 48319774, merged 09d1ce4c (D639). Beyond the Files line:
+`specs/README.md` here (its snapshot); the game's `inputs/` also holds copies of the endgame and
+far vision. Three roadmap candidates (D217, D210, D540) left here pending the owner (wave log).
 
 ### Chunk 5 — Library: the invariants and the cross-repository corpus check
 
