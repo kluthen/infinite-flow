@@ -15,7 +15,8 @@
  */
 import { OFF_CHORD_FAMILIES } from '../../../src/domain/chords/chord-families'
 import { makePreset, type Preset } from '../../../src/domain/presets/preset-selection'
-import { PRODUCTION_MIGRATIONS, type MigrationStep } from '../../../src/storage/database'
+import type { MigrationStep } from '../../../src/storage/database'
+import { PRODUCTION_MIGRATIONS } from '../../../src/storage/migrations/production-migrations'
 import type { RecordVersions } from '../../../src/storage/record-envelope'
 import { encodePresetRecord } from '../../../src/storage/records/preset-record'
 import {

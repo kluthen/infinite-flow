@@ -649,6 +649,35 @@ export function firstLoadArrangerViolations(graph) {
 }
 
 /**
+ * The production migration steps' modules, as the module graph names them: the list the
+ * database imports on demand and the four steps it holds.
+ */
+const upgradeStepModules = [
+  'src/storage/migrations/production-migrations.ts',
+  'src/storage/migrations/kept-sessions-v2.ts',
+  'src/storage/migrations/settings-v3.ts',
+  'src/storage/migrations/kept-sessions-v4.ts',
+  'src/storage/migrations/presets-and-kept-sessions-v5.ts',
+]
+
+/**
+ * Every module of the production migration steps the first load holds (see firstLoadChunks), with
+ * the chunk that holds it: the database imports them only when an upgrade is due, so the list is
+ * empty in a sound build.
+ *
+ * @param {ModuleGraph} graph
+ * @returns {{ chunk: string, module: string }[]}
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+export function firstLoadUpgradeStepViolations(graph) {
+  return firstLoadChunks(graph).flatMap((chunk) =>
+    chunk.modules
+      .filter((module) => upgradeStepModules.includes(module))
+      .map((module) => ({ chunk: chunk.fileName, module })),
+  )
+}
+
+/**
  * The lexicon's words' file in the build, by file name, for the check's report of its size; an
  * empty list when the build has none.
  *
@@ -891,6 +920,12 @@ async function verifyBoundaries() {
       `dist/${chunk} (the arranger's first-load boundary: ${module} is in the first load)`,
     )
   }
+  // The upgrade steps' boundary: the database imports them only when an upgrade is due.
+  for (const { chunk, module } of firstLoadUpgradeStepViolations(moduleGraph)) {
+    violations.push(
+      `dist/${chunk} (the upgrade steps' first-load boundary: ${module} is in the first load)`,
+    )
+  }
 
   const lexiconWordsFiles = lexiconWordsFileNames(moduleGraph)
   if (lexiconWordsFiles.length !== 1) {
@@ -928,6 +963,9 @@ async function verifyBoundaries() {
   )
   console.log(
     `The arranger's first-load boundary passed: ${arrangerModule} is not in the first load.`,
+  )
+  console.log(
+    `The upgrade steps' first-load boundary passed: no module of src/storage/migrations/production-migrations.ts or its four steps in the first load.`,
   )
 }
 

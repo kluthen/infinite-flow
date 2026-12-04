@@ -12,7 +12,7 @@ layer: ARCHITECTURE
 version: 0.1
 human_name: Upgrade Steps Loaded Only When Due
 priority: 2
-tags: [v4.1
+tags: [v4.1]
 ---
 
 # Upgrade Steps Loaded Only When Due
@@ -21,13 +21,31 @@ tags: [v4.1
 Keep the kept-session readers that only upgrades need out of the app's first load, while every earlier database still opens, upgrades and reads as before, in every tab state.
 
 ## THE RULE / LOGIC
-Opening the database first reads the stored data version, then imports the upgrade steps above it only when that version is below the code's data version. A database already at the code's data version, and one that is newer, never load a step; neither does a fresh install, which needs no record carried over. The steps are imported before the upgrade starts, never during it, since an upgrade transaction cannot wait on a fetch: it commits as soon as it has nothing pending. The code's data version is known without loading the steps, and stays the number of steps. Nothing about the upgrade itself changes: the same steps run in the same order, from the stored version up, in one upgrade transaction, with the same records rewritten. The outdated-tab rules hold unchanged: a database a newer app upgraded is opened for reading only, a version change event or a newer data version met by a write makes the port outdated for good, and a deleted database is never recreated by a read. No data version changes. Open points, for the chunk owner to settle and capture before code: how the stored version is read without creating or upgrading the database (a version-less open whose creation is rolled back, as the read-only reopen does, or the factory's list of databases), and what a fresh install then runs; how the step that adds the presets store creates it on a fresh install without importing its record carry-over (split store creation from the step, or keep that step's module light); what happens when the stored version changes between the read and the versioned open (another tab upgraded it, or deleted the database so the open meets an upgrade from nothing with the steps not loaded): abort and reopen after importing, or another rule; how the code's data version is fixed without the step list (a constant checked against the list by a test); whether a failed import of the steps is an unavailable database, retried, or reported otherwise; where the import lives (the port's open, or the production step list as one lazily imported module).
+Opening the database imports the upgrade steps above the stored data version only when that version is below the code's data version. A database already at the code's data version, one that is newer, and a fresh install never load a step. The steps are imported between opens, never inside an upgrade transaction, since an upgrade transaction cannot wait on a fetch: it commits as soon as it has nothing pending.
+
+The stored version is read by the versioned open itself, at the code's data version, from its upgrade event's old version; there is no separate open. With no upgrade event, the database is current: nothing is loaded and it opens once, as before. A version error means a newer database: it is reopened without a version for reading only, outdated, as before, and nothing is loaded.
+
+A fresh install (old version 0) gets, in that same upgrade, the eight stores created directly (meta and the seven data stores, out-of-line keys, no index) and meta written at the code's data version; no step runs and none is loaded. The result is the same stores and meta that steps 1 to 5 give from an empty database.
+
+When steps are due (old version 1 to 4), that upgrade is aborted at once, so the database stays untouched at its version; the steps are then imported and the versioned open is retried with them, running the same steps in the same order from whatever old version the retry finds, in one upgrade transaction, as before. A change between the two opens is handled by the retry itself: a database another tab upgraded gives no upgrade or a version error, handled as above; a database another tab deleted makes the retry run steps 1 to 5 from nothing.
+
+The code's data version is a constant equal to the number of production steps; a loaded step list that disagrees with it is a configuration defect and the open fails. A failed import of the steps fails the open: the port is unavailable for the visit (reads refused, Delete everything still runs), the database is left untouched at its old version, and a reload retries; there is no retry within the visit.
+
+An open given an explicit list of steps runs it eagerly, as before; without one, the port uses the production steps on demand. Nothing about the upgrade itself changes: no data version, stored record or upgrade result changes, and the outdated-tab rules hold (a database a newer app upgraded is opened for reading only, a version change event or a newer data version met by a write makes the port outdated for good, a deleted database is never recreated by a read).
 
 ## TECHNICAL INTERFACE
-src/storage/database.ts: the versioned open reads the stored version first and imports the steps (src/storage/migrations/kept-sessions-v2.ts, settings-v3.ts, kept-sessions-v4.ts, presets-and-kept-sessions-v5.ts) only below the code's data version; DATABASE_DATA_VERSION no longer derives from a statically imported step list. Names are the chunk owner's to settle at capture.
+- src/storage/database.ts: `DATABASE_DATA_VERSION = 5` (constant); the migration runner; step 1 `CREATE_STORES`, now exported; `loadProductionMigrations()`, which dynamically imports src/storage/migrations/production-migrations.ts. The port's open options still accept a list of steps, run eagerly; without one, the production steps are loaded on demand.
+- src/storage/migrations/production-migrations.ts (new, loaded only on demand): exports `PRODUCTION_MIGRATIONS` (steps 1 to 5) and statically imports the four step modules (kept-sessions-v2.ts, settings-v3.ts, kept-sessions-v4.ts, presets-and-kept-sessions-v5.ts), whose export shape is unchanged.
+- `migrationsDataVersion` of `PRODUCTION_MIGRATIONS` equals `DATABASE_DATA_VERSION` (unit test); a mismatch at open time fails the open.
+- A failed import: the port is `unavailable` for the visit; reads are refused with `other`.
 
 ## EXPECTATION
 - A fresh install and a database at the current data version open without loading any upgrade step or kept-session reader; the readers are absent from the start-up files.
-- Databases at data versions 2, 3, 4 and 5 open, upgrade and give the same records as before.
+- A fresh install gives the same stores and meta as steps 1 to 5 run from an empty database.
+- Databases at data versions 1 to 4 have their upgrade aborted untouched, then upgrade on the retry after the import and give the same records as before; a database at 5 opens without loading.
+- DATABASE_DATA_VERSION equals the number of production steps; a disagreeing loaded list fails the open.
+- A failed import of the steps leaves the port unavailable for the visit (reads refused with `other`, Delete everything still runs) and the database untouched at its old version.
+- A database another tab upgraded between the two opens opens current or for reading only; one another tab deleted is rebuilt by the retry from nothing.
 - A tab opened after a newer app upgraded the database reads what it can and saves nothing; a version change during the visit makes it outdated.
 - A database another tab deleted is never recreated by a read.
+- An explicit list of steps given to the open runs eagerly, as before.

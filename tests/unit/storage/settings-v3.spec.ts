@@ -22,7 +22,8 @@ import {
   type FigureLevels,
 } from '@/domain/figures/figure-levels'
 import type { PresetSelection } from '@/domain/presets/preset-selection'
-import { PRODUCTION_MIGRATIONS, type MigrationStep, type StoreName } from '@/storage/database'
+import { type MigrationStep, type StoreName } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import { upgradedSelectionRecords } from '@/storage/migrations/settings-v3'
 import { encodeControllerRecord } from '@/storage/records/controller-record'
 import {

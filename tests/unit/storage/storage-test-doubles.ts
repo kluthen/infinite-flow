@@ -6,11 +6,8 @@
 
 import { IDBFactory } from 'fake-indexeddb'
 
-import {
-  DATABASE_DATA_VERSION,
-  PRODUCTION_MIGRATIONS,
-  type MigrationStep,
-} from '@/storage/database'
+import { DATABASE_DATA_VERSION, type MigrationStep } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import type { RecordVersions } from '@/storage/record-envelope'
 import type { StorageManagerLike } from '@/storage/storage-port'
 
