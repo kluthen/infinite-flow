@@ -1,20 +1,22 @@
 /**
  * The shell's side of a fresh Jam's cue row before phrase 1: what `session-cue-row` is given while
  * a fresh Jam runs (Jam's two cue row parts, reached through Jam's loaded code, and the Jam's
- * phase), and which part the phase gives the row. Types and plain logic only: Jam's code is
- * imported as types, erased from the bundle, so nothing of it reaches the first load.
+ * phase, with the part that phase gives the row), and which part a phase gives. Jam's code: the
+ * cue row imports this module only as types, reading the part the cue carries.
  */
 import type { JamPhase } from '@/jam/jam-phase'
 import type { JamModeModule } from './load-jam-mode'
 
 /**
  * What the cue row is given while a fresh Jam runs: Jam's cue row parts (`jam-capture`,
- * `jam-writing`), from Jam's loaded code, and the Jam's phase, which says which one shows.
+ * `jam-writing`), from Jam's loaded code, the Jam's phase, and the part that phase gives the row
+ * (`jamCuePartOf`), which says which one shows.
  */
 // @spec-link [[module_jam_code_boundary]]
 export interface JamSessionCue {
   readonly parts: Pick<JamModeModule, 'JamCapture' | 'JamWriting'>
   readonly phase: JamPhase
+  readonly part: JamCuePart | null
 }
 
 /** Which of Jam's cue row parts a phase gives the row: `jam-capture` or `jam-writing`. */

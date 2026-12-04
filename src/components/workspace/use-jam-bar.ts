@@ -10,23 +10,23 @@
  * `Start Jam` is disabled, never to `mode-switch`; nothing is announced. `Jam in {answer}` sets
  * Jam's written key and collection as the review's does, the doodle kept (phrase 1 is then written
  * again from it). `Keep {key} {mode}` declines the kept doodle's suggestion for good, and with the
- * kept session it comes from (in memory only while saving is off). The shell makes the workspace's
- * Jam ports and the bar over them in one call (`useJamPortsAndBar`), providing the ports to a Jam
- * session's Review.
+ * kept session it comes from (in memory only while saving is off). The Jam host makes the
+ * workspace's Jam ports and the bar over them in one call (`useJamPortsAndBar`); the shell's Jam
+ * host seam provides the ports to a Jam session's Review.
  */
-import { computed, nextTick, provide, type Component, type ComputedRef } from 'vue'
+import { computed, nextTick, type Component, type ComputedRef } from 'vue'
 
 import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 
 import type { JamModeModule } from './load-jam-mode'
+import type { ReviewJamPorts } from './review-jam-ports'
 import {
-  REVIEW_JAM_PORTS,
   workspaceReviewJamPorts,
-  type ReviewJamPorts,
   type WorkspaceReviewJamDependencies,
-} from './review-jam-ports'
+  type WorkspaceReviewJamPorts,
+} from './workspace-review-jam-ports'
 import type { WorkspaceKeptDoodle } from './use-kept-doodle-host'
 import type { SessionController } from './workspace-session-controller-types'
 
@@ -156,12 +156,19 @@ export interface JamPortsAndBarSeams
   readonly keptDoodle: Pick<WorkspaceKeptDoodle, 'kept' | 'keep' | 'letGo' | 'decline'>
 }
 
+/** The workspace's Jam ports over the kept doodle, and the kept doodle's bar over them. */
+// @spec-link [[module_kept_doodle]]
+export interface JamPortsAndBar {
+  readonly ports: WorkspaceReviewJamPorts
+  readonly bar: ComputedRef<JamBarView | null>
+}
+
 /**
- * The workspace's Jam ports over the kept doodle, provided to a Jam session's Review
- * (`REVIEW_JAM_PORTS`), and the kept doodle's bar over the same ports. Called in a setup.
+ * The workspace's Jam ports over the kept doodle, which the shell's Jam host seam provides to a
+ * Jam session's Review (`REVIEW_JAM_PORTS`), and the kept doodle's bar over the same ports.
  */
 // @spec-link [[module_kept_doodle]]
-export function useJamPortsAndBar(seams: JamPortsAndBarSeams): ComputedRef<JamBarView | null> {
+export function useJamPortsAndBar(seams: JamPortsAndBarSeams): JamPortsAndBar {
   const { keptDoodle } = seams
   const ports = workspaceReviewJamPorts({
     ...seams,
@@ -169,6 +176,5 @@ export function useJamPortsAndBar(seams: JamPortsAndBarSeams): ComputedRef<JamBa
     keepDoodle: keptDoodle.keep,
     declineKeptDoodle: keptDoodle.decline,
   })
-  provide(REVIEW_JAM_PORTS, ports)
-  return useJamBar({ ...seams, ports })
+  return { ports, bar: useJamBar({ ...seams, ports }) }
 }

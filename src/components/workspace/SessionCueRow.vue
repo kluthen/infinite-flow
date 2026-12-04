@@ -5,7 +5,8 @@
  * a lost controller's countdown runs (a count-in under it keeps running, and shows again if the
  * device reattaches before beat 4), then the count-in (its beats lit on the audio clock by the
  * session controller; a fresh Jam's count-in and read-in measure too), then, while a fresh Jam
- * runs (`jamSession`), the part its phase gives (./jam-session-cue.ts): `jam-capture` during the
+ * runs (`jamSession`), the part its phase gives, which the cue carries (./jam-session-cue.ts):
+ * `jam-capture` during the
  * capture, `jam-writing` from a silent barline through the generation measure and any extended
  * wait, both Jam's code reached through Jam's loaded code; then the struggling notice, then the
  * starting-note line (asking first for
@@ -29,9 +30,10 @@ import { computed } from 'vue'
 import type { AudioTransport } from '@/audio/audio-transport'
 import MixVolumeButton from './MixVolumeButton.vue'
 import { reviewLinkShown, sessionsLinkShown } from './cue-row-links'
-import { jamCuePartOf, type JamSessionCue } from './jam-session-cue'
+import type { JamSessionCue } from './jam-session-cue'
 import type { MixVolumePopover } from './mix-volume-popover'
-import { JAM_NEEDS_CONTROLLER_ID, type JamCue } from './use-jam-idle-cue'
+import { JAM_NEEDS_CONTROLLER_ID } from './jam-cue-ids'
+import type { JamCue } from './use-jam-idle-cue'
 import type { SessionController } from './workspace-session-controller-types'
 
 const props = withDefaults(
@@ -81,7 +83,7 @@ const countIn = computed(() => props.controller?.state.countIn ?? null)
 const jamPart = computed(() => {
   const jam = props.jamSession
   if (jam === null || !sessionActive.value) return null
-  const part = jamCuePartOf(jam.phase)
+  const part = jam.part
   if (part === 'capture') {
     const doodleMeasure = jam.phase.state === 'capture' ? jam.phase.doodleMeasure : null
     return { component: jam.parts.JamCapture, props: { doodleMeasure } }

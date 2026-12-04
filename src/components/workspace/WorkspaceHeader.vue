@@ -39,7 +39,7 @@ import { phraseActionDisabled, primaryHeaderAction } from './session-action-poli
 import { sheetCloseFocusTarget } from './sheet-close-focus'
 import type { SessionController } from './workspace-session-controller-types'
 import type { WorkspaceMode, WorkspaceModeView } from './use-workspace-mode'
-import { JAM_NEEDS_CONTROLLER_ID, JAM_NOTICE_ID } from './use-jam-idle-cue'
+import { JAM_NEEDS_CONTROLLER_ID, JAM_NOTICE_ID } from './jam-cue-ids'
 
 const props = withDefaults(
   defineProps<{

@@ -11,7 +11,9 @@
  * and mode read for the Review before Jam's settings exist; and Jam mode's kept doodle
  * (`module_kept_doodle`), which the workspace keeps and lets go, with the climb of phrase 1's
  * attempts the workspace writes from it at Idle and its bar (`jam-bar`); and the doodle section a
- * Jam's export files open with (`exportDoodleSection`).
+ * Jam's export files open with (`exportDoodleSection`); and the factory of the workspace shell's
+ * Jam host (`useJamHost`, src/components/workspace/use-jam-host.ts), which the shell's Jam host
+ * seam calls once Jam's code has loaded (`module_jam_host_seam`).
  */
 export { default as JamWorkspace } from './JamWorkspace.vue'
 export { default as JamControls } from './JamControls.vue'
@@ -33,3 +35,4 @@ export { freshJamSettings } from './fresh-jam-settings'
 export { useKeptDoodle } from './use-kept-doodle'
 export { climbKeptDoodleLadder } from './kept-doodle-phrase-one'
 export { exportDoodleSection, exportPlayedDoodleSection } from './export/doodle-section'
+export { useJamHost } from '@/components/workspace/use-jam-host'

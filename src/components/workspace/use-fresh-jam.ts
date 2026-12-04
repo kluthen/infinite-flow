@@ -23,7 +23,7 @@ import type { FreshJam } from '@/jam/fresh-jam'
 import type { FreshJamSettingsSource } from '@/jam/fresh-jam-settings'
 import type { JamPhase } from '@/jam/jam-phase'
 import type { JamStaffState } from '@/jam/jam-view-types'
-import type { JamSessionCue } from './jam-session-cue'
+import { jamCuePartOf, type JamSessionCue } from './jam-session-cue'
 import type { JamModeModule } from './load-jam-mode'
 import type { ReviewedJamPart } from './session-jam-part'
 import type { SessionController, SessionEndSummary } from './workspace-session-controller-types'
@@ -150,9 +150,11 @@ export function useFreshJam(seams: FreshJamSeams): WorkspaceFreshJam {
     const jam = running.value
     const loaded = seams.jamModule()
     if (jam === null || loaded === null) return null
+    const phase = jam.view.value.phase
     return {
       parts: { JamCapture: loaded.JamCapture, JamWriting: loaded.JamWriting },
-      phase: jam.view.value.phase,
+      phase,
+      part: jamCuePartOf(phase),
     }
   })
 

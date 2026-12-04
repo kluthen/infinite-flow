@@ -33,7 +33,7 @@ import { climbKeptDoodleLadder } from '@/jam/kept-doodle-phrase-one'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
 import { staleSettingsOf } from '@/session/stale-phrase-one'
 import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { workspaceReviewJamPorts } from '@/components/workspace/review-jam-ports'
+import { workspaceReviewJamPorts } from '@/components/workspace/workspace-review-jam-ports'
 import { useJamSettings } from '@/components/workspace/use-jam-settings'
 import {
   useKeptDoodlePhrase,
