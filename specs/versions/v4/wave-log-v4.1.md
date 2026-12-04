@@ -432,3 +432,25 @@ last.
   `docs/storage.md:957` keeps an old path (chunk 13 touches that file). Figures: 5 agents, 178
   tool calls, 13.9M tokens in / 113k out, max context 124k, $8.44 at API prices.
   Chunk 13 dispatched.
+- 2026-12-04: **chunk 13 merged** (8beec5a8; 682a775e capture, ae3cbb5a 13a, dfec2526 13b).
+  Capture `module_record_validation_kit` 0.2 settled: the kit is
+  `src/domain/validation/record-shape.ts`, importing nothing (every caller may use it);
+  predicates isObjectRecord, isPlainRecord, isDenseArray, unknownKeyOf, missingKeyOf,
+  hasExactKeys, describeNonObject; throwing mode `recordChecks(fail)` (kept-record-shape's
+  checkers and wording); fallback mode `fieldsOrEmpty` with a reader per field; no error class
+  of its own (each parser keeps its class and exact messages; `KeptRecordError` stays in
+  kept-record-shape.ts, which exports the same names). Further guards migrated: record-envelope,
+  phrase-replay-key-decode, figure-levels, generation-request, chord-families,
+  key-and-mode-restriction, preset-selection; carry-in and quantized-doodle wait (their
+  missing-key tests differ: moving them would change results on some inputs); `requireObject`
+  in rhythm-lock and steering-block (accepts arrays) stays. Done when: no private plain-object
+  guard in the migrated parsers (grep; remaining hits are array checks); record specs unchanged
+  (only new: the kit's 22 tests); src/ without the kit **net −159 lines** (target −150 to −250;
+  the kit adds ~200); corpus guard 458 tests; storage, outdated-tab and review-export e2e
+  178/178; unit 10,859. **M1 338,937 B (+1,011 B**, the shared kit; budget 409,600; accepted).
+  Risk: MIDI/MusicXML `assertExactKeys` now uses `hasExactKeys`, differing only for a value with
+  a non-enumerable own key (no app, JSON or structured-clone value has one). For the sync: the
+  capture names its spec at `src/…`; it is `tests/unit/domain/validation/record-shape.spec.ts`;
+  file references in `module_kept_session_codec` and the record atoms; `docs/storage.md` now
+  describes the kit (old path at :957 fixed). Figures: 4 agents, 94 tool calls, 6.6M tokens in /
+  61k out, max context 117k, $4.73 at API prices. Chunk 14 dispatched.

@@ -629,7 +629,10 @@ chunk owner settles them and captures before code.
 
 ### Chunk 13 — One validation kit
 
-Status: in progress (w4)
+Status: merged (w4, 8beec5a8)
+Record: 682a775e (capture), ae3cbb5a (13a), dfec2526 (13b), merged 8beec5a8. Kit
+`src/domain/validation/record-shape.ts` (no imports; throw and per-field fallback modes); 7 of the
+9 further guards migrated (carry-in, quantized-doodle wait); src/ net −159 lines; M1 338,937 B.
 Wave: 4
 Depends on: wave 3
 Architecture capture: DRAFT atom `module_record_validation_kit`: the validation kit's place in
@@ -669,7 +672,7 @@ captures before code.
 
 ### Chunk 14 — Lexicon text without internal references
 
-Status: planned
+Status: in progress (w4)
 Wave: 4
 Depends on: wave 3
 Architecture capture: none
