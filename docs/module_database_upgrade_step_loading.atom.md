@@ -1,6 +1,6 @@
 ---
 id: module_database_upgrade_step_loading
-status: DRAFT
+status: REVIEW
 parents:
   - [[req_on_device_storage]]
   - [[rule_earlier_kept_sessions_carried_over]]
@@ -9,7 +9,7 @@ parents:
 dependents: []
 type: MODULE
 layer: ARCHITECTURE
-version: 0.1
+version: 0.2
 human_name: Upgrade Steps Loaded Only When Due
 priority: 2
 tags: [v4.1]
@@ -36,7 +36,7 @@ An open given an explicit list of steps runs it eagerly, as before; without one,
 ## TECHNICAL INTERFACE
 - src/storage/database.ts: `DATABASE_DATA_VERSION = 5` (constant); the migration runner; step 1 `CREATE_STORES`, now exported; `loadProductionMigrations()`, which dynamically imports src/storage/migrations/production-migrations.ts. The port's open options still accept a list of steps, run eagerly; without one, the production steps are loaded on demand.
 - src/storage/migrations/production-migrations.ts (new, loaded only on demand): exports `PRODUCTION_MIGRATIONS` (steps 1 to 5) and statically imports the four step modules (kept-sessions-v2.ts, settings-v3.ts, kept-sessions-v4.ts, presets-and-kept-sessions-v5.ts), whose export shape is unchanged.
-- `migrationsDataVersion` of `PRODUCTION_MIGRATIONS` equals `DATABASE_DATA_VERSION` (unit test); a mismatch at open time fails the open.
+- `migrationsDataVersion` of `PRODUCTION_MIGRATIONS` equals `DATABASE_DATA_VERSION` (unit test); a loaded list that does not reach it throws `MigrationListError`, a defect like `MigrationStepError`: `openStoragePort` rejects rather than giving an unavailable port.
 - A failed import: the port is `unavailable` for the visit; reads are refused with `other`.
 
 ## EXPECTATION

@@ -1,6 +1,6 @@
 ---
 id: module_jam_host_seam
-status: DRAFT
+status: REVIEW
 human_name: Jam Host Seam
 type: MODULE
 version: 0.1
