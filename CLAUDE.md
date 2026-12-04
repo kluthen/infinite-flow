@@ -1,5 +1,25 @@
 # Infinite Flow — agent instructions
 
+## After the split
+
+This app is paused after v4.x ([D637](specs/decisions.md)). The project now lives in three
+repositories: this app, `kluthen/infinite-flow` (public); the library, `kluthen/infinite-flow-lib`
+(private); and the game, `kluthen/infinite-flow-game` (private), where v5 and later go. This
+repository names the two private ones and nothing more: no links to them, nothing copied from them.
+
+- **Frozen copy.** This app keeps its own copy of the library code, `src/domain/`,
+  `src/generation-worker/`, `src/export/midi/` and `src/export/musicxml/`, frozen as at tag
+  `v4.1.0`. It consumes no library package; its atoms are not re-cut and its CONTRACT is not bumped.
+- **Library changes go to the library repository**, never here first. A v4.x fix of this app that
+  needs library code is ported here by hand and recorded by decision in
+  [`specs/decisions.md`](specs/decisions.md).
+- **Never rename the invariants.** The hash-domain strings `'infinite-flow/seventh-chord/v1'`,
+  `'infinite-flow/figure-draw/v1'`, `'infinite-flow/register-window/v1'`,
+  `'infinite-flow/rhythm-change/v1'`, the `pitch-tie`, `harmony-tie` and `rhythm-tie` templates
+  (`src/domain/`), this app's `'infinite-flow/key-suggestion/v1'` (`src/jam/`), and the replay-key
+  prefixes `ifk1.` to `ifk5.` (`src/generation-worker/phrase-replay-key.ts`). A key made by this app
+  replays identically through the library.
+
 ## Music theory: never assume, always correct kindly
 
 The project owner is learning music theory and is a beginner. When you talk with them, never take
