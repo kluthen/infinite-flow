@@ -28,7 +28,7 @@
     "measure:arranger": "vitest run --project measure-sweep --reporter=default arranger-cost",
     "measure:memo-heap": "node --expose-gc scripts/measure-memo-heap.mjs",
     "measure:worker-reply": "node scripts/measure-worker-reply.mjs",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node scripts/precompress-assets.mjs",
     "build:notation-harness": "vite build --config vite.notation-harness.config.ts",
     "build:workspace-harness": "vite build --config vite.workspace-harness.config.ts",
     "build:harnesses": "npm run build:notation-harness && npm run build:workspace-harness",
