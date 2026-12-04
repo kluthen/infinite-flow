@@ -200,7 +200,7 @@ describe('verify-boundaries neutral module, per file', () => {
   test('type-only imports of workspace/, components/ and jam/ pass', () => {
     const probe = [
       "import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'",
-      "export type { KeptSessionsSeam } from '@/components/workspace/workspace-kept-sessions-seam'",
+      "export type { KeptSessionsSeam } from '@/workspace/session/workspace-kept-sessions-seam'",
       "export type JamModeModule = typeof import('@/jam/jam-mode')",
       "import { deepFreeze } from '@/domain/events/deep-freeze'",
     ].join('\n')

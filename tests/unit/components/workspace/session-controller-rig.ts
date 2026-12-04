@@ -18,24 +18,24 @@
  */
 import { shallowReactive, shallowRef, type ShallowRef } from 'vue'
 
-import type { WorkspaceSessionRunnerInput } from '@/components/workspace/create-workspace-session'
+import type { WorkspaceSessionRunnerInput } from '@/workspace/session/create-workspace-session'
 import {
   startWorkspaceSessionRunner,
   type WorkspaceSessionStart,
-} from '@/components/workspace/workspace-session-runner'
-import { createSessionController } from '@/components/workspace/workspace-session-controller'
-import type { HeldModeNoteRoute } from '@/components/workspace/workspace-session-midi'
+} from '@/workspace/session/workspace-session-runner'
+import { createSessionController } from '@/workspace/session/workspace-session-controller'
+import type { HeldModeNoteRoute } from '@/workspace/session/workspace-session-midi'
 import type {
   KeptSessionsSeam,
   SessionController,
   SessionControllerPhase,
   SessionReview,
 } from '@/shared/workspace-session-controller-types'
-import { createIdleLayoutGate, type IdleLayoutGate } from '@/components/workspace/idle-layout-gate'
+import { createIdleLayoutGate, type IdleLayoutGate } from '@/workspace/idle-layout-gate'
 import {
   createWorkspacePregeneration,
   type WorkspacePregenerationFactory,
-} from '@/components/workspace/workspace-pregeneration'
+} from '@/workspace/pregeneration/workspace-pregeneration'
 import { createPregenerationSlot } from '@/composables/generation-session-pregeneration'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import type { NotationError } from '@/notation/notation-error'

@@ -15,7 +15,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 
 import type { MyInstrument } from '@/domain/profile/my-instrument'
-import { checkReloadText } from '@/components/workspace/my-instrument-sessions-copy'
+import { checkReloadText } from '@/workspace/my-instrument-sessions-copy'
 import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 import {
   changesSavedTransposition,

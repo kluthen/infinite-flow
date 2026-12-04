@@ -1,6 +1,6 @@
 /**
  * The harness-only substitute for the workspace's session runner module, swapped in by the
- * `@/components/workspace/workspace-session-runner` alias in vite.workspace-harness.config.ts. It
+ * `@/workspace/session/workspace-session-runner` alias in vite.workspace-harness.config.ts. It
  * starts every runner with the real `startWorkspaceSessionRunner` and keeps the latest one, with
  * its engine clock and the settings in effect (the start's, then each `settings-changed`
  * output's), so `changeSettings` can send the running session the one event no part of the app
@@ -15,7 +15,7 @@ import {
   mutationFlagFor,
   startWorkspaceSessionRunner as startRealRunner,
   type WorkspaceSessionStart,
-} from '../../../src/components/workspace/workspace-session-runner'
+} from '../../../src/workspace/session/workspace-session-runner'
 
 export { mutationFlagFor, type WorkspaceSessionStart }
 

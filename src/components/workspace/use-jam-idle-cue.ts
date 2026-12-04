@@ -28,7 +28,7 @@ import {
   keptDoodleJamCanStart,
   keptPhraseOneShown,
   type FreshJamStartFacts,
-} from './session-action-policy'
+} from '../../workspace/session/session-action-policy'
 import type { KeptDoodlePhraseResult } from './use-kept-doodle-phrase'
 
 /**

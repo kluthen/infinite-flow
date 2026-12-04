@@ -27,8 +27,11 @@ import type {
   SpaceReading,
   YourDataConfirmationKind,
   YourDataForm,
-} from './your-data-copy'
-import { jamKeepsPlayedNotes as jamAmongKeepers, type KeptSessionRow } from './use-kept-sessions'
+} from '../../workspace/your-data-copy'
+import {
+  jamKeepsPlayedNotes as jamAmongKeepers,
+  type KeptSessionRow,
+} from '../../workspace/session/use-kept-sessions'
 import type { PlayerPresets, PresetDeletionOutcome } from './use-player-presets'
 import type {
   SessionController,

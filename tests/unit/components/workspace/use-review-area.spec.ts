@@ -9,8 +9,8 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 
-import { endedSession, openedReview } from '@/components/workspace/session-review-state'
-import { readKeptReviewedSession } from '@/components/workspace/workspace-kept-session-read'
+import { endedSession, openedReview } from '@/workspace/session/session-review-state'
+import { readKeptReviewedSession } from '@/workspace/session/workspace-kept-session-read'
 import type { SessionReview } from '@/shared/workspace-session-controller-types'
 import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'

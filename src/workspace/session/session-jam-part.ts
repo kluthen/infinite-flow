@@ -13,7 +13,7 @@ import type { DoodleReadings } from '@/jam/doodle-controls'
 import type { DoodleSuggestion, SessionDoodle } from '@/session/session-history'
 import { measureSeconds } from '@/session/session-timing'
 import type { AudioTime } from '@/session/session-types'
-import type { ActiveSession } from '@/components/workspace/workspace-session-active'
+import type { ActiveSession } from '@/workspace/session/workspace-session-active'
 
 /**
  * The Jam part of a reviewed session: the doodle (quantized, with its capture tempo, its first

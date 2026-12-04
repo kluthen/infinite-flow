@@ -27,7 +27,7 @@ import {
   transpositionOfCount,
   transpositionValueA11yText,
   transpositionValueText,
-} from './my-instrument-copy'
+} from '../../workspace/my-instrument-copy'
 
 /** The name a my instrument left unnamed is saved under. */
 export const DEFAULT_MY_INSTRUMENT_NAME = 'My instrument'

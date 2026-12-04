@@ -23,7 +23,10 @@ import { computed, onScopeDispose, shallowRef, watch, type ComputedRef } from 'v
 
 import type { SavedDataLoad } from '@/storage-bootstrap'
 import type { SaveFailureKind, SavingState } from '@/storage/save-policy'
-import type { DamagedSessionReports, DamagedSessionsReport } from './workspace-kept-sessions-seam'
+import type {
+  DamagedSessionReports,
+  DamagedSessionsReport,
+} from '../../workspace/session/workspace-kept-sessions-seam'
 
 /** Which notice shows. */
 export type AppNoticeKind =

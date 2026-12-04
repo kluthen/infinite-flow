@@ -1,6 +1,6 @@
 /**
  * The lexicon page's code entry, which only the page's loader
- * (src/components/workspace/load-lexicon-page.ts) imports, and only dynamically: the page, its
+ * (src/workspace/load-lexicon-page.ts) imports, and only dynamically: the page, its
  * visit's state, and the read interface it reads the lexicon's words through. None of it is in
  * the first load.
  */

@@ -140,7 +140,7 @@ const lexiconPageImportPattern = {
   ],
   allowTypeImports: true,
   message:
-    'Only src/components/lexicon/ and its loader (src/components/workspace/load-lexicon-page.ts) may import src/components/lexicon/: the lexicon page stays out of the first load.',
+    'Only src/components/lexicon/ and its loader (src/workspace/load-lexicon-page.ts) may import src/components/lexicon/: the lexicon page stays out of the first load.',
 }
 
 /**
@@ -286,7 +286,7 @@ export default [
       'src/jam/**',
       'src/components/workspace/load-jam-mode.ts',
       'src/components/lexicon/**',
-      'src/components/workspace/load-lexicon-page.ts',
+      'src/workspace/load-lexicon-page.ts',
     ],
     rules: {
       '@typescript-eslint/no-restricted-imports': [
@@ -305,10 +305,7 @@ export default [
     },
   },
   {
-    files: [
-      'src/components/lexicon/**/*.{js,mjs,ts,vue}',
-      'src/components/workspace/load-lexicon-page.ts',
-    ],
+    files: ['src/components/lexicon/**/*.{js,mjs,ts,vue}', 'src/workspace/load-lexicon-page.ts'],
     rules: {
       '@typescript-eslint/no-restricted-imports': ['error', { patterns: [jamImportPattern] }],
     },

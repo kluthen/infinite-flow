@@ -20,7 +20,7 @@ import {
   type KeptDoodlePhraseSeams,
   type WorkspaceKeptDoodlePhrase,
 } from './use-kept-doodle-phrase'
-import type { WorkspacePregeneration } from './workspace-pregeneration-queue'
+import type { WorkspacePregeneration } from '../../workspace/pregeneration/workspace-pregeneration-queue'
 
 /** What the workspace's hold on Jam's queue reads, every reading current (reactive in the shell). */
 // @spec-link [[rule_jam_pregeneration_only_for_kept_doodle]]

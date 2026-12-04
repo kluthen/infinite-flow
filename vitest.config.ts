@@ -37,8 +37,15 @@ import { sharedViteConfig } from './vite.shared.ts'
  * `SEVENTH-CENSUS`, the M3 table) reach its log whoever runs it: an AI agent's environment
  * otherwise picks a reporter that hides the console output of passing tests.
  */
-/** The unit-test folders (and the one file) whose specs mount Vue components, run in `jsdom`. */
-const UNIT_DOM_FOLDERS = ['tests/unit/components/**/*.spec.ts', 'tests/unit/App.spec.ts']
+/**
+ * The unit-test folders (and the one file) whose specs mount Vue components or reach the browser
+ * through the application layer, run in `jsdom`.
+ */
+const UNIT_DOM_FOLDERS = [
+  'tests/unit/components/**/*.spec.ts',
+  'tests/unit/workspace/**/*.spec.ts',
+  'tests/unit/App.spec.ts',
+]
 
 export default mergeConfig(
   sharedViteConfig(),

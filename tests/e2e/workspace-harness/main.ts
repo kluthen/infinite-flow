@@ -2,7 +2,7 @@
  * The workspace-session e2e harness entry point: mounts the real production `App` tree (App.vue ->
  * WorkspaceShell.vue -> the real ControlPanel/ScorePanel/PhraseScore components), exactly as
  * src/main.ts does, except `App.vue`'s workspace session is built by `composeWorkspaceSession`
- * (the DI seam in src/components/workspace/create-workspace-session.ts) with deterministic seams
+ * (the DI seam in src/workspace/session/create-workspace-session.ts) with deterministic seams
  * wrapped around the real worker-backed generation client, injected through App.vue's documented
  * `WORKSPACE_SESSION_FACTORY` provide/inject point -- never a test branch inside src/ itself:
  *
@@ -53,7 +53,7 @@
  * - the session controller (session-controller-seams.ts): the workspace's own controller, kept as
  *   the app builds it, its state read as plain JSON by `session.state()`;
  * - the session runner (session-runner-seam.ts, through the
- *   `@/components/workspace/workspace-session-runner` alias): the real runner, the latest kept so
+ *   `@/workspace/session/workspace-session-runner` alias): the real runner, the latest kept so
  *   `session.changeSettings()` can send it an automatic settings change;
  * - every `generate` call's settings (`generationRequests`), in call order, so a spec can tell
  *   which settings a phrase was generated with (the instrument profile its intent carries
@@ -119,7 +119,7 @@ import {
   WORKSPACE_SESSION_FACTORY,
   composeWorkspaceSession,
   type WorkspaceSession,
-} from '../../../src/components/workspace/create-workspace-session'
+} from '../../../src/workspace/session/create-workspace-session'
 import type { WorkspaceSessionResult } from '../../../src/composables/workspace-session-result'
 import { CHORD_FAMILY_IDS, CHORD_FAMILY_LEVEL_IDS } from '../../../src/domain/chords/chord-families'
 import type { GenerationIntent } from '../../../src/domain/generation/generation-intent'
@@ -136,12 +136,12 @@ import {
   GenerationCancelledError,
   createGenerationWorkerClient,
 } from '../../../src/generation-worker/generation-worker-client'
-import { createBrowserViewportWidth } from '../../../src/components/workspace/browser-viewport-width'
+import { createBrowserViewportWidth } from '../../../src/workspace/browser-viewport-width'
 import {
   pregenerationPolicyFromSearch,
   prewarmPolicyFromSearch,
   type WorkspacePregenerationPolicy,
-} from '../../../src/components/workspace/prewarm-policy'
+} from '../../../src/workspace/prewarm-policy'
 import {
   bindHarnessAudioStart,
   createHarnessAudio,

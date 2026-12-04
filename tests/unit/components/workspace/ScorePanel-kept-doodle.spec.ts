@@ -14,7 +14,7 @@ import { defineComponent, h, shallowReactive } from 'vue'
 
 import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import type { IdlePhraseState } from '@/composables/generation-session-types'
 import type {
   KeptDoodlePhraseResult,

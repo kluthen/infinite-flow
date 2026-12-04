@@ -36,7 +36,7 @@ import {
   loadPresetSheet,
   type PresetSheetOpening,
   type PresetSheetProps,
-} from './load-preset-sheet'
+} from '../../workspace/load-preset-sheet'
 import {
   usePlayerPresets,
   type PlayerPresets,

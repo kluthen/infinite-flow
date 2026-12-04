@@ -8,7 +8,7 @@ import { expect } from 'vitest'
 import { defineComponent, h, type PropType } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import { TOO_WIDE } from '../../composables/fake-staff-fit'
 import { PHRASE_SCORE_STUB, type TestWorkspace } from './test-workspace'
 import { provideSaveSettings } from './recording-save-settings'

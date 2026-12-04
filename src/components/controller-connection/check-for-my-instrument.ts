@@ -5,11 +5,7 @@
  * words of its confirmation (screens/controller-connection/handoff.md, States: Use for my
  * instrument). Loaded with the connection sheet, never in the entry chunk.
  */
-import {
-  noteName,
-  intervalNameText,
-  soundingC4Name,
-} from '@/components/workspace/my-instrument-copy'
+import { noteName, intervalNameText, soundingC4Name } from '@/workspace/my-instrument-copy'
 import { judgeTranspositionCheck } from '@/domain/controller-check/transposition-check'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import { MY_INSTRUMENT_ID } from '@/domain/profile/instrument-profiles'

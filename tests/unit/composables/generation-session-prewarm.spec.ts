@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { prewarmPolicyFromSearch } from '@/components/workspace/prewarm-policy'
+import { prewarmPolicyFromSearch } from '@/workspace/prewarm-policy'
 import {
   doodlePrewarmControls,
   FIRST_VISIT_RHYTHM_VALUES,

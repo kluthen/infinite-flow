@@ -382,9 +382,9 @@ describe("eslint.config.js keeps Jam's code (src/jam/) behind its loader", () =>
 
 describe('eslint.config.js keeps the lexicon page (src/components/lexicon/) behind its loader', () => {
   const pageOutsideItsLoader =
-    /Only src\/components\/lexicon\/ and its loader \(src\/components\/workspace\/load-lexicon-page\.ts\) may import src\/components\/lexicon\/: the lexicon page stays out of the first load\./
+    /Only src\/components\/lexicon\/ and its loader \(src\/workspace\/load-lexicon-page\.ts\) may import src\/components\/lexicon\/: the lexicon page stays out of the first load\./
 
-  const loaderPath = 'components/workspace/load-lexicon-page.ts'
+  const loaderPath = 'workspace/load-lexicon-page.ts'
   const pageImports: readonly { readonly from: string; readonly statement: string }[] = [
     {
       from: 'components/workspace/x.ts',

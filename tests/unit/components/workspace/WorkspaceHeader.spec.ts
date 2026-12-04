@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 
 import WorkspaceHeader from '@/components/workspace/WorkspaceHeader.vue'
-import { APP_COMMIT } from '@/components/workspace/build-id'
+import { APP_COMMIT } from '@/workspace/build-id'
 import type { GenerationSession } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import { OFF_CHORD_FAMILIES } from '@/domain/chords/chord-families'

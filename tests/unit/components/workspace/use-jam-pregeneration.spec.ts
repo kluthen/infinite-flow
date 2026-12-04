@@ -11,7 +11,7 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, shallowRef, watch, type EffectScope } from 'vue'
 
-import { createIdleLayoutGate } from '@/components/workspace/idle-layout-gate'
+import { createIdleLayoutGate } from '@/workspace/idle-layout-gate'
 import {
   createJamPregeneration,
   type JamPregenerationLoader,

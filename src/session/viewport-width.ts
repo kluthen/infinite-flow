@@ -4,7 +4,7 @@
  * each phrase is generated, so the phrase takes the note density that width gives at that moment,
  * and subscribes to its crossings so the controls and the unsupported-rhythm block follow the
  * window at Idle. Production supplies a `matchMedia`-backed provider
- * (`src/components/workspace/browser-viewport-width.ts`); a test supplies a fake it moves by hand.
+ * (`src/workspace/browser-viewport-width.ts`); a test supplies a fake it moves by hand.
  */
 
 /** Where the window stands against `bp-tablet-landscape`, read now or on each crossing. */

@@ -27,8 +27,8 @@ import type {
 } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
-import { loadMyInstrumentSheet } from './load-my-instrument-sheet'
-import type { MyInstrumentSheetProps } from './my-instrument-sheet-opening'
+import { loadMyInstrumentSheet } from '../../workspace/load-my-instrument-sheet'
+import type { MyInstrumentSheetProps } from '../../workspace/my-instrument-sheet-opening'
 import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 /**

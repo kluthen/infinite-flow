@@ -10,13 +10,13 @@
  */
 import { shallowReactive, shallowRef, type ShallowRef } from 'vue'
 
-import { createIdleLayoutGate } from '@/components/workspace/idle-layout-gate'
+import { createIdleLayoutGate } from '@/workspace/idle-layout-gate'
 import {
   createJamPregeneration,
   type JamPregenerationFacts,
 } from '@/components/workspace/jam-pregeneration'
 import type { KeptDoodlePhraseResult } from '@/components/workspace/use-kept-doodle-phrase'
-import type { WorkspacePregeneration } from '@/components/workspace/workspace-pregeneration'
+import type { WorkspacePregeneration } from '@/workspace/pregeneration/workspace-pregeneration'
 import {
   createPregenerationSlot,
   type PregenerationSlot,

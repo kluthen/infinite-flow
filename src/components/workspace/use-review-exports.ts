@@ -26,13 +26,13 @@ import {
   playedNotesFileHoldsNote,
   playedNotesUnavailable,
   type PlayedNotesJam,
-} from './played-notes-availability'
+} from '../../workspace/played-notes-availability'
 import {
   exportGeneratedNotes,
   exportPlayedNotes,
   type PlayedNotesExportRequest,
   type ReviewExportPorts,
-} from './review-export'
+} from '../../workspace/review-export'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import { settledJamCode } from './use-review-jam-code'
 import type { ReviewHost } from './use-review-host'

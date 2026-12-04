@@ -26,14 +26,14 @@ import type { WindowShapeReading } from '@/session/session-browser-ports'
 import type { PregenerationStart } from '@/session/session-pregeneration'
 import type { SessionSettings } from '@/session/session-types'
 import { SETTINGS_MUTATION_OFF } from '@/session/settings-mutation'
-import type { IdleLayoutPort } from './idle-layout-gate'
+import type { IdleLayoutPort } from '../../workspace/idle-layout-gate'
 import type { KeptDoodlePhraseResult } from './use-kept-doodle-phrase'
-import type { StaffFitPlanner } from './workspace-session-controller-seams'
+import type { StaffFitPlanner } from '../../workspace/session/workspace-session-controller-seams'
 import {
   createPregenerationQueue,
   type PregenerationWorkspaceSeams,
   type WorkspacePregeneration,
-} from './workspace-pregeneration-queue'
+} from '../../workspace/pregeneration/workspace-pregeneration-queue'
 
 /**
  * What Jam's queue reads of the workspace besides Jam's phrase 1, every reading current: Jam mode

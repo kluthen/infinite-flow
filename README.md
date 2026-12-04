@@ -163,7 +163,7 @@ build, may name their types. `npm run verify:boundaries` checks both rules by re
   `lexicon-text.ts`, `lexicon-text-view.ts`), its words (`lexicon-page-copy.ts`) and the visit's
   state (`lexicon-page-state.ts`). It reads the lexicon only through `src/lexicon/`'s read
   interface. Its code entry `lexicon-page-module.ts` is imported only by its loader,
-  `src/components/workspace/load-lexicon-page.ts`, dynamically, with the words'
+  `src/workspace/load-lexicon-page.ts`, dynamically, with the words'
   `virtual:lexicon-words`; nothing else imports `src/components/lexicon/` statically (enforced by
   ESLint, as for `src/jam/`), and none of it is in the first load (`npm run verify:boundaries`).
   The workspace's side, in the first load, is the footer's `Lexicon`, the page's host
@@ -232,16 +232,18 @@ build, may name their types. `npm run verify:boundaries` checks both rules by re
   player's choices with the settings saver's pure helpers (`generation-session-control-actions.ts`
   imports `chosenControlChanges` and `sameSelection` from `src/storage/settings-saver.ts`), and a
   few modules name storage types.
+- `src/workspace/` — the application layer: `src/workspace/session/` holds the root session
+  composition (`create-workspace-session.ts`, its types in `workspace-session-types.ts` and
+  `workspace-session-dependencies.ts`), the count-in display (`count-in-display.ts`, which reads
+  its beat times from `src/audio/`'s click plan) and the session controller
+  (`workspace-session-controller.ts`, loaded as its own chunk together with the sibling modules it
+  is split into, with `workspace-session-runner.ts`, its runner starter, with the player's
+  `Vary settings` and `Tension across phrases` choices); `src/workspace/pregeneration/` the Idle
+  pregeneration; `src/workspace/` itself the `matchMedia` width provider
+  (`browser-viewport-width.ts`), the session's browser adapters (`browser-*.ts`) and the loaders of
+  the on-demand parts.
 - `src/components/**` — Vue presentation components, props-in/events-out; `src/components/workspace/`
-  holds the root session composition (`create-workspace-session.ts`, its types in
-  `workspace-session-types.ts` and `workspace-session-dependencies.ts`, with the `matchMedia` width
-  provider in `browser-viewport-width.ts` and the session's browser adapters in `browser-*.ts`),
-  the count-in display (`count-in-display.ts`, which reads its beat times from `src/audio/`'s
-  click plan),
-  the session controller (`workspace-session-controller.ts`, loaded as its own chunk together
-  with the sibling modules it is split into, with `workspace-session-runner.ts`, its runner starter, with the player's `Vary settings` and
-  `Tension across phrases` choices) and the
-  workspace component tree, the session action, cue row, audio mix and header `controller-status`
+  holds the workspace component tree, the session action, cue row, audio mix and header `controller-status`
   included (see [`docs/phrase-workspace.md`](docs/phrase-workspace.md));
   `src/components/controller-connection/` holds the connection sheet, loaded as its own chunk
   (`load-connection-sheet.ts` is its sole importer), with its pure reducer, its view data and the

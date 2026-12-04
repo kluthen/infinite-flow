@@ -10,13 +10,13 @@
 import { shallowReactive, shallowRef, type ShallowRef } from 'vue'
 import { expect } from 'vitest'
 
-import { createIdleLayoutGate, type IdleLayoutGate } from '@/components/workspace/idle-layout-gate'
-import type { WorkspacePregenerationPolicy } from '@/components/workspace/prewarm-policy'
+import { createIdleLayoutGate, type IdleLayoutGate } from '@/workspace/idle-layout-gate'
+import type { WorkspacePregenerationPolicy } from '@/workspace/prewarm-policy'
 import {
   createWorkspacePregeneration,
   type WorkspacePregeneration,
-} from '@/components/workspace/workspace-pregeneration'
-import type { LockAndGroupsChoices } from '@/components/workspace/workspace-session-lock-choices'
+} from '@/workspace/pregeneration/workspace-pregeneration'
+import type { LockAndGroupsChoices } from '@/workspace/session/workspace-session-lock-choices'
 import {
   createPregenerationSlot,
   type PregenerationSlot,

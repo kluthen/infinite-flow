@@ -21,10 +21,14 @@ import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { SettingChanges } from '@/storage/settings-saver'
 import MixPartSwitch from './MixPartSwitch.vue'
 import MixVolumeButton from './MixVolumeButton.vue'
-import type { MixVolumePopover } from './mix-volume-popover'
-import { createPartLightTracker, DARK_PART_LIGHTS, type PartLights } from './part-lights'
-import { injectSaveSettings } from './save-settings-injection'
-import type { FramePort } from './workspace-session-controller-seams'
+import type { MixVolumePopover } from '../../workspace/mix-volume-popover'
+import {
+  createPartLightTracker,
+  DARK_PART_LIGHTS,
+  type PartLights,
+} from '../../workspace/part-lights'
+import { injectSaveSettings } from '../../workspace/save-settings-injection'
+import type { FramePort } from '../../workspace/session/workspace-session-controller-seams'
 
 const props = withDefaults(
   defineProps<{

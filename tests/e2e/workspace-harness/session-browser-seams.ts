@@ -9,9 +9,9 @@
  * so is the page leaving, so a real reload or close marks the page as going away (the fake page
  * visibility does not follow it: a spec hides the page itself to end a session then).
  */
-import { createBrowserPageActivation } from '../../../src/components/workspace/browser-page-activation'
-import { createBrowserPageLeaving } from '../../../src/components/workspace/browser-page-visibility'
-import { createBrowserWindowShape } from '../../../src/components/workspace/browser-window-shape'
+import { createBrowserPageActivation } from '../../../src/workspace/browser-page-activation'
+import { createBrowserPageLeaving } from '../../../src/workspace/browser-page-visibility'
+import { createBrowserWindowShape } from '../../../src/workspace/browser-window-shape'
 import type { SessionBrowserPorts } from '../../../src/session/session-browser-ports'
 import {
   createFakeOrientationLock,

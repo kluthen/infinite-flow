@@ -9,7 +9,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 
-import type { LoadedLexiconPage } from '@/components/workspace/load-lexicon-page'
+import type { LoadedLexiconPage } from '@/workspace/load-lexicon-page'
 import { useLexiconPage, type LexiconPageHost } from '@/components/workspace/use-lexicon-page'
 import { createLexiconReader } from '@/lexicon'
 

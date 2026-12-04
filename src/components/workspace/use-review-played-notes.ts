@@ -11,7 +11,7 @@
 import { computed, shallowRef, watch, type ComputedRef, type ShallowRef } from 'vue'
 
 import type { SaveSettings } from '@/storage/settings-saver'
-import { jamKeepsPlayedNotes } from './use-kept-sessions'
+import { jamKeepsPlayedNotes } from '../../workspace/session/use-kept-sessions'
 import {
   runSessionToolConfirmation,
   type SessionToolConfirmation,

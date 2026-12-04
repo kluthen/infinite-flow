@@ -31,12 +31,15 @@ import type { JamStaffState } from '@/jam/jam-view-types'
 import type { KeptDoodlePhraseView } from './use-kept-doodle-phrase'
 import type { ControllerStatusForm } from '@/midi/controller-status'
 import { APP_VERSION } from '@/storage/app-version'
-import { APP_COMMIT } from './build-id'
+import { APP_COMMIT } from '../../workspace/build-id'
 import ControllerStatus from './ControllerStatus.vue'
 import ModeSwitch from './ModeSwitch.vue'
 import ThemeControl from './ThemeControl.vue'
-import { phraseActionDisabled, primaryHeaderAction } from './session-action-policy'
-import { sheetCloseFocusTarget } from './sheet-close-focus'
+import {
+  phraseActionDisabled,
+  primaryHeaderAction,
+} from '../../workspace/session/session-action-policy'
+import { sheetCloseFocusTarget } from '../../workspace/sheet-close-focus'
 import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { WorkspaceMode, WorkspaceModeView } from './use-workspace-mode'
 import { JAM_NEEDS_CONTROLLER_ID, JAM_NOTICE_ID } from '@/workspace/jam-cue-ids'

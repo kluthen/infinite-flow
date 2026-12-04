@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 
 import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import type { FreshJamStartFacts } from '@/components/workspace/session-action-policy'
+import type { FreshJamStartFacts } from '@/workspace/session/session-action-policy'
 import {
   useJamIdleCue,
   type JamCueSettings,

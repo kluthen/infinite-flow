@@ -9,7 +9,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import MixControls from '@/components/workspace/MixControls.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import { themeDesign, themeMixTokens, transportRig } from '../../audio/transport-rig'
 import { provideSaveSettings, recordingSaveSettings } from './recording-save-settings'
 

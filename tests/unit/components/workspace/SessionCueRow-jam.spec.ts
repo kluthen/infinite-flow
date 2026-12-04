@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 import SessionCueRow from '@/components/workspace/SessionCueRow.vue'
 import { jamCuePartOf, type JamSessionCue } from '@/components/workspace/jam-session-cue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import { JAM_NEEDS_CONTROLLER_ID } from '@/workspace/jam-cue-ids'
 import type { JamCue } from '@/components/workspace/use-jam-idle-cue'
 import JamCapture from '@/jam/JamCapture.vue'

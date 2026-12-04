@@ -25,7 +25,7 @@ import {
 import type { MyInstrumentSessions } from '@/composables/use-generation-session'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import NoteStepper from './NoteStepper.vue'
-import { noteName } from './my-instrument-copy'
+import { noteName } from '../../workspace/my-instrument-copy'
 import {
   DELETE_FAILED_LINE,
   deleteConfirmationText,
@@ -33,7 +33,7 @@ import {
   eraseWarningText,
   keepSessionHint,
   reloadToChangeText,
-} from './my-instrument-sessions-copy'
+} from '../../workspace/my-instrument-sessions-copy'
 import { useMyInstrumentForm, type MyInstrumentFormStart } from './use-my-instrument'
 import {
   useMyInstrumentConfirmations,

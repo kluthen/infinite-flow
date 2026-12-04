@@ -25,10 +25,10 @@ import {
   type ReviewConfirmationSheetComponent,
 } from '@/components/review/load-review-panel'
 import SessionList from '@/components/review/SessionList.vue'
-import { browserReviewExportPorts, type ReviewExportPorts } from './review-export'
-import { useReviewAreaFocus, type ReviewAreaLevels } from './review-area-focus'
+import { browserReviewExportPorts, type ReviewExportPorts } from '../../workspace/review-export'
+import { useReviewAreaFocus, type ReviewAreaLevels } from '../../workspace/review-area-focus'
 import { injectReviewJamPorts } from './review-jam-ports'
-import { injectSaveSettings } from './save-settings-injection'
+import { injectSaveSettings } from '../../workspace/save-settings-injection'
 import { useReviewArea } from './use-review-area'
 import { useReviewDoodleTools } from './use-review-doodle-tools'
 import { useReviewJamCode } from './use-review-jam-code'

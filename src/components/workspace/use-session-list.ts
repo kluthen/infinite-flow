@@ -9,7 +9,7 @@
  */
 import { computed, type ComputedRef } from 'vue'
 
-import type { KeptSessionRow } from './use-kept-sessions'
+import type { KeptSessionRow } from '../../workspace/session/use-kept-sessions'
 import type { SessionToolConfirmation } from './use-review-session-tools'
 import type { SessionController, SessionOpening } from '@/shared/workspace-session-controller-types'
 

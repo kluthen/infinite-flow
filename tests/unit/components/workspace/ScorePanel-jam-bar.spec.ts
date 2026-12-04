@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import type { JamBarView } from '@/components/workspace/use-jam-bar'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'
 import { transportRig } from '../../audio/transport-rig'

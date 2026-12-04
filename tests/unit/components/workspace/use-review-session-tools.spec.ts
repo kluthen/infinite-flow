@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 
 import { sessionDate } from '@/components/review/session-date'
-import { reviewConfirmationCopy } from '@/components/workspace/review-confirmation-copy'
+import { reviewConfirmationCopy } from '@/workspace/review-confirmation-copy'
 import type { SessionReview } from '@/shared/workspace-session-controller-types'
 import { recordedRecords } from '../review/review-fixtures'
 import {

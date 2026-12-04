@@ -34,7 +34,7 @@ import { useJamPregeneration } from './use-jam-pregeneration'
 import { useKeptDoodleJam, type WorkspaceKeptDoodleJam } from './use-kept-doodle-jam'
 import { useJamPortsAndBar, type JamBarView } from './use-jam-bar'
 import type { WorkspaceReviewJamPorts } from './workspace-review-jam-ports'
-import type { FreshJamStartFacts } from './session-action-policy'
+import type { FreshJamStartFacts } from '../../workspace/session/session-action-policy'
 
 /**
  * What the Jam host reaches: the shell's readings (as the seam is given them, but the mode's own

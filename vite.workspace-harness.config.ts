@@ -83,7 +83,7 @@ export default mergeConfig(
         // the latest one kept so `session.changeSettings()` can send it an automatic settings
         // change (see session-runner-seam.ts), which no part of the app sends yet.
         {
-          find: '@/components/workspace/workspace-session-runner',
+          find: '@/workspace/session/workspace-session-runner',
           replacement: seam('session-runner-seam.ts'),
         },
       ],

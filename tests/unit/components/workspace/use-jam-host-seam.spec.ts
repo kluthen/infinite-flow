@@ -17,7 +17,7 @@ import type { AudioTransport } from '@/audio/audio-transport'
 import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import type { JamModeModule } from '@/components/workspace/load-jam-mode'
 import { injectReviewJamPorts, type ReviewJamPorts } from '@/components/workspace/review-jam-ports'
-import { SAVE_SETTINGS } from '@/components/workspace/save-settings-injection'
+import { SAVE_SETTINGS } from '@/workspace/save-settings-injection'
 import type { JamHost, JamHostDependencies } from '@/components/workspace/use-jam-host'
 import {
   useJamHostSeam,

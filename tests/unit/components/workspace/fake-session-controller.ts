@@ -14,7 +14,7 @@
 import { shallowReactive } from 'vue'
 import { vi, type Mock } from 'vitest'
 
-import { withoutPlayedNotes } from '@/components/workspace/session-review-state'
+import { withoutPlayedNotes } from '@/workspace/session/session-review-state'
 import type {
   KeepPlayedNotesSwitch,
   MostRecentSession,
@@ -27,7 +27,7 @@ import type {
   SessionKeeping,
   SessionReview,
 } from '@/shared/workspace-session-controller-types'
-import type { StalePhrasePrompt } from '@/components/workspace/workspace-stale-phrase'
+import type { StalePhrasePrompt } from '@/workspace/session/workspace-stale-phrase'
 import { presetLabel } from '@/domain/controls/preset-label'
 import { getInstrumentProfile } from '@/domain/generation/generation-intent'
 import type { RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
