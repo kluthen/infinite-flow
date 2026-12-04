@@ -118,9 +118,10 @@ function fakeUseJamHost(deps: JamHostDependencies): JamHost {
   return host
 }
 
-/** Jam's code entry's stand-in: a view for Jam mode and the host's factory. */
+/** Jam's code entry's stand-in: a view for Jam mode, the kept doodle's staff and the host's factory. */
 const JAM_MODULE = {
   JamWorkspace: { name: 'JamWorkspaceStub', render: () => h('div') },
+  KeptDoodleStaff: { name: 'KeptDoodleStaffStub', render: () => h('div') },
   useJamHost: fakeUseJamHost,
 } as unknown as JamModeModule
 
@@ -305,6 +306,7 @@ describe("useJamHostSeam: Jam's host", () => {
     expect(seam.doodleKept()).toBe(false)
     expect(() => seam.startJam()).toThrow("before Jam's code loaded")
     expect(seam.keptPhraseView.value).toBeNull()
+    expect(seam.keptDoodleStaff.value).toBeNull()
     expect(seam.jamNoticeShown.value).toBe(false)
     expect(seam.freshJamCue.value).toBeNull()
     expect(seam.jamViewProps.value).toBeNull()
@@ -389,6 +391,16 @@ describe("useJamHostSeam: Jam's host", () => {
     expect(seam.meaningOf(62)).toBe('start')
     expect(seam.jamViewProps.value).toEqual({ tonalCenter: 'G' })
     expect(seam.jamBar.value).toEqual({ component: 'JamBar' })
+  })
+
+  it("hands the kept doodle's staff from Jam's loaded code once the host is made, none before", async () => {
+    const rig = seamRig()
+    expect(rig.seam.keptDoodleStaff.value).toBeNull()
+    const loading = rig.ports.load()
+    expect(rig.seam.keptDoodleStaff.value).toBeNull()
+    loader.resolve?.(JAM_MODULE)
+    await loading
+    expect(rig.seam.keptDoodleStaff.value).toBe(JAM_MODULE.KeptDoodleStaff)
   })
 
   it("stops the host's effects as the shell unmounts", async () => {

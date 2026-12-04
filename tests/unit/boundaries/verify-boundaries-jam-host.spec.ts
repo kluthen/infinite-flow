@@ -65,6 +65,7 @@ describe("verify-boundaries Jam's host's first-load boundary over the build's mo
         'src/components/workspace/WorkspaceShell.vue',
         'src/components/workspace/use-jam-idle-cue.ts',
         'src/components/workspace/workspace-review-jam-ports.ts',
+        'src/components/workspace/KeptDoodleStaff.vue',
       ],
       ['src/jam/jam-mode.ts', 'src/components/workspace/use-jam-host.ts'],
     )
@@ -74,6 +75,7 @@ describe("verify-boundaries Jam's host's first-load boundary over the build's mo
         chunk: 'assets/shared-b2.js',
         module: 'src/components/workspace/workspace-review-jam-ports.ts',
       },
+      { chunk: 'assets/shared-b2.js', module: 'src/components/workspace/KeptDoodleStaff.vue' },
     ])
   })
 })

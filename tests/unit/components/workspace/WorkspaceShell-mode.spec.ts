@@ -19,6 +19,7 @@ import ControlPanel from '@/components/controls/ControlPanel.vue'
 import ConnectionSheet from '@/components/controller-connection/ConnectionSheet.vue'
 import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
 import type { JamModeModule } from '@/components/workspace/load-jam-mode'
+import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
 import JamControls from '@/jam/JamControls.vue'
 import { createJamSettings, jamFigureLevels, jamGenerationControls } from '@/jam/jam-settings'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
@@ -55,11 +56,13 @@ const retryNotation = vi.fn()
 /**
  * A stand-in for Jam's code entry: a view whose root is its own staff viewport, which takes Jam's
  * props, reports a notation error on its button and exposes `retryNotation()`; and Jam's own
- * settings, controls, kept doodle and tap tempo, and the workspace's Jam host, the real ones.
+ * settings, controls, kept doodle and tap tempo, the kept doodle's staff, and the workspace's Jam
+ * host, the real ones.
  */
 const FAKE_JAM_MODULE = {
   useJamHost,
   JamControls,
+  KeptDoodleStaff,
   createJamSettings,
   jamFigureLevels,
   jamGenerationControls,

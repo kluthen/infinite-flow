@@ -12,6 +12,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, shallowReactive } from 'vue'
 
+import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
 import type { IdlePhraseState } from '@/composables/generation-session-types'
@@ -93,6 +94,7 @@ function mountPanel(
       matchesPhoneLayout: () => false,
       jamView: JamViewStub,
       keptPhrase: phrase.view,
+      keptDoodleStaff: KeptDoodleStaff,
       keptStartMarker,
     },
     global: { stubs: { PhraseScore: PHRASE_SCORE_STUB }, provide: provideSaveSettings() },

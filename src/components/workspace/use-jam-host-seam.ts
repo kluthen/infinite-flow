@@ -95,6 +95,8 @@ export interface JamHostSeam {
   readonly startJam: () => void
   /** Jam's phrase 1 written from the kept doodle, while Jam mode shows; null otherwise. */
   readonly keptPhraseView: ComputedRef<KeptDoodlePhraseView | null>
+  /** Jam's staff for the kept doodle's phrase 1, from Jam's loaded code; null before the host. */
+  readonly keptDoodleStaff: ComputedRef<JamModeModule['KeptDoodleStaff'] | null>
   /** Jam's staff shows `jam-notice`. */
   readonly jamNoticeShown: ComputedRef<boolean>
   /** The cue row's Jam parts, phase and part while a fresh Jam runs; null otherwise. */
@@ -141,7 +143,7 @@ export function useJamHostSeam(deps: JamHostSeamDependencies): JamHostSeam {
   const scope = effectScope()
   const host = shallowRef<JamHost | null>(null)
   /** Jam's code the host was made from; null before. */
-  let hostModule: JamModeModule | null = null
+  const hostModule = shallowRef<JamModeModule | null>(null)
   const saveSettings = injectSaveSettings()
 
   /** The Loading of Jam's phrase 1 from the kept doodle runs (never before the host). */
@@ -171,7 +173,7 @@ export function useJamHostSeam(deps: JamHostSeamDependencies): JamHostSeam {
       }),
     )
     if (made === undefined) throw new Error("jam host seam: the shell's scope has stopped")
-    hostModule = loaded
+    hostModule.value = loaded
     host.value = made
   }
 
@@ -216,7 +218,7 @@ export function useJamHostSeam(deps: JamHostSeamDependencies): JamHostSeam {
     jamAgain: (reviewed) => requireHost('Jam again on this doodle').ports.jamAgain(reviewed),
     // No doodle can be kept before Jam's code loads, so there is nothing to decline.
     declined: (sessionKey) => host.value?.ports.declined(sessionKey),
-    loaded: () => (host.value === null ? null : hostModule),
+    loaded: () => (host.value === null ? null : hostModule.value),
     load: loadJamHost,
   }
   provide(REVIEW_JAM_PORTS, ports)
@@ -239,6 +241,9 @@ export function useJamHostSeam(deps: JamHostSeamDependencies): JamHostSeam {
     doodleKept: () => (host.value?.keptDoodle.kept.value ?? null) !== null,
     startJam: () => requireHost('Start Jam').keptDoodleJam.start(),
     keptPhraseView: computed(() => host.value?.keptPhrase.view.value ?? null),
+    keptDoodleStaff: computed(() =>
+      host.value === null ? null : (hostModule.value?.KeptDoodleStaff ?? null),
+    ),
     jamNoticeShown: computed(() => host.value?.freshJam.noticeShown.value ?? false),
     freshJamCue: computed(() => host.value?.freshJam.cue.value ?? null),
     jamViewProps: computed(() => host.value?.jamViewProps.value ?? null),

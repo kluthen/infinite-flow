@@ -696,6 +696,7 @@ const jamHostModules = [
   'src/components/workspace/use-tap-tempo-host.ts',
   'src/components/workspace/jam-session-cue.ts',
   'src/components/workspace/workspace-review-jam-ports.ts',
+  'src/components/workspace/KeptDoodleStaff.vue',
 ]
 
 /**

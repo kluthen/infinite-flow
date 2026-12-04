@@ -298,6 +298,7 @@ const {
   doodleKept,
   startJam,
   keptPhraseView,
+  keptDoodleStaff,
   jamNoticeShown,
   freshJamCue,
   jamViewProps,
@@ -633,6 +634,7 @@ const controlPanelActions = useControlPanelActions(props.session)
         :jam-cue="jamCue"
         :jam-session="freshJamCue"
         :kept-phrase="keptPhraseView"
+        :kept-doodle-staff="keptDoodleStaff"
         :kept-start-marker="keptStartMarker"
         :jam-bar="jamBar"
         @jam-staff-state="setJamStaffState"

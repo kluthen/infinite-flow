@@ -37,8 +37,9 @@
  * (`jamCue`) and a fresh Jam's cue row parts and phase (`jamSession`) as they are. The score title,
  * which also names the staff frame, follows the mode shown: `Jam` while Jam's view shows, else
  * `Four-measure phrase` (while Jam's code loads too). While Jam mode shows it also mounts Jam's
- * staff for phrase 1 written from the kept doodle (./KeptDoodleStaff.vue, `keptPhrase`, its start
- * marker `keptStartMarker`), after the
+ * staff for phrase 1 written from the kept doodle (`keptDoodleStaff`, ./KeptDoodleStaff.vue, which
+ * Jam's loaded code hands, so it stays out of the first load; `keptPhrase`, its start marker
+ * `keptStartMarker`), after the
  * session's viewport: while a doodle is kept it takes Jam's view's place in sight (Jam's view out
  * of sight and inert, still mounted), out of sight under the Review and while a session's staff
  * shows; with none kept it is out of sight and inert and Jam's view shows as before. In Jam mode
@@ -81,7 +82,7 @@ import { idleStaffFrameClass } from './idle-staff-frame'
 import type { MixVolumePopover } from './mix-volume-popover'
 import type { ReviewExportPorts } from './review-export'
 import { useReviewHost } from './use-review-host'
-import KeptDoodleStaff from './KeptDoodleStaff.vue'
+import type KeptDoodleStaff from './KeptDoodleStaff.vue'
 import type { KeptDoodlePhraseView } from './use-kept-doodle-phrase'
 import type { JamBarView } from './use-jam-bar'
 import { injectSaveSettings } from './save-settings-injection'
@@ -137,6 +138,11 @@ const props = withDefaults(
     jamSession?: JamSessionCue | null
     /** Jam's phrase 1 from the kept doodle while Jam mode shows; null (the default) otherwise. */
     keptPhrase?: KeptDoodlePhraseView | null
+    /**
+     * Jam's staff for the kept doodle's phrase 1 (./KeptDoodleStaff.vue), handed by Jam's loaded
+     * code; null (the default) before it loads, when no doodle can be kept.
+     */
+    keptDoodleStaff?: Component | null
     /** The note of that phrase 1 the start marker points at while it starts a Jam; null (the default) else. */
     keptStartMarker?: ExpectedNoteIdentity | null
     /** The kept doodle's bar while a doodle is kept; null (the default) otherwise. */
@@ -158,6 +164,7 @@ const props = withDefaults(
     jamCue: null,
     jamSession: null,
     keptPhrase: null,
+    keptDoodleStaff: null,
     keptStartMarker: null,
     jamBar: null,
     soundLibrary: null,
@@ -600,8 +607,9 @@ const generationErrorAlertText = computed(() =>
         </div>
       </div>
       <!-- Jam's staff for the kept doodle's phrase 1, in sight while a doodle is kept. -->
-      <KeptDoodleStaff
-        v-if="keptPhrase !== null"
+      <component
+        :is="keptDoodleStaff"
+        v-if="keptPhrase !== null && keptDoodleStaff !== null"
         ref="keptStaff"
         :view="keptPhrase"
         :start-marker="keptStartMarker"
