@@ -412,3 +412,22 @@ last.
   53 atoms' paths; chunk 13's 15 atoms and 9 guard files; chunk 14's Revisions:
   `module_lexicon_single_source` and `req_lexicon_page` gain the no-ID/no-path writing rule,
   grounded in the owner's D627 and D630). Nothing for the owner. Chunk 12 dispatched.
+- 2026-12-04: **chunk 12 merged** (1e01f917; 86c279ec capture, fbfcdcb1 12a, bfd97fe6 12b,
+  92bbc3b5 12c). Capture `module_application_layer` 0.2 settled: the application layer is
+  `src/workspace/` (`session/`, `pregeneration/`, `jam-host/`; the seam, loaders, browser seams
+  and helpers at its root; Jam's pregeneration in `jam-host/`); the neutral module is
+  `src/shared/` (controller types, review-types, control-options with their values; no value
+  import from components, workspace or jam); the direction rule counts type-only imports, one
+  exception: Jam's `.vue` views may import shared `src/components/` pieces, never
+  `components/workspace`; Jam may import the application layer, which reaches Jam only through
+  the loader or type-only; `KeptDoodleStaff.vue` moved to `src/jam/`; loaders and seams count as
+  application code; 27 bound `use-*` composables stay; Jam's first-load check covers all of
+  `src/workspace/jam-host/`. Done when: a fixture importing components from storage fails (value
+  and type-only), the tree passes (119 files); **27 `.ts` files left of 127**; **M1 337,926 B**
+  (−7 B); M3 70; corpus guard and unit 10,837 pass; e2e lanes 1,814 passed, 6 skipped, 0 failed.
+  Also: verify-boundaries' import helpers split into `scripts/import-specifiers.mjs` (600-line
+  health limit); vitest jsdom folders gain `tests/unit/workspace/**`. For the sync: paths in 53
+  ARCHITECTURE atoms, `module_jam_host_seam` and `module_jam_code_boundary` (list and check),
+  moved links; `module_jam_settings` still calls `use-jam-settings` "entry code" (older drift);
+  `docs/storage.md:957` keeps an old path (chunk 13 touches that file). Figures: see below.
+  Chunk 13 dispatched.

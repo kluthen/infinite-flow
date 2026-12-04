@@ -584,7 +584,11 @@ Architecture capture: none
 
 ### Chunk 12 — The application layer
 
-Status: in progress (w4)
+Status: merged (w4, 1e01f917)
+Record: 86c279ec (capture), fbfcdcb1 (12a), bfd97fe6 (12b), 92bbc3b5 (12c), merged 1e01f917.
+Application layer `src/workspace/` (`session/`, `pregeneration/`, `jam-host/`), neutral module
+`src/shared/`; direction rule in `verify-boundaries` (type-only imports count); 27 bound `use-*`
+left of 127; M1 337,926 B.
 Wave: 4
 Depends on: wave 3 (chunk 10)
 Architecture capture: DRAFT atom `module_application_layer`: the application layer's directory,
@@ -625,7 +629,7 @@ chunk owner settles them and captures before code.
 
 ### Chunk 13 — One validation kit
 
-Status: planned
+Status: in progress (w4)
 Wave: 4
 Depends on: wave 3
 Architecture capture: DRAFT atom `module_record_validation_kit`: the validation kit's place in
