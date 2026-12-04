@@ -21,7 +21,7 @@ import {
   type Beam,
   type RenderContext,
   type Voice,
-} from 'vexflow/bravura'
+} from 'vexflow/core'
 
 import type { WrittenPhrase } from '../domain/notation/written-phrase-types'
 import type { InstrumentClef } from '../domain/profile/instrument-clef'

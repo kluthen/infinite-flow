@@ -662,9 +662,10 @@ export function lexiconWordsFileNames(graph) {
 /**
  * Per-chunk minified-size budgets (bytes), matched by file-name prefix, for every JS chunk but the
  * page's entry chunk, which the first-load budget covers. The lazy VexFlow engraver chunk
- * (src/notation/vexflow-engraver-loader.ts) embeds the Bravura/Academico fonts and is
- * intentionally large -- see its budget and the matching comment on vite.config.ts's
- * `chunkSizeWarningLimit`, which silences Vite's own generic size warning in favor of this
+ * (src/notation/vexflow-engraver-loader.ts) holds VexFlow's core build and is intentionally
+ * large (its notation fonts are separate woff2 files) -- see its budget and the matching comment
+ * on vite.config.ts's `chunkSizeWarningLimit`, which silences Vite's own generic size warning in
+ * favor of this
  * targeted check. The lexicon's words' file holds every shown entry's text (v3.4, spec D549: room
  * for the lexicon to grow by half). Every other JS chunk is expected to stay small; an unmatched
  * chunk falls back to the tightest budget so unexpected new chunks are still guarded.

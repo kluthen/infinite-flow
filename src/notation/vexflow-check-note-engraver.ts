@@ -9,7 +9,7 @@
  * ./vexflow-two-system-engraver.ts and ./vexflow-empty-system-engraver.ts, one of the only five
  * files allowed to import 'vexflow'.
  */
-import { Formatter, Renderer, Stave, Voice } from 'vexflow/bravura'
+import { Formatter, Renderer, Stave, Voice } from 'vexflow/core'
 
 import {
   displayedAccidentalOf,
@@ -49,8 +49,8 @@ interface ClefInk {
  * its box spans 4.392 spaces over it and 2.632 under it, so about 1.4 spaces over the top line (14)
  * and 1.7 under the bottom line (17). Bass, the F clef: its origin is the F line, 1 space under the
  * top line and 3 over the bottom one, and its box spans 1.048 spaces over it and 2.54 under it
- * (measured on the bundled Bravura face: 1.06 and 2.56), so about 0.05 space over the top line (1)
- * and nothing under the bottom line (0).
+ * (measured on the music font, whose clef outlines are Bravura's: 1.06 and 2.56), so about 0.05
+ * space over the top line (1) and nothing under the bottom line (0).
  */
 const CLEF_INK_UNITS: Readonly<Record<InstrumentClef, ClefInk>> = {
   treble: { aboveTopLine: 14, belowBottomLine: 17 },

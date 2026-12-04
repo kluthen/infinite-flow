@@ -4,7 +4,7 @@
  * non-overflowing ready state at a normal width; a phrase whose notes need more width than the
  * legibility floor allows fails with the typed "notes too wide" error and no visible staff;
  * resizing transitions ready/error/ready without ever leaving stale notation on screen; the
- * bundled Bravura font is actually loaded; and no network request escapes the bundled,
+ * notation music font file is actually loaded; and no network request escapes the bundled,
  * offline-capable harness.
  */
 import { expect, test } from '@playwright/test'
@@ -121,12 +121,18 @@ test('resizing the container transitions ready to error and back to ready', asyn
   await expect(page.locator('svg.staff-svg')).toHaveCount(1)
 })
 
-test('the bundled Bravura music font is actually loaded before engraving', async ({ page }) => {
+test('the notation music font file is actually loaded before engraving', async ({ page }) => {
   await page.goto('/?fixture=simple&width=1200')
   await waitForHarnessSettled(page)
 
-  const bravuraLoaded = await page.evaluate(() => document.fonts.check('30px Bravura'))
-  expect(bravuraLoaded).toBe(true)
+  const musicFont = await page.evaluate(() =>
+    [...document.fonts].map((face) => ({
+      family: face.family.replaceAll('"', ''),
+      status: face.status,
+    })),
+  )
+  expect(musicFont).toContainEqual({ family: 'Infinite Flow Music', status: 'loaded' })
+  expect(await page.evaluate(() => document.fonts.check('30px "Infinite Flow Music"'))).toBe(true)
 })
 
 test('engraves fully offline: no request to a non-local origin is ever attempted', async ({

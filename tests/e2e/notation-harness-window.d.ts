@@ -268,7 +268,8 @@ interface NotationHarnessThrown {
  * drawn by `engravePhraseSystem` into one host; `engravePartFailure` draws into a host holding a
  * sentinel child and reports what was thrown and what the host kept; `chordSymbolGeometry` draws a
  * fixture whole, as phrase 1, and reports its chord symbols' extents and text runs, and its
- * barlines.
+ * barlines; `emptySystemMarkup` draws Jam's empty system with a fixture's key signature in `clef`
+ * and `writtenRange` (MIDI notes), and returns its SVG markup, or null when it has no room.
  */
 // @test-link [[module_session_rolling_display]]
 // @test-link [[module_notation_layout_preflight]]
@@ -310,6 +311,13 @@ interface NotationHarnessSystems {
     readonly hostChildCount: number
     readonly sentinelKept: boolean
   }>
+  emptySystemMarkup(
+    fixtureName: string,
+    clef: 'treble' | 'bass',
+    writtenRange: { readonly minMidi: number; readonly maxMidi: number },
+    containerWidthPx: number,
+    viewport: NotationHarnessLayoutInputs['viewport'],
+  ): Promise<string | null>
 }
 
 /** What the check note's host holds once `engraveCheckNote` has drawn into it. */
