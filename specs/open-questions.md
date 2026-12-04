@@ -1,6 +1,6 @@
 # Open Questions
 
-Status: draft v0.103
+Status: draft v0.104
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -51,7 +51,9 @@ this app's horizon and a lexicon backend,
 D551–D553, D561), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
-D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and D630. O230 (a stale replay-key wording, numbered O177 on
+D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and
+D630; since v4.1's release their note is archived in
+[archive/v4/open-questions-history-v4.1.md](archive/v4/open-questions-history-v4.1.md). O230 (a stale replay-key wording, numbered O177 on
 branch `plan-migration`, D352) closed with D577. O270, O272–O289, O292–O305 and O307–O309 were never issued; the IDs
 reserved for v3.0's waves and left unused stay unused, and O177 stays unused. O311, reserved
 by `doc-ids` during the v3.3 archive, is unused. New IDs come from `doc-ids next spec O`.
@@ -273,13 +275,6 @@ Opened 2026-11-24 by `spec-writer` with v4.0's spec session (D553, D580, D581). 
 O317–O321 the same day as proposed, O320 with the playing light (D585–D589); O322's integration
 answers were settled (D592), and O322 closed on 2026-12-01 for plain Web Audio with a small
 AudioWorklet (D608). The [v4.0 master spec](versions/v4/master-spec.md) states them. None is open.
-
-## v4.1 review and refactoring (O323+)
-
-Opened 2026-12-03 by `spec-writer` with v4.1's [master spec](versions/v4/master-spec-v4.1.md)
-and [build plan](versions/v4/build-plan-v4.1.md) (D621). The review's six decisions were ruled
-the same day (D622–D627); the owner ruled O323 and O324 yes the same day (D629, D630). None is
-open.
 
 ## v3.2 build (O267+)
 

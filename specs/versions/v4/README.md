@@ -5,8 +5,9 @@ Status: direction (2026-09-25; the rhythm ratios and the rhythm editor moved her
 other items moved to v5; the lexicon API moved to v3.4, D555; revising the prerequisites noted as
 v4.0's first task 2026-11-24, D575; v4.0's spec session opened 2026-11-24, the prerequisites
 revised, D583, and three drafts started; the owner's rulings and master spec v1.0 the same day,
-D585–D595; the master spec approved the same day, D596). Master spec approved; the design set
-next, then the build plan. "v4+" is the
+D585–D595; the master spec approved the same day, D596; `v4.0.0` tagged on branch `release-v4.0`
+2026-12-04 with its wave 5 and release gate still open, D636; v4.1 released as 4.1.0 and archived
+the same day). "v4+" is the
 user's placement. The owner expects v4.0 to be this app's last update most probably (D552, a
 direction; [O314](../../open-questions.md#after-v34-the-split-and-this-apps-horizon-o313)).
 
@@ -28,8 +29,51 @@ direction; [O314](../../open-questions.md#after-v34-the-split-and-this-apps-hori
   at a time, and wave 2 runs 8, 6, 7 (D606); chunk 6 builds plain Web Audio (D608).
 - Open questions: none; O322 closed with D608 and O317–O321 are ruled (D585–D589).
 - Foundations: [prerequisites](../prerequisites.md), revised for v4.0 (D583); K is the urgent one.
-- **v4.1, beside v4.0's last wave** (D621, D632; approved D628): review and refactoring, its own
-  [master spec](master-spec-v4.1.md) and [build plan](build-plan-v4.1.md).
+- **v4.0's open work** (D632, D636): `v4.0.0` is tagged on branch `release-v4.0` at 5a674cb4 and
+  marks v4.0 as it stood. Its wave 5 (chunk 11b), gates HT, L1, M5 and P5 and its release gate
+  (final release notes, release sync) were not run and stay open there, as a later v4.0.x or
+  folded into later work, to settle with the owner. v4.0's master spec, build plan and wave log
+  stay here, live; the build plan on `release-v4.0` does not record the tag yet.
+- **v4.1 is released** (see [below](#v41--review-and-refactoring-released-410)).
+
+## v4.1 — review and refactoring (released, 4.1.0)
+
+Tagged `v4.1.0` on `main` at a84238f9 on 2026-12-04 (D636), from the
+[post-v4.0 review](../../../docs/review/post-v4.0-review.md). It changed no behaviour: every seed
+gives the same phrase, the staff draws the same, every asset stays precached, no data version
+moved, both byte budgets stayed. Evidence: the
+[release notes](../../../docs/release/v4.1-release-notes.md). Its master spec, build plan and wave
+log are archived in [archive/v4/](../../archive/v4/README.md). What it settled that still holds:
+
+- **The generation worker's rhythm memo is a size-bounded least-recently-used cache**, which
+  replaces the premise that it never evicts; eviction costs latency, never output
+  ([generative process §8](../../generative-process.md)).
+- **Jam's host wiring is not in the first load**; the database upgrade steps load only when an
+  upgrade is due; the notation fonts are files, subset to the symbols the app draws.
+- **Compression is served by this app's own nginx container from precompressed `.br` and `.gz`
+  files**, never by the shared Caddy, and deployed only on the owner's go.
+- **The pregeneration end-to-end lane is a Playwright project** in the same run, once per gate.
+- **The lexicon's player-visible text carries no internal reference**: no decision, question or
+  issue ID and no source-file path, kept out by a test.
+- **Branch `perf-investigation` is deleted**; its variant B, which changes what a seed gives, is
+  not adopted.
+
+Still open after the tag:
+
+- **Deploy (gate DEP):** the VPS runs the precompressed image on the owner's go; the shared Caddy
+  is not changed.
+- **VexFlow stays at 5.0**; its 5.11 upgrade is parked until it brings something the app uses, on
+  kept branch `v4.1-c8b-vexflow-5.11` (commits 4af60deb, 3eaddbf4). 5.11's chord kerning needs
+  the font named "Bravura", which the OFL Reserved Font Name forbids for our subset.
+- **TypeScript 7** waits until vue-tsc (Vue Language Tools v4, expected with TypeScript 7.1) and
+  typescript-eslint support it; Vue 3.6 waits for a stable release.
+- **Tracked issues:**
+  [ISS-022](../../../issues/ISS-022_20261203_my_instrument_sweep_fails_at_once.md) (the My
+  instrument sweep fails at once) and
+  [ISS-023](../../../issues/ISS-023_20261204_lexicon_stale_chord_app_facts.md) (stale chord facts
+  in the lexicon).
+- The review's later candidates, for the owner to add if wanted, are listed in the archived
+  master spec's [§5](../../archive/v4/master-spec-v4.1.md#5-not-in-v41).
 
 ## Settled direction
 

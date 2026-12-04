@@ -1,5 +1,10 @@
 # Infinite Flow v4.1 — Build Plan
 
+> **Archived 2026-12-04.** v4.1 is released: tagged `v4.1.0` on `main` at a84238f9 (spec
+> D636). Live summary: [v4 README, v4.1](../../versions/v4/README.md#v41--review-and-refactoring-released-410).
+> Relative links were written from `specs/versions/v4/`; the links to v3's build workflow were
+> repaired to resolve from here.
+
 Status: released, v8 (2026-12-04): tagged `v4.1.0` on `main` at a84238f9, on the owner's "tag
 both", `v4.0.0` tagged on branch `release-v4.0` at 5a674cb4 (spec D636); gate DEP, the owner's
 deploy, is the one gate still open. v7 (2026-12-04): wave 4's preflight (df0a16a4) names chunks 12 and 13's capture
@@ -21,7 +26,7 @@ Written from the [v4.1 master spec](master-spec-v4.1.md) v1.0 draft and the
 chunk changes an interface. Code facts: the review, checked again on 3e3ca67f for this plan by
 `codebase-explorer` (paths, lines, atom IDs). The plan follows the build-plan model
 (`~/.local/share/dev_team/references/build-plan-model.md`) through the project's
-[build workflow](../v3/build-workflow.md). No data register: no data preflight.
+[build workflow](../../versions/v3/build-workflow.md). No data register: no data preflight.
 
 
 ## Read first
@@ -116,7 +121,7 @@ flowchart LR
 
 ## Workflow deltas
 
-The [build workflow](../v3/build-workflow.md) holds for v4.1 with release name `v4.1`: wave
+The [build workflow](../../versions/v3/build-workflow.md) holds for v4.1 with release name `v4.1`: wave
 branches `v4.1-w<n>` in `/home/bastien/work/infinite_flow-v4.1-w<n>`, chunk branches
 `v4.1-c<id>-<slug>` in `/home/bastien/work/infinite_flow-v4.1-c<id>`. v4.1's own:
 
@@ -705,7 +710,7 @@ Architecture capture: none
 ## Release gate
 
 After wave 4's gate, on the merged code, as the
-[build workflow](../v3/build-workflow.md#release-gate) says: `docs/release/v4.1-release-notes.md`
+[build workflow](../../versions/v3/build-workflow.md#release-gate) says: `docs/release/v4.1-release-notes.md`
 with one row per item of [master spec §6](master-spec-v4.1.md#6-definition-of-done) and its
 evidence, and a figures table M1 to M8 against M0; `npm run quality` on an idle machine and
 `npm run lint:links`; the release sync; `package.json` at 4.1.0; the tag only on the owner's go.
@@ -715,3 +720,11 @@ archives v4.1's working records.
 **State (2026-12-04):** release notes, `npm run quality`, `lint:links`, the release sync and
 `package.json` 4.1.0 done (wave log, Release); tagged `v4.1.0` on `main` a84238f9 (spec D636);
 DEP open.
+
+## Archiving-pass addendum (2026-12-04)
+
+New text, written when this plan was archived. "Read first" says `doc-get` picks this plan by
+default once it is on `main`. Archived, it no longer does: `doc-get` now defaults to v4.0's
+[build plan](../../versions/v4/build-plan.md) (the highest-versioned live plan), its wave log and
+master spec beside it. This plan is read with
+`--plan specs/archive/v4/build-plan-v4.1.md`.

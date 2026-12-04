@@ -1,5 +1,9 @@
 # Infinite Flow v4.1 — Master spec: review and refactoring
 
+> **Archived 2026-12-04.** v4.1 is released: tagged `v4.1.0` on `main` at a84238f9 (spec
+> D636). Live summary: [v4 README, v4.1](../../versions/v4/README.md#v41--review-and-refactoring-released-410).
+> Relative links were written from `specs/versions/v4/`.
+
 Status: v1.0 approved (2026-12-03, spec D628; rulings spec D621–D627, D629, D630, D632): written
 from the [post-v4.0 review](../../../docs/review/post-v4.0-review.md) and the owner's rulings on
 it, approved with the [build plan](build-plan-v4.1.md). Nothing open. Amended 2026-12-04 by spec

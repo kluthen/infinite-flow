@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.106
+Status: draft v0.107
 
 ## Status Snapshot
 
@@ -87,12 +87,16 @@ Status: draft v0.106
   Composer. A shared [context of use](personas.md#context-of-use) covers all three: a laptop or
   desktop in Chrome first (the one supported browser, D399), at music-stand distance, no click
   while playing.
-- **Now: v4.1, review and refactoring** (D621; started before v4.0's release, which finishes on
-  branch `release-v4.0`, D632): no player-facing feature, behaviour kept; the
-  [post-v4.0 review](../docs/review/post-v4.0-review.md)'s items (D622–D627). **[Master spec
-  v1.0](versions/v4/master-spec-v4.1.md)** and **[build plan v4.1](versions/v4/build-plan-v4.1.md)**
-  (four waves, fourteen chunks) approved (D628); VexFlow 5.11 in chunk 8b (D629), lexicon file
-  paths removed (D630); M0 at b24f2316 (D633). TypeScript 7 later.
+- **v4.1 is released as version 4.1.0** (2026-12-04, D636): tagged `v4.1.0` on `main` at
+  a84238f9 on the owner's "tag both". Review and refactoring, no behaviour changed; evidence in the
+  [release notes](../docs/release/v4.1-release-notes.md); what it settled that still holds, and
+  what stays open (gate DEP, the owner's deploy; VexFlow 5.11 parked on branch
+  `v4.1-c8b-vexflow-5.11`; TypeScript 7 later; ISS-022, ISS-023), is in the
+  [v4 README](versions/v4/README.md#v41--review-and-refactoring-released-410). Its working record
+  is in [archive/v4/](archive/v4/README.md).
+- **v4.0 is tagged `v4.0.0`, not finished** (D636): on branch `release-v4.0` at 5a674cb4, as it
+  stood. Its wave 5 (chunk 11b), gates HT, L1, M5 and P5 and its release gate stay open there
+  (D632), how they land to settle with the owner; v4.0's records below stay live.
 - **Now: v4.0's spec session** ([v4](versions/v4/README.md), opened 2026-11-24): Tone.js and
   accompaniment with roles, the other v4 items moved to v5 (D553); most probably this app's last
   update (D552, a direction; O314). The player plays the lead only (D580); today the other sounds
@@ -136,13 +140,14 @@ Status: draft v0.106
   H5) and O271 (a note start off the doodle's grid, at v3.2 H4); the last three after the `3.2.0`
   tag (D521). No v3.3 or v3.4 question is open. See the [register](open-questions.md).
 - The snapshots this index kept through v2's design and build, through v3.0's, v3.1's, v3.2's,
-  v3.3's and v3.4's are archived verbatim at
+  v3.3's, v3.4's and v4.1's are archived verbatim at
   [archive/v2/readme-status-snapshot.md](archive/v2/readme-status-snapshot.md),
   [archive/v3/readme-status-snapshot.md](archive/v3/readme-status-snapshot.md),
   [archive/v3/readme-status-snapshot-v3.1.md](archive/v3/readme-status-snapshot-v3.1.md),
   [archive/v3/readme-status-snapshot-v3.2.md](archive/v3/readme-status-snapshot-v3.2.md),
-  [archive/v3/readme-status-snapshot-v3.3.md](archive/v3/readme-status-snapshot-v3.3.md) and
-  [archive/v3/readme-status-snapshot-v3.4.md](archive/v3/readme-status-snapshot-v3.4.md).
+  [archive/v3/readme-status-snapshot-v3.3.md](archive/v3/readme-status-snapshot-v3.3.md),
+  [archive/v3/readme-status-snapshot-v3.4.md](archive/v3/readme-status-snapshot-v3.4.md) and
+  [archive/v4/readme-status-snapshot-v4.1.md](archive/v4/readme-status-snapshot-v4.1.md).
 
 ## Documents
 

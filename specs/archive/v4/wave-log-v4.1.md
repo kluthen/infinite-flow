@@ -1,5 +1,9 @@
 # Infinite Flow v4.1 — Wave log
 
+> **Archived 2026-12-04.** v4.1 is released: tagged `v4.1.0` on `main` at a84238f9 (spec
+> D636). Live summary: [v4 README, v4.1](../../versions/v4/README.md#v41--review-and-refactoring-released-410).
+> Relative links were written from `specs/versions/v4/`.
+
 The wave driver's log for the [v4.1 build plan](build-plan-v4.1.md): one entry per event, newest
 last.
 

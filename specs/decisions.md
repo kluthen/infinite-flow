@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.160
+Status: draft v2.161
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -46,6 +46,10 @@ Append-only record of settled decisions. Earlier logs are archived verbatim:
 - D544–D574 (v3.3's archive; v3.4's rulings, from the owner's first ones and his delegation to the
   wave driver through the structural review's report):
   [archive/v3/decisions-D544-D574.md](archive/v3/decisions-D544-D574.md)
+- D621–D631 (v4.1's opening, the owner's rulings on the post-v4.0 review, its approval and gate
+  DP): [archive/v4/decisions-D621-D631.md](archive/v4/decisions-D621-D631.md)
+- D633–D635 (v4.1's build: M0, chunk 1's merged chunks, VexFlow 5.11 parked):
+  [archive/v4/decisions-D633-D635.md](archive/v4/decisions-D633-D635.md)
 
 Archived IDs keep their meaning and may be cited anywhere. Their content is now stated as settled
 fact in the live documents (see the [archive index](archive/README.md) and each milestone
@@ -61,7 +65,9 @@ version, and v3.3's release before its hand and listening checks, which follow t
 D575 (the build plan's open points after the structural review, whose revision of
 `prerequisites.md` is `spec-writer`'s first task when v4.0's master spec starts); D576–D577
 (`NotationError` in chunk 6, and O230's close); D578 (v3.4 tagged before H1, which follows the
-`3.4.0` tag with the lexicon four's STABLE promotion); and D579 (v3.4 released and archived).
+`3.4.0` tag with the lexicon four's STABLE promotion); D579 (v3.4 released and archived); D580–D620
+(v4.0, whose wave 5 and release gate are still open on `release-v4.0`); D632 (v4.0's remaining
+work on branch `release-v4.0`); and D636 (both tagged, v4.0's checks still open; v4.1 archived).
 D289, D525, D543 and D566 are unused; so are the IDs within the archived range D407–D509 that its
 archive notice lists.
 
@@ -453,78 +459,17 @@ archive notice lists.
   the reference laptop stays open, owed at the release gate. Now in:
   [build plan](versions/v4/build-plan.md#waves), gates P4, P5, chunk 11b.
 
-- **D621 (2026-12-03, the owner): v4.1, review and refactoring, opens after v4.0's release.**
-  Scope: the post-v4.0 review's ranked table except item 1 and its five other items; no
-  player-facing feature, behaviour kept. Item 1 (dependency ranges) is done before v4.0's release
-  on `deps-pin-ranges`. TypeScript 7 waits until vue-tsc (Vue Language Tools v4, expected with
-  TypeScript 7.1) and typescript-eslint support it: faster type checks only. Now in:
-  [v4.1 master spec §1](versions/v4/master-spec-v4.1.md#1-scope), [§5](versions/v4/master-spec-v4.1.md#5-not-in-v41).
-- **D622 (2026-12-03, the owner): the worker's rhythm memo is capped, a size-bounded LRU.** It
-  supersedes D442's premise that the domain memo never evicts: a doodle showing no rhythm may pay
-  a cold build if its prewarmed entry was evicted (latency only, same output). Why: 745 MiB of
-  worker heap with every setting visited. Now in:
-  [v4.1 master spec §3.3](versions/v4/master-spec-v4.1.md#33-generation-worker),
-  [build plan v4.1 chunk 5](versions/v4/build-plan-v4.1.md#chunk-5--the-rhythm-memo-bounded).
-- **D623 (2026-12-03, the owner): Jam's host wiring leaves the entry chunk regardless;
-  `documentalist` first rules whether today's first load breaks `rule_jam_code_loaded_on_demand`.**
-  The ruling decides chunk 10's revisions only. Now in:
-  [build plan v4.1 gate JD, chunk 10](versions/v4/build-plan-v4.1.md#chunk-10--jams-host-wiring-out-of-the-first-load).
-- **D624 (2026-12-03, the owner): branch `perf-investigation` is deleted once v4.1's memo chunk
-  confirms variant B is not adopted.** Its output-preserving parts are on `main`; variant B
-  changes what each seed gives. Now in: [build plan v4.1 gate PB](versions/v4/build-plan-v4.1.md#gates).
-- **D625 (2026-12-03, the owner): compression by precompressed `.br`/`.gz` files served by this
-  app's own nginx container, not by the shared Caddy; deployed only on the owner's go.** Rejected:
-  Caddy `encode` (it edits a proxy shared with another production site, for less gain). Now in:
-  [build plan v4.1 chunk 11](versions/v4/build-plan-v4.1.md#chunk-11--precompressed-assets), gate DEP.
-- **D626 (2026-12-03, the owner): the pregeneration end-to-end pass keeps its coverage as a
-  Playwright project, run once per gate,** instead of the whole list run a second time. Now in:
-  [build plan v4.1 chunk 3](versions/v4/build-plan-v4.1.md#chunk-3--playwright-lanes-and-one-build-per-harness).
-- **D627 (2026-12-03, the owner): internal spec references leave the lexicon's player-visible
-  text.** The lexicon's owners (`documentalist`, `ux-writer`) rewrite the entries; a test keeps
-  them out. Source-file paths are O324. Now in:
-  [build plan v4.1 chunk 14](versions/v4/build-plan-v4.1.md#chunk-14--lexicon-text-without-internal-references).
-- **D628 (2026-12-03, the owner): v4.1's master spec v1.0 and build plan are approved** (gate AP):
-  "i approve the specs. ok for the rest. You may begin to work on v4.1". Now in:
-  [v4.1 master spec](versions/v4/master-spec-v4.1.md), [build plan v4.1](versions/v4/build-plan-v4.1.md#gates).
-- **D629 (2026-12-03, the owner): O323 yes: VexFlow 5.0 → 5.11 in chunk 8b, behind gate NB**, each
-  moved notation baseline shown to the owner as images before the merge. Resolves O323. Now in:
-  [build plan v4.1 chunk 8](versions/v4/build-plan-v4.1.md#chunk-8--notation-fonts-as-files).
-- **D630 (2026-12-03, the owner): O324 yes: the source-file paths leave the lexicon's
-  player-visible text too, in chunk 14.** Resolves O324. Now in:
-  [build plan v4.1 chunk 14](versions/v4/build-plan-v4.1.md#chunk-14--lexicon-text-without-internal-references).
-- **D631 (2026-12-03, the driver): gate DP done:** the dependency ranges pinned on
-  `deps-pin-ranges` (75f5a114), merged into `main` at 2c1b6131. Now in:
-  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates).
 - **D632 (2026-12-03, the owner; branch layout the driver's call): v4.1 starts before v4.0's
   release; gate V40 is replaced.** To keep `v4.0.0` free of v4.1 changes, v4.0's remaining work
   (wave 5 = chunk 11b, gates HT, L1, M5, P5, the release gate, the tag) runs on branch
   `release-v4.0`, cut from `main` b24f2316 (wave branch `v4.0-w5` cut from it), merged into `main`
   after the tag; v4.1's waves merge into `main`. A fix that matters to both sides is cherry-picked
-  by decision. Now in: [build plan v4.1](versions/v4/build-plan-v4.1.md#read-first),
+  by decision. Now in: [build plan v4.1](archive/v4/build-plan-v4.1.md#read-first),
   [v4.0 build plan](versions/v4/build-plan.md#workflow-deltas).
-- **D633 (2026-12-03, the driver): M0 is taken at b24f2316, the `release-v4.0` branch point,
-  instead of the `v4.0.0` tag;** chunk 11b only moves sound values, so no M figure should move.
-  M1–M4 and M8 now; M5 (chunk 5's script), M6 and M7 (the production image) by chunks 5, 6 and 11
-  on their base before any change, logged as M0 rows. Now in:
-  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates).
-- **D634 (2026-12-03, the driver, under the owner's delegation of minor matters; reported to the
-  owner): chunk 1's merged chunks are accepted.** Rolldown 1.3.4 (vite 8.4.1) folds 17 shared
-  chunks into the entry: M3 75 → 58 files, every emitted asset still precached; M1 401,018 B → 399,972
-  B in 1 chunk; no config restores the split. "Same file list" and "±1 KB" were proxies for "drops
-  nothing, adds no start-up weight". Now in:
-  [build plan v4.1 chunk 1](versions/v4/build-plan-v4.1.md#chunk-1--the-safe-dependency-batch), [M3](versions/v4/build-plan-v4.1.md#m3--the-precache).
-- **D635 (2026-12-04, the owner, asked by the driver): "Merge 8a, park 8b": VexFlow stays at 5.0
-  in v4.1; its 5.11 upgrade is parked until it brings something the app uses.** Revises spec D629
-  (O323 yes). 8a meets chunk 8's Done when (M2 162,468 B gz, −230 kB against M0; no baseline
-  moved); 8b saves only −145 kB gz, and 5.11's chord kerning needs the font named "Bravura", which
-  the OFL Reserved Font Name forbids for our subset. 8b's commits (4af60deb, 3eaddbf4) stay on kept
-  branch `v4.1-c8b-vexflow-5.11`. Now in:
-  [build plan v4.1 chunk 8](versions/v4/build-plan-v4.1.md#chunk-8--notation-fonts-as-files),
-  [gates](versions/v4/build-plan-v4.1.md#gates), [v4.1 master spec](versions/v4/master-spec-v4.1.md#2-behaviour-kept).
 - **D636 (2026-12-04, the owner, asked by the driver): "tag both".** `v4.1.0` is tagged on `main`
   at a84238f9 and `v4.0.0` on branch `release-v4.0` at 5a674cb4 (`package.json` 4.0.0 there, no
   other change), both pushed. `v4.0.0` marks v4.0 as it stood: its wave 5 (chunk 11b), gates HT,
   L1, M5 and P5 and its release gate (final release notes, release sync) were not run; they stay
   open on `release-v4.0`, as a later v4.0.x or folded into later work, to settle with the owner.
   v4.0's plan there is not updated yet. Now in:
-  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates), DEP still open.
+  [build plan v4.1 gates](archive/v4/build-plan-v4.1.md#gates), DEP still open.
