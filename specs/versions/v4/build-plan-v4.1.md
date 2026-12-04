@@ -584,7 +584,7 @@ Architecture capture: none
 
 ### Chunk 12 — The application layer
 
-Status: planned
+Status: in progress (w4)
 Wave: 4
 Depends on: wave 3 (chunk 10)
 Architecture capture: DRAFT atom `module_application_layer`: the application layer's directory,

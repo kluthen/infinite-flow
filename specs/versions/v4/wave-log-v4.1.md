@@ -404,3 +404,11 @@ last.
   `v4.1-w4` from main 762d0826 (wave 3 merged). Chunks 12 (12a, 12b, 12c), 13 (13a, 13b), 14.
   Waves table: wave 3 merged (its row's state, missed at the merge, set here); gate M0 done (M5,
   M6, M7 taken by chunks 5, 6, 11). Preflight dispatched.
+- 2026-12-04: **wave 4 preflight** (`documentalist`, df0a16a4): 12 PROCEED WITH NOTES, 13 PROCEED
+  WITH NOTES (`rule_presets_load_tolerantly`, STABLE BUSINESS: the per-field fallback must hold),
+  14 PROCEED. Captures DRAFT `module_application_layer` (12) and `module_record_validation_kit`
+  (13), open points to the chunk owners. Plan corrections to `spec-writer`: plan v7 8e9be728
+  (chunk 12's counts, the 6 Jam value-import files as a capture point, two atoms, Revisions over
+  53 atoms' paths; chunk 13's 15 atoms and 9 guard files; chunk 14's Revisions:
+  `module_lexicon_single_source` and `req_lexicon_page` gain the no-ID/no-path writing rule,
+  grounded in the owner's D627 and D630). Nothing for the owner. Chunk 12 dispatched.
