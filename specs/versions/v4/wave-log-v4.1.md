@@ -269,3 +269,28 @@ last.
   `module_database_upgrade_step_loading`, `module_jam_host_seam`, open points to the chunk owners.
   Plan corrections to `spec-writer`: plan v5 6d26f9b9 (JD done; chunks 9 and 10 Atoms and Files;
   `quantized-doodle` leaves with chunk 9; capture lines). Chunk 8 dispatched (merge gate NB).
+- 2026-12-04: **chunk 8 merged as 8a** (ae234588; b0b25b87 capture, 4b929625 capture amendment,
+  e2b2f3ee 8a). The first owner handed back mid-8a (WIP a2bf78ac, its executor still running); a
+  fresh owner resumed, with the old executor's report relayed. Capture
+  `module_notation_font_loading` settled: glyph list `scripts/notation-font-glyphs.json` as whole
+  SMuFL ranges (incl. ED60–ED6F, the chord-symbol accidentals the trace test found); subset tool
+  `scripts/subset-notation-font.mjs`, Node built-ins only (no new dependency), output committed,
+  `npm run fonts:notation`; OFL Reserved Font Name, so the subset is named "Infinite Flow Music";
+  Academico unmodified, bold dropped; fonts via `?url`, `Font.load`, `setFonts`, fetched on the
+  first `ensureNotationFonts()`, memoised, a failure clears the memo; existing precache patterns
+  cover woff2. **8a figures:** 296 of 3,693 glyphs; music font 43,408 B (embedded Bravura was
+  247,200 B), Academico 22,704 B; **M2 409,796 raw / 162,468 gz / 144,627 br (−230 kB gz)**; M3
+  60 files, 649,623 B gz; M1 400,663 B unchanged; engraver under 800 KiB; no notation baseline
+  moved; offline journey ×3; unit 10,780; notation 122 (one earlier uncaptured failure, all runs
+  since green: watch at the gate). **8b** (4af60deb, 3eaddbf4 `.tech`; security post-check clear):
+  VexFlow 5.11.0 gave M2 248,251 gz (−145 kB only: 5.11 is ~570 kB larger in source and
+  `vexflow/core` pulls it all), moved no baseline (chord symbols pinned at 12 pt against 5.11's
+  14 pt), and its chord kerning needs the font named "Bravura". **Owner's ruling (asked): merge
+  8a, park 8b** — spec **D635** (6c627a38, plan v6, revises D629); branch `v4.1-c8b-vexflow-5.11`
+  kept. **HN** (driver, inspected): five v4.0 | 8b side-by-sides at 1280×900 (dense phrase,
+  seventh chord symbols, 6 sharps, 5 flats, generated bass), pixel-identical, no empty box; gate
+  **NB done** (no baseline moved). For the sync: `--font-music: 'Bravura'` in
+  `src/styles/theme.css` (ux-writer's) names a font no longer registered (no element uses it) →
+  ux-writer; lint:health warns on `vexflow-engraver.ts` (420 effective lines) → post-v4.1 list.
+  Figures: 10 agents, 311 tool calls, 28.9M tokens in / 181k out, max context 216k, $13.83 at API
+  prices. Chunk 9 dispatched.

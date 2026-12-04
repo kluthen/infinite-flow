@@ -439,7 +439,11 @@ Architecture capture: none
 
 ### Chunk 8 — Notation fonts as files
 
-Status: in progress (w3)
+Status: merged (w3, ae234588)
+Record: b0b25b87, 4b929625 (capture), e2b2f3ee (8a), merged ae234588. Subset "Infinite Flow
+Music" (296 glyphs, 43,408 B) and Academico (22,704 B) as woff2 through `vexflow/core`; M2
+409,796 / 162,468 gz / 144,627 br (−230 kB gz); M3 60 files; no baseline moved; HN identical.
+8b parked on branch `v4.1-c8b-vexflow-5.11` (spec D635).
 Wave: 3
 Depends on: wave 2, NB
 Architecture capture: DRAFT atom `module_notation_font_loading`: how the engraver loads its fonts:
@@ -471,7 +475,7 @@ its open points and captures it before code.
 
 ### Chunk 9 — Upgrade steps on demand
 
-Status: planned
+Status: in progress (w3)
 Wave: 3
 Depends on: wave 2
 Architecture capture: DRAFT atom `module_database_upgrade_step_loading`: the database's
