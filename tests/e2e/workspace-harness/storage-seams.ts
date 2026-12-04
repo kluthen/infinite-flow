@@ -55,7 +55,8 @@ import {
   STARTUP_WAIT_MS,
   type SavedDataLoad,
 } from '../../../src/storage-bootstrap'
-import { DATABASE_NAME, PRODUCTION_MIGRATIONS } from '../../../src/storage/database'
+import { DATABASE_NAME } from '../../../src/storage/database'
+import { PRODUCTION_MIGRATIONS } from '../../../src/storage/migrations/production-migrations'
 import { APP_VERSION } from '../../../src/storage/app-version'
 import {
   KEPT_PLAYED_NOTES_DATA_VERSION,

@@ -1,7 +1,8 @@
 /**
  * The app's one IndexedDB database, over raw IndexedDB through a small promise wrapper: its
- * stores, its migration steps, how it is opened at the code's data version, and the read, change
- * and delete transactions the storage port runs on it.
+ * stores, its migration steps (the production ones loaded only when an upgrade is due), how it is
+ * opened at the code's data version, and the read, change and delete transactions the storage port
+ * runs on it.
  *
  * One data-version numbering covers the whole database: the code's data version is the IndexedDB
  * version the database is opened with, the data version held in `meta`, and the number of
@@ -11,10 +12,6 @@
  * in-memory one in tests.
  */
 
-import { KEPT_SESSIONS_V2 } from './migrations/kept-sessions-v2'
-import { KEPT_SESSIONS_V4 } from './migrations/kept-sessions-v4'
-import { PRESETS_AND_KEPT_SESSIONS_V5 } from './migrations/presets-and-kept-sessions-v5'
-import { SETTINGS_V3 } from './migrations/settings-v3'
 import { readEnvelope } from './record-envelope'
 
 /** The database's name; the browser scopes it to the site's origin. */
@@ -87,22 +84,13 @@ const VERSION_1_STORES = [
 ] as const satisfies readonly (StoreName | typeof META_STORE)[]
 
 /** Step 1, from an empty database: data version 1's seven stores, out-of-line keys, no index. */
-const CREATE_STORES: MigrationStep = {
+// @spec-link [[module_on_device_database]]
+export const CREATE_STORES: MigrationStep = {
   toVersion: 1,
   migrate: ({ database }) => {
     for (const name of VERSION_1_STORES) database.createObjectStore(name)
   },
 }
-
-/** The production migration steps, from data version 1 up to the code's. */
-// @spec-link [[module_on_device_database]]
-export const PRODUCTION_MIGRATIONS: readonly MigrationStep[] = Object.freeze([
-  CREATE_STORES,
-  KEPT_SESSIONS_V2,
-  SETTINGS_V3,
-  KEPT_SESSIONS_V4,
-  PRESETS_AND_KEPT_SESSIONS_V5,
-])
 
 /**
  * The data version a list of migration steps brings the database to, its last step's.
@@ -122,10 +110,18 @@ export function migrationsDataVersion(steps: readonly MigrationStep[]): number {
  * version 2 (the kept sessions), the step to version 3 (the settings and the `presets` store), the
  * step to version 4, which carries the kept sessions over to v3.2's shapes with no Jam part, and
  * the step to version 5, which carries the player presets and the kept bodies over to the shapes
- * that hold the Seventh chords level, at Off.
+ * that hold the Seventh chords level, at Off. It equals the number of production migration steps.
  */
 // @spec-link [[module_on_device_database]]
-export const DATABASE_DATA_VERSION: number = migrationsDataVersion(PRODUCTION_MIGRATIONS)
+// @spec-link [[module_database_upgrade_step_loading]]
+export const DATABASE_DATA_VERSION: number = 5
+
+/** The production migration steps, from data version 1 up to the code's, imported on demand. */
+// @spec-link [[module_database_upgrade_step_loading]]
+export async function loadProductionMigrations(): Promise<readonly MigrationStep[]> {
+  const { PRODUCTION_MIGRATIONS } = await import('./migrations/production-migrations')
+  return PRODUCTION_MIGRATIONS
+}
 
 /** A migration step that threw: a defect of the step, never a storage failure. */
 // @spec-link [[module_on_device_database]]
@@ -137,14 +133,41 @@ export class MigrationStepError extends Error {
   }
 }
 
+/**
+ * Loaded migration steps that do not bring the database to the code's data version: a
+ * configuration defect, never a storage failure.
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+export class MigrationListError extends Error {
+  /** Name the code's data version and keep what checking the steps threw, if anything. */
+  constructor(dataVersion: number, cause?: unknown) {
+    super(
+      `database: the loaded migration steps do not reach data version ${dataVersion}`,
+      cause === undefined ? undefined : { cause },
+    )
+    this.name = 'MigrationListError'
+  }
+}
+
+/**
+ * Migration steps loaded only when the stored database is older than the code's data version;
+ * a fresh install and a current or newer database never load them.
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+export interface MigrationsOnDemand {
+  readonly load: () => Promise<readonly MigrationStep[]>
+}
+
 /** What opening the database needs. */
 // @spec-link [[module_on_device_database]]
+// @spec-link [[module_database_upgrade_step_loading]]
 export interface DatabaseOpening {
   readonly factory: IDBFactory
   readonly name: string
   readonly appVersion: string
-  readonly migrations: readonly MigrationStep[]
-  /** The code's data version, the version `migrations` bring the database to. */
+  /** The migration steps, run as given, or loaded on demand when an upgrade is due. */
+  readonly migrations: readonly MigrationStep[] | MigrationsOnDemand
+  /** The code's data version, the version the migration steps bring the database to. */
   readonly dataVersion: number
   /** Called when a connection was closed because another one changes the database's version. */
   readonly onVersionChange: (closed: IDBDatabase) => void
@@ -240,19 +263,23 @@ function runStepsFrom(
 function runMigrations(
   context: UpgradeContext,
   oldVersion: number,
+  migrations: readonly MigrationStep[],
   opening: DatabaseOpening,
   fail: (error: unknown) => void,
 ): void {
-  const steps = opening.migrations.filter((step) => step.toVersion > oldVersion)
+  const steps = migrations.filter((step) => step.toVersion > oldVersion)
   runStepsFrom(context, steps, 0, opening, fail)
 }
 
 /**
- * Open the database at the code's data version, migrating it when it is older. Rejects
- * with the open's error (a `VersionError` when a newer app upgraded it), or with what a migration
- * step threw, the upgrade then being rolled back.
+ * Open the database at the code's data version with the given steps, migrating it when it is
+ * older. Rejects with the open's error (a `VersionError` when a newer app upgraded it), or with
+ * what a migration step threw, the upgrade then being rolled back.
  */
-function openAtDataVersion(opening: DatabaseOpening): Promise<IDBDatabase> {
+function openAtDataVersion(
+  opening: DatabaseOpening,
+  migrations: readonly MigrationStep[],
+): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = opening.factory.open(opening.name, opening.dataVersion)
     let upgradeFailure: unknown = null
@@ -268,6 +295,7 @@ function openAtDataVersion(opening: DatabaseOpening): Promise<IDBDatabase> {
       runMigrations(
         { database: request.result, transaction, appVersion: opening.appVersion },
         event.oldVersion,
+        migrations,
         opening,
         fail,
       )
@@ -277,6 +305,98 @@ function openAtDataVersion(opening: DatabaseOpening): Promise<IDBDatabase> {
     request.onerror = () =>
       reject(upgradeFailure ?? request.error ?? new Error('database: the open failed'))
   })
+}
+
+/** An on-demand open whose upgrade had steps due: it was aborted, the database left untouched. */
+class UpgradeStepsDue extends Error {
+  /** Mark the open aborted for its due steps. */
+  constructor() {
+    super('database: migration steps are due')
+    this.name = 'UpgradeStepsDue'
+  }
+}
+
+/**
+ * Create, in a fresh install's upgrade, `meta` and every data store, out-of-line keys and no
+ * index, and write `meta` at the code's data version: the stores and `meta` that every production
+ * step gives from an empty database.
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+function createCurrentStores(
+  database: IDBDatabase,
+  transaction: IDBTransaction,
+  opening: DatabaseOpening,
+): void {
+  for (const name of [META_STORE, ...DATA_STORES]) database.createObjectStore(name)
+  const meta = { dataVersion: opening.dataVersion, appVersion: opening.appVersion }
+  transaction.objectStore(META_STORE).put(meta, META_KEY)
+}
+
+/**
+ * Open the database at the code's data version without a migration step: a fresh install
+ * gets the current stores directly; a database below the code's data version has its upgrade
+ * aborted at once and the open rejects with `UpgradeStepsDue`. Rejects otherwise as
+ * `openAtDataVersion` does.
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+function openWithoutSteps(opening: DatabaseOpening): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = opening.factory.open(opening.name, opening.dataVersion)
+    let stepsDue = false
+    request.onupgradeneeded = (event) => {
+      const transaction = request.transaction
+      if (transaction === null) throw new Error('database: an upgrade without its transaction')
+      if (event.oldVersion === 0) {
+        createCurrentStores(request.result, transaction, opening)
+        return
+      }
+      stepsDue = true
+      transaction.abort()
+    }
+    request.onsuccess = () =>
+      resolve(closedOnVersionChange(request.result, opening.onVersionChange))
+    request.onerror = () =>
+      reject(
+        stepsDue
+          ? new UpgradeStepsDue()
+          : (request.error ?? new Error('database: the open failed')),
+      )
+  })
+}
+
+/** The loaded steps, unless they do not bring the database to the code's data version. */
+// @spec-link [[module_database_upgrade_step_loading]]
+function checkedLoadedSteps(
+  steps: readonly MigrationStep[],
+  dataVersion: number,
+): readonly MigrationStep[] {
+  let loadedVersion: number
+  try {
+    loadedVersion = migrationsDataVersion(steps)
+  } catch (cause) {
+    throw new MigrationListError(dataVersion, cause)
+  }
+  if (loadedVersion !== dataVersion) throw new MigrationListError(dataVersion)
+  return steps
+}
+
+/**
+ * Open the database at the code's data version. Given steps run as before; steps on
+ * demand are loaded only once an open finds them due, between that aborted open and the open
+ * retried with them. Rejects with what loading them threw, or with a `MigrationListError` when
+ * they do not reach the code's data version.
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+async function openConnection(opening: DatabaseOpening): Promise<IDBDatabase> {
+  const { migrations } = opening
+  if (!('load' in migrations)) return openAtDataVersion(opening, migrations)
+  try {
+    return await openWithoutSteps(opening)
+  } catch (error) {
+    if (!(error instanceof UpgradeStepsDue)) throw error
+  }
+  const steps = checkedLoadedSteps(await migrations.load(), opening.dataVersion)
+  return openAtDataVersion(opening, steps)
 }
 
 /** Whether an open failed because the stored database has a higher version. */
@@ -365,14 +485,16 @@ export async function readKeys(connection: IDBDatabase, store: string): Promise<
 /**
  * Open the database for the port. A database a newer app upgraded is reopened without a
  * version, for reading; a `meta` data version above the code's also makes it outdated. A missing
- * or damaged `meta` rejects. Throws a `MigrationStepError` when a step throws.
+ * or damaged `meta` rejects. Throws a `MigrationStepError` when a step throws, and a
+ * `MigrationListError` when steps loaded on demand do not reach the code's data version.
  */
 // @spec-link [[module_on_device_database]]
 // @spec-link [[rule_outdated_tab_stops_saving]]
+// @spec-link [[module_database_upgrade_step_loading]]
 export async function openDatabase(opening: DatabaseOpening): Promise<OpenedDatabase> {
   let connection: IDBDatabase
   try {
-    connection = await openAtDataVersion(opening)
+    connection = await openConnection(opening)
   } catch (error) {
     if (!isVersionError(error)) throw error
     const reading = await openForReading(opening.factory, opening.name, opening.onVersionChange)

@@ -1,14 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
-import {
-  DATA_STORES,
-  DATABASE_DATA_VERSION,
-  PRODUCTION_MIGRATIONS,
-  type MigrationStep,
-} from '@/storage/database'
+import { DATA_STORES, DATABASE_DATA_VERSION, type MigrationStep } from '@/storage/database'
 import { KEPT_SESSIONS_V4 } from '@/storage/migrations/kept-sessions-v4'
 import { PRESETS_AND_KEPT_SESSIONS_V5 } from '@/storage/migrations/presets-and-kept-sessions-v5'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import { openStoragePort } from '@/storage/storage-port'
 
 import {

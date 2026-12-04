@@ -7,7 +7,8 @@
  */
 
 import type { ProfileSelection } from '@/domain/controls/profile-selection'
-import { PRODUCTION_MIGRATIONS, type StoreName } from '@/storage/database'
+import type { StoreName } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import type { RecordVersions } from '@/storage/record-envelope'
 import type { KeptSessionRecords, StoredKeptSession } from '@/storage/records/kept-session-record'
 import { openStoragePort, type StorageChange, type StoragePort } from '@/storage/storage-port'
