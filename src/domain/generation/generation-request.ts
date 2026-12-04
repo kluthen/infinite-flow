@@ -33,6 +33,7 @@ import {
 } from './carry-in/carry-in'
 import { parseRequestRhythmLock, type RequestRhythmLock } from './request-rhythm-lock'
 import { parseSteeringBlock, type SteeringBlock } from './steering-block'
+import { isObjectRecord, unknownKeyOf } from '../validation/record-shape'
 import {
   type RegisterWindow,
   makeRegisterWindow,
@@ -176,10 +177,10 @@ const VALID_REGISTER_IDS = new Set<string>(['Low', 'Middle', 'High'])
 
 /** Narrow an unknown value to a plain, non-null, non-array object record. */
 function asPlainRecord(input: unknown, context: string): Record<string, unknown> {
-  if (typeof input !== 'object' || input === null || Array.isArray(input)) {
+  if (!isObjectRecord(input)) {
     throw new GenerationRequestError(`${context} must be a plain object, got ${typeof input}.`)
   }
-  return input as Record<string, unknown>
+  return input
 }
 
 /**
@@ -201,12 +202,11 @@ function assertKindTag(record: Record<string, unknown>, expected: string, contex
  */
 function parseActiveConcertRange(input: unknown): ActiveConcertRange {
   const record = asPlainRecord(input, 'GenerationRequest.activeConcertRange')
-  for (const key of Object.keys(record)) {
-    if (!CONCERT_RANGE_ALLOWED_KEYS.has(key)) {
-      throw new GenerationRequestError(
-        `GenerationRequest.activeConcertRange has unknown field "${key}".`,
-      )
-    }
+  const unknownKey = unknownKeyOf(record, CONCERT_RANGE_ALLOWED_KEYS)
+  if (unknownKey !== undefined) {
+    throw new GenerationRequestError(
+      `GenerationRequest.activeConcertRange has unknown field "${unknownKey}".`,
+    )
   }
   assertKindTag(record, 'ActiveConcertRange', 'GenerationRequest.activeConcertRange')
   const { minMidi, maxMidi } = record
@@ -230,12 +230,11 @@ function parseActiveConcertRange(input: unknown): ActiveConcertRange {
  */
 function parseRegisterWindow(input: unknown): RegisterWindow {
   const record = asPlainRecord(input, 'GenerationRequest.registerWindow')
-  for (const key of Object.keys(record)) {
-    if (!REGISTER_WINDOW_ALLOWED_KEYS.has(key)) {
-      throw new GenerationRequestError(
-        `GenerationRequest.registerWindow has unknown field "${key}".`,
-      )
-    }
+  const unknownKey = unknownKeyOf(record, REGISTER_WINDOW_ALLOWED_KEYS)
+  if (unknownKey !== undefined) {
+    throw new GenerationRequestError(
+      `GenerationRequest.registerWindow has unknown field "${unknownKey}".`,
+    )
   }
   assertKindTag(record, 'RegisterWindow', 'GenerationRequest.registerWindow')
   const { minMidi, maxMidi } = record
@@ -305,17 +304,11 @@ function parseGenerationRequestReading(
   input: unknown,
   reading: CarriedChordReading,
 ): GenerationRequest {
-  if (typeof input !== 'object' || input === null || Array.isArray(input)) {
-    throw new GenerationRequestError(
-      `GenerationRequest must be a plain object, got ${typeof input}.`,
-    )
-  }
-  const record = input as Record<string, unknown>
+  const record = asPlainRecord(input, 'GenerationRequest')
 
-  for (const key of Object.keys(record)) {
-    if (!GENERATION_REQUEST_ALLOWED_KEYS.has(key)) {
-      throw new GenerationRequestError(`GenerationRequest has unknown field "${key}".`)
-    }
+  const unknownKey = unknownKeyOf(record, GENERATION_REQUEST_ALLOWED_KEYS)
+  if (unknownKey !== undefined) {
+    throw new GenerationRequestError(`GenerationRequest has unknown field "${unknownKey}".`)
   }
 
   const requestId = parseRequestId(record.requestId)

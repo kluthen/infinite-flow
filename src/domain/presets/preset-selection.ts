@@ -28,6 +28,7 @@ import {
   type ChordFamilyId,
 } from '../chords/chord-families'
 import { deepFreeze } from '../events/deep-freeze'
+import { isObjectRecord } from '../validation/record-shape'
 import {
   FigureLevelsError,
   parseFigureLevels,
@@ -142,11 +143,6 @@ function readField<T>(field: string, read: () => T): T {
   }
 }
 
-/** Whether a value is a plain, non-null, non-array object. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
 /** Read one preset-held control's value against its catalog. */
 function readHeldControl(controls: Record<string, unknown>, key: PresetHeldControlKey): string {
   const { values, name } = HELD_CONTROL_CATALOGS[key]
@@ -155,7 +151,7 @@ function readHeldControl(controls: Record<string, unknown>, key: PresetHeldContr
 
 /** Read the ten preset-held controls, in order, dropping every other key. */
 function readHeldControls(value: unknown): PresetHeldControls {
-  if (!isPlainObject(value)) throw new PresetModelError("A preset's controls must be an object.")
+  if (!isObjectRecord(value)) throw new PresetModelError("A preset's controls must be an object.")
   return Object.fromEntries(
     PRESET_HELD_CONTROL_KEYS.map((key) => [key, readHeldControl(value, key)]),
   ) as unknown as PresetHeldControls
@@ -180,7 +176,7 @@ function readText(value: unknown, field: string): string {
 // @spec-link [[rule_preset_contents]]
 // @spec-link [[req_seventh_chords_level]]
 export function makePreset(input: Preset): Preset {
-  if (!isPlainObject(input)) throw new PresetModelError('A preset must be a plain object.')
+  if (!isObjectRecord(input)) throw new PresetModelError('A preset must be a plain object.')
   const kind = PRESET_KINDS.find((candidate) => candidate === input.kind)
   if (kind === undefined) {
     throw new PresetModelError(`A preset's kind ${JSON.stringify(input.kind)} is unknown.`)

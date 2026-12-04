@@ -9,6 +9,7 @@
 
 import { deepFreeze } from '../events/deep-freeze'
 import { TICKS_PER_BAR } from '../time/ticks'
+import { isObjectRecord, missingKeyOf, unknownKeyOf } from '../validation/record-shape'
 import { PHRASE_MEASURE_COUNT } from './generation-request-envelope'
 
 /** One kind of rhythm change the player may allow on a locked rhythm. */
@@ -210,18 +211,17 @@ function exactRecord(
   keys: readonly string[],
   field: string,
 ): Record<string, unknown> {
-  if (typeof input !== 'object' || input === null || Array.isArray(input))
+  if (!isObjectRecord(input))
     throw new RequestRhythmLockError(
       `${field} must be a plain object, got ${JSON.stringify(input)}.`,
     )
-  const record = input as Record<string, unknown>
-  for (const key of Object.keys(record))
-    if (!keys.includes(key))
-      throw new RequestRhythmLockError(`${field} has unknown field "${key}".`)
-  for (const key of keys)
-    if (!Object.hasOwn(record, key))
-      throw new RequestRhythmLockError(`${field} is missing field "${key}".`)
-  return record
+  const unknownKey = unknownKeyOf(input, keys)
+  if (unknownKey !== undefined)
+    throw new RequestRhythmLockError(`${field} has unknown field "${unknownKey}".`)
+  const missingKey = missingKeyOf(input, keys)
+  if (missingKey !== undefined)
+    throw new RequestRhythmLockError(`${field} is missing field "${missingKey}".`)
+  return input
 }
 
 /** Parse an untrusted state: exactly a kind, plus the bars when it is locked. */
