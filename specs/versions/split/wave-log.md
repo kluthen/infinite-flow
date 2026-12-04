@@ -75,3 +75,10 @@ Driver's execution record for [the split plan](split-plan.md).
 - Wave gate, library: `npm run quality` green on `split-w1` eda60a88 (199 files, 4163 tests,
   90.7 s; build; boundaries). security-advisor post-change: CLEAR, no finding; `.tech` current.
   The daily sweep reads the library's main checkout, which gets `.tech` only at the merge.
+- Wave gate, app: `npm run quality` green on `split-w1` (full chain, e2e lanes, atd:lint,
+  atd:check). Wave sync (documentalist): no drift, no change; the invariants in `CLAUDE.md`
+  match the replay-key and named-stream atoms.
+- Report to the owner (2026-12-04): chunks 1–4 done, gates green. Waiting on the owner: gate P
+  (push each repository), the merge of `split-w1` in all three, D2 (library root barrel), and the
+  three roadmap candidates (D217, D210, D540). Then the driver tags the library `v1.0.0-rc.1`
+  (wave 2 waits on it).
