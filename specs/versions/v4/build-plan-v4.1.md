@@ -1,6 +1,8 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v6 (2026-12-04): chunk 8 is 8a only, VexFlow staying at 5.0; 8b parked, gate NB
+Status: approved, v7 (2026-12-04): wave 4's preflight (df0a16a4) names chunks 12 and 13's capture
+atoms and their open points, corrects chunk 12's counts, completes chunks 12–14's atoms, chunk 13's
+files and chunks 12 and 14's revisions (chunk 14's from spec D627, D630). v6 (2026-12-04): chunk 8 is 8a only, VexFlow staying at 5.0; 8b parked, gate NB
 done, SEC's 8b part not needed (spec D635). v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
 chunks 8–10's capture atoms, completes chunks 9 and 10's atoms and chunk 10's files, and moves
 `quantized-doodle`'s exit from the first load to chunk 9. v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
@@ -585,28 +587,37 @@ Architecture capture: none
 Status: planned
 Wave: 4
 Depends on: wave 3 (chunk 10)
-Architecture capture: the application layer: its directory, what moves there (session
-controller, session sides, pregeneration, Jam host), the neutral types module, and the import
-direction rule (storage, Jam, audio, MIDI and notation never import `src/components/`).
+Architecture capture: DRAFT atom `module_application_layer`: the application layer's directory,
+what moves there (session controller, session sides, pregeneration, Jam host), the neutral types
+module, and the import direction rule (storage, Jam, audio, MIDI and notation never import
+`src/components/`). Open points: the directory's name and layout; the neutral module's place and
+whether it holds `control-options`' run-time values; whether type-only imports count; how Jam's
+`.vue` files comply; whether Jam and the application layer may import each other, and which way;
+whether the loaders and seams count as application code; which `use-*` composables stay. The
+chunk owner settles them and captures before code.
 
 - **Goal:** `src/components/workspace` holds components; the application code has its own home
   and an enforced direction (review §4.2).
 - **Scope:** the shared types (`workspace-session-controller-types.ts`, `review-types`,
-  `control-options`) to a neutral module; the one value import from Jam into components removed;
-  the rule in `verify-boundaries`; then the moves, the lazy-load fences in `eslint.config.js`
-  following them. Out: splitting oversized files (master spec §5); any behaviour.
-- **Files:** `src/components/workspace/*.ts` (124 files, moved, not rewritten), the new directory,
-  `src/storage/records/setting-defaults.ts`, the Jam files importing components (21),
+  `control-options`) to a neutral module; Jam's imports from components brought under the rule
+  (value imports sit in 6 Jam files, 4 of them `.vue`: shared controls, notation helpers, the
+  review's played-notes lane and staff style, `jam-cue-ids`; how they comply is a point the
+  capture decides); the rule in `verify-boundaries`; then the moves, the lazy-load fences in
+  `eslint.config.js` following them. Out: splitting oversized files (master spec §5); any behaviour.
+- **Files:** `src/components/workspace/*.ts` (127 files, moved, not rewritten), the new directory,
+  `src/storage/records/setting-defaults.ts`, the Jam files importing components (8 files, 21
+  imports),
   `scripts/verify-boundaries.mjs`, `eslint.config.js`, the moved files' tests, `README.md`
   (directory boundaries).
 - **Spec sections:** [§3.6](master-spec-v4.1.md#36-structure); items 1, 10.
-- **Atoms:** `module_jam_code_boundary`, `module_lexicon_single_source`, `module_on_device_database`,
-  `rule_jam_code_loaded_on_demand`.
-- **Revisions:** the atoms' file references; every moved `@spec-link`/`@test-link` checked at the
-  sync.
+- **Atoms:** `module_jam_code_boundary`, `module_jam_host_seam`, `module_lexicon_single_source`,
+  `module_on_device_database`, `module_session_code_boundary`, `rule_jam_code_loaded_on_demand`.
+- **Revisions:** path references in 53 ARCHITECTURE atoms (18 of them STABLE: path-only edits,
+  behaviour kept); `module_jam_host_seam`'s host list and its check; `README.md`'s directory
+  boundaries; every moved `@spec-link`/`@test-link` checked at the sync.
 - **Done when:** `verify:boundaries` fails on a test fixture that imports `src/components/` from
   `src/storage/`, and passes on the tree; no `.ts` file outside `use-*` composables bound to a
-  component stays in `src/components/workspace` (count recorded against 124); M1 within ±1 KB of
+  component stays in `src/components/workspace` (count recorded against 127); M1 within ±1 KB of
   wave 3's figure; the corpus guard passes.
 - **Verification:** chunk checks; the corpus guard; `verify:boundaries`.
 - **Split rule:** three parts: 12a the neutral types and the rule; 12b the controller, session
@@ -617,23 +628,36 @@ direction rule (storage, Jam, audio, MIDI and notation never import `src/compone
 Status: planned
 Wave: 4
 Depends on: wave 3
-Architecture capture: the validation kit: its place in the library set, its two modes (throw;
-per-field fallback) and its vocabulary.
+Architecture capture: DRAFT atom `module_record_validation_kit`: the validation kit's place in
+the library set, its two modes (throw; per-field fallback) and its vocabulary. Open points: its
+folder and name in the library set; the vocabulary and error types; the fallback mode's shape;
+which of the 9 further guards (below) migrate in this version. The chunk owner settles them and
+captures before code.
 
 - **Goal:** one kit replaces the private copies of "plain object, exact keys, typed fields"
   (review §4.3).
 - **Scope:** the kit, grown from `kept-record-shape.ts`'s; call sites migrated one by one
   (`settings-record.ts`, `preset-record.ts`, `kept-record-shape.ts`, `jam/jam-settings.ts`,
   `my-instrument-record-read.ts`, `request-rhythm-lock.ts`, `steering-block.ts`,
-  `midi-export-input.ts`, `musicxml-export-input.ts`, `generation-worker-protocol.ts`, and the
-  `isPlainObject` copies the grounding found). Every parser keeps its exact result. Out: changing
+  `midi-export-input.ts`, `musicxml-export-input.ts`, `generation-worker-protocol.ts`), then the
+  further private guards the capture keeps in scope. Every parser keeps its exact result. Out: changing
   which parsers throw and which fall back.
-- **Files:** the kit's new module, the files above, their record specs.
+- **Files:** the kit's new module, the files above, their record specs; the further guards:
+  `src/storage/record-envelope.ts`, `src/generation-worker/phrase-replay-key-decode.ts`,
+  `src/domain/generation/carry-in/carry-in.ts`, `src/domain/doodle/quantized-doodle.ts`,
+  `src/domain/figures/figure-levels.ts`, `src/domain/generation/generation-request.ts`,
+  `src/domain/chords/chord-families.ts`, `src/domain/presets/key-and-mode-restriction.ts`,
+  `src/domain/presets/preset-selection.ts`.
 - **Spec sections:** [§3.6](master-spec-v4.1.md#36-structure); items 1, 10.
-- **Atoms:** `req_on_device_storage`, `entity_kept_session_record` and the record atoms the
-  preflight names.
+- **Atoms:** `req_on_device_storage`, `entity_kept_session_record`, `module_kept_session_codec`
+  (STABLE; names `kept-record-shape.ts`'s checks), `entity_session_option_records`,
+  `entity_player_preset_record`, `entity_my_instrument_record`, `module_saved_data_loader`,
+  `module_jam_settings`, `entity_request_rhythm_lock`, `entity_steering_block`,
+  `module_generation_worker_protocol`, `api_generation_worker_reply`, `module_on_device_database`,
+  `rule_presets_load_tolerantly` (STABLE BUSINESS: the per-field fallback must hold),
+  `module_library_code_boundary`.
 - **Revisions:** none expected (same behaviour); file references at the sync.
-- **Done when:** no private plain-object guard is left (grep); the record specs pass unchanged;
+- **Done when:** no private plain-object guard is left in the migrated parsers (grep); the record specs pass unchanged;
   lines removed recorded against the review's −150 to −250; the corpus guard passes.
 - **Verification:** chunk checks; the corpus guard.
 - **Split rule:** 13a the kit and the storage records; 13b the Jam, worker, export and request
@@ -649,15 +673,19 @@ Architecture capture: none
 - **Goal:** the lexicon page shows the player no decision, question or issue ID (spec D627).
 - **Scope:** the entries' player-visible text (the `in_infinite_flow` field) rewritten by the
   lexicon's owners (`documentalist`, `ux-writer`) on the chunk's branch; a unit test that fails on
-  an ID or a source-file path in any non-Internal entry's shown text (spec D630). Out:
-  Internal entries; the meaning of any entry.
+  an ID or a source-file path in any non-Internal entry's shown text (spec D630). Only
+  `in_infinite_flow` holds IDs (47 entries) and paths (96); each entry's meaning stays the same.
+  The atoms fix structure (template fields and order, related IDs, the 200-character popup), not
+  wording. Out: Internal entries; the meaning of any entry.
 - **Files:** `docs/music/lexicon.md`, a unit test beside the lexicon parser
   (`parse-lexicon.ts`/`shown-entries.ts`).
 - **Spec sections:** [§3.7](master-spec-v4.1.md#37-lexicon-text); item 8.
 - **Atoms:** `module_lexicon_single_source`, `req_lexicon_page`.
-- **Revisions:** none.
+- **Revisions:** `module_lexicon_single_source` gains the writing rule (no decision, question or
+  issue ID and no source path in player-visible text) and its test; `req_lexicon_page` gains the
+  matching line (spec D627; O324, D630 for paths). The sync applies them.
 - **Done when:** the test finds no match of `\b(?:[DOS]\d{2,4}|ISS-\d+)\b|[Ss]pec decision` in
-  shown text (47 entries at M0), nor of source-file paths (about 90 entries); the lexicon end-to-end specs
+  shown text (47 entries at M0), nor of source-file paths (96 entries at M0); the lexicon end-to-end specs
   pass.
 - **Verification:** chunk checks; the lexicon specs.
 
