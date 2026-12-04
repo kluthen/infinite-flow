@@ -90,3 +90,78 @@ Driver's execution record for [the split plan](split-plan.md).
   fixed), game D7 (eaed143). Gate P done for every remaining push.
 - Merged: library `main` dd6c0c81, tagged `v1.0.0-rc.1`, pushed with `seed-app-v4.1.0`
   (repository PRIVATE). App and game merged and pushed below.
+  App `main` a06776f8 pushed; game `main` = eaed143 (its wave branch renamed, the first `main`),
+  pushed; both new repositories PRIVATE. Wave 1 worktrees and branches removed.
+
+## Wave 2 — 2026-12-04 (started)
+
+- Branches `split-w2` from `main` in the three repositories: app worktree
+  `~/work/infinite_flow-split-w2` (log and state only), library `~/work/infinite-flow-lib-w2`
+  (chunks 5, 6), game `~/work/infinite-flow-game-w2` (chunk 7). Lib `v1.0.0-rc.1` exists (chunk 7).
+- Preflight: none (plan deltas: the library has no record until chunk 6; the game none this
+  weekend; no app chunk). Chunk 6's capture (library VISION and CONTRACT) is chunk 6's own work;
+  chunk 7's (the game's worker over `infinite-flow-lib/worker`) is fixed by the plan.
+- Order: 5, 6, 7 (κ = 1).
+- Chunk 5 merged into the library's `split-w2` 52af6e1f (2fd40c9a): `check:corpus-parity` (last
+  step of `quality`) compares 43 fixture and golden files by blob id with the app at `v4.1.0`:
+  all identical; skips with a notice when the app checkout or tag is absent, fails if the tag
+  moved off a84238f9; the four corpora must be among those compared. `tests/unit/invariants.spec.ts`
+  pins the four domain constants, the three tie templates (through the keys they produce) and
+  `ifk1.`–`ifk5.`; failure shown by temporary edits. Corpora, cold-generation, MIDI and MusicXML
+  goldens pass (14 files, 430 tests). Library quality green, 200 files, 4168 tests, 114 s.
+  - Note for later: the exact match means any legitimate edit to those 43 files (a MAJOR library
+    change) must also change the parity check; to settle when the library first changes a
+    phrase.
+- Chunk 6 (documentalist) merged into the library's `split-w2` 0d2d3bad (1dc57dba): 303 atoms
+  copied unchanged in ID (221 linked: 214 by `@spec-link`, 7 by test only; 82 ancestors);
+  `dependents:` rewoven over the library set; 0 unresolved links; `atd:lint`, `atd:check` in
+  `quality`; quality green (200 files, 4168 tests, parity 43 identical). 96 two-sided atoms and
+  the 82 ancestors carry a "Library scope:" paragraph (52 STABLE BUSINESS edited with
+  `--force` under the plan's approved revision). Two atoms had `[[id]]` links to app-only atoms
+  made plain text. Not copied: `rule_at_most_two_relation_parts` (linked only from dropped files).
+  `.atd` copied (LAN address, private repo); `.gitignore`, `.prettierignore` (`/docs/*`) beyond
+  the Files line; library `CLAUDE.md` "Declared intent" updated.
+  - For the owner: sign off `vision_infinite_flow_lib` 0.1 and `contract_infinite_flow_lib`
+    1.0.0 (DRAFT); proposed, not applied: add the app CONTRACT's phrase-material guarantees
+    (instrument range, leap recovery, open ending, tempo never affects generation) as 1.1.0;
+    confirm the VISION's "permanently out: grading or wrong-note signals" (from the copied
+    acknowledgement atoms, beyond D640's words); `module_library_code_boundary` still describes
+    the app's folder boundary: the library's own boundary rules have no atom yet.
+- Chunk 7 merged into the game's `split-w2` effa70b (7a 3045d8f, 7b e0751e8): Vite 8, Vue 3.5,
+  TS 6.0, Vitest 5.1, ESLint 10, Prettier 3.10, remark (the app's resolved versions and
+  overrides); `private`, `UNLICENSED`; `.npmrc` `allow-git=root`; `allowScripts` approves the
+  library's `prepare` pinned to its commit (re-approve when the tag moves: `npm install-scripts
+  prune`, then approve); one-line `src/generation.worker.ts` over `infinite-flow-lib/worker`,
+  `createGenerationWorker()` in `src/main.ts`; `.tech` by security-advisor, `cve-watch check` 0.
+  A clean clone of `split-w2` runs `npm ci && npm run quality` green (library fetched over SSH).
+  - Smoke test: all 297 keys of the copied v3.2 corpus (sha-256 pinned) replay byte for byte
+    through `replayPhraseKey`. Deviation accepted by the driver: the plan said "the `ifk5` corpus",
+    but none is recorded (ifk5 keys are only round-trip unit tests); the newest recorded corpus
+    serves the Goal. Recording an ifk5 corpus is a candidate for library work.
+- Wave gate: library `quality` green on `split-w2` (200 files, 4168 tests, parity 43 identical,
+  atd lint/check); game green from a clean clone (chunk 7); app: only this log and the plan
+  changed, `lint:links` and Prettier green. Library wave sync (documentalist): one drift from the
+  seeding (`module_named_stream_pseudorandomness` described the app's key-suggestion draw with no
+  scope note) and five atoms naming app-only callers: "Library scope" notes added under chunk 6's
+  revision, 82b5d3df; no other drift. Game dependency check: `cve-watch check` 0 (chunk 7 and
+  the split gate).
+
+## The split gate — 2026-12-04
+
+1. Library `package.json` 1.0.0, merged into `main` 18454626, tagged `v1.0.0`, pushed. The game
+   moved to `#semver:^1.0.0` (529c4a2; lock resolves 18454626; `allowScripts` re-approved for
+   that commit; the copied corpus fixture is identical at `v1.0.0`); a clean clone runs
+   `npm ci && npm run quality` green; merged into `main` 8830cf6, pushed.
+2. `quality` green in all three: library and game above; app full chain at wave 1's gate, since
+   then Markdown only (D640, this log), link lint and Prettier green.
+3. `gh repo view`: `infinite-flow-lib` PRIVATE, `infinite-flow-game` PRIVATE, `infinite-flow`
+   PUBLIC; this repository holds no file from them.
+4. `cve-watch projects` lists both new repositories (the library with its `.tech`; the game's
+   `.tech` is on its `main` now).
+5. Memory and the resume stack point at the three repositories (driver).
+
+Left for the owner: sign off the library's `vision_infinite_flow_lib` 0.1 and
+`contract_infinite_flow_lib` 1.0.0 (DRAFT), with the proposed 1.1.0 (the app CONTRACT's
+phrase-material guarantees) and the "permanently out: grading" line; personas for the game
+(game O1). Candidates: an ifk5 replay-key corpus in the library; an atom for the library's own
+boundary rules; how the parity check treats a future MAJOR change.

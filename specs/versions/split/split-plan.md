@@ -205,7 +205,7 @@ candidates' placement with v5+ in the game was confirmed with them.
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
 | 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | merged 2026-12-04 in all three repositories; lib `v1.0.0-rc.1` |
-| 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | planned |
+| 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | merged 2026-12-04; split gate passed, lib `v1.0.0` |
 
 ```
 2 ──> 3 ──> 5 ──┐
@@ -335,10 +335,11 @@ far vision. Three roadmap candidates (D217, D210, D540) left here pending the ow
 
 ### Chunk 5 — Library: the invariants and the cross-repository corpus check
 
-Status: planned
+Status: merged (w2, library split-w2 52af6e1f)
 Wave: 2
 Depends on: 3
 Architecture capture: none
+Record: 2fd40c9a, merged 52af6e1f (library); no deviation.
 
 - Goal: the library proves it replays every seed and key exactly as this app does.
 - Scope: invariant 3 (fixture-hash comparison script against this app at `v4.1.0`, part of
@@ -354,7 +355,7 @@ Architecture capture: none
 
 ### Chunk 6 — Library: its ATD record
 
-Status: planned
+Status: merged (w2, library split-w2 0d2d3bad)
 Wave: 2
 Depends on: 3
 Architecture capture: the library's VISION and CONTRACT (`vision_infinite_flow_lib`,
@@ -371,9 +372,13 @@ Architecture capture: the library's VISION and CONTRACT (`vision_infinite_flow_l
 - Done when: `atd:lint` and `atd:check` pass; every `@spec-link` in the library resolves.
 - Verification: chunk checks; run alone (an audit saturates the machine).
 
+Record: 1dc57dba, merged 0d2d3bad (library). 221 linked atoms (214 by `@spec-link`, not 209)
+plus 82 ancestors; 96 two-sided and the ancestors marked "Library scope:" (52 STABLE BUSINESS by
+`--force`, as this chunk's revision); VISION and CONTRACT at DRAFT for the owner (wave log).
+
 ### Chunk 7 — Game: scaffold and first consumption
 
-Status: planned
+Status: merged (w2, game split-w2 effa70b)
 Wave: 2
 Depends on: 3, C, L, lib `v1.0.0-rc.1`
 Architecture capture: the game's worker over `infinite-flow-lib/worker`.
@@ -389,6 +394,10 @@ Architecture capture: the game's worker over `infinite-flow-lib/worker`.
 - Done when: a clean clone runs `npm ci && npm run quality`; the smoke test passes.
 - Verification: chunk checks.
 - Split rule: 7a tooling and `CLAUDE.md`, `.tech`; 7b the dependency, worker and smoke test.
+
+Record: 7a 3045d8f, 7b e0751e8, merged effa70b (game). The library records no `ifk5` corpus, so
+the smoke test replays the newest recorded one, v3.2 (297 ifk4 keys), copied from the library at
+`v1.0.0-rc.1` (accepted by the driver, wave log).
 
 ## The split gate
 
