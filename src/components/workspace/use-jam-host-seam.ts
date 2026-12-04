@@ -38,7 +38,7 @@ import {
   type WorkspaceModeDependencies,
   type WorkspaceModeState,
 } from './use-workspace-mode'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the Jam host seam reaches of the shell, every reading current when called. */
 export interface JamHostSeamDependencies

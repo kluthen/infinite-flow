@@ -36,7 +36,10 @@ import {
   type SessionControllerSides,
 } from './workspace-session-active'
 import { showCountIn, startWakeUps } from './workspace-session-begin'
-import { SessionControllerError, type UntimedEvent } from './workspace-session-controller-types'
+import {
+  SessionControllerError,
+  type UntimedEvent,
+} from '@/shared/workspace-session-controller-types'
 import type { PhraseOneAttemptSeams } from './workspace-session-controller-seams'
 import { watchSessionEnds } from './workspace-session-end-watchers'
 import type { SessionEnds } from './workspace-session-ends'

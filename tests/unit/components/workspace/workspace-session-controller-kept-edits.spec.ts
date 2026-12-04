@@ -8,10 +8,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import type {
-  KeptSessionsSeam,
-  ReviewedSession,
-} from '@/components/workspace/workspace-session-controller-types'
+import type { KeptSessionsSeam, ReviewedSession } from '@/shared/workspace-session-controller-types'
 import { decodeKeptSessionSummary } from '@/storage/records/kept-session-record'
 import type { KeptChangeOutcome, KeptRefusal, SessionSaveOutcome } from '@/storage/save-policy'
 import type { KeptSessionChanges } from '@/storage/settings-saver'

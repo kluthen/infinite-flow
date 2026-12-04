@@ -14,7 +14,7 @@ import { nextTick, type Component } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
-import type { ExportRequest } from '@/components/review/review-types'
+import type { ExportRequest } from '@/shared/review-types'
 import { ARRANGER_VERSION } from '@/domain/backing/arranger-version'
 import type { SessionAccompaniment } from '@/session/session-history'
 import type { ReviewExportPorts } from '@/components/workspace/review-export'

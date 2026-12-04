@@ -7,7 +7,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { keptSessionRow, useKeptSessions } from '@/components/workspace/use-kept-sessions'
-import type { ReviewedSession } from '@/components/workspace/workspace-session-controller-types'
+import type { ReviewedSession } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import {
   encodeKeptSession,

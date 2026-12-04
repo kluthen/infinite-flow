@@ -26,7 +26,7 @@ import type {
 } from '@/storage/records/kept-session-record'
 import type { DamagedSessionReports } from './workspace-kept-sessions-seam'
 import type { StorageChange, StoredEntry, StoreName } from '@/storage/storage-port'
-import type { ReviewedJamPart } from './session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 
 /** The kept-session codec, as its module gives it. */
 export type KeptSessionCodec = Pick<

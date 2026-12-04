@@ -20,7 +20,7 @@ import type {
   PlayedNotesDeletion,
   SessionController,
   SessionReview,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The confirmation open over the Review: deleting the played notes already kept (`Keep my played

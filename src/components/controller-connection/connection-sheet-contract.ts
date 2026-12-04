@@ -10,7 +10,7 @@ import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { MyInstrumentSessions } from '@/composables/use-generation-session'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import type { MyInstrumentBatchOutcome } from '@/components/workspace/use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from '@/components/workspace/workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 /** A connect attempt started by the player's click, before the sheet module loaded. */
 // @spec-link [[rule_controller_connects_between_sessions]]

@@ -30,7 +30,7 @@ import type {
   SessionController,
   SessionControllerPhase,
   SessionReview,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import { createIdleLayoutGate, type IdleLayoutGate } from '@/components/workspace/idle-layout-gate'
 import {
   createWorkspacePregeneration,

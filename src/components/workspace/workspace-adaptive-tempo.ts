@@ -15,7 +15,7 @@ import type { AudioTime } from '@/session/session-types'
 import {
   SessionControllerError,
   type SessionControllerPhase,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The page's flag: `on`, `available` and `lastSessionReachedTempo` are reactive readings; `set` is

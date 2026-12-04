@@ -17,7 +17,7 @@ import { jamFirstValues, type JamSettingsChange } from '@/jam/jam-settings'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import type { KeptDoodleState } from '@/jam/use-kept-doodle'
 import type { AudioTime } from '@/session/session-types'
-import type { ReviewedJamPart } from '@/components/workspace/session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import { useFreshJam, type WorkspaceFreshJam } from '@/components/workspace/use-fresh-jam'
 import { reviewedJamPart } from './reviewed-jam-part-fixture'
 import {

@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 
 import { readKeptReviewedSession } from '@/components/workspace/workspace-kept-session-read'
 import { endedSessionSave, keptSessionChanges } from '@/components/workspace/workspace-session-save'
-import type { ReviewedSession } from '@/components/workspace/workspace-session-controller-types'
+import type { ReviewedSession } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import { APP_VERSION } from '@/storage/app-version'
 import * as codec from '@/storage/records/kept-session-record'
@@ -27,7 +27,7 @@ import {
   keptDoodleJamPart,
   reviewedJamPart,
 } from './reviewed-jam-part-fixture'
-import type { ReviewedJamPart } from '@/components/workspace/session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 
 /**
  * The session the Review of the fresh Jam kept by its own save draws once read back, its

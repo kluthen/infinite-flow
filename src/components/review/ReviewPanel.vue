@@ -44,7 +44,7 @@ import {
 import { loadVexflowEngraver } from '@/notation/vexflow-engraver-loader'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { ReviewedPhrase, SessionDoodle } from '@/session/session-history'
-import type { SessionKeeping } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionKeeping } from '@/shared/workspace-session-controller-types'
 import ReviewComment from './ReviewComment.vue'
 import ReviewDoodleSection from './ReviewDoodleSection.vue'
 import ReviewPhrase from './ReviewPhrase.vue'
@@ -72,7 +72,7 @@ import {
   type ReviewExportScope,
   type ReviewJamCode,
   type ReviewStaffReservation,
-} from './review-types'
+} from '@/shared/review-types'
 
 // @spec-link [[req_last_session_review]]
 // @spec-link [[req_session_export]]

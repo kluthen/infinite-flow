@@ -12,14 +12,14 @@
  */
 import { computed, nextTick, type ComputedRef, type Ref } from 'vue'
 
-import type { ReviewJamCode } from '@/components/review/review-types'
+import type { ReviewJamCode } from '@/shared/review-types'
 import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 
 import type { ReviewJamPorts } from './review-jam-ports'
-import type { ReviewedJamPart } from './session-jam-part'
-import type { SessionController } from './workspace-session-controller-types'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the doodle section's controls read and act through. */
 // @spec-link [[req_key_and_mode_suggestion]]

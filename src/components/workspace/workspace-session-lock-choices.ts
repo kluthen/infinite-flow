@@ -20,7 +20,7 @@ import { VARY_SETTINGS_GROUPS, type AllowedGroups } from '@/session/settings-mut
 import {
   SessionControllerError,
   type SessionControllerPhase,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /** The three choices as a session takes them: the lock, its allowed changes, the groups. */
 // @spec-link [[module_session_lock_and_groups_choices]]

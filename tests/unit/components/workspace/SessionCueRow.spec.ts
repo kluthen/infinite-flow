@@ -4,7 +4,7 @@ import { nextTick } from 'vue'
 
 import SessionCueRow from '@/components/workspace/SessionCueRow.vue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import type { StartingNote } from '@/session/starting-note'
 import { transportRig } from '../../audio/transport-rig'
@@ -14,7 +14,7 @@ import {
   fakeReviewHistory,
   heldSessionOf,
 } from './fake-session-controller'
-import type { MostRecentSession } from '@/components/workspace/workspace-session-controller-types'
+import type { MostRecentSession } from '@/shared/workspace-session-controller-types'
 import { provideSaveSettings } from './recording-save-settings'
 
 const STRUGGLING = 'The generator is struggling with these settings.'

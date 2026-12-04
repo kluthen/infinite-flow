@@ -7,7 +7,7 @@
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 
 import type { ReviewedJamSession, ReviewJamPorts } from './review-jam-ports'
-import type { ReviewedJamPart } from './session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type { WorkspaceJamSettings } from './use-jam-settings'
 import type { WorkspaceMode } from './use-workspace-mode'
 

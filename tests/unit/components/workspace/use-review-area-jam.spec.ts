@@ -8,7 +8,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
-import type { ReviewJamCode } from '@/components/review/review-types'
+import type { ReviewJamCode } from '@/shared/review-types'
 import type { ExportDoodleSection } from '@/export/export-file'
 import type { ExportFile } from '@/export/load-generated-notes-export'
 import type { PlayedNotesDoodleSection } from '@/export/midi/played-notes-midi-input'

@@ -26,7 +26,7 @@ import {
   type MostRecentSession,
   type ReviewedSession,
   type SessionOpening,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /** The controller's moves in and out of the review mode. */
 export interface ReviewMode {

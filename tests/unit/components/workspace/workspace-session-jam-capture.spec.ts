@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import type { SessionWithoutPhraseOne } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionWithoutPhraseOne } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_INSTRUMENT_CLEF } from '@/domain/profile/instrument-clef'
 import { createJamCapture, type JamCapture, type JamCaptureOutput } from '@/jam/jam-capture'
 import type { SessionEndCause } from '@/session/session-types'

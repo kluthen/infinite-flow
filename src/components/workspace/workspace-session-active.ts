@@ -19,7 +19,7 @@ import type {
   SessionOutput,
   SessionPhrase,
 } from '@/session/session-types'
-import type { StartedOnKeptDoodle } from './session-jam-part'
+import type { StartedOnKeptDoodle } from '@/workspace/session/session-jam-part'
 import type { AdaptiveTempoFlag } from './workspace-adaptive-tempo'
 import type { SessionDisplay } from './workspace-session-display'
 import type { SessionEndWatch } from './workspace-session-end-watchers'
@@ -36,7 +36,7 @@ import type {
   SessionControllerDependencies,
   SessionControllerState,
   UntimedEvent,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /** The ended output, the one that closes a session. */
 // @spec-link [[service_session_end]]

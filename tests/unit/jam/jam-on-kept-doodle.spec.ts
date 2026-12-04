@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import { createJamIdleNotes } from '@/jam/jam-idle-notes'
 import { measureSeconds } from '@/session/session-timing'
 import { DEFAULT_SESSION_OPTIONS } from '@/storage/records/setting-defaults'

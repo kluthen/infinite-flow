@@ -12,7 +12,7 @@ import {
   withoutPlayedNotes,
   withSuggestionDeclined,
 } from '@/components/workspace/session-review-state'
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import { recordedKeptSession } from '../../storage/kept-session-fixtures'
 import { KEPT_DOODLE, jamHistory, reviewedJamPart } from './reviewed-jam-part-fixture'

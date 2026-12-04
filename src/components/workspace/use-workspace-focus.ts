@@ -16,7 +16,7 @@ import {
   sessionEndFocusTarget,
   type SessionEndFocusTarget,
 } from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the focus moves read and act through; every element they focus is the shell's. */
 // @spec-link [[rule_stop_ends_session]]

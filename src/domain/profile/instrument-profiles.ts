@@ -9,7 +9,7 @@
  * derived from `FIRST_RELEASE_PROFILE_TABLE` below, so adding a profile is one entry in that array
  * plus its validation tests -- nothing else in the codebase hand-maintains a parallel id list. Each
  * entry's `displayName` is the player-facing instrument name; the UI option catalog
- * (`instrumentProfileOptions` in `src/components/controls/control-options.ts`) builds its labels
+ * (`instrumentProfileOptions` in `src/shared/control-options.ts`) builds its labels
  * from that same field, so adding a profile needs no parallel UI label map either.
  */
 

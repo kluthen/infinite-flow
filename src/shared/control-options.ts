@@ -34,7 +34,7 @@ import {
 } from '@/domain/presets/key-and-mode-restriction'
 import type { Preset, PresetSelection } from '@/domain/presets/preset-selection'
 import { ADOPTED_INSTRUMENT_PROFILES, MY_INSTRUMENT_ID } from '@/domain/profile/instrument-profiles'
-import type { SegmentedControlOption } from './segmented-control-option'
+import type { SegmentedControlOption } from '@/components/controls/segmented-control-option'
 
 /** Build the twelve tonal-center options with their sharp/flat enharmonic labels. */
 // @spec-link [[module_generation_control_catalog]]

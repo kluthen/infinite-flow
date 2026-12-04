@@ -11,14 +11,17 @@ import type { KeptChanges } from '@/storage/save-policy'
 import { decodeKeptSessionSummary } from '@/storage/records/kept-session-summary'
 import type { KeptJam, KeptSession, StoredKeptSession } from '@/storage/records/kept-session-record'
 import { measureSeconds } from '@/session/session-timing'
-import { keptSessionDoodle, type ReviewedJamPart } from './session-jam-part'
+import { keptSessionDoodle, type ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import {
   StorageError,
   type StorageChange,
   type StoredEntry,
   type StoreName,
 } from '@/storage/storage-port'
-import type { MostRecentSession, ReviewedSession } from './workspace-session-controller-types'
+import type {
+  MostRecentSession,
+  ReviewedSession,
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The most recent session after a reload: the kept session whose summary this version

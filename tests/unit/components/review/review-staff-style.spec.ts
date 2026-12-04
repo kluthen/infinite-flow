@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { doodleStaffReservation, reviewStaffStyle } from '@/components/review/review-staff-style'
-import type { ReviewStaffReservation } from '@/components/review/review-types'
+import type { ReviewStaffReservation } from '@/shared/review-types'
 
 const ONE_SYSTEM: ReviewStaffReservation = { positionCount: 1, positionBlockPx: 180 }
 const SPLIT: ReviewStaffReservation = { positionCount: 2, positionBlockPx: 150 }

@@ -16,7 +16,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 
 import SegmentedControl from '@/components/controls/SegmentedControl.vue'
-import { instrumentProfileOptions } from '@/components/controls/control-options'
+import { instrumentProfileOptions } from '@/shared/control-options'
 import { isInstrumentClef } from '@/domain/profile/instrument-clef'
 import {
   findBuiltInInstrumentProfile,
@@ -40,7 +40,7 @@ import {
   type MyInstrumentSheetFocus,
 } from './use-my-instrument-confirmations'
 import type { MyInstrumentBatchOutcome } from './use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from './workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 const props = defineProps<{
   /** Creating from the selected built-in, or editing the saved my instrument. */

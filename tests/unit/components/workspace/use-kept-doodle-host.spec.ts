@@ -17,7 +17,7 @@ import {
   useKeptDoodleHost,
   type WorkspaceKeptDoodle,
 } from '@/components/workspace/use-kept-doodle-host'
-import type { PlayerSessionDeletion } from '@/components/workspace/workspace-session-controller-types'
+import type { PlayerSessionDeletion } from '@/shared/workspace-session-controller-types'
 
 import { reviewedJamPart } from './reviewed-jam-part-fixture'
 

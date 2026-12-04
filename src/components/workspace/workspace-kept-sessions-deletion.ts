@@ -14,7 +14,10 @@
 import { deleteEveryKeptSession } from './kept-session-review-changes'
 import type { KeptSessionRows } from './use-kept-sessions'
 import type { SessionControllerCore } from './workspace-session-active'
-import { SessionControllerError, type SessionDeletion } from './workspace-session-controller-types'
+import {
+  SessionControllerError,
+  type SessionDeletion,
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * Build `Delete every session` over the controller's core, the list's rows and the review

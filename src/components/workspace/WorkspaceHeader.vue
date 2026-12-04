@@ -37,9 +37,9 @@ import ModeSwitch from './ModeSwitch.vue'
 import ThemeControl from './ThemeControl.vue'
 import { phraseActionDisabled, primaryHeaderAction } from './session-action-policy'
 import { sheetCloseFocusTarget } from './sheet-close-focus'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { WorkspaceMode, WorkspaceModeView } from './use-workspace-mode'
-import { JAM_NEEDS_CONTROLLER_ID, JAM_NOTICE_ID } from './jam-cue-ids'
+import { JAM_NEEDS_CONTROLLER_ID, JAM_NOTICE_ID } from '@/workspace/jam-cue-ids'
 
 const props = withDefaults(
   defineProps<{

@@ -28,7 +28,7 @@ import {
   type WorkspaceReviewJamPorts,
 } from './workspace-review-jam-ports'
 import type { WorkspaceKeptDoodle } from './use-kept-doodle-host'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the bar is given: the kept doodle, its suggestion's inputs, and its buttons' states. */
 // @spec-link [[module_kept_doodle]]

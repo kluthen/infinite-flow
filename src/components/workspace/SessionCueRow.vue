@@ -32,9 +32,9 @@ import MixVolumeButton from './MixVolumeButton.vue'
 import { reviewLinkShown, sessionsLinkShown } from './cue-row-links'
 import type { JamSessionCue } from './jam-session-cue'
 import type { MixVolumePopover } from './mix-volume-popover'
-import { JAM_NEEDS_CONTROLLER_ID } from './jam-cue-ids'
+import { JAM_NEEDS_CONTROLLER_ID } from '@/workspace/jam-cue-ids'
 import type { JamCue } from './use-jam-idle-cue'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 const props = withDefaults(
   defineProps<{

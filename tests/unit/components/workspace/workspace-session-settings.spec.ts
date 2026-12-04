@@ -13,8 +13,8 @@ import {
   createTensionAcrossPhrasesFlag,
   createVarySettingsFlag,
 } from '@/components/workspace/workspace-session-settings'
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
-import type { SessionControllerPhase } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
+import type { SessionControllerPhase } from '@/shared/workspace-session-controller-types'
 import type {
   SessionPhrase,
   SessionPhraseOrigin,

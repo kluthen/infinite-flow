@@ -7,7 +7,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import FoundationControls from '@/components/controls/FoundationControls.vue'
-import { SEVENTH_CHORDS_NOTE } from '@/components/controls/control-options'
+import { SEVENTH_CHORDS_NOTE } from '@/shared/control-options'
 import type { SessionStartSettings } from '@/components/controls/preset-bar-model'
 import {
   COLLECTIONS,

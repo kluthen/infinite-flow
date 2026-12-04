@@ -14,7 +14,7 @@ import type { Preset } from '@/domain/presets/preset-selection'
 import type { SessionHistory } from '@/session/session-history'
 import type { SessionEndCause } from '@/session/session-types'
 import { accompanimentAtEnd } from './session-end-parts'
-import { jamPartOf } from './session-jam-part'
+import { jamPartOf } from '@/workspace/session/session-jam-part'
 import { endedSession, openedReview, settledKeeping } from './session-review-state'
 import {
   ENDED_SESSION_FACTS,
@@ -31,7 +31,10 @@ import {
   type ActiveSession,
   type SessionControllerCore,
 } from './workspace-session-active'
-import { SessionControllerError, type ReviewedSession } from './workspace-session-controller-types'
+import {
+  SessionControllerError,
+  type ReviewedSession,
+} from '@/shared/workspace-session-controller-types'
 import type { SessionSaveOutcome } from '@/storage/save-policy'
 
 /** The ends of one controller's sessions, shared by its start, its sessions' seams and Stop. */

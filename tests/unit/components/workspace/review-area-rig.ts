@@ -6,7 +6,7 @@
 import { vi, type Mock } from 'vitest'
 import { effectScope, shallowRef, type ShallowRef } from 'vue'
 
-import type { ReviewJamCode } from '@/components/review/review-types'
+import type { ReviewJamCode } from '@/shared/review-types'
 
 import { useReviewArea, type ReviewArea } from '@/components/workspace/use-review-area'
 import { useReviewHost, type ReviewHost } from '@/components/workspace/use-review-host'

@@ -20,7 +20,7 @@ import {
   rhythmicVarietyOptions,
   silenceDensityOptions,
   syncopationOptions,
-} from '@/components/controls/control-options'
+} from '@/shared/control-options'
 import type { SegmentedControlOption } from '@/components/controls/segmented-control-option'
 
 import type { DoodleReading, DoodleReadings } from './doodle-controls'

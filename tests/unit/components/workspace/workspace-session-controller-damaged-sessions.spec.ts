@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import type { KeptSessionsSeam } from '@/components/workspace/workspace-session-controller-types'
+import type { KeptSessionsSeam } from '@/shared/workspace-session-controller-types'
 import type { DamagedSessionsReport } from '@/components/workspace/workspace-kept-sessions-seam'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import { encodeKeptSession, type KeptSessionFacts } from '@/storage/records/kept-session-record'

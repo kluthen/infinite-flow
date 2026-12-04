@@ -86,7 +86,7 @@ import type KeptDoodleStaff from './KeptDoodleStaff.vue'
 import type { KeptDoodlePhraseView } from './use-kept-doodle-phrase'
 import type { JamBarView } from './use-jam-bar'
 import { injectSaveSettings } from './save-settings-injection'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 // The Review's area, with its exports, tools and confirmations, loads as its own chunk (see
 // load-review-panel.ts), as does the panel it holds.

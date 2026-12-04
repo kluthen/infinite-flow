@@ -4,7 +4,7 @@
  * and readable), `sessions-link` while the session list has at least one row. Both, one or none
  * may show. Pure over the controller's state.
  */
-import type { SessionControllerState } from './workspace-session-controller-types'
+import type { SessionControllerState } from '@/shared/workspace-session-controller-types'
 
 /** The controller's state the links are decided from. */
 type LinkFacts = Pick<SessionControllerState, 'phase' | 'review' | 'listShowing'>

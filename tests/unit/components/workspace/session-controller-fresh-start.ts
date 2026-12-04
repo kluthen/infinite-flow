@@ -2,7 +2,7 @@
  * A session started without phrase 1 on the controller rig, as the code that runs it would start
  * it, keeping the handle, every note handed to its port and every output handed back.
  */
-import type { SessionWithoutPhraseOne } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionWithoutPhraseOne } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_INSTRUMENT_CLEF } from '@/domain/profile/instrument-clef'
 import type { PlayedNoteEvent } from '@/midi/played-note-tracker'
 import type { SessionOutput } from '@/session/session-types'

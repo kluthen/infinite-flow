@@ -10,7 +10,7 @@ import { createAdaptiveTempoFlag } from '@/components/workspace/workspace-adapti
 import {
   SessionControllerError,
   type SessionControllerPhase,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import type { MidiControllerState } from '@/midi/midi-controller-state'
 
 /** A controller as the MIDI controller reports it once connected. */

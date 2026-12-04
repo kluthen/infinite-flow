@@ -12,7 +12,7 @@ import { nextTick } from 'vue'
 
 import MyInstrumentSheet from '@/components/workspace/MyInstrumentSheet.vue'
 import type { MyInstrumentBatchOutcome } from '@/components/workspace/use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from '@/components/workspace/workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 import { makeMyInstrument } from '@/domain/profile/my-instrument'
 
 const SAVED = makeMyInstrument({

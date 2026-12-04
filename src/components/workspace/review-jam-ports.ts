@@ -18,7 +18,7 @@ import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 
 import type { JamModeModule } from './load-jam-mode'
-import type { ReviewedJamPart } from './session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 
 /** The part of Jam's code that reads and makes Jam's settings. */
 // @spec-link [[module_jam_settings]]

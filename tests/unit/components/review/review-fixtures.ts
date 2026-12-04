@@ -8,7 +8,7 @@
 import { vi } from 'vitest'
 
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
-import type { PlayedNotesUnavailable, ReviewExportScope } from '@/components/review/review-types'
+import type { PlayedNotesUnavailable, ReviewExportScope } from '@/shared/review-types'
 import { createSessionHistory, type SessionHistoryRecord } from '@/session/session-history'
 import {
   DEFAULT_SESSION_SEED,

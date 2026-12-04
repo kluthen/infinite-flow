@@ -11,7 +11,7 @@ import { transformToWrittenPhrase } from '@/domain/notation/written-phrase'
 import type { InstrumentClef } from '@/domain/profile/instrument-clef'
 import type { StaffFixedParts } from '@/notation/staff-fit-types'
 import { loadVexflowEngraver } from '@/notation/vexflow-engraver-loader'
-import type { StaffFitPlanner } from './workspace-session-controller-types'
+import type { StaffFitPlanner } from '@/shared/workspace-session-controller-types'
 
 /**
  * Measure the staff's fixed parts for the key signature `phrase` is written in, in `clef`,

@@ -17,7 +17,7 @@ import type { SessionStartBlocker } from '@/session/session-start-conditions'
 import type { SessionSettings } from '@/session/session-types'
 import { ALL_GROUPS_ALLOWED } from '@/session/settings-mutation'
 import { phraseOneSettings, staleSettingsOf, type StaleSetting } from '@/session/stale-phrase-one'
-import { SessionControllerError } from './workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 
 /** What opened the prompt: the Start click, or the starting note played on the controller. */
 // @spec-link [[rule_stale_phrase_prompt_at_start]]

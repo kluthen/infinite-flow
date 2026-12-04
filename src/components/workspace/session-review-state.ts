@@ -16,7 +16,7 @@ import {
   holdsRawDoodleNote,
   withoutRawDoodleNotes,
   type ReviewedJamPart,
-} from './session-jam-part'
+} from '@/workspace/session/session-jam-part'
 import type { EndedSessionSave } from './workspace-session-save'
 import {
   SessionControllerError,
@@ -25,7 +25,7 @@ import {
   type SessionControllerPhase,
   type SessionKeeping,
   type SessionReview,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The session a session end gives its Review: its closed history, the instrument's name

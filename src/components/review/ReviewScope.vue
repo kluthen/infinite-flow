@@ -9,7 +9,7 @@ import { computed, useId } from 'vue'
 
 import SegmentedControl from '@/components/controls/SegmentedControl.vue'
 import type { SegmentedControlOption } from '@/components/controls/segmented-control-option'
-import type { ReviewExportScope } from './review-types'
+import type { ReviewExportScope } from '@/shared/review-types'
 
 // @spec-link [[rule_favorites_only_export]]
 const props = defineProps<{

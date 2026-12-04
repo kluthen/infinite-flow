@@ -29,7 +29,7 @@ import {
 } from './components/workspace/prewarm-policy'
 import { SAVE_SETTINGS } from './components/workspace/save-settings-injection'
 import WorkspaceShell from './components/workspace/WorkspaceShell.vue'
-import type { SessionController } from './components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { HeldModeNoteRoute } from './components/workspace/workspace-session-midi'
 import type { WrittenRangeInClef } from './notation/notation-layout-policy'
 import type { SavedDataLoad } from './storage-bootstrap'

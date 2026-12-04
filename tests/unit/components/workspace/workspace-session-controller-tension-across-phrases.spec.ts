@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import type { TensionArc } from '@/domain/controls/generation-controls'
 import { DEFAULT_PRESET_SELECTION } from '@/domain/presets/built-in-presets'
 import { controllerRig, outputsOf, playTo, type ControllerRig } from './session-controller-rig'

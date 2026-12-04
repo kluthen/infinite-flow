@@ -18,7 +18,7 @@ import type { SessionPhrase, SessionSettings, SettingsChangedOutput } from '@/se
 import {
   SessionControllerError,
   type SessionControllerPhase,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /** One reported change not yet shown: the settings and the first phrase they apply to. */
 interface PendingChange {

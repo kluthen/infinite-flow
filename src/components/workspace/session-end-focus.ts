@@ -8,7 +8,7 @@
 import type { GenerationSessionState } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import type { JamStaffState } from '@/jam/jam-view-types'
-import type { SessionEndSummary } from './workspace-session-controller-types'
+import type { SessionEndSummary } from '@/shared/workspace-session-controller-types'
 
 /** The element focus moves to at a session end. */
 // @spec-link [[rule_stop_ends_session]]

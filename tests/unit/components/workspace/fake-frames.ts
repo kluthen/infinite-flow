@@ -3,10 +3,7 @@
  * browser's animation frames, and a staff planner whose verdicts the test chooses, logging every
  * phrase it was asked to plan.
  */
-import type {
-  FramePort,
-  StaffFitPlanner,
-} from '@/components/workspace/workspace-session-controller-types'
+import type { FramePort, StaffFitPlanner } from '@/shared/workspace-session-controller-types'
 import type { WrittenPhrase } from '@/domain/notation/written-phrase-types'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { StaffFitVerdict } from '@/notation/staff-fit-types'

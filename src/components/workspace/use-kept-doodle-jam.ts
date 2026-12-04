@@ -19,7 +19,10 @@ import type { ReadyPhrase } from '@/session/session-ready-phrases'
 import type { JamKeptDoodle } from '@/jam/use-kept-doodle'
 import type { JamKeptPhraseCue } from './use-jam-idle-cue'
 import type { WorkspaceKeptDoodlePhrase } from './use-kept-doodle-phrase'
-import type { SessionController, SessionEndSummary } from './workspace-session-controller-types'
+import type {
+  SessionController,
+  SessionEndSummary,
+} from '@/shared/workspace-session-controller-types'
 
 /** What the shell's Jam on the kept doodle reads, every reading current when called. */
 // @spec-link [[rule_jam_on_held_doodle_skips_capture]]

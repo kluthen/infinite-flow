@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { reviewLinkShown, sessionsLinkShown } from '@/components/workspace/cue-row-links'
 import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
-import type { SessionControllerState } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionControllerState } from '@/shared/workspace-session-controller-types'
 
 const ROW: KeptSessionRow = { kind: 'newer', key: 'n', readable: {}, failedToOpen: false }
 

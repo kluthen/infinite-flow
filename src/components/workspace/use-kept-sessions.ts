@@ -19,7 +19,7 @@ import {
 } from '@/storage/records/kept-session-summary'
 import type { SessionSaveHold } from '@/storage/settings-saver'
 import type { StorageChange, StoredEntry } from '@/storage/storage-port'
-import type { ReviewedSession } from './workspace-session-controller-types'
+import type { ReviewedSession } from '@/shared/workspace-session-controller-types'
 
 /**
  * One row of the session list: a kept session whose summary this version reads, with its facts,

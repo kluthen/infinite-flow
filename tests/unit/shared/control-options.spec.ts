@@ -9,7 +9,7 @@ import {
   seventhChordsOptions,
   tonalCenterOptions,
   withMarks,
-} from '@/components/controls/control-options'
+} from '@/shared/control-options'
 import { FIGURE_LEVEL_FIELDS } from '@/components/controls/figure-level-options'
 import { CHORD_FAMILY_LEVEL_IDS } from '@/domain/chords/chord-families'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'

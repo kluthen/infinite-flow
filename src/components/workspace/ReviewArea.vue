@@ -34,7 +34,7 @@ import { useReviewDoodleTools } from './use-review-doodle-tools'
 import { useReviewJamCode } from './use-review-jam-code'
 import { useSessionList } from './use-session-list'
 import type { ReviewHost } from './use-review-host'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 // The Review and its engraving code load as their own chunk (see load-review-panel.ts).
 const ReviewPanel = defineAsyncComponent(loadReviewPanel)

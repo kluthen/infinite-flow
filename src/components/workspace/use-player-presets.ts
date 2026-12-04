@@ -42,7 +42,7 @@ import {
   type PresetSettings,
 } from '@/domain/presets/preset-selection'
 import type { PresetSaves } from '@/storage/settings-saver'
-import type { SessionControllerPhase } from './workspace-session-controller-types'
+import type { SessionControllerPhase } from '@/shared/workspace-session-controller-types'
 
 /** A name refused by the name check, with its reason. */
 export type PresetNameRefusal = Extract<PresetNameCheck, { readonly ok: false }>

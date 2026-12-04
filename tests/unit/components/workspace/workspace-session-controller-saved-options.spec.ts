@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import type { RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
 import type { AllowedGroups } from '@/session/settings-mutation-scales'
 import {

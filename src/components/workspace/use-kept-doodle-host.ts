@@ -19,8 +19,8 @@ import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 import type { JamKeptDoodle, KeptDoodleState } from '@/jam/use-kept-doodle'
 import type { JamModeModule } from './load-jam-mode'
 import type { JamSettingsCode } from './review-jam-ports'
-import type { ReviewedJamPart } from './session-jam-part'
-import type { PlayerSessionDeletion } from './workspace-session-controller-types'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
+import type { PlayerSessionDeletion } from '@/shared/workspace-session-controller-types'
 
 /** What the workspace's kept doodle reads, every reading current when called. */
 // @spec-link [[module_kept_doodle]]

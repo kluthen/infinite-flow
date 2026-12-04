@@ -29,7 +29,7 @@ import type { WorkspaceSessionResult } from '@/composables/workspace-session-res
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import { loadMyInstrumentSheet } from './load-my-instrument-sheet'
 import type { MyInstrumentSheetProps } from './my-instrument-sheet-opening'
-import type { MyInstrumentSessionCount } from './workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 /**
  * What became of a batch the sheet or the check waits for: done (saved, the change applied),

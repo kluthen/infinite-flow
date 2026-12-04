@@ -13,7 +13,7 @@ import type {
   SessionController,
   SessionDeletion,
   SessionReview,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * A confirmation of the session tools: unpinning a session holding `favoritesCount` favorites, or

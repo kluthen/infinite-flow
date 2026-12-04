@@ -13,7 +13,7 @@ import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 
 import type { StaleSetting } from '@/session/stale-phrase-one'
 import type { SessionEndFocusTarget } from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { StalePhrasePrompt } from './workspace-stale-phrase'
 
 const props = defineProps<{

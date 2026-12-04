@@ -5,7 +5,7 @@
  * ends the running session.
  */
 import { jumpForSessionStart, startStaffViewport, type SessionJumpView } from './session-start-jump'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the starts reach of the workspace. */
 export interface WorkspaceStartsOptions {

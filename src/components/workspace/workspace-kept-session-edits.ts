@@ -33,7 +33,7 @@ import {
   type ReviewedSession,
   type SessionDeletion,
   type SessionKeeping,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import { withSuggestionDeclined } from './session-review-state'
 import { keptJamSave, saveEndedSession, tellDamagedDeleted } from './workspace-session-save'
 

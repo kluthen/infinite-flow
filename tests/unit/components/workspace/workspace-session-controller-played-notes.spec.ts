@@ -13,7 +13,7 @@ import type {
   KeptSessionsSeam,
   ReviewedSession,
   SessionReview,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import { encodeKeptSession } from '@/storage/records/kept-session-record'
 import type {

@@ -4,7 +4,7 @@
  * `Export played notes` only for a history that holds a played note, disables it while the file
  * it asks for would hold none, and says why.
  */
-import type { PlayedNotesUnavailable } from '@/components/review/review-types'
+import type { PlayedNotesUnavailable } from '@/shared/review-types'
 import {
   recordsWithoutVeryShortNotes,
   withoutVeryShortNotes,

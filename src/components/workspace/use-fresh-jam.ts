@@ -25,8 +25,11 @@ import type { JamPhase } from '@/jam/jam-phase'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import { jamCuePartOf, type JamSessionCue } from './jam-session-cue'
 import type { JamModeModule } from './load-jam-mode'
-import type { ReviewedJamPart } from './session-jam-part'
-import type { SessionController, SessionEndSummary } from './workspace-session-controller-types'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
+import type {
+  SessionController,
+  SessionEndSummary,
+} from '@/shared/workspace-session-controller-types'
 
 /** The Jam's phases before phrase 1 enters the session staff, while Jam's staff shows it. */
 const BEFORE_PHRASE_ONE_ENTERS: ReadonlySet<JamPhase['state']> = new Set([

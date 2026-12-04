@@ -26,7 +26,7 @@ import type { SessionControllerCore } from './workspace-session-active'
 import type {
   MyInstrumentSessionCount,
   ReviewedSession,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /** Whether a session held in memory was played with my instrument. */
 function playedWithMyInstrument(session: ReviewedSession): boolean {

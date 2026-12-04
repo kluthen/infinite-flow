@@ -26,7 +26,7 @@ import type {
   SessionControllerState,
   SessionKeeping,
   SessionReview,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import type { StalePhrasePrompt } from '@/components/workspace/workspace-stale-phrase'
 import { presetLabel } from '@/domain/controls/preset-label'
 import { getInstrumentProfile } from '@/domain/generation/generation-intent'

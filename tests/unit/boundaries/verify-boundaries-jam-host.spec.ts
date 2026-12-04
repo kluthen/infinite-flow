@@ -44,7 +44,7 @@ describe("verify-boundaries Jam's host's first-load boundary over the build's mo
         'src/components/workspace/WorkspaceShell.vue',
         'src/components/workspace/use-jam-host-seam.ts',
         'src/components/workspace/review-jam-ports.ts',
-        'src/components/workspace/jam-cue-ids.ts',
+        'src/workspace/jam-cue-ids.ts',
       ],
       [
         'src/jam/jam-mode.ts',

@@ -8,7 +8,7 @@ import {
   EB_ALTO_PROFILE,
 } from '@/domain/profile/instrument-profiles'
 import { INSTRUMENT_PROFILE_IDS } from '@/domain/controls/generation-controls'
-import { instrumentProfileOptions } from '@/components/controls/control-options'
+import { instrumentProfileOptions } from '@/shared/control-options'
 import { deriveRegisterWindowCandidates } from '@/domain/profile/register-window-derivation'
 
 // Literal expected values transcribed directly from the validated business rule

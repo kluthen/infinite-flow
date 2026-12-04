@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import { controllerRig, playTo, type ControllerRig } from './session-controller-rig'
 import { connectKeys, KEYS, lift, press, replugKeys, unplugKeys } from './session-controller-midi'
 

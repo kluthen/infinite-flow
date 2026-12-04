@@ -21,7 +21,7 @@ import {
 } from '@/components/review/played-notes-lane-view'
 import type { ReviewEngravingOutcome } from '@/components/review/review-engraving-window'
 import { reviewStaffStyle } from '@/components/review/review-staff-style'
-import type { ReviewEngraver, ReviewStaffReservation } from '@/components/review/review-types'
+import type { ReviewEngraver, ReviewStaffReservation } from '@/shared/review-types'
 import { describeDoodle } from '@/domain/notation/score-description'
 import { isStaffLayoutFailure, NotationError } from '@/notation/notation-error'
 import type { StaffViewport } from '@/domain/notation/staff-layout'

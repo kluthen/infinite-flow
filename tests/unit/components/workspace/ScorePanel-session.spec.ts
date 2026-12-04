@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { SessionStaff } from '@/components/notation/session-staff'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import type { ExpectedNoteIdentity } from '@/domain/acknowledgement/expected-note'

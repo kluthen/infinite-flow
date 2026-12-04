@@ -9,11 +9,11 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import ReviewPanel from '@/components/review/ReviewPanel.vue'
-import type { ExportRequest, GeneratedNotesFormat } from '@/components/review/review-types'
+import type { ExportRequest, GeneratedNotesFormat } from '@/shared/review-types'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { SessionHistoryRecord } from '@/session/session-history'
-import type { SessionKeeping } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionKeeping } from '@/shared/workspace-session-controller-types'
 import { sessionDate } from '@/components/review/session-date'
 import { resetFakePhraseEngraver } from '../notation/fake-phrase-engraver'
 import {

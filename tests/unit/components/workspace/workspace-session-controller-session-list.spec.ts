@@ -7,7 +7,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 
-import type { KeptSessionsSeam } from '@/components/workspace/workspace-session-controller-types'
+import type { KeptSessionsSeam } from '@/shared/workspace-session-controller-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import {
   encodeKeptSession,

@@ -10,7 +10,7 @@
 
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
 
-import { profileRangeSummaryText } from '@/components/controls/control-options'
+import { profileRangeSummaryText } from '@/shared/control-options'
 import { BUILT_IN_INSTRUMENT_CLEF, type InstrumentClef } from '@/domain/profile/instrument-clef'
 import type { BuiltInInstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import {

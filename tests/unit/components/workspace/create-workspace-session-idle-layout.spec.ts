@@ -17,7 +17,7 @@ import {
   composeWorkspaceSession,
   type WorkspaceSession,
 } from '@/components/workspace/create-workspace-session'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'

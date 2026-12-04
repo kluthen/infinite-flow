@@ -10,7 +10,7 @@ import { nextTick } from 'vue'
 
 import { sessionDate } from '@/components/review/session-date'
 import { reviewConfirmationCopy } from '@/components/workspace/review-confirmation-copy'
-import type { SessionReview } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionReview } from '@/shared/workspace-session-controller-types'
 import { recordedRecords } from '../review/review-fixtures'
 import {
   createFakeSessionController,

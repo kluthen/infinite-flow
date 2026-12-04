@@ -25,7 +25,7 @@ import {
   type KeepPlayedNotesSwitch,
   type PlayedNotesDeletion,
   type ReviewedSession,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import type { KeptChangeOutcome } from '@/storage/save-policy'
 
 /** The controller's `Keep my played notes` and its deletions. */

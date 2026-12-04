@@ -96,6 +96,19 @@ never the other way round. `npm run verify:boundaries` checks it the same way, b
 path. Session is not part of the library set: a library file still imports no session file. The
 line sets no rule on the files that import session.
 
+`src/workspace/` is the application layer, the code that wires a practice session and Jam's host
+to the interface: the session controller and its sides, the pregeneration, Jam's host, the seams
+and the memoized loaders of the on-demand parts. `src/shared/` is the neutral module the
+interface, the application layer, storage and Jam share: the session controller's types, the
+review's types and the control options. One import direction holds: no file under
+`src/storage/`, `src/jam/`, `src/audio/`, `src/midi/` or `src/notation/` imports from
+`src/components/`, statically, by re-export, dynamically or for types only. The one exception is a
+Jam view, a `.vue` file under `src/jam/`, which may import the shared interface pieces under
+`src/components/` outside `src/components/workspace/`. `src/shared/` imports nothing under
+`src/components/`, `src/workspace/` or `src/jam/` by value; type-only imports, erased from the
+build, may name their types. `npm run verify:boundaries` checks both rules by resolving every path,
+`.vue` scripts included.
+
 - `src/domain/**` — pure, serializable, Vue/browser-free musical logic: events, time, random
   streams, instrument profiles, controls, harmony, rhythm, pitch planning and validation,
   generation-request/result orchestration, note acknowledgement (`src/domain/acknowledgement/`:

@@ -95,7 +95,7 @@ import {
   type PlayerSessionDeletion,
   type SessionEndSummary,
   type SessionReview,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The start facts the Idle state, the window and the controller give. A phrase is shown

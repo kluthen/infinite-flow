@@ -9,7 +9,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import ReviewPanel from '@/components/review/ReviewPanel.vue'
-import type { ExportRequest } from '@/components/review/review-types'
+import type { ExportRequest } from '@/shared/review-types'
 import { resetFakePhraseEngraver } from '../notation/fake-phrase-engraver'
 import { recordedRecords, stubReviewBrowser, SESSION_TOOL_PROPS } from './review-fixtures'
 

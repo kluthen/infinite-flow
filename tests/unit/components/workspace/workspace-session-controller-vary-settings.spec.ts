@@ -12,7 +12,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { OFF_CHORD_FAMILIES } from '@/domain/chords/chord-families'
-import { SessionControllerError } from '@/components/workspace/workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import { builtInPreset } from '@/domain/presets/built-in-presets'
 import { choosePreset } from '@/domain/presets/preset-selection'
 import { NotationError } from '@/notation/notation-error'

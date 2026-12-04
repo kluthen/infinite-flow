@@ -28,7 +28,7 @@ import type { FitCandidate } from '@/session/session-runner'
 import { measureSeconds } from '@/session/session-timing'
 import type { SessionPhrase } from '@/session/session-types'
 import { fitsHeldLayout, writtenPhraseOf } from './held-layout-fit'
-import type { FramePort, StaffFitPlanner } from './workspace-session-controller-types'
+import type { FramePort, StaffFitPlanner } from '@/shared/workspace-session-controller-types'
 
 /** What one session's display is built from. */
 // @spec-link [[module_session_rolling_display]]

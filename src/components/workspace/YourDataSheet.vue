@@ -43,7 +43,7 @@ import {
 import type { PlayerPresets } from './use-player-presets'
 import { useYourDataSheet } from './use-your-data-sheet'
 import YourDataPresets from './YourDataPresets.vue'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 // @spec-link [[req_your_data]]
 const props = defineProps<{

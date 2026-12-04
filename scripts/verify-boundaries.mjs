@@ -1,8 +1,9 @@
 import { realpathSync } from 'node:fs'
-import { extname, join, posix, relative, sep } from 'node:path'
+import { extname, join, relative, sep } from 'node:path'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import ts from 'typescript'
+
+import { importViolations, resolveSpecifier } from './import-specifiers.mjs'
 
 const sourceExtensions = new Set(['.css', '.js', '.jsx', '.ts', '.tsx', '.vue'])
 /**
@@ -258,95 +259,6 @@ function isInSession(relativePath) {
 }
 
 /**
- * The node itself when it is a string literal or a template literal with no substitution, the two
- * forms a module path is written in; undefined for any other expression.
- *
- * @param {ts.Node | undefined} node
- * @returns {ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | undefined}
- */
-function moduleSpecifierLiteral(node) {
-  if (
-    node !== undefined &&
-    (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
-  ) {
-    return node
-  }
-  return undefined
-}
-
-/**
- * Whether a node is `import.meta.url`.
- *
- * @param {ts.Node | undefined} node
- * @returns {boolean}
- */
-function isImportMetaUrl(node) {
-  return (
-    node !== undefined &&
-    ts.isPropertyAccessExpression(node) &&
-    node.name.text === 'url' &&
-    ts.isMetaProperty(node.expression) &&
-    node.expression.keywordToken === ts.SyntaxKind.ImportKeyword &&
-    node.expression.name.text === 'meta'
-  )
-}
-
-/**
- * The module specifier one AST node names, when the node is a place a module path is written: an
- * import declaration (`import type` and side-effect imports included), an `export … from`, a
- * dynamic `import('…')`, an `import('…')` type, or `new URL('…', import.meta.url)`.
- *
- * @param {ts.Node} node
- * @returns {ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | undefined}
- */
-function namedModuleSpecifier(node) {
-  if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
-    return moduleSpecifierLiteral(node.moduleSpecifier)
-  }
-  if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
-    return moduleSpecifierLiteral(node.arguments[0])
-  }
-  if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) {
-    return moduleSpecifierLiteral(node.argument.literal)
-  }
-  if (
-    ts.isNewExpression(node) &&
-    ts.isIdentifier(node.expression) &&
-    node.expression.text === 'URL' &&
-    isImportMetaUrl(node.arguments?.[1])
-  ) {
-    return moduleSpecifierLiteral(node.arguments?.[0])
-  }
-  return undefined
-}
-
-/**
- * Where one specifier written in the file at `relativePath` (relative to the application source
- * root, forward slashes) resolves: `@/` to the source root and `./` or `../` against the file's
- * folder, normalized; a specifier starting with `/` is kept as written, and lies outside. Null for
- * any other specifier, which names a package. The second field says whether the target lies
- * outside the source root (absolute, or climbing above it).
- *
- * @param {string} relativePath
- * @param {string} specifier
- * @returns {{ target: string, escapesRoot: boolean } | null}
- */
-function resolveSpecifier(relativePath, specifier) {
-  let target
-  if (specifier.startsWith('@/')) {
-    target = posix.normalize(specifier.slice(2))
-  } else if (specifier.startsWith('./') || specifier.startsWith('../')) {
-    target = posix.normalize(posix.join(posix.dirname(relativePath), specifier))
-  } else if (specifier.startsWith('/')) {
-    target = specifier
-  } else {
-    return null
-  }
-  const escapesRoot = target === '..' || target.startsWith('../') || target.startsWith('/')
-  return { target, escapesRoot }
-}
-
-/**
  * The library-boundary label one specifier breaks, written in the library file at `relativePath`
  * (relative to the application source root, forward slashes), or undefined when it resolves inside
  * the library set (see `resolveSpecifier`).
@@ -381,49 +293,6 @@ function sessionBoundaryOf(relativePath, specifier) {
 }
 
 /**
- * Every import of one file that `boundaryOf` labels (a label for a broken boundary, undefined
- * for an allowed import), given its path relative to the application source root (forward
- * slashes) and its contents. The file is parsed, so comments and strings never count, and each
- * specifier is resolved, not matched by its text: a static import (`import type` included), an
- * `export … from`, a dynamic `import()`, an `import()` type and a `new URL(…, import.meta.url)`.
- * The line is the 1-based line of the specifier.
- *
- * @param {string} relativePath
- * @param {string} contents
- * @param {(relativePath: string, specifier: string) => string | undefined} boundaryOf
- * @returns {{ line: number, specifier: string, boundary: string }[]}
- */
-function importViolations(relativePath, contents, boundaryOf) {
-  const sourceFile = ts.createSourceFile(
-    relativePath,
-    contents,
-    ts.ScriptTarget.Latest,
-    false,
-    ts.ScriptKind.TS,
-  )
-  /** @type {{ line: number, specifier: string, boundary: string }[]} */
-  const violations = []
-  /**
-   * Record the specifier `node` names when it breaks the boundary, then visit its children.
-   *
-   * @param {ts.Node} node
-   */
-  const visit = (node) => {
-    const literal = namedModuleSpecifier(node)
-    if (literal !== undefined) {
-      const boundary = boundaryOf(relativePath, literal.text)
-      if (boundary !== undefined) {
-        const { line } = sourceFile.getLineAndCharacterOfPosition(literal.getStart(sourceFile))
-        violations.push({ line: line + 1, specifier: literal.text, boundary })
-      }
-    }
-    ts.forEachChild(node, visit)
-  }
-  visit(sourceFile)
-  return violations
-}
-
-/**
  * Every import of one library file that leaves the library set or names a package, given its path
  * relative to the application source root (forward slashes, e.g. `domain/phrase/phrase.ts`) and
  * its contents (see `importViolations`).
@@ -452,20 +321,21 @@ export function sessionImportViolations(relativePath, contents) {
 }
 
 /**
- * Scan every `.ts` file under `sourceRoot` (the directory that stands for the application's
- * `src/`) that `inScope` selects, and report each import `violationsOf` finds, with paths relative
- * to `sourceRoot` in forward slashes, so the same scan runs over the real `src/` or over a fixture
- * tree laid out like it.
+ * Scan every file under `sourceRoot` (the directory that stands for the application's `src/`)
+ * with one of `extensions` (`.ts` alone by default) that `inScope` selects, and report each import
+ * `violationsOf` finds, with paths relative to `sourceRoot` in forward slashes, so the same scan
+ * runs over the real `src/` or over a fixture tree laid out like it.
  *
  * @param {string} sourceRoot
  * @param {(relativePath: string) => boolean} inScope
  * @param {(relativePath: string, contents: string) => { line: number, specifier: string, boundary: string }[]} violationsOf
+ * @param {string[]} [extensions]
  * @returns {Promise<{ files: string[], violations: { file: string, line: number, specifier: string, boundary: string }[] }>}
  */
-async function scanImportBoundary(sourceRoot, inScope, violationsOf) {
+async function scanImportBoundary(sourceRoot, inScope, violationsOf, extensions = ['.ts']) {
   const files = (await authoredSourceFiles(sourceRoot))
     .map((absolutePath) => relative(sourceRoot, absolutePath).split(sep).join('/'))
-    .filter((file) => extname(file) === '.ts' && inScope(file))
+    .filter((file) => extensions.includes(extname(file)) && inScope(file))
     .sort()
   const violations = []
   for (const file of files) {
@@ -500,6 +370,158 @@ export async function scanLibraryBoundary(sourceRoot) {
 // @spec-link [[module_session_code_boundary]]
 export async function scanSessionBoundary(sourceRoot) {
   return scanImportBoundary(sourceRoot, isInSession, sessionImportViolations)
+}
+
+/**
+ * The app's lower parts, relative to the application source root with a trailing slash: no file
+ * under them imports from `components/`, the interface's components (the import-direction rule).
+ */
+const lowerLayerDirectories = ['storage/', 'jam/', 'audio/', 'midi/', 'notation/']
+
+/** The interface's components, and the part of them a Jam view may not import from. */
+const componentsDirectory = 'components/'
+const workspaceComponentsDirectory = 'components/workspace/'
+
+/**
+ * The files the import-direction rule lets import from `components/` for now. Transitional:
+ * `jam/jam-mode.ts` re-exports useJamHost and KeptDoodleStaff.vue from components/workspace/
+ * until they move out of it; chunk 12c moves them and removes this exception.
+ */
+const transitionalDirectionExceptions = ['jam/jam-mode.ts']
+
+/** The neutral module the interface, the application layer, storage and Jam share. */
+const sharedDirectory = 'shared/'
+
+/** What the neutral module may name by type only, never import by value. */
+const sharedForbiddenValueDirectories = ['components/', 'workspace/', 'jam/']
+
+/**
+ * Whether a path relative to the application source root (forward slashes) lies under one of
+ * `directories` (each with a trailing slash); the directory itself counts as inside.
+ *
+ * @param {string} relativePath
+ * @param {string[]} directories
+ * @returns {boolean}
+ */
+function isUnder(relativePath, directories) {
+  return directories.some((directory) => `${relativePath}/`.startsWith(directory))
+}
+
+/**
+ * Whether a path relative to the application source root (forward slashes) lies under one of the
+ * app's lower parts (`lowerLayerDirectories`).
+ *
+ * @param {string} relativePath
+ * @returns {boolean}
+ */
+function isInLowerLayer(relativePath) {
+  return isUnder(relativePath, lowerLayerDirectories)
+}
+
+/**
+ * Whether a path relative to the application source root (forward slashes) lies in the neutral
+ * module.
+ *
+ * @param {string} relativePath
+ * @returns {boolean}
+ */
+function isInShared(relativePath) {
+  return isUnder(relativePath, [sharedDirectory])
+}
+
+/**
+ * The import-direction label one specifier breaks, written in the lower-layer file at
+ * `relativePath` (relative to the application source root, forward slashes), or undefined when it
+ * resolves outside `components/` (a package included). A Jam view, a `.vue` file under `jam/`, may
+ * import from `components/` outside `components/workspace/`.
+ *
+ * @param {string} relativePath
+ * @param {string} specifier
+ * @returns {string | undefined}
+ */
+function directionBoundaryOf(relativePath, specifier) {
+  const resolved = resolveSpecifier(relativePath, specifier)
+  if (resolved === null || resolved.escapesRoot) return undefined
+  const { target } = resolved
+  if (!isUnder(target, [componentsDirectory])) return undefined
+  if (transitionalDirectionExceptions.includes(relativePath)) return undefined
+  const isJamView = relativePath.startsWith('jam/') && extname(relativePath) === '.vue'
+  if (isJamView && !isUnder(target, [workspaceComponentsDirectory])) return undefined
+  return isJamView
+    ? `import direction: a Jam view imports ${target} from components/workspace/`
+    : `import direction: resolves to ${target} under components/`
+}
+
+/**
+ * The neutral module's label one specifier breaks, written in the file at `relativePath` under
+ * `shared/` (relative to the application source root, forward slashes), or undefined when it is
+ * erased from the build (`typeOnly`) or resolves outside `components/`, `workspace/` and `jam/`.
+ *
+ * @param {string} relativePath
+ * @param {string} specifier
+ * @param {boolean} typeOnly
+ * @returns {string | undefined}
+ */
+function sharedBoundaryOf(relativePath, specifier, typeOnly) {
+  if (typeOnly) return undefined
+  const resolved = resolveSpecifier(relativePath, specifier)
+  if (resolved === null || resolved.escapesRoot) return undefined
+  const { target } = resolved
+  if (!isUnder(target, sharedForbiddenValueDirectories)) return undefined
+  return `neutral module: value import of ${target}`
+}
+
+/**
+ * Every import of one file under the app's lower parts (`storage/`, `jam/`, `audio/`, `midi/`,
+ * `notation/`) that reaches the interface's components, given its path relative to the
+ * application source root (forward slashes, e.g. `storage/records/setting-defaults.ts`) and its
+ * contents, a `.vue` file's read through its scripts (see `importViolations`).
+ *
+ * @param {string} relativePath
+ * @param {string} contents
+ * @returns {{ line: number, specifier: string, boundary: string }[]}
+ */
+// @spec-link [[module_application_layer]]
+export function directionImportViolations(relativePath, contents) {
+  return importViolations(relativePath, contents, directionBoundaryOf)
+}
+
+/**
+ * Every value import of one file of the neutral module (`shared/`) from `components/`,
+ * `workspace/` or `jam/`, given its path relative to the application source root (forward
+ * slashes, e.g. `shared/review-types.ts`) and its contents (see `importViolations`).
+ *
+ * @param {string} relativePath
+ * @param {string} contents
+ * @returns {{ line: number, specifier: string, boundary: string }[]}
+ */
+// @spec-link [[module_application_layer]]
+export function sharedImportViolations(relativePath, contents) {
+  return importViolations(relativePath, contents, sharedBoundaryOf)
+}
+
+/**
+ * Scan every `.ts` and `.vue` file of the app's lower parts under `sourceRoot` and report each
+ * import that reaches the interface's components (see `scanImportBoundary`).
+ *
+ * @param {string} sourceRoot
+ * @returns {Promise<{ files: string[], violations: { file: string, line: number, specifier: string, boundary: string }[] }>}
+ */
+// @spec-link [[module_application_layer]]
+export async function scanDirectionBoundary(sourceRoot) {
+  return scanImportBoundary(sourceRoot, isInLowerLayer, directionImportViolations, ['.ts', '.vue'])
+}
+
+/**
+ * Scan every `.ts` and `.vue` file of the neutral module under `sourceRoot` and report each value
+ * import from `components/`, `workspace/` or `jam/` (see `scanImportBoundary`).
+ *
+ * @param {string} sourceRoot
+ * @returns {Promise<{ files: string[], violations: { file: string, line: number, specifier: string, boundary: string }[] }>}
+ */
+// @spec-link [[module_application_layer]]
+export async function scanSharedBoundary(sourceRoot) {
+  return scanImportBoundary(sourceRoot, isInShared, sharedImportViolations, ['.ts', '.vue'])
 }
 
 /**
@@ -866,6 +888,20 @@ async function verifyBoundaries() {
     violations.push(`src/${file}:${line} imports '${specifier}' (${boundary})`)
   }
 
+  const { files: directionFiles, violations: directionViolations } = await scanDirectionBoundary(
+    fileURLToPath(new URL('../src/', import.meta.url)),
+  )
+  for (const { file, line, specifier, boundary } of directionViolations) {
+    violations.push(`src/${file}:${line} imports '${specifier}' (${boundary})`)
+  }
+
+  const { files: sharedFiles, violations: sharedViolations } = await scanSharedBoundary(
+    fileURLToPath(new URL('../src/', import.meta.url)),
+  )
+  for (const { file, line, specifier, boundary } of sharedViolations) {
+    violations.push(`src/${file}:${line} imports '${specifier}' (${boundary})`)
+  }
+
   const viteConfigPath = new URL('../vite.config.ts', import.meta.url)
   const viteConfig = await readFile(viteConfigPath, 'utf8')
   if (!/runtimeCaching\s*:\s*\[\s*\]/u.test(viteConfig)) {
@@ -996,6 +1032,10 @@ async function verifyBoundaries() {
   )
   console.log(
     `Session boundary passed: ${sessionFiles.length} session files import only session, the library set and no package.`,
+  )
+  console.log(
+    `Import direction passed: ${directionFiles.length} files under src/storage/, src/jam/, src/audio/, src/midi/ and src/notation/ import nothing under src/components/ (a Jam view only its shared pieces outside src/components/workspace/). ` +
+      `Neutral module passed: ${sharedFiles.length} src/shared/ files import nothing under src/components/, src/workspace/ or src/jam/ by value.`,
   )
   const jamChunks = jamChunkFileNames(moduleGraph)
   console.log(

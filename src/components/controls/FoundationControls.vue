@@ -52,7 +52,7 @@ import {
   tensionOptions,
   tonalCenterOptions,
   withMarks,
-} from './control-options'
+} from '@/shared/control-options'
 
 const props = defineProps<{
   controls: GenerationControls

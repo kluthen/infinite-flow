@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import type { AudioMix } from '@/audio/audio-mix'
 import { PART_VOICES, type PartVoice } from '@/domain/backing/accompaniment-part'
-import type { KeptSessionsSeam } from '@/components/workspace/workspace-session-controller-types'
+import type { KeptSessionsSeam } from '@/shared/workspace-session-controller-types'
 import type { SessionSaveOutcome } from '@/storage/save-policy'
 import type { KeptSessionChanges } from '@/storage/settings-saver'
 import type { StorageChange } from '@/storage/storage-port'

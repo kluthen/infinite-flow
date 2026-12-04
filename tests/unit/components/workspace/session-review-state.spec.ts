@@ -17,7 +17,7 @@ import {
 import {
   SessionControllerError,
   type MostRecentSession,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import { JAZZ_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import { BUILT_IN_PRESETS, builtInPreset } from '@/domain/presets/built-in-presets'
 import { makePreset } from '@/domain/presets/preset-selection'

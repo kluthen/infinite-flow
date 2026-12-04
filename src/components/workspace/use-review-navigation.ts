@@ -11,7 +11,7 @@ import { nextTick, watch } from 'vue'
 import type { GenerationSessionState } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import { reviewCloseFocusTarget, type SessionEndFocusTarget } from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the header tells the moves: whether its two actions are enabled now. */
 // @spec-link [[req_last_session_review]]

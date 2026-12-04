@@ -10,7 +10,7 @@ import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection
 import { NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import { BUILT_IN_PRESETS, DEFAULT_PRESET_SELECTION } from '@/domain/presets/built-in-presets'
 import type { GenerationControls } from '@/domain/controls/generation-controls'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { ControllerStatusForm } from '@/midi/controller-status'
 import { createSessionHistory } from '@/session/session-history'
 import { APP_VERSION } from '@/storage/app-version'

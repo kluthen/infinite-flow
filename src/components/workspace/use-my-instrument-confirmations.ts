@@ -12,7 +12,7 @@ import { shallowRef, watch, type Ref, type ShallowRef } from 'vue'
 import type { MyInstrumentSessions } from '@/composables/use-generation-session'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import type { MyInstrumentBatchOutcome } from './use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from './workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 /** Which part of the sheet shows: the form, the erase warning or the delete confirmation. */
 export type MyInstrumentSheetStep = 'form' | 'erase' | 'delete'

@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { keptSessionKey } from '@/components/workspace/workspace-session-save'
 
-import type { ReviewedHistory } from '@/components/workspace/workspace-session-controller-types'
+import type { ReviewedHistory } from '@/shared/workspace-session-controller-types'
 import { controllerRig, playTo, RIG_TEMPO, type ControllerRig } from './session-controller-rig'
 import { connectKeys, lift, press, rigStartingNote } from './session-controller-midi'
 

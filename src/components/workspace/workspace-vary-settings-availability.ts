@@ -13,7 +13,7 @@ import type { GenerationSessionState } from '@/composables/use-generation-sessio
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import { mutationContextAtStart } from '@/session/session-mutation-step'
 import { hasLegalMove } from '@/session/settings-mutation'
-import type { SessionControllerPhase } from './workspace-session-controller-types'
+import type { SessionControllerPhase } from '@/shared/workspace-session-controller-types'
 import { chosenSessionSettings, type LockAndGroupsChoices } from './workspace-session-lock-choices'
 
 /** The availability's reading and its teardown. */

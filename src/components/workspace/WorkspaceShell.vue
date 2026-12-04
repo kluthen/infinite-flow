@@ -95,7 +95,7 @@ import { createMixVolumePopover } from './mix-volume-popover'
 import type { SessionJumpView } from './session-start-jump'
 import { createWorkspaceStarts } from './workspace-starts'
 import { createWorkspaceFocusMoves } from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import {
   useControllerConnection,
   type RememberedControllerStore,

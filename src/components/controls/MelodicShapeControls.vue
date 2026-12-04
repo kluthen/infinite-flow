@@ -11,7 +11,7 @@ import {
 } from '@/domain/controls/generation-controls'
 import SegmentedControl from './SegmentedControl.vue'
 import type { SetControlPayload } from './set-control-event'
-import { contourOptions, leapinessOptions, registerOptions } from './control-options'
+import { contourOptions, leapinessOptions, registerOptions } from '@/shared/control-options'
 
 defineProps<{
   controls: GenerationControls

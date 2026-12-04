@@ -21,7 +21,7 @@ import {
   mostRecentKept,
 } from './workspace-kept-session-read'
 import type { SessionControllerCore } from './workspace-session-active'
-import type { MostRecentSession } from './workspace-session-controller-types'
+import type { MostRecentSession } from '@/shared/workspace-session-controller-types'
 
 /** The controller's deletions of damaged kept sessions. */
 export interface DamagedSessionDeletions {

@@ -6,7 +6,7 @@
  */
 import type { MyInstrumentSessions } from '@/composables/use-generation-session'
 import type { ExpectedNoteIdentity } from '@/domain/acknowledgement/expected-note'
-import type { CountInDisplay } from './count-in-display'
+import type { CountInDisplay } from '@/components/workspace/count-in-display'
 import type { ExportableHistory } from '@/export/export-file'
 import type { SessionHistory } from '@/session/session-history'
 import type { SessionTransportEvent } from '@/session/session-runner'
@@ -16,29 +16,29 @@ import type { SessionEndCause, SessionSettings } from '@/session/session-types'
 import type {
   SessionWithoutPhraseOne,
   StartWithoutPhraseOne,
-} from './workspace-session-without-phrase-one'
+} from '@/components/workspace/workspace-session-without-phrase-one'
 import type { StaffLayout } from '@/domain/notation/staff-layout'
 import type { SessionStaff } from '@/components/notation/session-staff'
-import type { KeptSessionRow } from './use-kept-sessions'
-import type { ControllerLostCountdown } from './workspace-session-midi'
-import type { StalePhrasePrompt } from './workspace-stale-phrase'
+import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import type { ControllerLostCountdown } from '@/components/workspace/workspace-session-midi'
+import type { StalePhrasePrompt } from '@/components/workspace/workspace-stale-phrase'
 import type { RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
 import type { AllowedGroups } from '@/session/settings-mutation-scales'
-import type { ReviewedJamPart } from './session-jam-part'
-import type { StartOnKeptDoodle } from './workspace-session-on-kept-doodle'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
+import type { StartOnKeptDoodle } from '@/components/workspace/workspace-session-on-kept-doodle'
 
-export type { KeptSessionsSeam } from './workspace-kept-sessions-seam'
+export type { KeptSessionsSeam } from '@/components/workspace/workspace-kept-sessions-seam'
 export type {
   SessionWithoutPhraseOne,
   StartWithoutPhraseOne,
-} from './workspace-session-without-phrase-one'
-export type { StartOnKeptDoodle } from './workspace-session-on-kept-doodle'
+} from '@/components/workspace/workspace-session-without-phrase-one'
+export type { StartOnKeptDoodle } from '@/components/workspace/workspace-session-on-kept-doodle'
 export type {
   FramePort,
   SessionControllerClock,
   SessionControllerDependencies,
   StaffFitPlanner,
-} from './workspace-session-controller-seams'
+} from '@/components/workspace/workspace-session-controller-seams'
 
 /** Where the session stands: no session, its count-in, or its phrases sounding. */
 // @spec-link [[service_session_controller]]

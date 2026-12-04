@@ -21,14 +21,14 @@ import { phraseOneSettings } from '@/session/stale-phrase-one'
 import type { SessionStartBlocker } from '@/session/session-start-conditions'
 import type { SessionSettings } from '@/session/session-types'
 import { sessionLayoutAtStart } from '@/session/session-window'
-import type { StartedOnKeptDoodle } from './session-jam-part'
+import type { StartedOnKeptDoodle } from '@/workspace/session/session-jam-part'
 import type {
   ActiveSession,
   SessionControllerCore,
   SessionControllerSides,
 } from './workspace-session-active'
 import { beginSession, type JamOnKeptDoodleBeginning } from './workspace-session-begin'
-import { SessionControllerError } from './workspace-session-controller-types'
+import { SessionControllerError } from '@/shared/workspace-session-controller-types'
 import type { SessionEnds } from './workspace-session-ends'
 import { chosenSessionSettings } from './workspace-session-lock-choices'
 import { createSessionShownSettings } from './workspace-session-settings'

@@ -28,7 +28,7 @@ import {
 } from './played-notes-lane-view'
 import type { ReviewEngravingOutcome } from './review-engraving-window'
 import { reviewStaffStyle } from './review-staff-style'
-import type { ReviewEngraver, ReviewStaffReservation } from './review-types'
+import type { ReviewEngraver, ReviewStaffReservation } from '@/shared/review-types'
 
 // @spec-link [[req_last_session_review]]
 // @spec-link [[rule_repeat_phrase_marked_internally_only]]
