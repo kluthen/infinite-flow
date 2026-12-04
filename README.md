@@ -566,6 +566,18 @@ filesystem, all Linux capabilities dropped, `no-new-privileges`). The build stag
 `npm ci && npm run build` (strict typecheck, then `vite build`) inside the image; only the resulting
 `dist/` ships in the runtime image.
 
+**Precompressed assets.** `npm run build` ends with
+[`scripts/precompress-assets.mjs`](scripts/precompress-assets.mjs), which writes a brotli `.br`
+(quality 11) and a gzip `.gz` (level 9) copy beside each text file of `dist/` (JS, CSS, HTML, SVG,
+JSON, licence texts) with Node's own zlib. Already-compressed files (the woff2 fonts) and files under
+512 bytes get none, and the service worker's precache never lists the copies. nginx serves the
+copies as they are (`brotli_static on`, then `gzip_static on`, in
+[`docker/nginx.conf`](docker/nginx.conf)) and keeps on-the-fly gzip as the fallback. The brotli
+static module is built in its own image stage from nginx's `pkg-oss` for the runtime's exact nginx
+version and loaded by [`docker/nginx-main.conf`](docker/nginx-main.conf), the base image's main
+`nginx.conf` plus one `load_module` line. Both nginx images are pinned by digest: bump them
+together, and recheck `docker/nginx-main.conf` against the new base image's `nginx.conf`.
+
 ```sh
 docker compose up --build
 ```

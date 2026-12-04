@@ -94,7 +94,10 @@ and smoke-test it independently of step 2's host-side gate.
       `/assets/*.js` and `/assets/*.woff2` file (`Cache-Control: public, max-age=31536000, immutable`;
       correct `Content-Type`, including `text/javascript` for JS and `font/woff2` for the fonts),
       `/manifest.webmanifest` (`Content-Type: application/manifest+json`, `Cache-Control: no-cache`),
-      and `/sw.js` (`Content-Type: text/javascript`, `Cache-Control: no-cache`). Confirm every
+      and `/sw.js` (`Content-Type: text/javascript`, `Cache-Control: no-cache`). With
+      `-H 'Accept-Encoding: br'`, an `/assets/*.js` and `/assets/*.css` file answer
+      `Content-Encoding: br`; with `-H 'Accept-Encoding: gzip'`, `Content-Encoding: gzip`; a
+      `.woff2` font answers with neither. Confirm every
       response carries the security headers (`Content-Security-Policy`, `X-Content-Type-Options`,
       `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`), that `Permissions-Policy` reads
       `midi=(self)` (any other value blocks every MIDI controller on the deployed site) with every

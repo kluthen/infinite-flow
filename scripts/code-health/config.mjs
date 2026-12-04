@@ -69,6 +69,7 @@ export const ATD_EXEMPT_PATHS = {
     'tests/e2e/workspace/reduced-motion.spec.ts',
     'tests/e2e/workspace/target-size.spec.ts',
     'tests/unit/scripts/build-commit.spec.ts',
+    'tests/unit/scripts/precompress-assets.spec.ts',
     'tests/unit/scripts/render-rhythm-examples.spec.ts',
     'tests/unit/scripts/render-seventh-endings.spec.ts',
   ],

@@ -33,6 +33,7 @@
     "tests/unit/boundaries/**",
     "tests/unit/code-health/**",
     "tests/unit/scripts/build-commit.spec.ts",
+    "tests/unit/scripts/precompress-assets.spec.ts",
     "tests/unit/notation/notation-music-font.spec.ts"
   ]
 }
