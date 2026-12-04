@@ -1,6 +1,6 @@
 ---
 id: module_rhythm_domain_memo_bound
-status: REVIEW
+status: STABLE
 type: MODULE
 version: 0.1
 human_name: Rhythm Domain Memo Bound

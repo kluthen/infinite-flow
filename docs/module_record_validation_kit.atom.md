@@ -1,6 +1,6 @@
 ---
 id: module_record_validation_kit
-status: REVIEW
+status: STABLE
 type: MODULE
 layer: ARCHITECTURE
 version: 0.3

@@ -1,6 +1,6 @@
 ---
 id: module_notation_font_loading
-status: REVIEW
+status: STABLE
 layer: ARCHITECTURE
 version: 0.2
 tags: [v4.1]

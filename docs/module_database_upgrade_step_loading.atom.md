@@ -1,6 +1,6 @@
 ---
 id: module_database_upgrade_step_loading
-status: REVIEW
+status: STABLE
 parents:
   - [[req_on_device_storage]]
   - [[rule_earlier_kept_sessions_carried_over]]

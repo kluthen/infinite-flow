@@ -1,6 +1,6 @@
 ---
 id: module_application_layer
-status: REVIEW
+status: STABLE
 type: MODULE
 version: 0.3
 priority: 1

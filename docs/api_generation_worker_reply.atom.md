@@ -1,6 +1,6 @@
 ---
 id: api_generation_worker_reply
-status: REVIEW
+status: STABLE
 parents:
   - [[entity_generation_diagnostics]]
   - [[module_generation_worker_protocol]]
