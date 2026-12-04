@@ -3,8 +3,9 @@
  * preview build (port 4173) -- after the PWA service worker installs on first load, the workspace
  * reloads and completes a full generation offline, with no server dependency, and runs a session
  * offline until phrase 2 sounds with no failed request; the lexicon page (v3.4) opens offline and
- * shows its words; and the two self-hosted UI typefaces resolve from the precached build output
- * rather than any network request.
+ * shows its words; the two self-hosted UI typefaces resolve from the precached build output
+ * rather than any network request; and the notation fonts, separate woff2 files, are precached
+ * and served by the service worker, so the staff draws with them offline.
  */
 import { expect, test } from '@playwright/test'
 
@@ -112,6 +113,53 @@ test('offline after one online visit, the lexicon page opens and shows its words
   await expect(lexiconView(page).locator('li.lexicon-entry')).toHaveCount(count)
   await expect(lexiconNotice(page)).toHaveCount(0)
   expect(failed).toEqual([])
+
+  await context.setOffline(false)
+})
+
+/** The notation font files in the build output: the music-font subset and Academico. */
+const NOTATION_FONT_FILES = [/\/notation-music-[\w-]+\.woff2$/u, /\/academico-[\w-]+\.woff2$/u]
+
+// @test-link [[module_notation_font_loading]]
+test('the notation font files are precached, and offline the staff draws with them from the service worker', async ({
+  page,
+  context,
+}) => {
+  await gotoWorkspace(page)
+  await waitForServiceWorkerReady(page)
+  const cached = await page.evaluate(async () => {
+    const names = await caches.keys()
+    const requests = await Promise.all(names.map(async (name) => (await caches.open(name)).keys()))
+    return requests.flat().map((request) => request.url)
+  })
+  for (const file of NOTATION_FONT_FILES) expect(cached.some((url) => file.test(url))).toBe(true)
+
+  const fontResponses: { url: string; status: number; fromServiceWorker: boolean }[] = []
+  page.on('response', (response) => {
+    if (NOTATION_FONT_FILES.some((file) => file.test(response.url()))) {
+      fontResponses.push({
+        url: response.url(),
+        status: response.status(),
+        fromServiceWorker: response.fromServiceWorker(),
+      })
+    }
+  })
+  await context.setOffline(true)
+  await page.reload()
+  await page.locator('.generation-status').waitFor({ state: 'attached' })
+  await generateAndAwaitReady(page)
+  await expect(page.locator('svg.staff-svg')).toBeVisible()
+
+  for (const file of NOTATION_FONT_FILES) {
+    const response = fontResponses.find(({ url }) => file.test(url))
+    expect(response, String(file)).toMatchObject({ status: 200, fromServiceWorker: true })
+  }
+  const loaded = await page.evaluate(() =>
+    [...document.fonts]
+      .filter((face) => face.status === 'loaded')
+      .map((face) => face.family.replaceAll('"', '')),
+  )
+  expect(loaded).toEqual(expect.arrayContaining(['Infinite Flow Music', 'Academico']))
 
   await context.setOffline(false)
 })

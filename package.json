@@ -36,6 +36,7 @@
     "replay:phrase": "node scripts/replay-phrase.mjs",
     "render:rhythms": "node scripts/render-rhythm-examples.mjs",
     "render:seventh-endings": "node scripts/render-seventh-endings.mjs",
+    "fonts:notation": "node scripts/subset-notation-font.mjs",
     "test:e2e": "npm run build:harnesses && playwright test --project=e2e",
     "test:e2e:pregeneration": "npm run build:harnesses && playwright test --project=pregeneration",
     "test:e2e:lanes": "playwright test --project=e2e --project=pregeneration --project=a11y --project=notation",

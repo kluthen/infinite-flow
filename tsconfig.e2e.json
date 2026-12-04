@@ -3,6 +3,7 @@
     "composite": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "allowJs": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo",
     "strict": true,
     "noUnusedLocals": true,
@@ -17,6 +18,10 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["tests/e2e/**/*.ts"],
+  "include": [
+    "tests/e2e/**/*.ts",
+    "scripts/notation-font/*.mjs",
+    "scripts/subset-notation-font.mjs"
+  ],
   "exclude": ["tests/e2e/notation-harness/**", "tests/e2e/workspace-harness/**"]
 }
