@@ -736,8 +736,11 @@ detection, scoring, and the rolling continuation flow remain outside this releas
 
 ## Open Issues
 
-| Name                                                                                                                   | Date       | Status | Severity | Oneliner                                                                         |
-| ---------------------------------------------------------------------------------------------------------------------- | ---------- | ------ | -------- | -------------------------------------------------------------------------------- |
-| [The timeline parser accepts a hole in its measures](issues/Ref_20261019_timeline_parser_accepts_holes.md)             | 2026-10-19 | Open   | Low      | `parseConcertEventTimeline`, the boundary parser for an untrusted timeline, a... |
-| [A rising up-stemmed beam can run through a chord symbol](issues/Ref_20261005_chord_symbol_through_rising_beam.md)     | 2026-10-05 | Open   | Medium   | In a beam group stemmed up whose beam rises above the staff's text line, the ... |
-| [`npm run atd:check` checks nothing on a committed tree](issues/ISS-020_20261114_atd_check_empty_on_committed_tree.md) | 2026-11-14 | Open   | Medium   | The quality gate's ATD link-coverage check passes without checking anything w... |
+| Name | Date | Status | Severity | Oneliner |
+|---|---|---|---|---|
+| [The timeline parser accepts a hole in its measures](issues/Ref_20261019_timeline_parser_accepts_holes.md) | 2026-10-19 | Open | Low | `parseConcertEventTimeline`, the boundary parser for an untrusted timeline, a... |
+| [A rising up-stemmed beam can run through a chord symbol](issues/Ref_20261005_chord_symbol_through_rising_beam.md) | 2026-10-05 | Open | Medium | In a beam group stemmed up whose beam rises above the staff's text line, the ... |
+| [Four lexicon entries may describe the app's chords as before v3.3](issues/ISS-023_20261204_lexicon_stale_chord_app_facts.md) | 2026-12-04 | Open | Low | Four entries' app meanings (`in_infinite_flow`) may state facts the app no lo... |
+| [the my-instrument range sweep fails at once on its own out-of-bound ranges](issues/ISS-022_20261203_my_instrument_sweep_fails_at_once.md) | 2026-12-03 | Open | Medium | `npm run sweep:my-instrument` fails in about a second, before it generates a ... |
+| [`npm run atd:check` checks nothing on a committed tree](issues/ISS-020_20261114_atd_check_empty_on_committed_tree.md) | 2026-11-14 | Open | Medium | The quality gate's ATD link-coverage check passes without checking anything w... |
+
