@@ -4,7 +4,7 @@ status: REVIEW
 parents:
   - [[req_lexicon_page]]
 layer: ARCHITECTURE
-version: 0.2
+version: 0.3
 dependents: []
 type: MODULE
 priority: 1
@@ -27,7 +27,7 @@ Jumps inside the page (a letter, a related word) cancel their link's own navigat
 Every read and write of the browser's history and of the address goes through one injected history seam; no component touches window.history or the address itself.
 
 ## TECHNICAL INTERFACE
-src/components/workspace/lexicon-history.ts: browserLexiconHistory(), the history seam (LexiconHistory) the page's host is given; it says whether the address is #lexicon and whether the entry now is the page's marked one, pushes the page's marked #lexicon entry, marks the entry now as the page's, steps back over it, replaces the address with the bare one, and tells its listener of every move of the history or the address. The host, useLexiconPage in src/components/workspace/use-lexicon-page.ts, reads whether a session runs and whether a sheet is open; src/components/workspace/WorkspaceShell.vue hands it every sheet the workspace counts open and the stale-phrase prompt. The page's code loads through src/components/workspace/load-lexicon-page.ts.
+src/workspace/lexicon-history.ts: browserLexiconHistory(), the history seam (LexiconHistory) the page's host is given; it says whether the address is #lexicon and whether the entry now is the page's marked one, pushes the page's marked #lexicon entry, marks the entry now as the page's, steps back over it, replaces the address with the bare one, and tells its listener of every move of the history or the address. The host, useLexiconPage in src/components/workspace/use-lexicon-page.ts, reads whether a session runs and whether a sheet is open; src/components/workspace/WorkspaceShell.vue hands it every sheet the workspace counts open and the stale-phrase prompt. The page's code loads through src/workspace/load-lexicon-page.ts.
 
 ## EXPECTATION
 - Each opening adds exactly one #lexicon entry; Back closes the page and stays in the app.

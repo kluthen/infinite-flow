@@ -2,7 +2,7 @@
 id: service_workspace_session_flow
 status: REVIEW
 layer: ARCHITECTURE
-version: 1.10
+version: 1.11
 parents:
   - [[module_generation_request_construction]]
   - [[req_adaptive_tempo]]
@@ -86,7 +86,7 @@ Parts of the Idle side: [[service_idle_generation_session]] (the Idle composable
 Parts of the practice session side: [[service_session_controller]] (the controller, its chunk and its audio-clock drive), [[service_session_start]] (the start inside the Start click), [[service_session_end]] (the one end path and the last session's review), [[module_idle_layout_gate]] (the staff's reports during and after a session), [[service_workspace_session_runner_factory]] (the runner bound to the shared generation worker), [[module_session_phrase_steps]] (phrases from 2 on, from ready to sounding), [[module_session_transport_tempo_map]] (the transport's piecewise tempo map), [[module_session_adaptive_tempo_control]] (the adaptive-tempo flag and the session tempo), [[module_session_vary_settings_flag]], [[module_session_shown_settings]] (the settings the read-only controls show), [[module_session_tension_across_phrases_flag]], [[service_session_midi]] (the controller's MIDI side), [[module_session_starting_note]], [[module_session_note_acknowledgement]], [[module_session_silence_timeout]] and [[module_session_controller_loss]].
 
 ## TECHNICAL INTERFACE
-The workspace composition root is composeWorkspaceSession(deps) in src/components/workspace/create-workspace-session.ts, which createWorkspaceSession(options) calls with the production dependencies (options.prewarmPolicy among them). It creates the Idle composable and exposes, beside the composable's readonly state and actions, loadSessionRunner and createSessionController; the app root calls createSessionController() once at setup, which loads the runner through loadSessionRunner() and gives its starter to the session controller as the controller's createSessionRunner dependency. The workspace shell (src/components/workspace/WorkspaceShell.vue) shows the stale-phrase prompt, StalePhrasePrompt.vue beside it, loaded with defineAsyncComponent, while the controller's state holds stalePhrasePrompt, and gives it the Idle side's regenerate action and the controller's useStalePhrase and dismissStalePhrase. Each child atom states the part of this interface it owns.
+The workspace composition root is composeWorkspaceSession(deps) in src/workspace/session/create-workspace-session.ts, which createWorkspaceSession(options) calls with the production dependencies (options.prewarmPolicy among them). It creates the Idle composable and exposes, beside the composable's readonly state and actions, loadSessionRunner and createSessionController; the app root calls createSessionController() once at setup, which loads the runner through loadSessionRunner() and gives its starter to the session controller as the controller's createSessionRunner dependency. The workspace shell (src/components/workspace/WorkspaceShell.vue) shows the stale-phrase prompt, StalePhrasePrompt.vue beside it, loaded with defineAsyncComponent, while the controller's state holds stalePhrasePrompt, and gives it the Idle side's regenerate action and the controller's useStalePhrase and dismissStalePhrase. Each child atom states the part of this interface it owns.
 
 ## EXPECTATION
 The app root creates one workspace session, through which consumers reach the Idle side's readonly state and actions and the practice session controller. Every rule of either side is verified against the expectation of the child atom that states it.

@@ -1,9 +1,9 @@
 ---
 id: module_record_validation_kit
-status: DRAFT
+status: REVIEW
 type: MODULE
 layer: ARCHITECTURE
-version: 0.2
+version: 0.3
 dependents: []
 priority: 1
 human_name: Record Validation Kit
@@ -33,10 +33,10 @@ The kit owns no error class. Every parser keeps its own error class and its mess
 Moving a parser onto the kit changes neither which parsers throw and which fall back, nor any parser's result, its errors' wording included; the record specs are the check. Two private guards stay where they are in this version, because the kit's missing-key predicate would change their result on some input: the carry-in's, whose missing-key test reaches the prototype chain, and the quantized doodle's, whose missing-key test reads enumerable keys only and whose plain-object refusal has two wordings.
 
 ## TECHNICAL INTERFACE
-- Module: `src/domain/validation/record-shape.ts`; spec `src/domain/validation/record-shape.spec.ts`.
+- Module: `src/domain/validation/record-shape.ts`; spec `tests/unit/domain/validation/record-shape.spec.ts`.
 - Predicates: `isObjectRecord(value)`, `isPlainRecord(value)`, `isDenseArray(value)`, `unknownKeyOf(record, allowed, optional?)`, `missingKeyOf(record, required)`, `hasExactKeys(record, keys)`, `describeNonObject(value)`.
 - Throwing mode: `recordChecks(fail)` returns `exactRecord`, `nonEmptyArray`, `anyArray`, `integerIn`, `oneOfNumbers`, `nonEmptyString`, `member` (with the `Catalog<T>` type), `finiteAtLeast`, `positiveFinite`, `booleanValue`; `fail(message)` builds the caller's error.
-- Fallback mode: `fieldsOrEmpty(value)` and a reader per field returning its value or `undefined`.
+- Fallback mode: `fieldsOrEmpty(value)` gives the value when it is a plain record, else an empty record, so each field read from it gives its value or `undefined`; the caller's own per-field reader substitutes its fallback (as `src/storage/records/preset-record.ts` does).
 - Error classes stay with their parsers: `KeptRecordError` (src/storage/records/kept-record-shape.ts, which binds `recordChecks` and keeps exporting the same names), `RequestRhythmLockError`, `SteeringBlockError`, `MidiExportError`, `MusicXmlExportError`, `GenerationWorkerProtocolError`, `GenerationRequestError`, `FigureLevelsError`, `ChordFamiliesError`, `KeyAndModeRestrictionError`, `PresetModelError`.
 - Callers: src/storage/records/ (kept-record-shape.ts, settings-record.ts, preset-record.ts, my-instrument-record-read.ts), src/storage/record-envelope.ts, src/jam/jam-settings.ts, src/domain/generation/ (request-rhythm-lock.ts, steering-block.ts, generation-request.ts), src/domain/figures/figure-levels.ts, src/domain/chords/chord-families.ts, src/domain/presets/ (key-and-mode-restriction.ts, preset-selection.ts), src/export/midi/midi-export-input.ts, src/export/musicxml/musicxml-export-input.ts, src/generation-worker/ (generation-worker-protocol.ts, phrase-replay-key-decode.ts).
 - Not migrated in this version: src/domain/generation/carry-in/carry-in.ts and src/domain/doodle/quantized-doodle.ts keep their private guards.
