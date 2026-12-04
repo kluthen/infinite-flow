@@ -316,3 +316,27 @@ last.
   atom ("through steps 1 to 5"; `PRODUCTION_MIGRATIONS`'s new home), the codec's "loads at
   start-up", the two STABLE step atoms, the capture's status. Figures: 3 agents, 87 tool calls,
   7.7M tokens in / 59k out, max context 131k, $4.54 at API prices. Chunk 10 dispatched.
+- 2026-12-04: **chunk 10 merged** (555db48d; 42a69a7a capture, da14eaa0 10a, 5c7c6d88 10b).
+  Capture `module_jam_host_seam` settled: `src/jam/jam-mode.ts` re-exports `useJamHost` and
+  `KeptDoodleStaff`; a first-load `use-jam-host-seam.ts` keeps the mode switch, its loading
+  state, the failure notice and the controls' read-only, makes the host once in the shell's
+  effect scope, and the shell reads it through computeds with before-the-load values; the kept
+  doodle's staff comes from the loaded entry (`<component :is>`), nothing shows before the load
+  (no doodle can be kept before it); `REVIEW_JAM_PORTS` gains `loaded` and `load` over the one
+  memoised `loadJamMode` (whichever loads first makes the host); ruled Jam's: the six named
+  modules plus use-jam-bar, use-jam-pregeneration, jam-pregeneration, use-kept-doodle-host,
+  use-kept-doodle-jam, use-jam-view-props, use-tap-tempo-host, jam-session-cue and the ports'
+  factory (now `workspace-review-jam-ports.ts`); shared: the loader, use-workspace-mode, the seam,
+  review-jam-ports, new `jam-cue-ids.ts`; check `firstLoadJamHostViolations` in
+  `verify-boundaries.mjs` (15 modules, from the module graph). **M1 354,251 → 337,933 B
+  (−16,318 B**: 10a −14,764, 10b −1,554), under the Done when's 18 kB because chunk 9 had already
+  taken the overlap (its six shared chunks); every listed module is out of the start-up files;
+  accepted by the driver as the brief said (chunks 9 and 10 together −63,085 B against M0's
+  401,018 B; wave 3 expected at least −40,000 B). First Jam entry waits 65–79 ms (5 runs, local
+  preview, load 9–11). Jam e2e 18 specs ×3 with no retries 375/375; accessibility ×3 228/228;
+  unit 10,817. Risk: e2e on the default harness only (the gate runs the pregeneration lane). For
+  the sync: `module_jam_settings`, `module_saved_data_loader` (STABLE; names the ports factory),
+  `module_workspace_mode`, and `module_jam_code_boundary` (list `useJamHost`, `KeptDoodleStaff`
+  in JamModeModule — beyond the Revisions list, interface wording), plus the plan's three
+  others. Figures: 4 agents, 170 tool calls, 20.1M tokens in / 127k out, max context 193k, $9.60
+  at API prices. Leftover merged chunk branches c5, c6, c9 deleted. Chunk 11 dispatched.

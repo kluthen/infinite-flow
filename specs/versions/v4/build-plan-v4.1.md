@@ -514,7 +514,10 @@ settles its open points and captures it before code.
 
 ### Chunk 10 — Jam's host wiring out of the first load
 
-Status: in progress (w3)
+Status: merged (w3, 555db48d)
+Record: 42a69a7a (capture), da14eaa0 (10a), 5c7c6d88 (10b), merged 555db48d. Jam's host behind
+`loadJamMode` through a first-load seam (`use-jam-host-seam.ts`); 15 modules checked absent by
+`verify-boundaries`. M1 337,933 B (−16,318 B; chunk 9 took the overlap; with chunk 9, −63,085 B).
 Wave: 3
 Depends on: wave 2, JD (Revisions only)
 Architecture capture: DRAFT atom `module_jam_host_seam`: the Jam host's seam: what the shell keeps
@@ -552,7 +555,7 @@ and captures it before code.
 
 ### Chunk 11 — Precompressed assets
 
-Status: planned
+Status: in progress (w3)
 Wave: 3
 Depends on: wave 2, SEC
 Architecture capture: none
