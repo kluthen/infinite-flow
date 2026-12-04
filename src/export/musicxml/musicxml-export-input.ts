@@ -9,6 +9,7 @@
  */
 import type { WrittenPhrase } from '@/domain/notation/written-phrase-types'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
+import { hasExactKeys } from '@/domain/validation/record-shape'
 
 /** Typed failure for an encoder input that breaks the encoder's contract; never repaired. */
 // @spec-link [[rule_generated_notes_musicxml_export]]
@@ -70,9 +71,9 @@ const MAX_DOODLE_MEASURES = 4
 
 /** Crash early unless `value` has exactly the named own keys, no more and no fewer. */
 function assertExactKeys(value: object, expected: readonly string[], what: string): void {
-  const actual = Object.keys(value).sort()
-  const wanted = [...expected].sort()
-  if (actual.length !== wanted.length || actual.some((key, index) => key !== wanted[index])) {
+  if (!hasExactKeys(value as Record<string, unknown>, expected)) {
+    const wanted = [...expected].sort()
+    const actual = Object.keys(value).sort()
     throw new MusicXmlExportError(
       `${what} must have exactly the fields ${wanted.join(', ')}; got ${actual.join(', ')}.`,
     )

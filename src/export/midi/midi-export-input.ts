@@ -17,6 +17,7 @@ import {
 import type { ConcertPitch } from '@/domain/events/concert-pitch'
 import type { ConcertEventTimeline } from '@/domain/events/timeline'
 import { addRational, compareRational, makeRational, type Rational } from '@/domain/time/rational'
+import { hasExactKeys } from '@/domain/validation/record-shape'
 
 /** Typed failure for an encoder input that breaks the encoder's contract; never repaired. */
 // @spec-link [[rule_generated_notes_midi_export]]
@@ -148,9 +149,9 @@ const DRUM_SOUND_KEYS: readonly string[] = ['kind', 'drum']
 // @spec-link [[rule_generated_notes_midi_export]]
 // @spec-link [[req_played_notes_export]]
 export function assertExactKeys(value: object, expected: readonly string[], what: string): void {
-  const actual = Object.keys(value).sort()
-  const wanted = [...expected].sort()
-  if (actual.length !== wanted.length || actual.some((key, index) => key !== wanted[index])) {
+  if (!hasExactKeys(value as Record<string, unknown>, expected)) {
+    const wanted = [...expected].sort()
+    const actual = Object.keys(value).sort()
     throw new MidiExportError(
       `${what} must have exactly the fields ${wanted.join(', ')}; got ${actual.join(', ')}.`,
     )

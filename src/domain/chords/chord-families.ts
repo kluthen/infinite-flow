@@ -8,6 +8,7 @@
  */
 
 import { deepFreeze } from '../events/deep-freeze'
+import { describeNonObject, isObjectRecord, unknownKeyOf } from '../validation/record-shape'
 
 /**
  * The chord families' internal ids, in the fixed order every value listing them follows:
@@ -63,18 +64,6 @@ export class ChordFamiliesError extends Error {
   }
 }
 
-/** Whether a value is a plain, non-null, non-array object. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-/** What a value that is not a plain object is, for a refusal's message. */
-function describeNonObject(value: unknown): string {
-  if (value === null) return 'null'
-  if (Array.isArray(value)) return 'an array'
-  return typeof value
-}
-
 /**
  * Read an untrusted chord-families value: a plain object holding exactly the known family
  * ids, each a known level. A non-object, a missing family, an unknown or extra key, or an unknown
@@ -84,15 +73,14 @@ function describeNonObject(value: unknown): string {
 // @spec-link [[module_generation_request_construction]]
 // @spec-link [[rule_seventh_chord_draws_reproducible]]
 export function parseChordFamilies(value: unknown): ChordFamilies {
-  if (!isPlainObject(value)) {
+  if (!isObjectRecord(value)) {
     throw new ChordFamiliesError(
       `Chord families must be a plain object, got ${describeNonObject(value)}.`,
     )
   }
-  for (const key of Object.keys(value)) {
-    if (!(CHORD_FAMILY_IDS as readonly string[]).includes(key)) {
-      throw new ChordFamiliesError(`Chord families name an unknown family "${key}".`)
-    }
+  const unknownKey = unknownKeyOf(value, CHORD_FAMILY_IDS)
+  if (unknownKey !== undefined) {
+    throw new ChordFamiliesError(`Chord families name an unknown family "${unknownKey}".`)
   }
   const parsed: Partial<Record<ChordFamilyId, ChordFamilyLevel>> = {}
   for (const family of CHORD_FAMILY_IDS) {

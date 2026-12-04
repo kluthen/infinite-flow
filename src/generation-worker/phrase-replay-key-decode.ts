@@ -48,6 +48,7 @@ import {
   type SteeringBlock,
 } from '../domain/generation/steering-block'
 import { MY_INSTRUMENT_ID } from '../domain/profile/instrument-profiles'
+import { isObjectRecord } from '../domain/validation/record-shape'
 import {
   deriveMyInstrumentProfile,
   rebuildGenerationWorkerIntent,
@@ -142,11 +143,6 @@ function parsePayloadJson(bytes: Uint8Array): unknown {
   }
 }
 
-/** Whether a decoded value is a plain, non-null, non-array JSON object. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
 /** Whether a value is my instrument's entry: a name then four numbers, nothing else. */
 function isMyInstrumentEntry(value: unknown): boolean {
   return (
@@ -179,7 +175,7 @@ function isControlValues(value: unknown): boolean {
 
 /** Whether a value is a carry-in slot's: a plain object, or null for none. */
 function isCarryInOrNull(value: unknown): boolean {
-  return value === null || isPlainObject(value)
+  return value === null || isObjectRecord(value)
 }
 
 /** Whether a value is an `ifk3.` to `ifk5.` my-instrument slot's: an entry, or null. */
@@ -189,7 +185,7 @@ function isMyInstrumentEntryOrNull(value: unknown): boolean {
 
 /** Whether a value is an `ifk4.` or `ifk5.` group slot's: a plain object, or null. */
 function isGroupOrNull(value: unknown): boolean {
-  return value === null || isPlainObject(value)
+  return value === null || isObjectRecord(value)
 }
 
 const REQUEST_ID_SLOT: TupleSlot = { name: 'requestId', hasExpectedType: isString }
@@ -201,7 +197,7 @@ const LEVELS_TUPLE_SLOTS: readonly TupleSlot[] = [
   REQUEST_ID_SLOT,
   SEED_SLOT,
   CONTROLS_SLOT,
-  { name: 'figureLevels', hasExpectedType: isPlainObject },
+  { name: 'figureLevels', hasExpectedType: isObjectRecord },
   PHRASE_NUMBER_SLOT,
   CARRY_IN_SLOT,
   { name: 'myInstrument', hasExpectedType: isMyInstrumentEntryOrNull },
@@ -233,7 +229,7 @@ const TUPLE_SLOTS_BY_VERSION: Readonly<Record<PhraseReplayKeyVersion, readonly T
   ifk2: [...PROFILE_TUPLE_SLOTS, { name: 'myInstrument', hasExpectedType: isMyInstrumentEntry }],
   ifk3: LEVELS_TUPLE_SLOTS,
   ifk4: GROUPS_TUPLE_SLOTS,
-  ifk5: [...GROUPS_TUPLE_SLOTS, { name: 'chordFamilies', hasExpectedType: isPlainObject }],
+  ifk5: [...GROUPS_TUPLE_SLOTS, { name: 'chordFamilies', hasExpectedType: isObjectRecord }],
 }
 
 /**

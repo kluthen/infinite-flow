@@ -43,6 +43,7 @@ import {
 } from '@/domain/figures/figure-levels'
 import { RHYTHM_CHANGE_KINDS, type RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
 import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
+import { hasExactKeys, isPlainRecord } from '@/domain/validation/record-shape'
 import { readEnvelope } from '@/storage/record-envelope'
 import {
   JAM_SETTING_FIELDS,
@@ -126,13 +127,6 @@ export function jamFirstValues(session: SessionModeStart): JamSettings {
   })
 }
 
-/** Whether a value is a plain object, as a stored record is. */
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
-  const prototype: unknown = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
 /** A reader accepting only a member of a closed catalog of strings. */
 function oneOf<T extends string>(catalog: readonly T[]): (value: unknown) => T | undefined {
   return (value) =>
@@ -187,10 +181,10 @@ function storedValues(records: readonly unknown[]): Map<JamSettingField, unknown
     if (record.key !== `jam.${field}` || !JAM_SETTING_FIELDS.includes(field)) continue
     if (seen.has(field)) twice.add(field)
     seen.add(field)
-    const exact =
-      Object.keys(record).length === RECORD_FIELDS.length &&
-      RECORD_FIELDS.every((name) => Object.hasOwn(record, name))
-    if (exact && readEnvelope(record, SETTINGS_DATA_VERSION) === 'current') {
+    if (
+      hasExactKeys(record, RECORD_FIELDS) &&
+      readEnvelope(record, SETTINGS_DATA_VERSION) === 'current'
+    ) {
       byField.set(field, record.value)
     }
   }
