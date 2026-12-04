@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.107
+Status: draft v0.109
 
 ## Status Snapshot
 
@@ -94,12 +94,17 @@ Status: draft v0.107
   `v4.1-c8b-vexflow-5.11`; TypeScript 7 later; ISS-022, ISS-023), is in the
   [v4 README](versions/v4/README.md#v41--review-and-refactoring-released-410). Its working record
   is in [archive/v4/](archive/v4/README.md).
+- **Next: the repository split, this weekend (2026-12-05/06)** (D637): this app's development
+  pauses after v4.x; v5 and every later version go to the game; three repositories, this public
+  one and two private ones, the library and the game. The [split plan](versions/split/README.md)
+  (approved 2026-12-04 with its defaults, D638) seeds the library with its history, keeps a
+  frozen copy of the library code here, and starts the game with its own spec tree.
 - **v4.0 is tagged `v4.0.0`, not finished** (D636): on branch `release-v4.0` at 5a674cb4, as it
   stood. Its wave 5 (chunk 11b), gates HT, L1, M5 and P5 and its release gate stay open there
   (D632), how they land to settle with the owner; v4.0's records below stay live.
 - **Now: v4.0's spec session** ([v4](versions/v4/README.md), opened 2026-11-24): Tone.js and
-  accompaniment with roles, the other v4 items moved to v5 (D553); most probably this app's last
-  update (D552, a direction; O314). The player plays the lead only (D580); today the other sounds
+  accompaniment with roles, the other v4 items moved to v5 (D553); this app's last version line,
+  paused after v4.x (D637). The player plays the lead only (D580); today the other sounds
   have only a switch and a volume (D581). [Prerequisites](versions/prerequisites.md) revised
   (D583): K, the multi-voice representation, is the urgent foundation, proposed as parts beside
   the monophonic lead from one seeded arranger (D594). The owner ruled the five questions as
@@ -120,21 +125,20 @@ Status: draft v0.107
   v1.0.5, build plan v7). Before wave 3, phones lost the playing lights (D617, master spec v1.0.6,
   build plan v8). Drafts: [accompaniment roles](versions/v4/accompaniment-roles.md),
   [arranger](versions/v4/arranger.md), [sound library](versions/v4/sound-library.md).
-  - **The owner's direction** (2026-11-22): the endgame's game is a separate app, with a
-    three-way split (a library, this app, the game; D551); its form, folders with enforced
-    boundaries in one package now and a new repository for the library and the game at game
-    start ([report §5](versions/v3/structural-review-report.md#5-q4-the-split)); microphone input
-    is out (D554); v5+ will probably move to the game's app (O314); a lexicon-only backend in Go
-    some day (D561, O316).
+  - **The owner's direction** (2026-11-22, ruled 2026-12-04): the endgame's game is a separate
+    app, with a three-way split (a library, this app, the game; D551) in three repositories
+    (D637, superseding D573's one repository for the library and the game); this app pauses
+    after v4.x and v5+ goes to the game (D637); microphone input is out (D554); a lexicon-only
+    backend in Go some day (D561, O316).
   - **v3.x:** learning from positive signals, with recognising played signals (D213, D214);
     likely to move or go. Rhythm ratios and the rhythm editor are v5 (D553); the chord-fit check,
     review tooling and the two controller-connection ideas are dropped (D211).
-- **Open:** 17 questions: O48 and O49 (later
+- **Open:** 16 questions: O48 and O49 (later
   and governance), O100–O102 (v5 rhythm), O115 and
   O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later), O183
   (pre-generation's cancellation cost), O190 (a newer version's database whose read-only
-  reopening fails), O313, O314 and O316 (the
-  personas once the game is separate; what the v4.0 horizon leaves to settle; the lexicon backend), O267 (a doodle note
+  reopening fails), O313 and O316 (the
+  personas once the game is separate; the lexicon backend), O267 (a doodle note
   played before the
   doodle's first barline, v3.2 wave 6), O269 (a legato doodle read as Heavily varied, at v3.2
   H5) and O271 (a note start off the doodle's grid, at v3.2 H4); the last three after the `3.2.0`
@@ -173,6 +177,8 @@ Status: draft v0.107
   [wave log](versions/v3/wave-log-v3.4.md)). Every build plan runs wave by
   wave (D252): one intent preflight and one full wave gate per wave; a chunk checks only its own
   change.
+- [The repository split](versions/split/README.md): the plan that splits this repository into
+  three (this app, the library, the game; D637).
 - [Personas](personas.md) (draft): who the product serves.
 - [Far vision](vision/far-vision.md) (draft): the long-term direction and the guiding principles.
   The [endgame](vision/endgame.md) describes the rhythm RPG horizon.

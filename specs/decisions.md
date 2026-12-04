@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.161
+Status: draft v2.163
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -473,3 +473,21 @@ archive notice lists.
   open on `release-v4.0`, as a later v4.0.x or folded into later work, to settle with the owner.
   v4.0's plan there is not updated yet. Now in:
   [build plan v4.1 gates](archive/v4/build-plan-v4.1.md#gates), DEP still open.
+- **D637 (2026-12-04, the owner, asked by the driver): this app pauses after v4.x; v5 and later
+  go to the game; the split is three repositories.** The owner: "yeah unless i'm mistaken, we're
+  at the end of this side of the app dev for some time. I'll let you initiates new projects under
+  github (kluthen hosted, private for now) for the lib and the game. and plan for the split. It'll
+  be enacted this weekend. v5 and following goes to the game." Closes O314: (a) development here
+  pauses after v4.x; every item placed in v5 or later goes to the game (D553's direction becomes a
+  ruling), with the unversioned candidates carried with them; (c) three repositories (this public
+  app; `infinite-flow-lib` and `infinite-flow-game`, private), as the owner leaned, superseding
+  D573's one repository for the library and the game. Review evidence D §3.3's re-cut does not
+  arise: this app keeps a frozen library copy. Opens O326–O331. Now in:
+  [split plan](versions/split/split-plan.md), [roadmap](roadmap.md), [versions](versions/README.md).
+- **D638 (2026-12-04, the owner, asked by the driver): the split plan is approved with its
+  defaults.** The owner: "Approve as proposed". Closes O326–O331 at the plan's defaults (names
+  `infinite-flow-lib` and `infinite-flow-game`; history kept from `v4.1.0` with `git filter-repo`;
+  a private git-tag dependency; only `domain`, `generation-worker`, `export/midi` and
+  `export/musicxml` move; the lexicon stays here and the game may read it; the library MIT) and
+  confirms the unversioned candidates (style packs, v3.x learning, the Firefox and Safari
+  widening) go to the game with v5+. Now in: [split plan gates](versions/split/split-plan.md#gates).

@@ -8,8 +8,7 @@ revised, D583, and three drafts started; the owner's rulings and master spec v1.
 D585–D595; the master spec approved the same day, D596; `v4.0.0` tagged on branch `release-v4.0`
 2026-12-04 with its wave 5 and release gate still open, D636; v4.1 released as 4.1.0 and archived
 the same day). "v4+" is the
-user's placement. The owner expects v4.0 to be this app's last update most probably (D552, a
-direction; [O314](../../open-questions.md#after-v34-the-split-and-this-apps-horizon-o313)).
+user's placement. This app's development pauses after v4.x; v5 and later go to the game (D637).
 
 ## Drafts (2026-11-24)
 
