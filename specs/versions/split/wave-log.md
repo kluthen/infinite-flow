@@ -90,3 +90,15 @@ Driver's execution record for [the split plan](split-plan.md).
   fixed), game D7 (eaed143). Gate P done for every remaining push.
 - Merged: library `main` dd6c0c81, tagged `v1.0.0-rc.1`, pushed with `seed-app-v4.1.0`
   (repository PRIVATE). App and game merged and pushed below.
+  App `main` a06776f8 pushed; game `main` = eaed143 (its wave branch renamed, the first `main`),
+  pushed; both new repositories PRIVATE. Wave 1 worktrees and branches removed.
+
+## Wave 2 — 2026-12-04 (started)
+
+- Branches `split-w2` from `main` in the three repositories: app worktree
+  `~/work/infinite_flow-split-w2` (log and state only), library `~/work/infinite-flow-lib-w2`
+  (chunks 5, 6), game `~/work/infinite-flow-game-w2` (chunk 7). Lib `v1.0.0-rc.1` exists (chunk 7).
+- Preflight: none (plan deltas: the library has no record until chunk 6; the game none this
+  weekend; no app chunk). Chunk 6's capture (library VISION and CONTRACT) is chunk 6's own work;
+  chunk 7's (the game's worker over `infinite-flow-lib/worker`) is fixed by the plan.
+- Order: 5, 6, 7 (κ = 1).

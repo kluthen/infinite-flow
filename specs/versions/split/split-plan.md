@@ -205,7 +205,7 @@ candidates' placement with v5+ in the game was confirmed with them.
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
 | 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | merged 2026-12-04 in all three repositories; lib `v1.0.0-rc.1` |
-| 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | planned |
+| 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | in progress (2026-12-04) |
 
 ```
 2 ──> 3 ──> 5 ──┐
