@@ -55,7 +55,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical cue, cue notes
 - **popup:** A signal telling a musician when to come in or what happens next: a gesture, a written hint or a sound.
 - **definition:** A cue is a signal that helps musicians stay together. It can be a gesture (a nod, a raised hand), a written hint in a part (small "cue notes" showing what another instrument plays just before an entrance after a long rest), or something played, such as a drum pattern announcing a break. Cues matter most after long silences and at changes in the music.
-- **in_infinite_flow:** The app uses the word for its session cue row, where the app speaks to the player: the starting-note line, the count-in and notices. A pattern the player plays to steer the app is called a played signal instead (spec decision D214), so the two directions stay apart.
+- **in_infinite_flow:** The app uses the word for its session cue row, where the app speaks to the player: the starting-note line, the count-in and notices. A pattern the player plays to steer the app is called a played signal instead, so the two directions stay apart.
 - **related:** `played-signal`, `call-and-response`, `rest`
 - **sources:** S82, S84, S86, src/components/workspace/SessionCueRow.vue, specs/decisions.md
 
@@ -156,7 +156,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A sharp, flat or natural sign written just before a note to raise it, lower it, or cancel an earlier change.
 - **definition:** An accidental is a sign placed right before a note to change its pitch: a sharp raises it a half step, a flat lowers it a half step, and a natural cancels an earlier sharp or flat. Rarer double sharps and double flats move a note by two half steps. An accidental lasts to the end of its measure for notes on that same line or space. Accidentals are written only when the key signature doesn't already give the right note.
-- **in_infinite_flow:** The score shows an accidental only when the key signature and earlier signs in the measure don't already give the right pitch. With both chromatic figures (the chromatic approach and the chromatic enclosure) Off, as in Neutral, phrases use only notes of the chosen collection, which the key signature covers, so they normally show none. A chromatic figure adds outside notes, which do need accidentals. Jazz, Speed drill and Bebop turn the chromatic figures on, and a player can turn them on from any preset (spec decision D233), so any preset may bring accidentals.
+- **in_infinite_flow:** The score shows an accidental only when the key signature and earlier signs in the measure don't already give the right pitch. With both chromatic figures (the chromatic approach and the chromatic enclosure) Off, as in Neutral, phrases use only notes of the chosen collection, which the key signature covers, so they normally show none. A chromatic figure adds outside notes, which do need accidentals. Jazz, Speed drill and Bebop turn the chromatic figures on, and a player can turn them on from any preset, so any preset may bring accidentals.
 - **related:** `sharp`, `flat`, `natural`, `double-sharp-and-double-flat`, `key-signature`
 - **sources:** S14
 
@@ -185,7 +185,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** F clef
 - **popup:** The clef used for low instruments. Its two dots sit on either side of the line where the F below middle C sits.
 - **definition:** The bass clef, or F clef, starts on the fourth line from the bottom of the staff and marks it as F3, the F just below middle C; its two dots sit on either side of that line. From there the lines read G, B, D, F, A from bottom to top, and the spaces A, C, E, G. Middle C sits on one ledger line above the bass staff. Bass guitar, double bass, cello, bassoon, trombone, tuba and the left hand of piano music are usually written in bass clef.
-- **in_infinite_flow:** My instrument can be written in bass clef instead of treble clef (spec decision D293); the built-in instruments always use treble clef. The clef changes only where notes are drawn: the written notes, the transposition and the phrases generated stay the same, and an exported MusicXML file names the bass clef.
+- **in_infinite_flow:** My instrument can be written in bass clef instead of treble clef; the built-in instruments always use treble clef. The clef changes only where notes are drawn: the written notes, the transposition and the phrases generated stay the same, and an exported MusicXML file names the bass clef.
 - **related:** `clef`, `treble-clef`, `staff`, `ledger-line`, `middle-c`
 - **sources:** S14, S15, specs/decisions.md
 
@@ -195,7 +195,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** The symbol at the start of the staff that tells you which note each line and space stands for.
 - **definition:** A clef is the large symbol at the left end of every staff. Without it, the five lines are just lines; the clef ties one of them to a named pitch, and all the other lines and spaces follow in order. The treble (G) clef suits high instruments, the bass (F) clef low ones, and C clefs some middle-range instruments. The same written spot means a different note under a different clef.
-- **in_infinite_flow:** The three built-in instruments are written in treble clef. My instrument can be written in treble clef or bass clef, as the player chooses (spec decision D293). The clef changes only where the notes are drawn, never which notes they are.
+- **in_infinite_flow:** The three built-in instruments are written in treble clef. My instrument can be written in treble clef or bass clef, as the player chooses. The clef changes only where the notes are drawn, never which notes they are.
 - **related:** `treble-clef`, `bass-clef`, `staff`, `ledger-line`, `octave-sign`
 - **sources:** S14
 
@@ -294,7 +294,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** acciaccatura, crushed note
 - **popup:** A tiny extra note written small, played very quickly just before the main note.
 - **definition:** A grace note is printed smaller than the other notes to show that it only decorates the note after it. The common quick kind, the acciaccatura, has a slash through its stem and is squeezed in just before the main note, taking almost no time. Over a C chord, a tiny D-sharp right before E is a grace note. It does not count in the bar's rhythm.
-- **in_infinite_flow:** Not used. It is planned as the first ornament, in a release of its own after v3.2 (spec decision D233); only the main note would be expected, and playing the grace note is optional.
+- **in_infinite_flow:** Not used. It is planned as the first ornament, in a release of its own after v3.2; only the main note would be expected, and playing the grace note is optional.
 - **related:** `ornament`, `appoggiatura`, `note`, `half-step`
 - **sources:** S30, S37
 
@@ -314,7 +314,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** brass articulation, jazz ornament
 - **popup:** Small jazz signs that bend a note's pitch at its start or end: scoops, plops, falls and doits.
 - **definition:** Jazz articulations are signs that tell the player to bend into or out of a note rather than play it plainly. Scoops and plops slide into the note from below or above; falls and doits slide away from it, down or up, at its end. Unlike staccato or accents, they change pitch, not length or attack, so notation programs often treat them as ornaments.
-- **in_infinite_flow:** Not used. The embellishment research proposes them as ornaments written as signs, with only the main note expected. Ornaments are not part of v3.1's figure levels: they get a release of their own after v3.2 (spec decision D233).
+- **in_infinite_flow:** Not used. The embellishment research proposes them as ornaments written as signs, with only the main note expected. Ornaments are not part of v3.1's figure levels: they get a release of their own after v3.2.
 - **related:** `fall`, `doit`, `scoop`, `plop`, `glissando`, `ornament`
 - **sources:** S31, S33, docs/music/embellishment-catalogue.md
 
@@ -413,7 +413,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ottava, 8va, 8vb, 15ma
 - **popup:** A dashed line marked 8va or 8vb over or under some notes: play them an octave higher or lower than written.
 - **definition:** An octave sign saves ledger lines. Notes under a dashed line marked 8va (from the Italian ottava) are played one octave higher than written; marked 8vb, one octave lower; marked 15ma, two octaves higher. Where the line ends, normal reading resumes. A related sign is the octave clef: a clef with a small 8 above or below it, which moves the whole staff by an octave, as in tenor voice parts written in treble clef with an 8 below.
-- **in_infinite_flow:** Not used: the app writes every note at its own written pitch. Octave signs and octave clefs may come in a later version, if a player's range needs them (spec question O180).
+- **in_infinite_flow:** Not used: the app writes every note at its own written pitch. Octave signs and octave clefs may come in a later version, if a player's range needs them.
 - **related:** `octave`, `octave-number`, `ledger-line`, `clef`, `bass-clef`
 - **sources:** S14, S15, specs/open-questions.md
 
@@ -423,7 +423,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** ornamentation, grace
 - **popup:** A decoration written as a small sign or small notes, which the player turns into a few quick extra notes.
 - **definition:** An ornament is a decoration that the score shows in shorthand, as a sign above a note or as small notes, rather than writing every note out. Trills, mordents, turns and grace notes are the classic ornaments; jazz adds bends such as scoops and falls. How exactly to play one depends on the style and period.
-- **in_infinite_flow:** None are written today. Their representation is settled (spec decision D216: a sign with playback expansion, only the main note expected), but they are not part of v3.1's figure levels: ornaments get a release of their own after v3.2, starting with the grace note (D233).
+- **in_infinite_flow:** None are written today. Their representation is settled: a sign on the score, played back as its full notes, with only the main note expected. But they are not part of v3.1's figure levels: ornaments get a release of their own after v3.2, starting with the grace note.
 - **related:** `embellishment`, `grace-note`, `mordent`, `trill`, `turn`, `jazz-articulation`
 - **sources:** S29, S34, specs/decisions.md, docs/music/embellishment-catalogue.md
 
@@ -433,7 +433,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** octave-free note name
 - **popup:** A note name without its octave: every C on the keyboard, high or low, belongs to the one pitch class C. There are 12.
 - **definition:** A pitch class groups every pitch that shares a note name, whatever its octave: C2, C4 and C6 all belong to pitch class C. Notes that sound the same under different names, such as C-sharp and D-flat, count as one pitch class too, so there are exactly 12. Musicians use the idea whenever the octave does not matter, for example when asking which notes a melody uses, or which scale contains them all.
-- **in_infinite_flow:** The Written key control offers the 12 pitch classes as home notes. The key and mode suggestion (v3.2) works with pitch classes: it suggests nothing for a doodle with fewer than 5 different ones (spec decision D216).
+- **in_infinite_flow:** The Written key control offers the 12 pitch classes as home notes. The key and mode suggestion (v3.2) works with pitch classes: it suggests nothing for a doodle with fewer than 5 different ones.
 - **related:** `note-name`, `pitch`, `octave`, `enharmonic`, `key-finding`, `key-profile`, `key-and-mode-suggestion`
 - **sources:** S78, S14, docs/music/key-and-mode-estimation.md, specs/archive/v3/key-and-mode-suggestion.md
 
@@ -502,7 +502,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** G clef
 - **popup:** The curly clef used for higher instruments. Its curl wraps around the line where the G above middle C sits.
 - **definition:** The treble clef, or G clef, curls around the second line from the bottom of the staff and marks it as G4, the G just above middle C. From there the lines read E, G, B, D, F from bottom to top, and the spaces F, A, C, E. Flute, violin, saxophone and the right hand of piano music are usually written in treble clef.
-- **in_infinite_flow:** Every built-in instrument profile, the C MIDI keyboard included, is written in treble clef, and so is my instrument unless the player chooses bass clef (spec decision D293).
+- **in_infinite_flow:** Every built-in instrument profile, the C MIDI keyboard included, is written in treble clef, and so is my instrument unless the player chooses bass clef.
 - **related:** `clef`, `bass-clef`, `staff`, `ledger-line`, `middle-c`
 - **sources:** S14
 
@@ -544,7 +544,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** push, anticipatory syncopation
 - **popup:** A note that arrives a little early: it starts just before the beat or the chord it belongs to.
 - **definition:** The word has two linked meanings. In rhythm, an anticipation is a note that starts shortly before a strong beat, an eighth or a sixteenth early, and is held over it, giving a forward push; pop, rock and jazz use it constantly. In harmony, it is a note of the coming chord sounded just before that chord arrives, then usually repeated or held when it does. Moving from a G chord to a C chord, a C on the last offbeat of the G bar, then C again on beat 1, anticipates the C chord. The two often happen together.
-- **in_infinite_flow:** Not written today. Under Active displacement the app can start a note just before beat 2, 3 or 4, but not as a held push, and never into the next measure's first beat. The harmonic kind is ruled out too: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it touches the rhythm and tie rules (spec decision D233), nor among v3.2's allowed rhythm changes, since the rhythm grammar cannot write a held push as one edit; later.
+- **in_infinite_flow:** Not written today. Under Active displacement the app can start a note just before beat 2, 3 or 4, but not as a held push, and never into the next measure's first beat. The harmonic kind is ruled out too: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it touches the rhythm and tie rules, nor among v3.2's allowed rhythm changes, since the rhythm grammar cannot write a held push as one edit; later.
 - **related:** `syncopation`, `offbeat`, `tie`, `non-chord-tone`, `chord`, `metric-displacement`
 - **sources:** S21, S44, S25, S46, docs/music/rhythm-phrase-structure.md
 
@@ -613,7 +613,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** count-off, counting in, lead-in
 - **popup:** A measure of clicks or counted beats before the music starts, so you know the speed and where beat 1 falls.
 - **definition:** A count-in is a short stretch of counted beats before the music begins, usually one or two measures: "one, two, three, four". It sets the tempo and shows where beat 1 falls, so everyone starts together and in time. A band leader counts off a tune out loud; recording software plays a measure of metronome clicks before it starts recording.
-- **in_infinite_flow:** Every session starts with one measure of count-in, heard as clicks (even with the click switched off) and counted on screen, while phrase 1 is already shown so you can read ahead. A Start click or the starting note begins it. Since v3.0 (spec decision D297), if you changed a setting after the phrase on screen was made, so the phrase is out of date, Start and the starting note first ask whether to make a new phrase or start with this one, and the count-in begins only if you start with this one. In a fresh Jam, built in v3.2, the doodle is played only after the count-in, and the click goes on through the doodle and the two measures before phrase 1 (spec decision D234); a Jam on a kept doodle plays no doodle, so its count-in leads straight into phrase 1.
+- **in_infinite_flow:** Every session starts with one measure of count-in, heard as clicks (even with the click switched off) and counted on screen, while phrase 1 is already shown so you can read ahead. A Start click or the starting note begins it. Since v3.0, if you changed a setting after the phrase on screen was made, so the phrase is out of date, Start and the starting note first ask whether to make a new phrase or start with this one, and the count-in begins only if you start with this one. In a fresh Jam, built in v3.2, the doodle is played only after the count-in, and the click goes on through the doodle and the two measures before phrase 1; a Jam on a kept doodle plays no doodle, so its count-in leads straight into phrase 1.
 - **related:** `tempo`, `beat`, `measure`, `cue`, `starting-note`, `jam`
 - **sources:** specs/versions/v2/master-spec.md, specs/versions/v3/master-spec.md, specs/archive/v3/jam.md
 
@@ -783,7 +783,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** quantise, quantizing, quantising, quantization, snapping to the grid
 - **popup:** Moving played notes onto the nearest point of a time grid, so notes played a little early or late line up with the beat.
 - **definition:** Nobody plays exactly on the beat: real notes land a little early or late. Quantizing moves each note's start, and often its end, to the nearest point of a chosen grid, such as every sixteenth note, so the timing lines up neatly. Recording software and MIDI sequencers use it to tidy a performance or to turn it into readable notation. A fine grid keeps more of the player's timing; a coarse one tidies more but can move a note onto the wrong beat.
-- **in_infinite_flow:** Built in v3.2 for Jam (spec decision D234). The app quantizes the doodle once, when it ends, to its sixteenth-note grid (the tick) at every tempo, so a note moves at most half a sixteenth (about 42 ms at 180 BPM, Jam's top tempo; spec decision D506). Starts and ends both snap, and every note keeps at least one tick. Overlapping notes become one line: a later start ends the earlier note, and when two notes snap to the same tick the longer stays (on equal length, the higher). The quantized doodle is what the app uses and shows in the review; the raw notes stay private played notes.
+- **in_infinite_flow:** Built in v3.2 for Jam. The app quantizes the doodle once, when it ends, to its sixteenth-note grid (the tick) at every tempo, so a note moves at most half a sixteenth (about 42 ms at 180 BPM, Jam's top tempo). Starts and ends both snap, and every note keeps at least one tick. Overlapping notes become one line: a later start ends the earlier note, and when two notes snap to the same tick the longer stays (on equal length, the higher). The quantized doodle is what the app uses and shows in the review; the raw notes stay private played notes.
 - **related:** `tick`, `sixteenth-note`, `subdivision`, `doodle`, `jam`
 - **sources:** specs/archive/v3/jam.md, specs/decisions.md
 
@@ -974,7 +974,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** strong-beat passing tone
 - **popup:** A passing note placed on a strong beat, so its clash with the chord is heard before it moves on.
 - **definition:** A passing tone usually sits on a weak part of the beat, between two chord notes. When it falls on the strong part instead, the out-of-chord note arrives exactly where the ear expects a stable note, which makes it sound tense and expressive. It still moves on by step in the same direction. Over a C chord, G, then F on beat 1, then E, makes F an accented passing tone.
-- **in_infinite_flow:** A passing tone landing on beat 1 or 3. It has a figure level of its own, separate from the plain passing tone's because it sounds much tenser (spec decision D233): Rarely in most presets, Off in Gentle, Often in Speed drill. At Rarely the generator can write one by chance, but never aims for it: it ranks other notes first on beat 1 and at a chord change. At Often or Very often it tries one first at some of the notes where it fits.
+- **in_infinite_flow:** A passing tone landing on beat 1 or 3. It has a figure level of its own, separate from the plain passing tone's because it sounds much tenser: Rarely in most presets, Off in Gentle, Often in Speed drill. At Rarely the generator can write one by chance, but never aims for it: it ranks other notes first on beat 1 and at a chord change. At Often or Very often it tries one first at some of the notes where it fits.
 - **related:** `passing-tone`, `non-chord-tone`, `strong-and-weak-beats`, `appoggiatura`
 - **sources:** S25, src/domain/pitch/pitch-ranking.ts, docs/music/embellishment-catalogue.md
 
@@ -994,7 +994,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A note that clashes with the chord, reached by a jump and placed on a strong beat, then slipping one step to a note that fits.
 - **definition:** An appoggiatura is a tense note, outside the chord, that is entered by leap, usually lands on a strong beat, and then resolves by step to a chord tone. Because it arrives where the ear expects stability, it creates a clear, expressive tension, which the stepwise move then releases. Example over a C major chord: leap from G up to D on beat 1, then step down to C.
-- **in_infinite_flow:** The app's strongest diatonic tension figure: a collection note outside the chord, entered by a jump of 3 or more half steps (a skip or a leap in the app's terms), starting on beat 1 or 3, then resolving by one collection step to a chord tone. It comes in two ways. As the one figure the Tension control schedules (Settled, Lift or Edge), every preset's rules allow it, but the generator's search tries chord tones first, and other choices for the Tension figure before it, so in practice it rarely or never appears that way (a sample of about 5,200 phrases had none). As a free figure it has its own figure level (spec decision D233): Often in Speed drill and Pop song, Off in the other built-in presets. Turning the level Off never removes the Tension control's own appoggiatura.
+- **in_infinite_flow:** The app's strongest diatonic tension figure: a collection note outside the chord, entered by a jump of 3 or more half steps (a skip or a leap in the app's terms), starting on beat 1 or 3, then resolving by one collection step to a chord tone. It comes in two ways. As the one figure the Tension control schedules (Settled, Lift or Edge), every preset's rules allow it, but the generator's search tries chord tones first, and other choices for the Tension figure before it, so in practice it rarely or never appears that way (a sample of about 5,200 phrases had none). As a free figure it has its own figure level: Often in Speed drill and Pop song, Off in the other built-in presets. Turning the level Off never removes the Tension control's own appoggiatura.
 - **related:** `non-chord-tone`, `chord-tone`, `leap`, `step`, `tension-and-resolution`, `strong-and-weak-beats`
 - **sources:** S6, S4, S14, docs/music/embellishment-catalogue.md
 
@@ -1004,7 +1004,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** approach tone, diatonic approach
 - **popup:** A note placed right before an important note, leading into it from close by.
 - **definition:** An approach note leads directly into a target note, usually from a step or a half step away, so the ear hears it as being on the way to that target. Jazz players use approach notes constantly to steer a line onto chord tones. An approach note from inside the key is called diatonic; one from outside the key is called chromatic.
-- **in_infinite_flow:** The app's "diatonic approach" is always two collection notes moving by step in one direction straight into a chord tone. It appears only as the Tension figure under Build, where exactly one is required, whatever the figure levels: it has no figure level of its own. The one-note chromatic approach and the enclosures are separate figures, each with a figure level any preset can raise (spec decision D233).
+- **in_infinite_flow:** The app's "diatonic approach" is always two collection notes moving by step in one direction straight into a chord tone. It appears only as the Tension figure under Build, where exactly one is required, whatever the figure levels: it has no figure level of its own. The one-note chromatic approach and the enclosures are separate figures, each with a figure level any preset can raise.
 - **related:** `chromatic-approach`, `enclosure`, `chord-tone`, `step`, `control-tension`
 - **sources:** S4, S9, S14, docs/music/neutral-profile.md
 
@@ -1044,7 +1044,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic approach note, chromatic approach tone
 - **popup:** A note just a half step above or below an important note, usually from outside the key, played right before it.
 - **definition:** A chromatic approach is a note one half step above or below a target note, played just before the target and moving straight into it. It is usually outside the key, and that quick flash of outside color makes the arrival feel sharper. It is a staple of jazz lines; for example, D-sharp moving up to E over a C major chord.
-- **in_infinite_flow:** One note outside the collection, a half step above or below a chord tone, followed at once by that chord tone: no rest in between, no chord change, and not longer than the target. It has its own figure level, which any preset can turn on (spec decision D233): Rarely in Jazz, Often in Speed drill, Very often in Bebop, Off in the other built-in presets. That level also covers what theory calls a chromatic passing tone (F, F-sharp, G) or a chromatic neighbor (G, F-sharp, G): in this generator both are a chromatic approach seen from the note before it.
+- **in_infinite_flow:** One note outside the collection, a half step above or below a chord tone, followed at once by that chord tone: no rest in between, no chord change, and not longer than the target. It has its own figure level, which any preset can turn on: Rarely in Jazz, Often in Speed drill, Very often in Bebop, Off in the other built-in presets. That level also covers what theory calls a chromatic passing tone (F, F-sharp, G) or a chromatic neighbor (G, F-sharp, G): in this generator both are a chromatic approach seen from the note before it.
 - **related:** `approach-note`, `enclosure`, `chromatic`, `chord-tone`, `chromatic-passing-tone`, `control-figure-level`
 - **sources:** S5, S9, S14, docs/music/jazz-profile.md
 
@@ -1054,7 +1054,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic passing note
 - **popup:** A note from outside the key that fills a whole step with two half steps, like F-sharp between F and G.
 - **definition:** A chromatic passing tone is a passing tone taken from outside the key. It splits a whole step into two half steps, so the melody slides through it on its way to a chord note. In C major, F, F-sharp, G uses F-sharp this way. It is usually short and on a weak position, and it does not change the chord.
-- **in_infinite_flow:** Written only by chance: a chromatic approach whose previous note is a step away in the same direction, so it can appear whenever the chromatic approach's level is not Off (in Jazz, Speed drill and Bebop among the built-in presets). It has no figure level of its own (spec decision D233): the chromatic approach's level governs it, since the generator writes it as a chromatic approach.
+- **in_infinite_flow:** Written only by chance: a chromatic approach whose previous note is a step away in the same direction, so it can appear whenever the chromatic approach's level is not Off (in Jazz, Speed drill and Bebop among the built-in presets). It has no figure level of its own: the chromatic approach's level governs it, since the generator writes it as a chromatic approach.
 - **related:** `passing-tone`, `chromatic`, `chromatic-approach`, `half-step`
 - **sources:** S5, S26, src/domain/pitch/pitch-candidates.ts
 
@@ -1074,7 +1074,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** changing tones, neighbor group
 - **popup:** A main note decorated by the note above and the note below in turn, before coming back to it.
 - **definition:** A double neighbor leaves a main note, visits its upper neighbor and its lower neighbor one after the other (either order), then returns to the main note. Over a C chord, E, F, D, E is a double neighbor around E. Jazz players use the same shape, without the first main note, as an enclosure.
-- **in_infinite_flow:** Its scale-note form is the diatonic enclosure, a figure with its own level (spec decision D233): Often in Speed drill and Bebop, Off in the other built-in presets. With that level Off the generator never writes it, since it never places two outside notes in a row on its own. Its half-step form appears when a chromatic enclosure follows its own target.
+- **in_infinite_flow:** Its scale-note form is the diatonic enclosure, a figure with its own level: Often in Speed drill and Bebop, Off in the other built-in presets. With that level Off the generator never writes it, since it never places two outside notes in a row on its own. Its half-step form appears when a chromatic enclosure follows its own target.
 - **related:** `neighbor-tone`, `enclosure`, `non-chord-tone`, `step`
 - **sources:** S20, src/domain/pitch/pitch-figures.ts
 
@@ -1084,7 +1084,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** decoration, embellishing figure
 - **popup:** A note or small group of notes that decorates a more important note without changing the chord.
 - **definition:** An embellishment adds interest to a melody around its main notes: passing and neighbor notes, approach notes, enclosures, or ornaments such as trills and grace notes. Take it away and the tune's outline and its harmony stay the same. Some are written as ordinary notes; others are written as a sign or a small note and left to the player to perform.
-- **in_infinite_flow:** The generator writes seven kinds of embellishment as ordinary notes. Each kind is a figure, and every preset holds a figure level for each (spec decisions D210, D233): Off, Rarely, Often or Very often, set in the Embellishments group of the controls. Levels are preferences, not quotas. Ornaments written as signs come in a later release.
+- **in_infinite_flow:** The generator writes seven kinds of embellishment as ordinary notes. Each kind is a figure, and every preset holds a figure level for each: Off, Rarely, Often or Very often, set in the Embellishments group of the controls. Levels are preferences, not quotas. Ornaments written as signs come in a later release.
 - **related:** `non-chord-tone`, `passing-tone`, `neighbor-tone`, `enclosure`, `ornament`, `control-figure-level`
 - **sources:** S25, specs/archive/v3/embellishment-flags.md, docs/music/embellishment-catalogue.md
 
@@ -1094,7 +1094,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** chromatic enclosure, diatonic enclosure, surround
 - **popup:** Two notes that circle an important note, one just above it and one just below, before landing on it.
 - **definition:** An enclosure surrounds a target note before landing on it: typically two short notes, one above the target and one below (in either order), then the target itself. Players often use the scale note above and the half step below, or half steps on both sides. It is a signature sound of bebop. Example over a C major chord: F, then D-sharp, then E. Classical theory calls a similar diatonic figure a double neighbor.
-- **in_infinite_flow:** Narrower than general jazz usage, and in two figures, each with a figure level any preset can turn on (spec decision D233). The **chromatic enclosure** uses the half step above and the half step below the target chord tone, in either order, then the target; at least one of the two surrounding notes is outside the collection, and all three notes follow each other directly under one chord. It is Rarely in Jazz and Speed drill, Very often in Bebop, Off in the other built-in presets. The **diatonic enclosure** uses the scale notes above and below the target, then the target (the double neighbor's shape): Often in Speed drill and Bebop, Off elsewhere. Either needs three back-to-back notes under one chord, so it stays rare in slow rhythms whatever its level.
+- **in_infinite_flow:** Narrower than general jazz usage, and in two figures, each with a figure level any preset can turn on. The **chromatic enclosure** uses the half step above and the half step below the target chord tone, in either order, then the target; at least one of the two surrounding notes is outside the collection, and all three notes follow each other directly under one chord. It is Rarely in Jazz and Speed drill, Very often in Bebop, Off in the other built-in presets. The **diatonic enclosure** uses the scale notes above and below the target, then the target (the double neighbor's shape): Often in Speed drill and Bebop, Off elsewhere. Either needs three back-to-back notes under one chord, so it stays rare in slow rhythms whatever its level.
 - **related:** `chromatic-approach`, `approach-note`, `neighbor-tone`, `double-neighbor`, `chromatic`, `chord-tone`, `control-figure-level`
 - **sources:** S9, S14, docs/music/jazz-profile.md
 
@@ -1104,7 +1104,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** échappée, escape note
 - **popup:** A note that steps away from a chord note, then jumps back the other way instead of stepping on.
 - **definition:** An escape tone is a short note outside the chord. The melody reaches it by one step from a chord note, then leaves it with a jump in the opposite direction onto another chord note. Over a C chord, E stepping up to F, then jumping down to C, makes F an escape tone. It usually sits on a weak part of the beat, often just before a cadence.
-- **in_infinite_flow:** Not written today: the generator makes every outside note leave by step. Not among v3.1's figure levels either, since it would change that rule (spec decision D233); later.
+- **in_infinite_flow:** Not written today: the generator makes every outside note leave by step. Not among v3.1's figure levels either, since it would change that rule; later.
 - **related:** `non-chord-tone`, `neighbor-tone`, `appoggiatura`, `step`, `leap`
 - **sources:** S19, S25
 
@@ -1212,7 +1212,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** developing a motif, motive development, melodic alteration
 - **popup:** Growing a short idea into longer music by repeating it with changes: moving it, flipping it, stretching it or decorating it.
 - **definition:** Motivic development is the craft of making music from a small idea by changing some of its features while keeping others, so each new version sounds both fresh and related. The usual tools are repetition, sequence (the idea moved higher or lower), inversion (upside down), changes of rhythm, augmentation and diminution (slower or faster), fragmentation (using only a piece of it) and ornamentation (added decorating notes). Change too much and the link to the original is lost.
-- **in_infinite_flow:** Jam, built in v3.2, develops the player's doodle only loosely: its phrases match the doodle's shape (a rhythm close to it, the same ups and downs), never quoting its notes, and Drift sets how close they stay (spec decision D234). Developing it by named tools, such as a sequence or an inversion, is later work. The mutation catalogue (docs/music/mutation-catalogue.md) lists the tools and how far each one drifts from the original.
+- **in_infinite_flow:** Jam, built in v3.2, develops the player's doodle only loosely: its phrases match the doodle's shape (a rhythm close to it, the same ups and downs), never quoting its notes, and Drift sets how close they stay. Developing it by named tools, such as a sequence or an inversion, is later work. The project's mutation research lists the tools and how far each one drifts from the original.
 - **related:** `motif`, `sequence`, `melodic-inversion`, `fragmentation`, `augmentation`, `doodle`, `control-drift`
 - **sources:** S41, S49, docs/music/mutation-catalogue.md, specs/archive/v3/jam.md
 
@@ -1222,7 +1222,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** neighbor note, auxiliary note, neighbour tone
 - **popup:** A decorating note one step above or below a main note, which then steps straight back to the main note.
 - **definition:** A neighbor tone decorates a stable note by stepping away from it, up or down, and then stepping straight back. The pattern is main note, neighbor, main note, as in E-F-E over a C major chord. An upper neighbor sits above the main note, a lower neighbor below. Like a passing tone, it usually falls on a weaker beat and adds only gentle tension.
-- **in_infinite_flow:** A collection note outside the current chord, one collection step away from a chord tone, that steps straight back to that same chord tone. It is allowed anywhere except the phrase's first and last note, and it can also be the one figure the Tension control schedules. Its figure level, one for upper and lower neighbors together (spec decision D233), sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so a neighbor tone appears only when chord tones lead to a dead end: it is the app's most common outside note, yet most phrases have none (about 1 in 7 at Neutral's defaults) unless the Edge tension setting requires a figure. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more. The tense scale tone a session phrase generated from the phrase before it may end on, resolved by the next phrase's first note, is a separate case, not a neighbor tone on the last note.
+- **in_infinite_flow:** A collection note outside the current chord, one collection step away from a chord tone, that steps straight back to that same chord tone. It is allowed anywhere except the phrase's first and last note, and it can also be the one figure the Tension control schedules. Its figure level, one for upper and lower neighbors together, sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so a neighbor tone appears only when chord tones lead to a dead end: it is the app's most common outside note, yet most phrases have none (about 1 in 7 at Neutral's defaults) unless the Edge tension setting requires a figure. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more. The tense scale tone a session phrase generated from the phrase before it may end on, resolved by the next phrase's first note, is a separate case, not a neighbor tone on the last note.
 - **related:** `passing-tone`, `non-chord-tone`, `chord-tone`, `step`, `enclosure`
 - **sources:** S4, S14, S18, src/domain/generation/carry-in/phrase-ending-debt.ts, docs/music/embellishment-catalogue.md
 
@@ -1252,7 +1252,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** passing note
 - **popup:** A note that fills the gap between two chord notes by step, like D between C and E.
 - **definition:** A passing tone is a note outside the chord that links two other notes by step while moving in one direction: a stepwise note between two pitches, going the same way on both sides. Over a C major chord, the line C-D-E uses D as a passing tone. It usually falls on a weaker beat and sounds natural and unforced.
-- **in_infinite_flow:** A collection note outside the current chord that moves by step and resolves by one collection step into a chord tone. Its figure level sets how often it is aimed for (spec decision D233). At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so it rarely appears: in about 1 phrase in 100 at Neutral's defaults, a few more at high Leapiness, or as the Tension figure that the Edge setting requires. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more.
+- **in_infinite_flow:** A collection note outside the current chord that moves by step and resolves by one collection step into a chord tone. Its figure level sets how often it is aimed for. At Rarely, as in Neutral and Jazz, the generator's search tries chord tones first, so it rarely appears: in about 1 phrase in 100 at Neutral's defaults, a few more at high Leapiness, or as the Tension figure that the Edge setting requires. Often, as in Speed drill, Reel and Modal (Dorian), makes it heard more.
 - **related:** `neighbor-tone`, `non-chord-tone`, `chord-tone`, `step`, `accented-passing-tone`, `chromatic-passing-tone`
 - **sources:** S5, S4, S14, docs/music/embellishment-catalogue.md
 
@@ -1262,7 +1262,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical period, antecedent and consequent
 - **popup:** Two phrases that answer each other: the first ends open, the second, starting the same way, ends closed.
 - **definition:** A period is a pair of phrases that work as question and answer. The first (antecedent) ends on an open, unfinished-sounding cadence, often on the dominant; the second (consequent) starts with the same idea and ends with a closed cadence on the tonic. Classical-era melodies, such as many Mozart themes, are often built this way, usually as two four-bar phrases.
-- **in_infinite_flow:** Not built; style atlas research: every phrase the app writes ends open (spec decision D28), so a closed answer would need a style-scoped exception; the Classical entry asks for it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: every phrase the app writes ends open, so a closed answer would need a style-scoped exception; the style atlas's Classical entry asks for it.
 - **related:** `phrase`, `cadence`, `open-ending`, `sentence`, `gesture-and-answer`
 - **sources:** S45, docs/music/styles/art-music.md
 
@@ -1312,7 +1312,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** upward suspension
 - **popup:** A note held over from the previous chord that clashes with the new chord, then rises one step to fit.
 - **definition:** A retardation works like a suspension but resolves upward. A note that fits the old chord is held while the chord changes; it clashes with the new chord on the strong beat, then moves up one step. Moving from a G chord to a C chord, B held over into the C bar and then rising to C is a retardation.
-- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change (spec decision D233); later.
+- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change; later.
 - **related:** `suspension`, `tie`, `non-chord-tone`, `tension-and-resolution`
 - **sources:** S23, S25
 
@@ -1371,7 +1371,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** melodic sequence, diatonic sequence, tonal sequence, real sequence
 - **popup:** The same short pattern played again, starting higher or lower, usually two or three times in a row.
 - **definition:** A sequence repeats a melodic pattern at a different pitch, step after step in the same direction, like walking up a staircase with the same stride. In a diatonic (or tonal) sequence the copy stays in the key, so a whole step may become a half step. In a real sequence every interval is copied exactly, which brings in notes from outside the key. Sequences rarely go beyond three or four statements before the music moves on.
-- **in_infinite_flow:** Not generated. The mutation research proposed it for Jam as a diatonic sequence, but Jam, built in v3.2, matches the doodle's shape without developing it by named tools; a sequence is later work (spec decision D234).
+- **in_infinite_flow:** Not generated. The mutation research proposed it for Jam as a diatonic sequence, but Jam, built in v3.2, matches the doodle's shape without developing it by named tools; a sequence is later work.
 - **related:** `motif`, `motivic-development`, `transposition`, `diatonic`, `chromatic`
 - **sources:** S50, S43, S45
 
@@ -1411,7 +1411,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A note held over from the previous chord that clashes with the new chord, then falls one step to fit.
 - **definition:** A suspension keeps a note of one chord sounding while the harmony moves to the next. On the new chord's strong beat the held note clashes, then it drops one step to a note that fits. Theory names the three stages preparation, suspension and resolution. Moving from an F chord to a C chord, F held over the bar line and then falling to E is a suspension.
-- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change (spec decision D233); later.
+- **in_infinite_flow:** Not written today: a tie may cross a chord change only on a note both chords share. Not among v3.1's figure levels, since it looks across a chord change; later.
 - **related:** `retardation`, `tie`, `non-chord-tone`, `tension-and-resolution`, `strong-and-weak-beats`
 - **sources:** S22, S25
 
@@ -1453,7 +1453,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** altered dominant, altered extension, alt chord
 - **popup:** A jazz chord, usually a dominant seventh, with its fifth or ninth pushed up or down a half step for extra bite, as in G7♭9.
 - **definition:** An altered chord changes one or more of a chord's notes by a half step away from where the scale puts them. Most often it is a dominant seventh whose fifth or ninth is raised or lowered: G7♭9, G7♯9, G7♯5, G7♯11. The altered notes come from outside the key, so they add tension and colour just before the chord resolves. "G7alt" asks the player to alter freely. Altered dominants are a staple of bebop and later jazz.
-- **in_infinite_flow:** Not used. Every chord is built from the selected collection, and v3.3's research proposes keeping it that way (docs/music/chord-research.md); altered dominants were deferred in v1 (D12).
+- **in_infinite_flow:** Not used. Every chord is built from the selected collection, and v3.3's chord research proposes keeping it that way; altered dominants were deferred in v1.
 - **related:** `dominant-seventh-chord`, `chord-extension`, `extended-chord`, `chromatic`, `chord-symbol`
 - **sources:** S417, S428, S103
 
@@ -1503,7 +1503,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extension, tension, upper extension, available tension
 - **popup:** An extra note stacked above a chord's seventh, such as the 9th, 11th or 13th, that adds colour.
 - **definition:** A chord extension is a note added above the seventh when thirds keep being stacked: the ninth, the eleventh and the thirteenth. Over C7 (C–E–G–B♭) the ninth is D, the eleventh F and the thirteenth A, each named by its distance above the root. Extensions are major or perfect unless the symbol says otherwise (C7♭9), and a symbol with an extension implies the notes below it. Jazz players also call them tensions, and sort them into available ones and avoid notes.
-- **in_infinite_flow:** Not used: the app's chords are triads, and v3.3 (planned, not built; D261) starts with seventh chords. The notes that would be extensions are today ordinary scale notes outside the chord.
+- **in_infinite_flow:** Not used: the app's chords are triads, and v3.3 (planned, not built) starts with seventh chords. The notes that would be extensions are today ordinary scale notes outside the chord.
 - **related:** `extended-chord`, `seventh-chord`, `avoid-note`, `chord-symbol`, `altered-chord`
 - **sources:** S417, S425, S437
 
@@ -1563,7 +1563,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** Using notes from outside the current key or scale, or moving by half steps.
 - **definition:** Chromatic describes notes, chords or motion that go outside the current key or scale. The chromatic scale uses all twelve notes, each a half step apart. In a C major piece, an F-sharp or a B-flat is a chromatic note. The opposite is diatonic. Chromatic notes add color and bite, and are especially common as quick decorations in jazz.
-- **in_infinite_flow:** Phrases use chromatic notes only through the two chromatic melodic figures, the chromatic approach and the chromatic enclosure, whose figure levels any preset can turn on (spec decision D233). Both are Off in Neutral, so Neutral phrases use no chromatic notes; Jazz, Speed drill and Bebop turn them on. "Neutral is diatonic" is a property of Neutral's levels, not a rule. Chords stay diatonic in every preset.
+- **in_infinite_flow:** Phrases use chromatic notes only through the two chromatic melodic figures, the chromatic approach and the chromatic enclosure, whose figure levels any preset can turn on. Both are Off in Neutral, so Neutral phrases use no chromatic notes; Jazz, Speed drill and Bebop turn them on. "Neutral is diatonic" is a property of Neutral's levels, not a rule. Chords stay diatonic in every preset.
 - **related:** `diatonic`, `half-step`, `chromatic-approach`, `enclosure`, `accidental`, `control-figure-level`
 - **sources:** S14, S15, S4
 
@@ -1583,7 +1583,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** in the key
 - **popup:** Using only the notes of the current key or scale, with no outside notes.
 - **definition:** Diatonic means belonging to the current key or scale. A diatonic scale has seven notes, five whole steps and two half steps, with the two half steps spaced as far apart as possible; the major scale, the natural minor scale and the seven modes are all diatonic. A diatonic chord uses only notes of the key: in C major these are C, Dm, Em, F, G, Am and Bdim.
-- **in_infinite_flow:** All the app's chords are diatonic triads of the chosen collection. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset (spec decision D233).
+- **in_infinite_flow:** All the app's chords are diatonic triads of the chosen collection. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset.
 - **related:** `chromatic`, `scale`, `mode`, `triad`, `key`
 - **sources:** S14
 
@@ -1633,7 +1633,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extended harmony, ninth chord, eleventh chord, thirteenth chord
 - **popup:** A chord built past the seventh: a ninth, eleventh or thirteenth chord, typical of jazz.
 - **definition:** An extended chord keeps stacking thirds beyond the seventh, giving ninth, eleventh and thirteenth chords. C9 is C–E–G–B♭–D. A thirteenth chord contains all seven notes of a scale, so players leave some out, usually the fifth and often the eleventh. Before the 20th century these chords were mostly dominant chords whose top notes acted as clashes that resolved; in jazz they are everyday colours.
-- **in_infinite_flow:** Not used. v3.3 (planned, not built; D261) may allow seventh chords first; extended chords would come later, behind their own flag.
+- **in_infinite_flow:** Not used. v3.3 (planned, not built) may allow seventh chords first; extended chords would come later, behind their own flag.
 - **related:** `chord-extension`, `seventh-chord`, `chord`, `altered-chord`
 - **sources:** S437, S417, S425
 
@@ -1753,7 +1753,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** tierce de Picardie
 - **popup:** A major tonic chord ending a piece or section in a minor key, giving a sudden brightness at the close.
 - **definition:** A Picardy third is the use of a major tonic chord for the last chord of a passage in a minor key or a minor-sounding mode: a piece in A minor ending on A major. The raised third brightens the final moment. It was common in the Renaissance and Baroque, for example at the close of many Bach chorales in minor.
-- **in_infinite_flow:** Not built; style atlas research: the app's phrases always end open (spec decision D28), so the closed endings of chorales are a stated loss; a style-scoped exception would allow it (docs/music/styles/art-music.md).
+- **in_infinite_flow:** Not built; style atlas research: the app's phrases always end open, so the closed endings of chorales are a stated loss; a style-scoped exception would allow it.
 - **related:** `cadence`, `tonic`, `minor`, `modal-mixture`, `chorale`
 - **sources:** S306, docs/music/styles/art-music.md
 
@@ -1763,7 +1763,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Amen cadence, IV–I
 - **popup:** The chord ending IV–I, the "Amen" at the end of hymns; common in gospel and blues.
 - **definition:** A plagal cadence moves from the chord on the fourth degree to the tonic: in C, F major to C major. It sounds softer than the dominant-to-tonic ending and is known as the "Amen" cadence because hymns traditionally set the final "Amen" to it. Gospel and blues use IV–I often, also in the middle of sections; a minor plagal cadence (iv–I) borrows a minor iv chord.
-- **in_infinite_flow:** Not built; style atlas research: the gospel, hard-bop and blues entries ask for IV–I endings; every phrase the app writes ends open today (spec decision D28) (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the gospel, hard-bop and blues entries ask for IV–I endings; every phrase the app writes ends open today.
 - **related:** `cadence`, `predominant`, `tonic`, `double-plagal`, `open-ending`
 - **sources:** S330, S312, docs/music/styles/jazz-blues-soul.md
 
@@ -1933,7 +1933,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** turnback
 - **popup:** The last bar or two of a form, with chords that lead back to the start for the next time through.
 - **definition:** A turnaround is a short chord progression at the end of a section or form that leads back to its beginning instead of coming to rest. In a twelve-bar blues it fills bars 11 and 12, often moving to V so that the next chorus can start on I. In jazz the I–vi–ii–V turnaround is common. A band can also loop a turnaround to vamp before a song starts.
-- **in_infinite_flow:** Not built; style atlas research: the blues entries ask for it as a stored cadence formula; it fits the app's open endings (spec decision D28) (docs/music/styles/jazz-blues-soul.md).
+- **in_infinite_flow:** Not built; style atlas research: the blues entries ask for it as a stored cadence formula; it fits the app's open endings.
 - **related:** `twelve-bar-blues`, `cadence`, `open-ending`, `vamp`, `quick-change`
 - **sources:** S309, docs/music/styles/jazz-blues-soul.md
 
@@ -2447,7 +2447,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A fast folk dance tune from Ireland and Scotland, made of running eighth notes played evenly.
 - **definition:** A reel is a dance tune in 4/4 or 2/2 from the Irish and Scottish traditions. It runs mostly in eighth notes, played evenly rather than swung, with accents on beats 1 and 3. A tune usually has two eight-bar parts, each played twice, and players decorate it freely with short ornaments such as cuts and rolls.
-- **in_infinite_flow:** The built-in preset Reel (spec decision D233) imitates its steady even eighths in four-bar phrases. Its key and mode restriction is Mixolydian or Dorian, in any key: choosing it keeps Mixolydian or Dorian if one is already selected, and otherwise moves to Mixolydian. Reels are often in major too; a player who wants that chooses Ionian, which leaves the preset (the selection becomes Custom). The ornaments and the two-part form are not available.
+- **in_infinite_flow:** The built-in preset Reel imitates its steady even eighths in four-bar phrases. Its key and mode restriction is Mixolydian or Dorian, in any key: choosing it keeps Mixolydian or Dorian if one is already selected, and otherwise moves to Mixolydian. Reels are often in major too; a player who wants that chooses Ionian, which leaves the preset (the selection becomes Custom). The ornaments and the two-part form are not available.
 - **related:** `eighth-note`, `phrase`, `mixolydian`, `dorian`, `ornament`, `built-in-preset`, `key-and-mode-restriction`
 - **sources:** S106, S107, S108, specs/archive/v3/presets.md
 
@@ -3005,7 +3005,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** style preset
 - **popup:** A ready-made set of settings that ships with the app, such as Neutral or Jazz.
 - **definition:** A built-in preset is a named group of starting settings provided by the app. Choosing one fills in several controls at once, so a player can try a style or a practice purpose with one choice and then adjust from there. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Eight, chosen in the Preset box at the top of the controls (spec decisions D228–D231, D233, D235): under Practice, **Neutral** (the default), **Gentle** and **Speed drill**; under Styles, **Jazz**, **Bebop**, **Pop song**, **Reel** and **Modal (Dorian)**. Neutral and Jazz sound as they did before v3.1. Every preset holds the ten generation controls (Harmonic motion, Tension, Note density, Rhythmic variety, Syncopation, Silence density, Contour, Register, Leapiness, Arpeggio chaos), the seven figure levels and a key and mode restriction; never the instrument, tempo or session options. So choosing Neutral or Jazz also sets Tension, Leapiness and Arpeggio chaos, which v3.0's musical profile left alone. Most restrictions are "any", but Reel allows Mixolydian or Dorian, Bebop and Pop song Major, and Modal (Dorian) Dorian, so choosing one of these can change the Collection (the mode) while keeping the Written key. The restriction guides and never blocks. A built-in preset can be changed and saved as a player preset, but never overwritten, renamed or deleted; the app knows each by a fixed internal identifier, so its name may change.
+- **in_infinite_flow:** Eight, chosen in the Preset box at the top of the controls: under Practice, **Neutral** (the default), **Gentle** and **Speed drill**; under Styles, **Jazz**, **Bebop**, **Pop song**, **Reel** and **Modal (Dorian)**. Neutral and Jazz sound as they did before v3.1. Every preset holds the ten generation controls (Harmonic motion, Tension, Note density, Rhythmic variety, Syncopation, Silence density, Contour, Register, Leapiness, Arpeggio chaos), the seven figure levels and a key and mode restriction; never the instrument, tempo or session options. So choosing Neutral or Jazz also sets Tension, Leapiness and Arpeggio chaos, which v3.0's musical profile left alone. Most restrictions are "any", but Reel allows Mixolydian or Dorian, Bebop and Pop song Major, and Modal (Dorian) Dorian, so choosing one of these can change the Collection (the mode) while keeping the Written key. The restriction guides and never blocks. A built-in preset can be changed and saved as a player preset, but never overwritten, renamed or deleted; the app knows each by a fixed internal identifier, so its name may change.
 - **related:** `player-preset`, `custom`, `key-and-mode-restriction`, `control-figure-level`, `control-musical-profile-preset`, `reel`
 - **sources:** src/domain/controls/profile-selection.ts, specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3015,7 +3015,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** scale, mode
 - **popup:** The scale or mode that the phrase's notes and chords come from, such as Major, Minor or Dorian.
 - **definition:** Collection picks the set of seven notes the phrase is built from. Most musicians would simply say "scale" or "mode". Theorists do use "collection" for the group of pitches a piece draws on, but as a control label it is the app's choice. Together with Written key it makes the key: Written key names the home note, and Collection the step pattern built on it.
-- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are triads of the collection. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction (spec decisions D229–D231, D233): choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
+- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are triads of the collection. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction: choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
 - **related:** `scale`, `mode`, `major`, `minor`, `ionian`, `aeolian`, `characteristic-note`, `control-written-key`, `control-harmonic-motion`, `key-and-mode-restriction`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, docs/music/harmony-planner-policy.md, specs/archive/v3/presets.md
 
@@ -3045,7 +3045,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** Custom state, customized, Custom based on a preset
 - **popup:** Shown when your settings no longer match the preset you chose. It names that preset, and you can save what you have as your own.
 - **definition:** Custom is the app's label for settings you changed after choosing a preset. It is not a preset of its own: it means "what you have now is not a saved preset". It remembers the preset it started from, called its base, so you can tell where you came from. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Custom begins when, with a preset selected, you change a preset-held setting (one of the ten controls or a figure level) or choose a key or mode outside its key and mode restriction (spec decisions D231, D233, D235). Values are not compared: setting a value back by hand stays Custom, and only choosing a preset leaves it. Tempo, instrument, a key or mode inside the restriction, and Tension across phrases never cause it. The Preset box names its base ("Custom, based on Bebop"), or shows "Custom" alone when there is none; deleting the base leaves Custom with no base and no restriction. During a session, a Vary settings move marks Custom for that session only. From Custom you can save a new player preset, or save the changes into your own player preset.
+- **in_infinite_flow:** Custom begins when, with a preset selected, you change a preset-held setting (one of the ten controls or a figure level) or choose a key or mode outside its key and mode restriction. Values are not compared: setting a value back by hand stays Custom, and only choosing a preset leaves it. Tempo, instrument, a key or mode inside the restriction, and Tension across phrases never cause it. The Preset box names its base ("Custom, based on Bebop"), or shows "Custom" alone when there is none; deleting the base leaves Custom with no base and no restriction. During a session, a Vary settings move marks Custom for that session only. From Custom you can save a new player preset, or save the changes into your own player preset.
 - **related:** `built-in-preset`, `player-preset`, `key-and-mode-restriction`, `control-musical-profile-preset`, `grammar`, `control-vary-settings`
 - **sources:** src/domain/controls/profile-selection.ts, specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3085,7 +3085,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** level, figure levels, embellishment flags
 - **popup:** For each kind of decorating figure, how often the app uses it: Off, Rarely, Often or Very often.
 - **definition:** In this app a figure is one kind of embellishment, such as a passing tone or an enclosure, and a figure level says how much the app uses that figure. Musicians build a vocabulary by hearing such decorations often; raising a level makes the app try that figure earlier, so it is actually heard. A level is a preference, never a quota: no phrase is refused for lacking a figure.
-- **in_infinite_flow:** Set in the Embellishments group of the controls (spec decisions D210, D233, D235). Seven figures, each with its own level: passing tone, accented passing tone, neighbor tone, appoggiatura, diatonic enclosure, chromatic approach, chromatic enclosure. **Off**: never written as a free figure. **Rarely**: tried only after the chord tones, so it appears only when they lead nowhere, as the figures behaved before v3.1. **Often**: tried before the chord tones at about 1 in 4 of the notes where it could start. **Very often**: about 1 in 2. The spec's working names for the four are Off, As today, Favored and Strongly favored. A level cannot add notes, so the rhythm decides where a figure fits. Levels govern free figures only: Tension's scheduled figure is kept whatever the levels. The chromatic figures can be turned on from any preset. Every preset holds all seven levels; Neutral and Jazz keep their earlier sound (the newer figures Off, Jazz's chromatic figures Rarely). Set at Idle and saved like the controls; with a preset selected, changing a level makes the selection Custom. Vary settings can move one level one step.
+- **in_infinite_flow:** Set in the Embellishments group of the controls. Seven figures, each with its own level: passing tone, accented passing tone, neighbor tone, appoggiatura, diatonic enclosure, chromatic approach, chromatic enclosure. **Off**: never written as a free figure. **Rarely**: tried only after the chord tones, so it appears only when they lead nowhere, as the figures behaved before v3.1. **Often**: tried before the chord tones at about 1 in 4 of the notes where it could start. **Very often**: about 1 in 2. The spec's working names for the four are Off, As today, Favored and Strongly favored. A level cannot add notes, so the rhythm decides where a figure fits. Levels govern free figures only: Tension's scheduled figure is kept whatever the levels. The chromatic figures can be turned on from any preset. Every preset holds all seven levels; Neutral and Jazz keep their earlier sound (the newer figures Off, Jazz's chromatic figures Rarely). Set at Idle and saved like the controls; with a preset selected, changing a level makes the selection Custom. Vary settings can move one level one step.
 - **related:** `embellishment`, `passing-tone`, `accented-passing-tone`, `neighbor-tone`, `appoggiatura`, `enclosure`, `chromatic-approach`, `control-tension`, `built-in-preset`
 - **sources:** specs/archive/v3/embellishment-flags.md, specs/versions/v3/master-spec.md, specs/decisions.md, docs/music/embellishment-catalogue.md
 
@@ -3135,7 +3135,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** the doodle Jam mode keeps, held doodle (its earlier name), Jam again on this doodle
 - **popup:** After a Jam, Jam mode keeps your doodle, so the next Jam continues it without you playing it again.
 - **definition:** The kept doodle is the doodle Jam mode keeps waiting at Idle after a Jam. The next Jam skips playing the doodle and goes straight to phrases grown from it, so you can hear the same idea continued once more, perhaps in the key and mode the app suggested. When you want a fresh idea, you ask for a new doodle. It is an app term, not a music-theory one.
-- **in_infinite_flow:** Built in v3.2 (spec decisions D408, D410, D411, D413; ux D336). After every Jam, Jam mode keeps its doodle: at Idle, phrase 1 is already written from it and on screen; the starting note is phrase 1's first note, as in an ordinary session; Start skips the capture and its 30-second wait for a first note. Changing one of Jam's settings that phrase 1 is written from (all but the tempo), or the shared instrument, writes phrase 1 again from the kept doodle at once; Regenerate writes a new phrase 1 from it; accepting the suggestion keeps it and writes phrase 1 again in the new key and mode. It goes only when you press New doodle, leave Jam mode, or delete the latest kept Jam session played on it (Delete everything included, and a deletion of my instrument, or a change to its range or transposition, that erases that session; spec decision D503). "Jam again on this doodle", in a kept Jam session's review, opens Jam mode with that doodle kept. It lives in memory only: after a reload it is gone, but the kept Jam session's review offers it again.
+- **in_infinite_flow:** Built in v3.2. After every Jam, Jam mode keeps its doodle: at Idle, phrase 1 is already written from it and on screen; the starting note is phrase 1's first note, as in an ordinary session; Start skips the capture and its 30-second wait for a first note. Changing one of Jam's settings that phrase 1 is written from (all but the tempo), or the shared instrument, writes phrase 1 again from the kept doodle at once; Regenerate writes a new phrase 1 from it; accepting the suggestion keeps it and writes phrase 1 again in the new key and mode. It goes only when you press New doodle, leave Jam mode, or delete the latest kept Jam session played on it (Delete everything included, and a deletion of my instrument, or a change to its range or transposition, that erases that session). "Jam again on this doodle", in a kept Jam session's review, opens Jam mode with that doodle kept. It lives in memory only: after a reload it is gone, but the kept Jam session's review offers it again.
 - **related:** `doodle`, `jam`, `key-and-mode-suggestion`, `starting-note`
 - **sources:** specs/versions/v3/master-spec.md, specs/versions/v3/jam-mode.md, specs/decisions.md, ui_ux/flows/jam/handoff.md
 
@@ -3145,7 +3145,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** restriction, restriction in force
 - **popup:** The keys and modes a preset is meant for. Choosing the preset moves you inside them; the key and mode controls then highlight them, and nothing is blocked.
 - **definition:** Some styles live in particular modes: a folk reel sounds most like itself in Mixolydian or Dorian. A key and mode restriction is the app's way for a preset to say which keys and modes it is meant for. It guides rather than forbids: you can still pick any key and mode. Here "key" means the Written key (the home note) and "mode" the Collection value, one of nine.
-- **in_infinite_flow:** Each half, keys and modes, is "any" or an ordered list (spec decisions D229–D231, D233, D235). Built-ins: Reel any key, Mixolydian or Dorian; Bebop and Pop song any key, Major; Modal (Dorian) any key, Dorian; the other four any. No built-in restricts keys. Choosing a restricted preset keeps each half if it is allowed, else takes the first listed (A Aeolian becomes A Mixolydian under Reel); a one-key, one-mode restriction sets both. The phrase on screen stays until you regenerate. The **restriction in force** is the selected preset's, or Custom's base's, while the current key and mode are inside it; the two controls highlight it, not by color alone. Choosing a key or mode outside it opts out: the selection becomes Custom and nothing else changes. Vary settings' key and mode moves stay inside the restriction in force at the session's start. Saving a player preset offers three choices: as now (the default), only this key and mode, or any. Major and Ionian are separate entries (same notes, different chord plans), as are Minor and Aeolian.
+- **in_infinite_flow:** Each half, keys and modes, is "any" or an ordered list. Built-ins: Reel any key, Mixolydian or Dorian; Bebop and Pop song any key, Major; Modal (Dorian) any key, Dorian; the other four any. No built-in restricts keys. Choosing a restricted preset keeps each half if it is allowed, else takes the first listed (A Aeolian becomes A Mixolydian under Reel); a one-key, one-mode restriction sets both. The phrase on screen stays until you regenerate. The **restriction in force** is the selected preset's, or Custom's base's, while the current key and mode are inside it; the two controls highlight it, not by color alone. Choosing a key or mode outside it opts out: the selection becomes Custom and nothing else changes. Vary settings' key and mode moves stay inside the restriction in force at the session's start. Saving a player preset offers three choices: as now (the default), only this key and mode, or any. Major and Ionian are separate entries (same notes, different chord plans), as are Minor and Aeolian.
 - **related:** `built-in-preset`, `player-preset`, `custom`, `control-written-key`, `control-collection`, `mode`, `control-vary-settings`
 - **sources:** specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3175,7 +3175,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical profile, profile, style
 - **popup:** The control that chose Neutral or Jazz up to v3.0. Since v3.1 it is the Preset box, with eight built-in presets and your own.
 - **definition:** The musical profile preset was the app's control, up to v3.0, for picking a style and loading a matching set of starting values. It did two jobs. It set the note vocabulary, which the app called the grammar: which decorating figures were allowed. And it filled in seven other controls at once, which you could then change. "Preset" and "profile" are app words, not music-theory terms.
-- **in_infinite_flow:** Replaced in v3.1 (spec decisions D228, D233, D235): "musical profile" left the player's vocabulary, the control became the Preset box, and Neutral and Jazz became two of eight built-in presets (see Built-in preset). Each preset sets ten controls and seven figure levels instead of seven controls and a hidden grammar, and Custom names its base preset instead of a retained grammar. The name lives on only internally, to read v3.0's saved settings and older phrase replay keys: Neutral then stands for its figure levels (the chromatic figures Off), Jazz for its own (the chromatic approach and the chromatic enclosure Rarely).
+- **in_infinite_flow:** Replaced in v3.1: "musical profile" left the player's vocabulary, the control became the Preset box, and Neutral and Jazz became two of eight built-in presets (see Built-in preset). Each preset sets ten controls and seven figure levels instead of seven controls and a hidden grammar, and Custom names its base preset instead of a retained grammar. The name lives on only internally, to read v3.0's saved settings and older phrase replay keys: Neutral then stands for its figure levels (the chromatic figures Off), Jazz for its own (the chromatic approach and the chromatic enclosure Rarely).
 - **related:** `built-in-preset`, `player-preset`, `custom`, `grammar`, `chromatic-approach`, `enclosure`, `approach-note`, `passing-tone`, `swing`, `control-harmonic-motion`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, src/domain/controls/profile-selection.ts, docs/music/neutral-profile.md, docs/music/jazz-profile.md, specs/archive/v3/presets.md, specs/decisions.md
 
@@ -3195,7 +3195,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** saved preset, my preset
 - **popup:** A set of settings you named and saved yourself, to get them back later.
 - **definition:** A player preset is a group of settings the player saves under a name of their own, so the same setup can be recalled in one step instead of being rebuilt control by control. Musicians do the same with the presets of a synthesizer or an effects unit. It is an app term.
-- **in_infinite_flow:** Saved automatically on the device with v3.0's storage (spec decisions D228, D233, D235). The player selects a preset, changes settings (the selection then shows Custom) and saves the result under a name of 1 to 40 characters, unique and not "Custom"; at most 50. It holds what a built-in preset holds: the ten controls, the seven figure levels and a key and mode restriction, never the instrument or tempo. Saving asks which restriction to keep: as now (the default, so a reel stays a reel), only the current key and mode, or any. A player preset, unlike a built-in, can take saved changes, be renamed, or be deleted after a confirmation. None of this can happen during a session, and no preset leaves the device.
+- **in_infinite_flow:** Saved automatically on the device with v3.0's storage. The player selects a preset, changes settings (the selection then shows Custom) and saves the result under a name of 1 to 40 characters, unique and not "Custom"; at most 50. It holds what a built-in preset holds: the ten controls, the seven figure levels and a key and mode restriction, never the instrument or tempo. Saving asks which restriction to keep: as now (the default, so a reel stays a reel), only the current key and mode, or any. A player preset, unlike a built-in, can take saved changes, be renamed, or be deleted after a confirmation. None of this can happen during a session, and no preset leaves the device.
 - **related:** `built-in-preset`, `custom`, `key-and-mode-restriction`, `control-figure-level`, `control-musical-profile-preset`
 - **sources:** specs/archive/v3/presets.md, specs/versions/v3/master-spec.md, specs/decisions.md
 
@@ -3325,7 +3325,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** key, home note
 - **popup:** The home note of the phrase, as your instrument reads it. Together with Collection it gives the key, such as C Ionian.
 - **definition:** Written key picks the tonal center, the home note, of the phrase. It is chosen in your instrument's written pitch, the notes you read on the page, not in concert pitch. So "C" means the C written in your part, whatever it sounds like. Internally the app calls it the written tonal center.
-- **in_infinite_flow:** Twelve options, C through B, with black-key notes shown under both names (for example "F-sharp/G-flat"); default C. The app converts the choice to concert pitch before generating: written C is concert B-flat on tenor saxophone, concert E-flat on alto, and concert C on keyboard. Switching instrument keeps the written key, so the sounding key changes. The score spells the key with the fewest sharps or flats, choosing sharps on a tie. Choosing a player preset kept to one key and mode (see Key and mode restriction) sets it (spec decisions D230, D231); no built-in preset restricts keys. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
+- **in_infinite_flow:** Twelve options, C through B, with black-key notes shown under both names (for example "F-sharp/G-flat"); default C. The app converts the choice to concert pitch before generating: written C is concert B-flat on tenor saxophone, concert E-flat on alto, and concert C on keyboard. Switching instrument keeps the written key, so the sounding key changes. The score spells the key with the fewest sharps or flats, choosing sharps on a tie. Choosing a player preset kept to one key and mode (see Key and mode restriction) sets it; no built-in preset restricts keys. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
 - **related:** `tonal-center`, `key`, `key-signature`, `enharmonic`, `written-pitch`, `control-collection`, `control-instrument-profile`, `key-and-mode-restriction`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, src/domain/generation/generation-intent.ts, src/domain/notation/pitch-spelling.ts
 
