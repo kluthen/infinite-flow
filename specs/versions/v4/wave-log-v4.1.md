@@ -495,3 +495,29 @@ last.
   gate (plan "Release gate"): release notes with master spec §6 rows and an M1–M8 table, quality
   on an idle machine, release sync, `package.json` 4.1.0; the tag only on the owner's go (v4.0.0
   is not tagged yet: order to settle with the owner); DEP on the owner's go; then archive.
+
+## Release
+
+- 2026-12-04: **release gate** on branch `v4.1-release` (worktree
+  `/home/bastien/work/infinite_flow-v4.1-release`, from main 0d780da5): 127616c4,
+  `docs/release/v4.1-release-notes.md` (master spec §6: 8 of 11 met, items 1 and 2 met with an
+  explanation — quality passed on a loaded machine, no idle window; Jam's wiring −16,318 B
+  against ~−20 kB as chunk 9 took the overlap, the precache's "−76 kB" is M3's gz-to-br difference,
+  not measured on the wire — item 9 met, its deploy is gate DEP), `package.json` 4.1.0 (from
+  3.4.0: main never carried 4.0.0), README reformatted (the regenerated issue table failed
+  `format:check`). One real `npm run quality`: passed, 912 s, load 7.1 → 14.1; unit 10,876;
+  Playwright 1,814 passed, 6 skipped, 0 failed, 0 flaky; M1 338,937 B; `lint:links` passes.
+  `atd:check` prints "No atoms found" and passes without checking (known ISS-020). Gate SEC's
+  row set to done (it had been left open). Release sync next.
+- 2026-12-04: **release sync** (`documentalist`, 0a2126fe): `docs/release/v4.1-intent-change-set.md`
+  (record changes wave by wave, STABLE edits and their sign-offs, pending owner items), linked
+  from the release notes. Record consistent with the code: `atd lint` passes; `atd check --full`
+  560 atoms (19 NO_IMPL, 2 NO_TESTS, all on atoms v4.1 didn't touch); no dangling link; no drift;
+  the seven v4.1 captures REVIEW with code and tests linked (semantic check flagged
+  `module_application_layer` twice: read as a false positive on the rule's direction). CONTRACT
+  21.0.0 and VISION 0.14 need no bump (20 STABLE atoms got path or interface-name edits only).
+  **For the owner:** promote the seven captures REVIEW→STABLE (and whether they join the
+  contract's surface); confirm STABLE `module_on_device_database` 0.9's wording (wave 3); outside
+  v4.1: v4.0's release-sync promotions (47 `release-v4.0` atoms still DRAFT or REVIEW) wait for
+  v4.0's own release. Merged into main (owner's standing word); push, tag (order with v4.0.0),
+  deploy (DEP) and archive wait for the owner.
