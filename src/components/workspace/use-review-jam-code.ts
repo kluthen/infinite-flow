@@ -10,8 +10,8 @@
  */
 import { shallowRef, watch, type Ref } from 'vue'
 
-import type { ReviewJamCode } from '@/components/review/review-types'
-import type { JamModeModule } from './load-jam-mode'
+import type { ReviewJamCode } from '@/shared/review-types'
+import type { JamModeModule } from '../../workspace/load-jam-mode'
 
 /** What the Review's Jam code is read from. */
 // @spec-link [[rule_jam_code_loaded_on_demand]]

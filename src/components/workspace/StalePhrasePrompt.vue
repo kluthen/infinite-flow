@@ -12,9 +12,9 @@
 import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 
 import type { StaleSetting } from '@/session/stale-phrase-one'
-import type { SessionEndFocusTarget } from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
-import type { StalePhrasePrompt } from './workspace-stale-phrase'
+import type { SessionEndFocusTarget } from '../../workspace/session-end-focus'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
+import type { StalePhrasePrompt } from '../../workspace/session/workspace-stale-phrase'
 
 const props = defineProps<{
   /** The session controller, which shows the prompt and whose answers close it. */

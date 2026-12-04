@@ -17,7 +17,7 @@ import { createClickPlan } from '@/audio/click-track'
 import type {
   SessionWithoutPhraseOne,
   StartWithoutPhraseOne,
-} from '@/components/workspace/workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 import { VERY_SHORT_NOTE_SECONDS } from '@/domain/played-notes/stray-notes'
 import type { InstrumentClef } from '@/domain/profile/instrument-clef'
 import type { PlayedNoteEvent } from '@/midi/played-note-tracker'

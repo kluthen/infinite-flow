@@ -7,7 +7,7 @@
  */
 import SegmentedControl from '@/components/controls/SegmentedControl.vue'
 import type { SegmentedControlOption } from '@/components/controls/segmented-control-option'
-import type { WorkspaceMode, WorkspaceModeView } from './use-workspace-mode'
+import type { WorkspaceMode, WorkspaceModeView } from '../../workspace/use-workspace-mode'
 
 defineProps<{
   /** What the switch shows: the segment checked, the opening and the read-only. */

@@ -8,7 +8,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import ReviewPhrase from '@/components/review/ReviewPhrase.vue'
-import type { ReviewStaffReservation } from '@/components/review/review-types'
+import type { ReviewStaffReservation } from '@/shared/review-types'
 import { BUILT_IN_PRESETS } from '@/domain/presets/built-in-presets'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { ReviewedPhrase, SessionHistory } from '@/session/session-history'

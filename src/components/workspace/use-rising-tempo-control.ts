@@ -8,7 +8,7 @@
  */
 import { computed, type ComputedRef } from 'vue'
 
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** The control's readings, all reactive. */
 // @spec-link [[req_adaptive_tempo]]

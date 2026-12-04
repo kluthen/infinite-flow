@@ -18,13 +18,13 @@ import { defineComponent, h } from 'vue'
 import ControlPanel from '@/components/controls/ControlPanel.vue'
 import ConnectionSheet from '@/components/controller-connection/ConnectionSheet.vue'
 import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import KeptDoodleStaff from '@/jam/KeptDoodleStaff.vue'
 import JamControls from '@/jam/JamControls.vue'
 import { createJamSettings, jamFigureLevels, jamGenerationControls } from '@/jam/jam-settings'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
 import { createTapTempo } from '@/jam/use-tap-tempo'
-import { useJamHost } from '@/components/workspace/use-jam-host'
+import { useJamHost } from '@/workspace/jam-host/use-jam-host'
 import { createTestWorkspace, PHRASE_SCORE_STUB } from './test-workspace'
 import { createControllerRig } from '../../midi/midi-controller-rig'
 import { provideSaveSettings, recordingSaveSettings } from './recording-save-settings'
@@ -41,7 +41,7 @@ vi.mock(
   () => import('../controller-connection/fake-check-note-engraver'),
 )
 
-vi.mock('@/components/workspace/load-jam-mode', () => ({
+vi.mock('@/workspace/load-jam-mode', () => ({
   loadJamMode: () =>
     new Promise((resolve, reject) => {
       loader.pending.push({ resolve, reject })

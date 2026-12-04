@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 
 import ReviewPanel from '@/components/review/ReviewPanel.vue'
-import type { ReviewJamCode } from '@/components/review/review-types'
+import type { ReviewJamCode } from '@/shared/review-types'
 import { resetFakePhraseEngraver } from '../notation/fake-phrase-engraver'
 import { reviewedJamPart } from '../workspace/reviewed-jam-part-fixture'
 import { recordedRecords, stubReviewBrowser, SESSION_TOOL_PROPS } from './review-fixtures'

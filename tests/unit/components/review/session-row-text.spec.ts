@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 
 import { sessionDate } from '@/components/review/session-date'
 import { sessionLengthText, sessionRowText } from '@/components/review/session-row-text'
-import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import type { KeptSessionRow } from '@/workspace/session/use-kept-sessions'
 import type {
   KeptSessionSummary,
   NewerKeptSummaryFacts,

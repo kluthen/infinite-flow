@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import ReviewPanel from '@/components/review/ReviewPanel.vue'
 import ReviewPhrase from '@/components/review/ReviewPhrase.vue'
-import type { PlayedNotesUnavailable } from '@/components/review/review-types'
+import type { PlayedNotesUnavailable } from '@/shared/review-types'
 import { playedNotesPitchScale } from '@/components/review/played-notes-lane-geometry'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import type { RecordedPlayedNote, SessionHistoryRecord } from '@/session/session-history'

@@ -11,7 +11,7 @@
  */
 import { nextTick, ref, useId, watch } from 'vue'
 
-import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import type { KeptSessionRow } from '@/workspace/session/use-kept-sessions'
 import { injectOpenYourData } from '@/components/workspace/use-your-data'
 import SessionRow from './SessionRow.vue'
 

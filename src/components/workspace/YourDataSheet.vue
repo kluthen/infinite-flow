@@ -20,7 +20,7 @@ import type { Preset } from '@/domain/presets/preset-selection'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import type { MidiController } from '@/midi/midi-controller-state'
 import type { SavedDataLoad } from '@/storage-bootstrap'
-import { injectSaveSettings } from './save-settings-injection'
+import { injectSaveSettings } from '../../workspace/save-settings-injection'
 import {
   CONTROLLER_HINT,
   confirmationCopy,
@@ -39,11 +39,11 @@ import {
   sessionsLine,
   spaceLine,
   type YourDataConfirmationKind,
-} from './your-data-copy'
+} from '../../workspace/your-data-copy'
 import type { PlayerPresets } from './use-player-presets'
 import { useYourDataSheet } from './use-your-data-sheet'
 import YourDataPresets from './YourDataPresets.vue'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 // @spec-link [[req_your_data]]
 const props = defineProps<{

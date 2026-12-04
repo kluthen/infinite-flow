@@ -13,7 +13,7 @@ import type { RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
 import type { AllowedGroups } from '@/session/settings-mutation-scales'
 import type { SessionOptionChoices } from '@/storage/records/setting-defaults'
 import type { SaveSettings } from '@/storage/settings-saver'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import { useRisingTempoControl, type RisingTempoControl } from './use-rising-tempo-control'
 
 /** What the options read and act through; every getter is read reactively. */

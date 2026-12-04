@@ -4,10 +4,7 @@ import { defineComponent, h } from 'vue'
 
 import MixControls from '@/components/workspace/MixControls.vue'
 import MixVolumeButton from '@/components/workspace/MixVolumeButton.vue'
-import {
-  createMixVolumePopover,
-  type MixVolumePopover,
-} from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover, type MixVolumePopover } from '@/workspace/mix-volume-popover'
 import type { AudioTransport } from '@/audio/audio-transport'
 import { themeDesign, themeMixTokens, transportRig } from '../../audio/transport-rig'
 import { provideSaveSettings, recordingSaveSettings } from './recording-save-settings'

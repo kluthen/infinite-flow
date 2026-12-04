@@ -2,7 +2,7 @@
 /**
  * Jam's workspace view, shown in the score panel's staff viewport while Jam mode is on. Part of
  * Jam's code (src/jam/): it loads through Jam's one loader
- * (src/components/workspace/load-jam-mode.ts), never in the first load. At Jam mode's Idle with no
+ * (src/workspace/load-jam-mode.ts), never in the first load. At Jam mode's Idle with no
  * doodle kept it holds Jam's staff (./JamStaff.vue): the empty system in Jam's written key and
  * collection for the selected instrument, and the instruction. It passes on what the staff shows
  * (`staff-state`) and its `retryNotation()`, which the header's `Retry notation` calls. While it

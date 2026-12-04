@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import PresetSheet from '@/components/workspace/PresetSheet.vue'
-import type { PresetSheetOpening } from '@/components/workspace/load-preset-sheet'
+import type { PresetSheetOpening } from '@/workspace/load-preset-sheet'
 import type { PresetDeletionOutcome } from '@/components/workspace/use-player-presets'
 import { BUILT_IN_PRESETS, builtInPreset } from '@/domain/presets/built-in-presets'
 import { checkPresetName } from '@/domain/presets/preset-names'

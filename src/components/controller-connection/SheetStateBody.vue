@@ -20,8 +20,8 @@ import {
   checkEraseText,
   checkKeepSessionHint,
   ERASE_FAILED_LINE,
-} from '@/components/workspace/my-instrument-sessions-copy'
-import type { MyInstrumentSessionCount } from '@/components/workspace/workspace-session-controller-types'
+} from '@/workspace/my-instrument-sessions-copy'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 import { useForMyInstrumentCopy, type UseForMyInstrument } from './check-for-my-instrument'
 import CheckNote from './CheckNote.vue'
 import DevicePicker from './DevicePicker.vue'

@@ -9,7 +9,7 @@
  */
 import { describe, expect, it, vi } from 'vitest'
 
-import type { KeptSessionsSeam } from '@/components/workspace/workspace-kept-sessions-seam'
+import type { KeptSessionsSeam } from '@/workspace/session/workspace-kept-sessions-seam'
 import { BUILT_IN_INSTRUMENT_CLEF } from '@/domain/profile/instrument-clef'
 import { startFreshJam, type FreshJam } from '@/jam/fresh-jam'
 import type { KeptRefusal, SessionChanges, SessionSaveOutcome } from '@/storage/save-policy'

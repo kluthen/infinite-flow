@@ -3,7 +3,7 @@
  * lands in `saves`, in order; and the `global.provide` entry that hands a mounted component the
  * saver through `SAVE_SETTINGS`, as App.vue does.
  */
-import { SAVE_SETTINGS } from '@/components/workspace/save-settings-injection'
+import { SAVE_SETTINGS } from '@/workspace/save-settings-injection'
 import type { SaveSettings, SettingChanges } from '@/storage/settings-saver'
 
 /** A saver and every batch it was given. */

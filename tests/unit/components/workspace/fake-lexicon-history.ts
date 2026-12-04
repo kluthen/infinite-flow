@@ -4,7 +4,7 @@
  * Forward, an address typed) move it and tell the listener at once; the page's own step back is
  * held until `settle()`, as the browser's is asynchronous.
  */
-import type { LexiconHistory } from '@/components/workspace/lexicon-history'
+import type { LexiconHistory } from '@/workspace/lexicon-history'
 
 /** One entry of the fake history. */
 export interface FakeHistoryEntry {

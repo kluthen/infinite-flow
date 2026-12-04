@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import StalePhrasePrompt from '@/components/workspace/StalePhrasePrompt.vue'
-import type { StalePhrasePrompt as Prompt } from '@/components/workspace/workspace-stale-phrase'
+import type { StalePhrasePrompt as Prompt } from '@/workspace/session/workspace-stale-phrase'
 import type { StaleSetting } from '@/session/stale-phrase-one'
 import { createFakeSessionController, type FakeSessionController } from './fake-session-controller'
 

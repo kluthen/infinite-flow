@@ -16,7 +16,7 @@ import type {
   PlayedNotesUnavailable,
   ReviewExportScope,
   ReviewJamCode,
-} from '@/components/review/review-types'
+} from '@/shared/review-types'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import { WHOLE_SESSION, type ExportScope } from '@/export/export-file'
 import type { ReviewedPhrase } from '@/session/session-history'
@@ -26,17 +26,17 @@ import {
   playedNotesFileHoldsNote,
   playedNotesUnavailable,
   type PlayedNotesJam,
-} from './played-notes-availability'
+} from '../../workspace/played-notes-availability'
 import {
   exportGeneratedNotes,
   exportPlayedNotes,
   type PlayedNotesExportRequest,
   type ReviewExportPorts,
-} from './review-export'
-import type { ReviewedJamPart } from './session-jam-part'
+} from '../../workspace/review-export'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import { settledJamCode } from './use-review-jam-code'
 import type { ReviewHost } from './use-review-host'
-import type { ReviewedHistory } from './workspace-session-controller-types'
+import type { ReviewedHistory } from '@/shared/workspace-session-controller-types'
 
 /** What the exports read: the page's Review host, the export's ports and Jam's code. */
 export interface ReviewExportsDependencies {

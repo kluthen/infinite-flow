@@ -15,7 +15,7 @@ import type {
   GeneratedNotesUnavailable,
   PlayedNotesUnavailable,
   ReviewExportScope,
-} from '@/components/review/review-types'
+} from '@/shared/review-types'
 import { resetFakePhraseEngraver } from '../notation/fake-phrase-engraver'
 import { recordedRecords, stubReviewBrowser, SESSION_TOOL_PROPS } from './review-fixtures'
 

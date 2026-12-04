@@ -287,9 +287,9 @@ describe('eslint.config.js keeps src/session/ and src/export/ from importing src
 
 describe("eslint.config.js keeps Jam's code (src/jam/) behind its loader", () => {
   const jamOutsideJam =
-    /Only src\/jam\/ and its loader \(src\/components\/workspace\/load-jam-mode\.ts\) may import src\/jam\/: Jam's code stays out of the first load\./
+    /Only src\/jam\/ and its loader \(src\/workspace\/load-jam-mode\.ts\) may import src\/jam\/: Jam's code stays out of the first load\./
 
-  const loaderPath = 'components/workspace/load-jam-mode.ts'
+  const loaderPath = 'workspace/load-jam-mode.ts'
   const directoriesOutsideJam = [
     'session',
     'export',
@@ -382,9 +382,9 @@ describe("eslint.config.js keeps Jam's code (src/jam/) behind its loader", () =>
 
 describe('eslint.config.js keeps the lexicon page (src/components/lexicon/) behind its loader', () => {
   const pageOutsideItsLoader =
-    /Only src\/components\/lexicon\/ and its loader \(src\/components\/workspace\/load-lexicon-page\.ts\) may import src\/components\/lexicon\/: the lexicon page stays out of the first load\./
+    /Only src\/components\/lexicon\/ and its loader \(src\/workspace\/load-lexicon-page\.ts\) may import src\/components\/lexicon\/: the lexicon page stays out of the first load\./
 
-  const loaderPath = 'components/workspace/load-lexicon-page.ts'
+  const loaderPath = 'workspace/load-lexicon-page.ts'
   const pageImports: readonly { readonly from: string; readonly statement: string }[] = [
     {
       from: 'components/workspace/x.ts',
@@ -401,7 +401,7 @@ describe('eslint.config.js keeps the lexicon page (src/components/lexicon/) behi
     { from: 'main.ts', statement: "import probed from './components/lexicon/LexiconPage.vue'" },
     { from: 'jam/x.ts', statement: "import probed from '../components/lexicon/LexiconPage.vue'" },
     {
-      from: 'components/workspace/load-jam-mode.ts',
+      from: 'workspace/load-jam-mode.ts',
       statement: "import probed from '@/components/lexicon/LexiconPage.vue'",
     },
   ]

@@ -19,7 +19,7 @@ import type {
   SaveRestrictionChoiceKind,
 } from '@/domain/presets/preset-save-choices'
 import ConfirmationSheet from './ConfirmationSheet.vue'
-import type { PresetSheetProps } from './load-preset-sheet'
+import type { PresetSheetProps } from '../../workspace/load-preset-sheet'
 import {
   choiceLabel,
   DELETE_FAILED_LINE,
@@ -28,7 +28,7 @@ import {
   nameAlertText,
   presetSheetTitle,
   saveChangesReason,
-} from './preset-sheet-copy'
+} from '../../workspace/preset-sheet-copy'
 
 const props = defineProps<PresetSheetProps>()
 

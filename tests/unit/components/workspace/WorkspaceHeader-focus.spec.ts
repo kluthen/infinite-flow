@@ -14,7 +14,7 @@ import type { IdlePhraseState } from '@/composables/generation-session-types'
 import type {
   KeptDoodlePhraseResult,
   KeptDoodlePhraseView,
-} from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/use-kept-doodle-phrase'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'
 import type { GenerationControls } from '@/domain/controls/generation-controls'
 import { createFakeSessionController } from './fake-session-controller'

@@ -11,7 +11,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { mutationFlagFor } from '@/components/workspace/workspace-session-runner'
+import { mutationFlagFor } from '@/workspace/session/workspace-session-runner'
 import { RHYTHM_CHANGE_KINDS, type RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
 import { makeSeed, type Seed } from '@/domain/random/seed'
 import { mutationContextAtStart } from '@/session/session-mutation-step'

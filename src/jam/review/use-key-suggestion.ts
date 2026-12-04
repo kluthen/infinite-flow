@@ -12,7 +12,7 @@
  */
 import { computed, shallowRef, watch, type ComputedRef } from 'vue'
 
-import { collectionOptions, tonalCenterOptions } from '@/components/controls/control-options'
+import { collectionOptions, tonalCenterOptions } from '@/shared/control-options'
 import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 

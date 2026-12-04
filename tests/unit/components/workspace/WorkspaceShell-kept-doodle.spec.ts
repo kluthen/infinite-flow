@@ -18,11 +18,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, onMounted, watch } from 'vue'
 
 import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
-import type { KeptDoodleGeneration } from '@/components/workspace/use-kept-doodle-phrase'
+import type { KeptDoodleGeneration } from '@/workspace/jam-host/use-kept-doodle-phrase'
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { makeSeed } from '@/domain/random/seed'
-import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
+import KeptDoodleStaff from '@/jam/KeptDoodleStaff.vue'
 import JamBar from '@/jam/JamBar.vue'
 import JamControls from '@/jam/JamControls.vue'
 import { freshJamSettings } from '@/jam/fresh-jam-settings'
@@ -36,7 +36,7 @@ import { climbKeptDoodleLadder } from '@/jam/kept-doodle-phrase-one'
 import { createJamIdleNotes } from '@/jam/jam-idle-notes'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
 import { createTapTempo } from '@/jam/use-tap-tempo'
-import { useJamHost } from '@/components/workspace/use-jam-host'
+import { useJamHost } from '@/workspace/jam-host/use-jam-host'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import { createTestWorkspace } from './test-workspace'
 import { createControllerRig, KEYS_A } from '../../midi/midi-controller-rig'
@@ -54,7 +54,7 @@ vi.mock(
 )
 
 /** The one load of Jam's code, settled at once with the module below. */
-vi.mock('@/components/workspace/load-jam-mode', () => ({
+vi.mock('@/workspace/load-jam-mode', () => ({
   loadJamMode: () => Promise.resolve(FAKE_JAM_MODULE),
 }))
 

@@ -13,7 +13,7 @@ import type {
   GeneratedNotesFormat,
   PlayedNotesUnavailable,
   ReviewExportScope,
-} from '@/components/review/review-types'
+} from '@/shared/review-types'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { SessionHistoryRecord } from '@/session/session-history'

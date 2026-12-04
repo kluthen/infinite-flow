@@ -36,13 +36,13 @@ import {
   loadPresetSheet,
   type PresetSheetOpening,
   type PresetSheetProps,
-} from './load-preset-sheet'
+} from '../../workspace/load-preset-sheet'
 import {
   usePlayerPresets,
   type PlayerPresets,
   type PresetActionOutcome,
 } from './use-player-presets'
-import type { SessionControllerPhase } from './workspace-session-controller-types'
+import type { SessionControllerPhase } from '@/shared/workspace-session-controller-types'
 
 /** Where the player presets are kept: the visit's preset saves, and where a new one's id comes from. */
 // @spec-link [[module_player_presets]]

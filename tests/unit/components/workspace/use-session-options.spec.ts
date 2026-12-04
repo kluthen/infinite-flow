@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { effectScope, shallowRef } from 'vue'
 
 import { useSessionOptions } from '@/components/workspace/use-session-options'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import { RHYTHM_CHANGE_KINDS } from '@/domain/generation/request-rhythm-lock'
 import { ALL_GROUPS_ALLOWED } from '@/session/settings-mutation-scales'
 import {

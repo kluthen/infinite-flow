@@ -20,7 +20,7 @@ import {
   type ReviewEngraver,
   type ReviewJamCode,
   type ReviewStaffReservation,
-} from './review-types'
+} from '@/shared/review-types'
 
 // @spec-link [[rule_review_opens_with_doodle]]
 // @spec-link [[rule_jam_code_loaded_on_demand]]

@@ -18,7 +18,7 @@
  */
 
 import type { AudioMix } from '@/audio/audio-mix'
-import type { GeneratedNotesFormat } from '@/components/review/review-types'
+import type { GeneratedNotesFormat } from '@/shared/review-types'
 import type { ThemePreference } from '@/composables/generation-session-types'
 import { OFF_CHORD_FAMILIES, type ChordFamilies } from '@/domain/chords/chord-families'
 import { deepFreeze } from '@/domain/events/deep-freeze'

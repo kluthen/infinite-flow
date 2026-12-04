@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { type Component } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import { transportRig } from '../../audio/transport-rig'
 import { recordedRecords } from '../review/review-fixtures'
 import {

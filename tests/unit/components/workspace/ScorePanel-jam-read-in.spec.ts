@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest'
 import { defineComponent, h } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
-import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
+import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import type { SessionStaff } from '@/components/notation/session-staff'
 import { NotationError } from '@/notation/notation-error'
 import { transportRig } from '../../audio/transport-rig'

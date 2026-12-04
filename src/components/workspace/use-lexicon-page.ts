@@ -29,8 +29,8 @@ import {
 
 import type { LexiconReader } from '@/lexicon'
 import type { LexiconPageState } from '@/components/lexicon/lexicon-page-state'
-import { browserLexiconHistory, type LexiconHistory } from './lexicon-history'
-import { loadLexiconPage, type LoadedLexiconPage } from './load-lexicon-page'
+import { browserLexiconHistory, type LexiconHistory } from '../../workspace/lexicon-history'
+import { loadLexiconPage, type LoadedLexiconPage } from '../../workspace/load-lexicon-page'
 
 /** What the page's host is given by the workspace. */
 export interface LexiconPageHostOptions {

@@ -9,7 +9,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { mutationFlagFor } from '@/components/workspace/workspace-session-runner'
+import { mutationFlagFor } from '@/workspace/session/workspace-session-runner'
 import { mutationContextAtStart } from '@/session/session-mutation-step'
 import { RHYTHM_CHANGE_KINDS } from '@/domain/generation/request-rhythm-lock'
 import { makeSeed } from '@/domain/random/seed'

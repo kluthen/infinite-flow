@@ -4,7 +4,7 @@ import { reactive, ref, shallowRef } from 'vue'
 
 import type { GenerationSession } from '../../src/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '../../src/composables/workspace-session-result'
-import type { HeldModeNoteRoute } from '../../src/components/workspace/workspace-session-midi'
+import type { HeldModeNoteRoute } from '../../src/workspace/session/workspace-session-midi'
 import { OFF_CHORD_FAMILIES } from '../../src/domain/chords/chord-families'
 import { DEFAULT_GENERATION_CONTROLS } from '../../src/domain/controls/profile-selection'
 import { makeRequestId } from '../../src/domain/generation/generation-request'
@@ -152,7 +152,7 @@ const { workspaceSessionFactoryKey } = vi.hoisted(() => ({
   workspaceSessionFactoryKey: Symbol('workspace-session-factory'),
 }))
 
-vi.mock('../../src/components/workspace/create-workspace-session', () => ({
+vi.mock('../../src/workspace/session/create-workspace-session', () => ({
   createWorkspaceSession: (options: { readonly savedData: SavedDataLoad }) =>
     fakeWorkspaceSession(options.savedData),
   WORKSPACE_SESSION_FACTORY: workspaceSessionFactoryKey,
@@ -162,7 +162,7 @@ import App from '../../src/App.vue'
 import {
   createDamagedSessionReports,
   type DamagedSessionReports,
-} from '../../src/components/workspace/workspace-kept-sessions-seam'
+} from '../../src/workspace/session/workspace-kept-sessions-seam'
 import { loadConnectionSheet } from '../../src/components/controller-connection/load-connection-sheet'
 import { transportRig } from './audio/transport-rig'
 import { createControllerRig } from './midi/midi-controller-rig'

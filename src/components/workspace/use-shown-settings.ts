@@ -14,7 +14,7 @@ import type { GenerationControls } from '@/domain/controls/generation-controls'
 import type { FigureLevels } from '@/domain/figures/figure-levels'
 import type { PresetSelection } from '@/domain/presets/preset-selection'
 import type { SessionSettings } from '@/session/session-types'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the controls' readings follow; every getter is read reactively. */
 // @spec-link [[rule_session_settings_locked]]

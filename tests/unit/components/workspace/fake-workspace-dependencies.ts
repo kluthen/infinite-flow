@@ -16,11 +16,11 @@ import { expect, vi } from 'vitest'
 import type {
   composeWorkspaceSession,
   WorkspaceSessionDependencies,
-} from '@/components/workspace/create-workspace-session'
+} from '@/workspace/session/create-workspace-session'
 import type {
   WorkspacePregenerationPolicy,
   WorkspacePrewarmPolicy,
-} from '@/components/workspace/prewarm-policy'
+} from '@/workspace/prewarm-policy'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'
 import {
   createGenerationIntent,
