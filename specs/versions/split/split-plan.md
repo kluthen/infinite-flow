@@ -258,7 +258,7 @@ Record: d8599840, merged 2ec71edc; no deviation.
 
 ### Chunk 2 — Library: the seed with its history
 
-Status: planned
+Status: merged (w1, library main 801999be)
 Wave: 1
 Depends on: N, H, V, K
 Architecture capture: the library's layout: the four folders, their tests and fixtures at their
@@ -275,6 +275,11 @@ current paths; the worker entry at `src/generation-worker/generation.worker.ts`.
 - Done when: `git log` shows history for `src/domain/`; no app tag exists; the tree holds only
   the listed paths plus `LICENSE`; a grep finds no import outside the set.
 - Verification: chunk checks (no test run yet: no `package.json` until chunk 3).
+
+Record: library `main` 801999be (drop commit) over the filtered v4.1.0 7eb6084b, tagged
+`seed-app-v4.1.0`. Paths beyond the plan's list: `tests/fixtures/stray-notes/`,
+`tests/sweep/figure-census.ts`. Dropped: `browser-generation-worker.ts`, 12 spec files and 2
+v3.2 corpus case helpers that reach outside the set (wave log).
 
 ### Chunk 3 — Library: tooling, build and quality
 
