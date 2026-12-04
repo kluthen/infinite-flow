@@ -127,3 +127,14 @@ Driver's execution record for [the split plan](split-plan.md).
     confirm the VISION's "permanently out: grading or wrong-note signals" (from the copied
     acknowledgement atoms, beyond D640's words); `module_library_code_boundary` still describes
     the app's folder boundary: the library's own boundary rules have no atom yet.
+- Chunk 7 merged into the game's `split-w2` effa70b (7a 3045d8f, 7b e0751e8): Vite 8, Vue 3.5,
+  TS 6.0, Vitest 5.1, ESLint 10, Prettier 3.10, remark (the app's resolved versions and
+  overrides); `private`, `UNLICENSED`; `.npmrc` `allow-git=root`; `allowScripts` approves the
+  library's `prepare` pinned to its commit (re-approve when the tag moves: `npm install-scripts
+  prune`, then approve); one-line `src/generation.worker.ts` over `infinite-flow-lib/worker`,
+  `createGenerationWorker()` in `src/main.ts`; `.tech` by security-advisor, `cve-watch check` 0.
+  A clean clone of `split-w2` runs `npm ci && npm run quality` green (library fetched over SSH).
+  - Smoke test: all 297 keys of the copied v3.2 corpus (sha-256 pinned) replay byte for byte
+    through `replayPhraseKey`. Deviation accepted by the driver: the plan said "the `ifk5` corpus",
+    but none is recorded (ifk5 keys are only round-trip unit tests); the newest recorded corpus
+    serves the Goal. Recording an ifk5 corpus is a candidate for library work.

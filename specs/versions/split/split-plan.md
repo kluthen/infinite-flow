@@ -378,7 +378,7 @@ plus 82 ancestors; 96 two-sided and the ancestors marked "Library scope:" (52 ST
 
 ### Chunk 7 — Game: scaffold and first consumption
 
-Status: planned
+Status: merged (w2, game split-w2 effa70b)
 Wave: 2
 Depends on: 3, C, L, lib `v1.0.0-rc.1`
 Architecture capture: the game's worker over `infinite-flow-lib/worker`.
@@ -394,6 +394,10 @@ Architecture capture: the game's worker over `infinite-flow-lib/worker`.
 - Done when: a clean clone runs `npm ci && npm run quality`; the smoke test passes.
 - Verification: chunk checks.
 - Split rule: 7a tooling and `CLAUDE.md`, `.tech`; 7b the dependency, worker and smoke test.
+
+Record: 7a 3045d8f, 7b e0751e8, merged effa70b (game). The library records no `ifk5` corpus, so
+the smoke test replays the newest recorded one, v3.2 (297 ifk4 keys), copied from the library at
+`v1.0.0-rc.1` (accepted by the driver, wave log).
 
 ## The split gate
 
