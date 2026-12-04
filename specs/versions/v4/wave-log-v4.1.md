@@ -397,3 +397,10 @@ last.
   no agent over 300k. Rulings: D635 (owner). Gates: JD, NB done; SEC done for 1 and 11; DEP open
   (the owner's deploy; notes in chunk 11's entry). Open: the STABLE database atom confirmation;
   ISS-022; branch `v4.1-c8b-vexflow-5.11` kept (local). Next: wave 4 (chunks 12a–c, 13, 14).
+
+## Wave 4
+
+- 2026-12-04: **wave 4 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w4`, branch
+  `v4.1-w4` from main 762d0826 (wave 3 merged). Chunks 12 (12a, 12b, 12c), 13 (13a, 13b), 14.
+  Waves table: wave 3 merged (its row's state, missed at the merge, set here); gate M0 done (M5,
+  M6, M7 taken by chunks 5, 6, 11). Preflight dispatched.

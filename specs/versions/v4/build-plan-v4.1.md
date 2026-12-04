@@ -45,7 +45,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | V40 | Replaced (spec D632): v4.1 starts before v4.0's release, which finishes on branch `release-v4.0` | the owner | nothing | replaced (2026-12-03, spec D632) |
 | DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact) | the driver, branch `deps-pin-ranges` | chunk 1 | done (2026-12-03, 75f5a114, merged 2c1b6131; spec D631) |
 | AP | The owner approves the master spec and this plan | the owner | wave 1 | done (2026-12-03, spec D628) |
-| M0 | The baseline figures at b24f2316, the `release-v4.0` branch point (spec D633), in the wave log: M1–M4 and M8 by the driver at wave 1's start; M5, M6 and M7 by chunks 5, 6 and 11 on their base before any change, logged as M0 rows | the driver; chunks 5, 6, 11 | wave 1 (M1–M4, M8); each chunk's Done when | open |
+| M0 | The baseline figures at b24f2316, the `release-v4.0` branch point (spec D633), in the wave log: M1–M4 and M8 by the driver at wave 1's start; M5, M6 and M7 by chunks 5, 6 and 11 on their base before any change, logged as M0 rows | the driver; chunks 5, 6, 11 | wave 1 (M1–M4, M8); each chunk's Done when | done (2026-12-04: M1–M4, M8 at wave 1; M5, M6, M7 by chunks 5, 6, 11) |
 | SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 11's nginx image; chunk 8b's VexFlow not needed (8b parked, spec D635) | `security-advisor` | chunks 1, 11 | open |
 | O323 | VexFlow 5.11 with the font change | the owner | nothing (8b parked) | done (2026-12-03, yes; spec D629); revised by spec D635: 8b parked |
 | NB | The notation baselines' diffs reviewed: chunk 8 moves none | the driver | chunk 8's merge | done (2026-12-04, no baseline moved; spec D635) |
@@ -60,8 +60,8 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | --- | --- | --- | --- |
 | 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
 | 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | merged (2026-12-04) |
-| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (11); JD at the preflight; M7 taken by chunk 11 | in progress |
-| 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (11); JD at the preflight; M7 taken by chunk 11 | merged (2026-12-04) |
+| 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | in progress |
 
 The [release gate](#release-gate) follows wave 4. κ = 1, strictly
 ([workflow deltas](#workflow-deltas)). Order inside each wave is by number. Wave 1 comes first
