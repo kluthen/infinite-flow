@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.162
+Status: draft v2.163
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -484,3 +484,10 @@ archive notice lists.
   D573's one repository for the library and the game. Review evidence D §3.3's re-cut does not
   arise: this app keeps a frozen library copy. Opens O326–O331. Now in:
   [split plan](versions/split/split-plan.md), [roadmap](roadmap.md), [versions](versions/README.md).
+- **D638 (2026-12-04, the owner, asked by the driver): the split plan is approved with its
+  defaults.** The owner: "Approve as proposed". Closes O326–O331 at the plan's defaults (names
+  `infinite-flow-lib` and `infinite-flow-game`; history kept from `v4.1.0` with `git filter-repo`;
+  a private git-tag dependency; only `domain`, `generation-worker`, `export/midi` and
+  `export/musicxml` move; the lexicon stays here and the game may read it; the library MIT) and
+  confirms the unversioned candidates (style packs, v3.x learning, the Firefox and Safari
+  widening) go to the game with v5+. Now in: [split plan gates](versions/split/split-plan.md#gates).

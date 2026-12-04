@@ -1,7 +1,7 @@
 # The repository split
 
-Status: draft v1 (2026-12-04, D637). Awaiting the owner's approval and his rulings on the plan's
-gates.
+Status: v2 (2026-12-04, D637, D638). Approved by the owner with his rulings on the plan's gates
+at their defaults.
 
 The owner, 2026-12-04: "I'll let you initiates new projects under github (kluthen hosted, private
 for now) for the lib and the game. and plan for the split. It'll be enacted this weekend. v5 and

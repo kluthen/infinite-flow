@@ -1,6 +1,6 @@
 # Open Questions
 
-Status: draft v0.105 (O314 closed by D637, 2026-12-04)
+Status: draft v0.106 (O326–O331 closed by D638, 2026-12-04)
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -47,8 +47,8 @@ Open on 2026-12-04: O48 and O49 (later and governance), O100–O102 (v5 rhythm r
 O115 and O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later),
 O183 (the warm worker lost when pre-generation is cancelled), O190 (a newer version's database
 whose read-only reopening fails), O313 and O316 (the game's personas and vision, and a lexicon
-backend, D551, D561; O314, this app's horizon, closed with D637), O326–O331 (the repository
-split's rulings, D637), and O267,
+backend, D551, D561; O314, this app's horizon, closed with D637; O326–O331, the repository
+split's rulings, closed with D638), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
 D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and
@@ -247,19 +247,24 @@ repositories).
 ## The repository split (O326+)
 
 Opened 2026-12-04 by `spec-writer` with the [split plan](versions/split/split-plan.md#gates)
-(D637); to rule before its wave 1 (2026-12-05). Each has a recommended default in the plan's gates
-table; "defaults" rules all six.
+(D637). The owner approved the plan on 2026-12-04, "Approve as proposed", which ruled O326–O331
+(repository and package names, the library's history, how the game consumes the library, what
+beyond the enforced set moves, the lexicon's use by the game, the licences) at the plan's
+defaults (D638). The [plan's gates table](versions/split/split-plan.md#gates) states them. None is
+open.
 
-- **O326 - Repository and package names** _(gate N)_: keep `infinite-flow-lib` and
-  `infinite-flow-game`, package `infinite-flow-lib`?
-- **O327 - The library's history** _(gate H)_: kept with `git filter-repo` from `v4.1.0`, app tags
-  dropped, or a fresh one-commit copy?
-- **O328 - How the game consumes the library** _(gate C)_: a git-tag dependency over SSH, GitHub
-  Packages, or a local link?
-- **O329 - What beyond the enforced library set moves** _(gate V)_: `src/notation/` (VexFlow) and
-  `src/session/` into the library, or neither?
-- **O330 - What of the lexicon and the music reference the game may use** _(gate X)_.
-- **O331 - The private repositories' licences** _(gate L)_.
+- **O326 - Repository and package names** _(gate N)_: resolved by D638: `infinite-flow-lib` and
+  `infinite-flow-game`, package `infinite-flow-lib`.
+- **O327 - The library's history** _(gate H)_: resolved by D638: kept with `git filter-repo` from
+  `v4.1.0`, app tags dropped.
+- **O328 - How the game consumes the library** _(gate C)_: resolved by D638: a private git-tag
+  dependency over SSH.
+- **O329 - What beyond the enforced library set moves** _(gate V)_: resolved by D638: nothing;
+  `src/notation/` and `src/session/` stay here.
+- **O330 - What of the lexicon and the music reference the game may use** _(gate X)_: resolved by
+  D638: anything, read from this public repository; not in the library.
+- **O331 - The private repositories' licences** _(gate L)_: resolved by D638: the library MIT, the
+  game none while private.
 
 ## v4.0 accompaniment with roles (O317+)
 

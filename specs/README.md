@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.108
+Status: draft v0.109
 
 ## Status Snapshot
 
@@ -97,7 +97,7 @@ Status: draft v0.108
 - **Next: the repository split, this weekend (2026-12-05/06)** (D637): this app's development
   pauses after v4.x; v5 and every later version go to the game; three repositories, this public
   one and two private ones, the library and the game. The [split plan](versions/split/README.md)
-  (draft, awaiting the owner's approval and rulings) seeds the library with its history, keeps a
+  (approved 2026-12-04 with its defaults, D638) seeds the library with its history, keeps a
   frozen copy of the library code here, and starts the game with its own spec tree.
 - **v4.0 is tagged `v4.0.0`, not finished** (D636): on branch `release-v4.0` at 5a674cb4, as it
   stood. Its wave 5 (chunk 11b), gates HT, L1, M5 and P5 and its release gate stay open there
@@ -133,13 +133,12 @@ Status: draft v0.108
   - **v3.x:** learning from positive signals, with recognising played signals (D213, D214);
     likely to move or go. Rhythm ratios and the rhythm editor are v5 (D553); the chord-fit check,
     review tooling and the two controller-connection ideas are dropped (D211).
-- **Open:** 22 questions: O48 and O49 (later
+- **Open:** 16 questions: O48 and O49 (later
   and governance), O100–O102 (v5 rhythm), O115 and
   O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later), O183
   (pre-generation's cancellation cost), O190 (a newer version's database whose read-only
   reopening fails), O313 and O316 (the
-  personas once the game is separate; the lexicon backend), O326–O331 (the repository split's
-  rulings, with defaults in the [split plan](versions/split/split-plan.md#gates)), O267 (a doodle note
+  personas once the game is separate; the lexicon backend), O267 (a doodle note
   played before the
   doodle's first barline, v3.2 wave 6), O269 (a legato doodle read as Heavily varied, at v3.2
   H5) and O271 (a note start off the doodle's grid, at v3.2 H4); the last three after the `3.2.0`

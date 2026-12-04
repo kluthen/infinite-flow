@@ -1,7 +1,7 @@
 # The repository split — build plan
 
-Status: v1 (2026-12-04): first draft, from D637.
-Approval: awaiting the owner (gate A), with his rulings on gates N to L.
+Status: v2 (2026-12-04): approved; gates N to L ruled at their defaults (D638); gate K done.
+Approval: the owner, 2026-12-04, "Approve as proposed" (gate A, D638).
 Written from: D637; the [structural review report §5](../v3/structural-review-report.md#5-q4-the-split)
 and its evidence (A, C §7, D, F); `scripts/verify-boundaries.mjs` and the code at tag `v4.1.0`
 (a84238f9), grounded 2026-12-04.
@@ -187,17 +187,18 @@ a v4.x fix it needs, ported by hand and recorded by decision.
 
 | Gate | What | Cleared by | Blocks | Status |
 | --- | --- | --- | --- | --- |
-| A | Approve this plan | owner | wave 1 | open |
-| N | Repository and package names (O326). Default: keep `infinite-flow-lib`, `infinite-flow-game`; package name `infinite-flow-lib` | owner | chunks 2, 7 | open |
-| H | Keep the library's history (O327). Default: yes, `git filter-repo` from `v4.1.0`, all app tags dropped | owner | chunk 2 | open |
-| C | How the game consumes the library (O328). Default: git-tag dependency over SSH, `#semver:`; `npm link` locally | owner | chunks 3, 7 | open |
-| V | What beyond the enforced set goes to the library (O329). Default: nothing; `src/notation/` (VexFlow) and `src/session/` stay out, the game copies them when it needs them | owner | chunk 2 | open |
-| X | What of the lexicon and `docs/music/` the game may use (O330). Default: anything, read from this public repository at a tag and copied into the game when a feature needs it; not in the library (D574) | owner | chunk 4 | open |
-| L | The private repositories' licences (O331). Default: the library MIT (its code is MIT already), the game no licence (all rights reserved) while private | owner | chunks 3, 7 | open |
-| K | SSH access: `git ls-remote` on both private repositories from the owner's machine | driver, owner | wave 1 | open |
+| A | Approve this plan | owner | wave 1 | done 2026-12-04: "Approve as proposed" (D638) |
+| N | Repository and package names (O326). Ruled: keep `infinite-flow-lib`, `infinite-flow-game`; package name `infinite-flow-lib` | owner | chunks 2, 7 | done 2026-12-04 (D638) |
+| H | Keep the library's history (O327). Ruled: yes, `git filter-repo` from `v4.1.0`, all app tags dropped | owner | chunk 2 | done 2026-12-04 (D638) |
+| C | How the game consumes the library (O328). Ruled: git-tag dependency over SSH, `#semver:`; `npm link` locally | owner | chunks 3, 7 | done 2026-12-04 (D638) |
+| V | What beyond the enforced set goes to the library (O329). Ruled: nothing; `src/notation/` (VexFlow) and `src/session/` stay out, the game copies them when it needs them | owner | chunk 2 | done 2026-12-04 (D638) |
+| X | What of the lexicon and `docs/music/` the game may use (O330). Ruled: anything, read from this public repository at a tag and copied into the game when a feature needs it; not in the library (D574) | owner | chunk 4 | done 2026-12-04 (D638) |
+| L | The private repositories' licences (O331). Ruled: the library MIT (its code is MIT already), the game no licence (all rights reserved) while private | owner | chunks 3, 7 | done 2026-12-04 (D638) |
+| K | SSH access: `git ls-remote` on both private repositories from the owner's machine | driver, owner | wave 1 | done 2026-12-04: the driver's `git ls-remote` on both succeeded; both still empty |
 | P | The owner's go to push each repository (this app's chunk 1, the library, the game) | owner | each wave's merge | open |
 
-Gates N to L can be ruled in one message ("defaults").
+Gates N to L were ruled in one message with the plan's approval (D638); the unversioned
+candidates' placement with v5+ in the game was confirmed with them.
 
 ## Waves
 
