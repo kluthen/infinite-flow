@@ -31,12 +31,6 @@ import {
 } from './session-action-policy'
 import type { KeptDoodlePhraseResult } from './use-kept-doodle-phrase'
 
-/** The id of `jam-needs-controller`, which `Start Jam`'s `aria-describedby` names. */
-export const JAM_NEEDS_CONTROLLER_ID = 'jam-needs-controller'
-
-/** The id of Jam's staff's `jam-notice`, which `Start Jam`'s `aria-describedby` names. */
-export const JAM_NOTICE_ID = 'jam-notice'
-
 /**
  * What the cue row holds in `start-note-line`'s place in Jam mode: the starting-note line naming
  * the home note (asking first for the page's first click while it waits for one), or

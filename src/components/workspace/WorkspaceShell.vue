@@ -32,8 +32,9 @@
  * ends with the page footer and hosts the Your data sheet (./use-your-data.ts), opened from the
  * footer, the session list's header and the storage-full notice, loaded on demand. It hosts the
  * preset bar's actions and the preset sheet (./use-preset-sheet.ts), loaded on demand, whose
- * refused saves the notice row tells. Its Jam host (./use-jam-host.ts) holds the workspace's mode
- * (./use-workspace-mode.ts) and all of Jam below, session mode at every load: the header's mode
+ * refused saves the notice row tells. Its Jam host seam (./use-jam-host-seam.ts) holds the
+ * workspace's mode (./use-workspace-mode.ts) and makes Jam's host (./use-jam-host.ts), which holds
+ * all of Jam below, when Jam's code loads; session mode at every load: the header's mode
  * switch changes it, Jam's view takes the staff's
  * place while Jam mode shows, and while Jam mode opens the controls are read-only and both header
  * actions disabled; whether session mode is held is reported to the workspace as it changes. A
@@ -111,7 +112,7 @@ import { useMyInstrumentSheet } from './use-my-instrument-sheet'
 import { usePresetSheet, type PresetStore } from './use-preset-sheet'
 import { useYourData } from './use-your-data'
 import { useLexiconPage } from './use-lexicon-page'
-import { useJamHost } from './use-jam-host'
+import { useJamHostSeam } from './use-jam-host-seam'
 import type { KeptDoodleGeneration } from './use-kept-doodle-phrase'
 import type { JamPregenerationLoader } from './jam-pregeneration'
 import type { HeldModeNoteRoute } from './workspace-session-midi'
@@ -286,28 +287,38 @@ const reviewShowing = computed(
     props.controller?.state.listShowing === true,
 )
 
-// The workspace's Jam (./use-jam-host.ts): its mode, Jam's code loaded on the first press of
-// Jam, and all the shell wires over it, Jam's Idle cue and the kept doodle's bar included.
+// The workspace's Jam through its seam (./use-jam-host-seam.ts): its mode, Jam's code loaded on
+// the first press of Jam, and Jam's host made then (./use-jam-host.ts), with all the shell wires
+// over it, Jam's Idle cue and the kept doodle's bar included.
 const {
   workspaceMode,
   settingsReadonly,
   jamStaffState,
-  keptDoodle,
-  keptPhrase,
-  freshJam,
-  keptDoodleJam,
-  jamTapTempo,
+  setJamStaffState,
+  doodleKept,
+  startJam,
+  keptPhraseView,
+  keptDoodleStaff,
+  jamNoticeShown,
+  freshJamCue,
   jamViewProps,
   jamTempo,
   jamControls,
   jamControlsProps,
-  jamIdleCue,
+  needsController: jamNeedsController,
+  canStart: jamCanStart,
+  cue: jamCue,
+  startMarker: keptStartMarker,
+  meaningOf: jamNoteMeaningOf,
+  hear: hearJamNote,
   jamBar,
   handleJamSettingChange,
   handleJamInstrumentChange,
   handleRetryJamNotation,
   handleDismissJamFailure,
-} = useJamHost({
+  tapTempoPress,
+  tapTempoEnd,
+} = useJamHostSeam({
   idle: () => state.value,
   controller: () => props.controller,
   requireController,
@@ -470,13 +481,13 @@ const starts = createWorkspaceStarts({
   closeVolumePopover: () => mixPopover.closeForSessionStart(),
   clearLateRoomNotice: () => workspaceFocus.clearLateRoomNotice(),
   jamShowing: () => workspaceMode.jamView.value !== null,
-  doodleKept: () => keptDoodle.kept.value !== null,
-  startJam: () => keptDoodleJam.start(),
+  doodleKept,
+  startJam,
 })
 emit('held-mode-notes-change', {
-  meaningOf: jamIdleCue.meaningOf,
+  meaningOf: jamNoteMeaningOf,
   start: starts.startByJamNote,
-  hear: jamIdleCue.hear,
+  hear: hearJamNote,
 })
 emit('after-note-start-change', starts.jumpAfterStart)
 
@@ -576,10 +587,10 @@ const controlPanelActions = useControlPanelActions(props.session)
       :controller-status="controllerStatus.form.value"
       :workspace-mode="workspaceMode.view.value"
       :jam-staff-state="jamStaffState"
-      :jam-needs-controller="jamIdleCue.needsController.value"
-      :jam-can-start="jamIdleCue.canStart.value"
-      :jam-notice-shown="freshJam.noticeShown.value"
-      :jam-phrase="keptPhrase.view.value"
+      :jam-needs-controller="jamNeedsController"
+      :jam-can-start="jamCanStart"
+      :jam-notice-shown="jamNoticeShown"
+      :jam-phrase="keptPhraseView"
       :jam-tempo="jamTempo"
       @select-mode="workspaceMode.select"
       @retry-jam-notation="handleRetryJamNotation"
@@ -620,12 +631,13 @@ const controlPanelActions = useControlPanelActions(props.session)
         :saved-review-preferences="savedReviewPreferences"
         :jam-view="workspaceMode.jamView.value"
         :jam-view-props="jamViewProps"
-        :jam-cue="jamIdleCue.cue.value"
-        :jam-session="freshJam.cue.value"
-        :kept-phrase="keptPhrase.view.value"
-        :kept-start-marker="jamIdleCue.startMarker.value"
+        :jam-cue="jamCue"
+        :jam-session="freshJamCue"
+        :kept-phrase="keptPhraseView"
+        :kept-doodle-staff="keptDoodleStaff"
+        :kept-start-marker="keptStartMarker"
         :jam-bar="jamBar"
-        @jam-staff-state="jamStaffState = $event"
+        @jam-staff-state="setJamStaffState"
         @stop-session="starts.stopSession"
         @show-review="reviewNavigation.showReview"
         @show-sessions="reviewNavigation.showSessions"
@@ -638,8 +650,8 @@ const controlPanelActions = useControlPanelActions(props.session)
         @change="handleJamSettingChange"
         @select-instrument-profile="handleJamInstrumentChange"
         @open-my-instrument="myInstrumentSheet.open"
-        @tap-tempo-press="jamTapTempo.press"
-        @tap-tempo-end="jamTapTempo.end"
+        @tap-tempo-press="tapTempoPress"
+        @tap-tempo-end="tapTempoEnd"
       />
       <ControlPanel
         v-else
