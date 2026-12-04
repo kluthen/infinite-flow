@@ -112,3 +112,18 @@ Driver's execution record for [the split plan](split-plan.md).
   - Note for later: the exact match means any legitimate edit to those 43 files (a MAJOR library
     change) must also change the parity check; to settle when the library first changes a
     phrase.
+- Chunk 6 (documentalist) merged into the library's `split-w2` 0d2d3bad (1dc57dba): 303 atoms
+  copied unchanged in ID (221 linked: 214 by `@spec-link`, 7 by test only; 82 ancestors);
+  `dependents:` rewoven over the library set; 0 unresolved links; `atd:lint`, `atd:check` in
+  `quality`; quality green (200 files, 4168 tests, parity 43 identical). 96 two-sided atoms and
+  the 82 ancestors carry a "Library scope:" paragraph (52 STABLE BUSINESS edited with
+  `--force` under the plan's approved revision). Two atoms had `[[id]]` links to app-only atoms
+  made plain text. Not copied: `rule_at_most_two_relation_parts` (linked only from dropped files).
+  `.atd` copied (LAN address, private repo); `.gitignore`, `.prettierignore` (`/docs/*`) beyond
+  the Files line; library `CLAUDE.md` "Declared intent" updated.
+  - For the owner: sign off `vision_infinite_flow_lib` 0.1 and `contract_infinite_flow_lib`
+    1.0.0 (DRAFT); proposed, not applied: add the app CONTRACT's phrase-material guarantees
+    (instrument range, leap recovery, open ending, tempo never affects generation) as 1.1.0;
+    confirm the VISION's "permanently out: grading or wrong-note signals" (from the copied
+    acknowledgement atoms, beyond D640's words); `module_library_code_boundary` still describes
+    the app's folder boundary: the library's own boundary rules have no atom yet.

@@ -355,7 +355,7 @@ Record: 2fd40c9a, merged 52af6e1f (library); no deviation.
 
 ### Chunk 6 — Library: its ATD record
 
-Status: planned
+Status: merged (w2, library split-w2 0d2d3bad)
 Wave: 2
 Depends on: 3
 Architecture capture: the library's VISION and CONTRACT (`vision_infinite_flow_lib`,
@@ -371,6 +371,10 @@ Architecture capture: the library's VISION and CONTRACT (`vision_infinite_flow_l
 - Revisions: in the library only, as above.
 - Done when: `atd:lint` and `atd:check` pass; every `@spec-link` in the library resolves.
 - Verification: chunk checks; run alone (an audit saturates the machine).
+
+Record: 1dc57dba, merged 0d2d3bad (library). 221 linked atoms (214 by `@spec-link`, not 209)
+plus 82 ancestors; 96 two-sided and the ancestors marked "Library scope:" (52 STABLE BUSINESS by
+`--force`, as this chunk's revision); VISION and CONTRACT at DRAFT for the owner (wave log).
 
 ### Chunk 7 — Game: scaffold and first consumption
 
