@@ -138,3 +138,30 @@ Driver's execution record for [the split plan](split-plan.md).
     through `replayPhraseKey`. Deviation accepted by the driver: the plan said "the `ifk5` corpus",
     but none is recorded (ifk5 keys are only round-trip unit tests); the newest recorded corpus
     serves the Goal. Recording an ifk5 corpus is a candidate for library work.
+- Wave gate: library `quality` green on `split-w2` (200 files, 4168 tests, parity 43 identical,
+  atd lint/check); game green from a clean clone (chunk 7); app: only this log and the plan
+  changed, `lint:links` and Prettier green. Library wave sync (documentalist): one drift from the
+  seeding (`module_named_stream_pseudorandomness` described the app's key-suggestion draw with no
+  scope note) and five atoms naming app-only callers: "Library scope" notes added under chunk 6's
+  revision, 82b5d3df; no other drift. Game dependency check: `cve-watch check` 0 (chunk 7 and
+  the split gate).
+
+## The split gate — 2026-12-04
+
+1. Library `package.json` 1.0.0, merged into `main` 18454626, tagged `v1.0.0`, pushed. The game
+   moved to `#semver:^1.0.0` (529c4a2; lock resolves 18454626; `allowScripts` re-approved for
+   that commit; the copied corpus fixture is identical at `v1.0.0`); a clean clone runs
+   `npm ci && npm run quality` green; merged into `main` 8830cf6, pushed.
+2. `quality` green in all three: library and game above; app full chain at wave 1's gate, since
+   then Markdown only (D640, this log), link lint and Prettier green.
+3. `gh repo view`: `infinite-flow-lib` PRIVATE, `infinite-flow-game` PRIVATE, `infinite-flow`
+   PUBLIC; this repository holds no file from them.
+4. `cve-watch projects` lists both new repositories (the library with its `.tech`; the game's
+   `.tech` is on its `main` now).
+5. Memory and the resume stack point at the three repositories (driver).
+
+Left for the owner: sign off the library's `vision_infinite_flow_lib` 0.1 and
+`contract_infinite_flow_lib` 1.0.0 (DRAFT), with the proposed 1.1.0 (the app CONTRACT's
+phrase-material guarantees) and the "permanently out: grading" line; personas for the game
+(game O1). Candidates: an ifk5 replay-key corpus in the library; an atom for the library's own
+boundary rules; how the parity check treats a future MAJOR change.
