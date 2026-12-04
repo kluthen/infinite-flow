@@ -11,7 +11,7 @@ import {
 } from '@/domain/controls/generation-controls'
 import SegmentedControl from './SegmentedControl.vue'
 import type { SetControlPayload } from './set-control-event'
-import { arpeggioChaosOptions } from './control-options'
+import { arpeggioChaosOptions } from '@/shared/control-options'
 
 defineProps<{
   controls: GenerationControls

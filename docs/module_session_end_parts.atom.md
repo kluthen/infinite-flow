@@ -10,7 +10,7 @@ parents:
   - [[rule_kept_session_content]]
   - [[rule_parts_unavailable_without_sound_library]]
 type: MODULE
-version: 0.2
+version: 0.3
 tags: [v4, release-v4.0, session, storage, export, accompaniment]
 dependents: []
 ---
@@ -26,7 +26,7 @@ At every session's end, before the end closes the session's history, the history
 The session's save reads the parts from the history, so its own shape does not change; the kept body holds them (entity_kept_session_record, module_kept_session_codec), and the review and the exports read them from the history or the decoded kept session alike. Nothing rendered is kept: an export renders the parts again from each phrase's timeline, harmony, register window, scale and seed. A session kept before the parts existed holds no such record and is read as every part off, its accompaniment the backing only.
 
 ## TECHNICAL INTERFACE
-accompanimentAtEnd(mix, failed) in src/components/workspace/session-end-parts.ts gives the SessionAccompaniment { arrangerVersion, partsOn } from the mix's switches less the failed parts; src/components/workspace/workspace-session-ends.ts records it at the session's end with session.history.recordAccompaniment(accompanimentAtEnd(audio.mix(), audio.failedParts())), before the engine gets end. The shape, isPartsOnList and arrangerPhraseOf are in src/session/session-accompaniment.ts; the history (src/session/session-history.ts) holds it through recordAccompaniment, which throws a SessionHistoryError on a second call or an invalid value, and accompaniment(), null until recorded; each history record keeps its request's register and registerWindow, which place the parts. The save, saveEndedSession(...) in src/components/workspace/workspace-session-save.ts, is unchanged: encodeKeptSession reads history.accompaniment() into the body's accompaniment (src/storage/records/kept-session-body.ts, kept-session-body-read.ts, kept-session-record.ts). The export reads it through ExportableHistory.accompaniment() (src/export/export-file.ts) and accompanimentForExport (src/export/generated-notes-file.ts).
+accompanimentAtEnd(mix, failed) in src/workspace/session/session-end-parts.ts gives the SessionAccompaniment { arrangerVersion, partsOn } from the mix's switches less the failed parts; src/workspace/session/workspace-session-ends.ts records it at the session's end with session.history.recordAccompaniment(accompanimentAtEnd(audio.mix(), audio.failedParts())), before the engine gets end. The shape, isPartsOnList and arrangerPhraseOf are in src/session/session-accompaniment.ts; the history (src/session/session-history.ts) holds it through recordAccompaniment, which throws a SessionHistoryError on a second call or an invalid value, and accompaniment(), null until recorded; each history record keeps its request's register and registerWindow, which place the parts. The save, saveEndedSession(...) in src/workspace/session/workspace-session-save.ts, is unchanged: encodeKeptSession reads history.accompaniment() into the body's accompaniment (src/storage/records/kept-session-body.ts, kept-session-body-read.ts, kept-session-record.ts). The export reads it through ExportableHistory.accompaniment() (src/export/export-file.ts) and accompanimentForExport (src/export/generated-notes-file.ts).
 
 ## EXPECTATION
 - A session that ends with parts on is kept with exactly those parts on, in part order, and the arranger's version.

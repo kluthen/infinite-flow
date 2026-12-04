@@ -4,7 +4,7 @@ status: REVIEW
 tags: session,notation,display,fit
 dependents: []
 layer: ARCHITECTURE
-version: 0.1
+version: 0.2
 human_name: Session Display Fit
 parents:
   - [[module_session_rolling_display]]
@@ -24,7 +24,7 @@ Never show a session phrase that does not fit the staff layout held for the sess
 Every look-ahead phrase is checked, before it is readied, against the held viewport and the latest container width, with the intent of the attempt being checked, by the engraver's own staff planner, which the display loads through an injected loader once the engraver and its notation fonts are ready; a phrase that does not fit (notes too wide, or no room) is a failed attempt for the failure ladder and is never drawn. On every staff layout report during a session, after the session window rule has judged it, every phrase shown or waiting is checked again in the held viewport, and any misfit ends the session with the staff-not-shown cause, exactly like Stop.
 
 ## TECHNICAL INTERFACE
-The controller side, `createSessionDisplay` in `src/components/workspace/workspace-session-display.ts`, supplies the runner's fit check through the controller's `staffFitPlanner: () => Promise<StaffFitPlanner>` dependency (production: `loadSessionStaffFitPlanner` in `src/components/workspace/session-staff-fixed-parts.ts`).
+The controller side, `createSessionDisplay` in `src/workspace/session/workspace-session-display.ts`, supplies the runner's fit check through the controller's `staffFitPlanner: () => Promise<StaffFitPlanner>` dependency (production: `loadSessionStaffFitPlanner` in `src/workspace/session/session-staff-fixed-parts.ts`).
 
 ## EXPECTATION
 A look-ahead phrase that does not fit the held viewport is never drawn and counts as a failed attempt. A resize that leaves a shown or waiting phrase misfit ends the session with the staff-not-shown cause, like Stop.

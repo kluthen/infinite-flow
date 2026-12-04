@@ -16,7 +16,7 @@ import { deriveRegisterWindowCandidates } from '@/domain/profile/register-window
 import { readDoodleControls } from '@/jam/doodle-controls'
 import { suggestKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 import { useKeptDoodle, type KeptDoodleState } from '@/jam/use-kept-doodle'
-import type { ReviewedJamPart } from '@/components/workspace/session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 
 import { KEPT_DOODLE, reviewedJamPart } from '../components/workspace/reviewed-jam-part-fixture'
 

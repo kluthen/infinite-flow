@@ -8,8 +8,8 @@
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 
-import { reviewConfirmationCopy } from '@/components/workspace/review-confirmation-copy'
-import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import { reviewConfirmationCopy } from '@/workspace/review-confirmation-copy'
+import type { KeptSessionRow } from '@/workspace/session/use-kept-sessions'
 import { recordedRecords } from '../review/review-fixtures'
 import {
   createFakeSessionController,

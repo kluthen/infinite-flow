@@ -9,7 +9,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
 import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import { ALL_GROUPS_ALLOWED } from '@/session/settings-mutation-scales'
 import { transportRig } from '../../audio/transport-rig'
 import { createControllerRig } from '../../midi/midi-controller-rig'

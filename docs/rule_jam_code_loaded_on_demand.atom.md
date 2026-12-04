@@ -6,6 +6,7 @@ tags: [v3, release-v3.2, jam, session-mode, performance]
 parents:
   - [[req_jam]]
 dependents:
+  - [[module_application_layer]]
   - [[module_jam_code_boundary]]
   - [[module_jam_host_seam]]
 version: 0.1

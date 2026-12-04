@@ -17,7 +17,7 @@ import {
 import {
   createDamagedSessionReports,
   type DamagedSessionReports,
-} from '@/components/workspace/workspace-kept-sessions-seam'
+} from '@/workspace/session/workspace-kept-sessions-seam'
 import type { LoadOutcome } from '@/storage-bootstrap'
 import { createSavePolicy, type SavePolicy } from '@/storage/save-policy'
 

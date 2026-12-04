@@ -3,7 +3,7 @@ id: module_jam_host_seam
 status: REVIEW
 human_name: Jam Host Seam
 type: MODULE
-version: 0.1
+version: 0.2
 priority: 1
 tags: [v4.1, jam, performance, workspace]
 parents:
@@ -29,13 +29,13 @@ Jam's code loads the first time the mode button is pressed in a visit or a Jam s
 
 The kept doodle's staff is a component the loaded entry hands; the score panel draws the component it is given beside the kept phrase. Before the load no doodle can be kept, so the score panel shows nothing in its place.
 
-The build's boundary check reads the build's module graph and fails when any of the host modules Jam's by this rule, outside src/jam/, is in the entry chunk or a chunk it imports statically.
+The host modules Jam's by this rule that live outside src/jam/ share one directory, the Jam host's, which holds nothing else. The build's boundary check reads the build's module graph and fails when any module of that directory is in the entry chunk or a chunk it imports statically.
 
 ## TECHNICAL INTERFACE
-src/components/workspace/load-jam-mode.ts stays the one door (loadJamMode, loadedJamMode). Jam's loaded entry, src/jam/jam-mode.ts, re-exports `useJamHost` (src/components/workspace/use-jam-host.ts) and `KeptDoodleStaff` (src/components/workspace/KeptDoodleStaff.vue). src/components/workspace/use-jam-host-seam.ts, first-load code: `useJamHostSeam(deps)` holds `useWorkspaceMode` (src/components/workspace/use-workspace-mode.ts), the controls' read-only and the host, making the host with the loaded `useJamHost` inside the shell's effect scope, and gives the shell its readings, each with its before-the-load value. src/components/workspace/review-jam-ports.ts, first-load code, keeps REVIEW_JAM_PORTS, its inject helper and its types, the ports gaining `loaded` and `load`; their factory moves to src/components/workspace/workspace-review-jam-ports.ts, Jam's code. src/components/workspace/jam-cue-ids.ts, first-load code, holds the element ids `jam-needs-controller` and `jam-notice`. Jam's code, outside src/jam/: use-jam-host.ts, use-kept-doodle-phrase.ts, use-jam-idle-cue.ts, use-fresh-jam.ts, use-jam-settings.ts, KeptDoodleStaff.vue, use-jam-bar.ts, workspace-review-jam-ports.ts, use-jam-pregeneration.ts, jam-pregeneration.ts, use-kept-doodle-host.ts, use-kept-doodle-jam.ts, use-jam-view-props.ts, use-tap-tempo-host.ts and jam-session-cue.ts, all in src/components/workspace/; WorkspaceShell.vue, ScorePanel.vue and the rest of the first load import none of them at run time. scripts/verify-boundaries.mjs adds a first-load check over that list, read from dist/.vite/module-graph.json like the upgrade steps' check.
+src/workspace/load-jam-mode.ts stays the one door (loadJamMode, loadedJamMode). Jam's loaded entry, src/jam/jam-mode.ts, re-exports `useJamHost` (src/workspace/jam-host/use-jam-host.ts) and `KeptDoodleStaff` (src/jam/KeptDoodleStaff.vue, Jam's own). src/workspace/use-jam-host-seam.ts, first-load code: `useJamHostSeam(deps)` holds `useWorkspaceMode` (src/workspace/use-workspace-mode.ts), the controls' read-only and the host, making the host with the loaded `useJamHost` inside the shell's effect scope, and gives the shell its readings, each with its before-the-load value. src/workspace/review-jam-ports.ts, first-load code, keeps REVIEW_JAM_PORTS, its inject helper and its types, the ports gaining `loaded` and `load`; their factory is src/workspace/jam-host/workspace-review-jam-ports.ts, Jam's code. src/workspace/jam-cue-ids.ts, first-load code, holds the element ids `jam-needs-controller` and `jam-notice`. Jam's code outside src/jam/ is the whole of src/workspace/jam-host/: use-jam-host.ts, use-kept-doodle-phrase.ts, use-jam-idle-cue.ts, use-fresh-jam.ts, use-jam-settings.ts, use-jam-bar.ts, workspace-review-jam-ports.ts, use-jam-pregeneration.ts, jam-pregeneration.ts, use-kept-doodle-host.ts, use-kept-doodle-jam.ts, use-jam-view-props.ts, use-tap-tempo-host.ts and jam-session-cue.ts; WorkspaceShell.vue, ScorePanel.vue and the rest of the first load import none of them at run time. scripts/verify-boundaries.mjs's first-load Jam host check, firstLoadJamHostViolations, fails on any module under src/workspace/jam-host/ in the first load, read from dist/.vite/module-graph.json like the upgrade steps' check; KeptDoodleStaff.vue falls under Jam's own first-load check (module_jam_code_boundary).
 
 ## EXPECTATION
-- The build's start-up files hold none of the host modules listed as Jam's; the build's boundary check fails when one of them is in the entry chunk or a chunk it imports statically.
+- The build's start-up files hold no module of the Jam host's directory; the build's boundary check fails when one of them is in the entry chunk or a chunk it imports statically.
 - Before Jam's code loads, the shell shows nothing of Jam's: no staff, no cue, no kept phrase, no Jam bar and no Jam controls.
 - Pressing the mode button the first time in a visit, or opening a Jam session's Review, loads Jam's code and makes the host once; whichever comes first, the other finds it, and Jam behaves as before.
 - A failed load leaves session mode as it was and offers Try again and Dismiss.

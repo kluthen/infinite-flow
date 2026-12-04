@@ -19,7 +19,7 @@ import {
   type PresetId,
   type PresetSelection,
 } from '@/domain/presets/preset-selection'
-import { collectionOptions, tonalCenterOptions } from './control-options'
+import { collectionOptions, tonalCenterOptions } from '@/shared/control-options'
 
 /**
  * The part of a session's start settings the preset bar reads: the selection the session started

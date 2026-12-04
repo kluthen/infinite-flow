@@ -64,8 +64,15 @@ any relative path into a `storage` directory.
 | `records/kept-played-notes.ts`      | The played-notes record and the allowlist of a kept note's keys.                                                                                                                                                             |
 | `records/kept-phrase-parsers.ts`    | `parseKeptHarmony`, its events' sevenths read or refused by the data version, `parseKeptProfileSelection`, and `isKeptPhraseRefusal`, the test of what counts as a refusal.                                                  |
 | `records/kept-intent-parsers.ts`    | `parseKeptIntent`, the reader of a data version 5 intent, and `parseKeptIntentV4`, `parseKeptIntentV2` and `parseKeptIntentV1`, the readers the upgrade steps read earlier intents with.                                     |
-| `records/kept-record-shape.ts`      | `KeptRecordError` and the shape readers the kept-session validators share.                                                                                                                                                   |
+| `records/kept-record-shape.ts`      | `KeptRecordError` and the shape readers the kept-session validators share: the record validation kit's throwing mode, bound to it.                                                                                         |
 | `records/kept-reading.ts`           | The data version of each kept-session shape, the `KeptReading` a decode gives, and `readKept`, which reads the envelopes first.                                                                                              |
+
+Every stored record's shape is checked with the record validation kit,
+`src/domain/validation/record-shape.ts` (a library file, so the Jam, worker, export and request
+parsers use it too): its predicates (`isPlainRecord`, `hasExactKeys`, `unknownKeyOf`,
+`missingKeyOf` and the like), its throwing mode `recordChecks(fail)`, which throws the caller's own
+error, and its per-field fallback mode (`fieldsOrEmpty` and a reader per field). Each parser keeps
+its error class and wording, and which records throw and which fall back per field is unchanged.
 
 The port takes its IndexedDB factory and storage manager as options (`factory`,
 `storageManager`), with the running app's version (`appVersion`), and optionally its migration
@@ -954,7 +961,7 @@ older app's skips them too, as records naming no setting it knows.
 The load hands them on undecoded (`jamSettingRecords`, then `SavedDataLoad.jamSettingsRecords`),
 as it hands the kept sessions' summaries, so the first load decodes nothing of Jam's. Jam's code,
 loaded on demand, decodes them the first time Jam mode shows in the visit
-(`useJamSettings`, `src/components/workspace/use-jam-settings.ts`, calling
+(`useJamSettings`, `src/workspace/jam-host/use-jam-settings.ts`, calling
 `createJamSettings`): each on its own, a missing, damaged, newer or invalid record giving that
 setting its first value. The key, the mode and the tempo then start from session mode's current
 values (the tempo kept inside 60 to 180 BPM) and are saved at once, so a later visit finds the

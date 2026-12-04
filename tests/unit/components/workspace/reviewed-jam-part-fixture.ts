@@ -11,7 +11,7 @@ import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'
 import { deriveRegisterWindowCandidates } from '@/domain/profile/register-window-derivation'
 import { readDoodleControls } from '@/jam/doodle-controls'
 import type { SessionHistoryRecord } from '@/session/session-history'
-import { keptSessionDoodle, type ReviewedJamPart } from '@/components/workspace/session-jam-part'
+import { keptSessionDoodle, type ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type { RecordedPlayedNote } from '@/session/session-history'
 import { historyOf } from '../../storage/kept-session-fixtures'
 import {

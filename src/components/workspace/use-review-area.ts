@@ -12,11 +12,11 @@
  */
 import { computed, type ComputedRef, type Ref } from 'vue'
 
-import type { ReviewJamCode } from '@/components/review/review-types'
+import type { ReviewJamCode } from '@/shared/review-types'
 import type { ReviewedPhrase } from '@/session/session-history'
 import { sessionLengthSeconds } from '@/session/session-timing'
 import type { SaveSettings } from '@/storage/settings-saver'
-import type { ReviewExportPorts } from './review-export'
+import type { ReviewExportPorts } from '../../workspace/review-export'
 import { useReviewExports, type ReviewExports } from './use-review-exports'
 import type { ReviewHost } from './use-review-host'
 import { useReviewPlayedNotes, type ReviewPlayedNotes } from './use-review-played-notes'
@@ -25,7 +25,7 @@ import type {
   ReviewedHistory,
   SessionController,
   SessionKeeping,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * What the review area reads: the page's Review host, the session controller, the export's ports,

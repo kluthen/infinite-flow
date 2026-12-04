@@ -74,6 +74,7 @@ import {
 } from '@/domain/presets/preset-selection'
 import { MY_INSTRUMENT_ID } from '@/domain/profile/instrument-profiles'
 import { RHYTHM_CHANGE_KINDS, type RhythmChangeKind } from '@/domain/generation/request-rhythm-lock'
+import { hasExactKeys, isPlainRecord } from '@/domain/validation/record-shape'
 import type { AllowedGroups } from '@/session/settings-mutation-scales'
 import { readEnvelope, type RecordVersions } from '@/storage/record-envelope'
 
@@ -283,19 +284,6 @@ function volume(validate: typeof validateClickVolume): Parse<number> {
 /** A parser accepting only a number `channel`'s volume validator accepts in the design's range. */
 function channelVolume(channel: MixChannel): Parse<number> {
   return volume((level, range) => validateChannelVolume(channel, level, range))
-}
-
-/** Whether a value is a plain object, as a stored record or object value is. */
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
-  const prototype: unknown = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
-/** Whether a plain object has exactly the given fields, no more and no fewer. */
-function hasExactKeys(record: Record<string, unknown>, keys: readonly string[]): boolean {
-  const own = Object.keys(record)
-  return own.length === keys.length && keys.every((key) => Object.hasOwn(record, key))
 }
 
 /**

@@ -6,7 +6,7 @@
  * line whose facts cannot all be read is omitted, and its title falls back when its start cannot be
  * read. No line or count says how the player played. Pure.
  */
-import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import type { KeptSessionRow } from '@/workspace/session/use-kept-sessions'
 import type { NewerKeptSummaryFacts } from '@/storage/records/kept-session-summary'
 import { sessionDate } from './session-date'
 

@@ -22,8 +22,8 @@ import type { GuideRole } from '@/audio/sound-roles'
 import type { AudioTransport } from '@/audio/audio-transport'
 import type { PartVoice } from '@/domain/backing/accompaniment-part'
 import type { SettingChanges } from '@/storage/settings-saver'
-import type { MixVolumePopover } from './mix-volume-popover'
-import { injectSaveSettings } from './save-settings-injection'
+import type { MixVolumePopover } from '../../workspace/mix-volume-popover'
+import { injectSaveSettings } from '../../workspace/save-settings-injection'
 
 const props = withDefaults(
   defineProps<{

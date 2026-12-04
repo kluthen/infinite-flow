@@ -27,10 +27,16 @@ import type {
   SpaceReading,
   YourDataConfirmationKind,
   YourDataForm,
-} from './your-data-copy'
-import { jamKeepsPlayedNotes as jamAmongKeepers, type KeptSessionRow } from './use-kept-sessions'
+} from '../../workspace/your-data-copy'
+import {
+  jamKeepsPlayedNotes as jamAmongKeepers,
+  type KeptSessionRow,
+} from '../../workspace/session/use-kept-sessions'
 import type { PlayerPresets, PresetDeletionOutcome } from './use-player-presets'
-import type { SessionController, SessionDeletion } from './workspace-session-controller-types'
+import type {
+  SessionController,
+  SessionDeletion,
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The confirmation open in the sheet: its kind, the sessions or the preset it concerns, and how it

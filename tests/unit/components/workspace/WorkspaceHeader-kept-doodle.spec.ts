@@ -11,12 +11,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { shallowReactive } from 'vue'
 
 import WorkspaceHeader from '@/components/workspace/WorkspaceHeader.vue'
-import type { WorkspaceModeView } from '@/components/workspace/use-workspace-mode'
+import type { WorkspaceModeView } from '@/workspace/use-workspace-mode'
 import type { IdlePhraseState } from '@/composables/generation-session-types'
 import type {
   KeptDoodlePhraseResult,
   KeptDoodlePhraseView,
-} from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/use-kept-doodle-phrase'
 import { NotationError } from '@/notation/notation-error'
 import { createFakeSessionController } from './fake-session-controller'
 import { fakeGenerationSession, readyState } from './fake-generation-session'

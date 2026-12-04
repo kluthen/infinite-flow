@@ -17,12 +17,12 @@
 import { computed, readonly, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue'
 
 import { loadReviewArea, loadReviewPanel } from '@/components/review/load-review-panel'
-import type { GeneratedNotesFormat } from '@/components/review/review-types'
+import type { GeneratedNotesFormat } from '@/shared/review-types'
 import type { StaffViewport } from '@/domain/notation/staff-layout'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import type { ReviewPreferences } from '@/storage/records/setting-defaults'
 import type { SaveSettings } from '@/storage/settings-saver'
-import type { SessionController, SessionReview } from './workspace-session-controller-types'
+import type { SessionController, SessionReview } from '@/shared/workspace-session-controller-types'
 
 /**
  * What the Review host reads: the session controller, the saved review preferences its export

@@ -17,6 +17,7 @@ import { parseGenerationRequestTakingSeventh } from '../domain/generation/genera
 import { RHYTHM_CHANGE_KINDS } from '../domain/generation/request-rhythm-lock'
 import { makeGenerationResult } from '../domain/generation/generation-result'
 import { parseConcertEventTimeline } from '../domain/events/timeline-parser'
+import { isObjectRecord, unknownKeyOf } from '../domain/validation/record-shape'
 import type {
   GenerationFailureCode,
   GenerationOutcome,
@@ -139,12 +140,12 @@ const GENERATION_FAILURE_CODES: readonly GenerationFailureCode[] = [
 /** Narrow an unknown value to a plain, non-null, non-array object record. */
 // @spec-link [[module_generation_worker_protocol]]
 export function asPlainRecord(input: unknown, context: string): Record<string, unknown> {
-  if (typeof input !== 'object' || input === null || Array.isArray(input)) {
+  if (!isObjectRecord(input)) {
     throw new GenerationWorkerProtocolError(
       `${context} must be a plain object, got ${typeof input}.`,
     )
   }
-  return input as Record<string, unknown>
+  return input
 }
 
 /** Reject any record key outside the given allowed set, never silently ignoring extras. */
@@ -154,10 +155,9 @@ export function requireAllowedKeys(
   allowed: ReadonlySet<string>,
   context: string,
 ): void {
-  for (const key of Object.keys(record)) {
-    if (!allowed.has(key)) {
-      throw new GenerationWorkerProtocolError(`${context} has unknown field "${key}".`)
-    }
+  const unknownKey = unknownKeyOf(record, allowed)
+  if (unknownKey !== undefined) {
+    throw new GenerationWorkerProtocolError(`${context} has unknown field "${unknownKey}".`)
   }
 }
 

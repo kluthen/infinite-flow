@@ -10,8 +10,8 @@
 import { describe, expect, it } from 'vitest'
 import { shallowRef } from 'vue'
 
-import type { ReviewJamCode } from '@/components/review/review-types'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
+import type { ReviewJamCode } from '@/shared/review-types'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
 import { settledJamCode, useReviewJamCode } from '@/components/workspace/use-review-jam-code'
 import * as jamMode from '@/jam/jam-mode'
 

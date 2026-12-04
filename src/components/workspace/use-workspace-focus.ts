@@ -8,15 +8,15 @@ import { onBeforeUnmount, watch } from 'vue'
 
 import type { GenerationSessionState } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
-import type { MixVolumePopover } from './mix-volume-popover'
+import type { MixVolumePopover } from '../../workspace/mix-volume-popover'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import {
   awaitsLateRoomNotice,
   jamSessionEndFocusTarget,
   sessionEndFocusTarget,
   type SessionEndFocusTarget,
-} from './session-end-focus'
-import type { SessionController } from './workspace-session-controller-types'
+} from '../../workspace/session-end-focus'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /** What the focus moves read and act through; every element they focus is the shell's. */
 // @spec-link [[rule_stop_ends_session]]

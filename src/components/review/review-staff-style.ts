@@ -4,7 +4,7 @@
  * separating gap per position, so engraving, releasing or replacing it by its note never changes
  * the item's size.
  */
-import type { ReviewStaffReservation } from './review-types'
+import type { ReviewStaffReservation } from '@/shared/review-types'
 
 /**
  * The review staff's reserved block size as an inline style, for a reservation and the

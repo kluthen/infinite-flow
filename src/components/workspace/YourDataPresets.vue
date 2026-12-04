@@ -7,7 +7,7 @@
  * that preset's confirmation; its button is handed to the sheet, which moves focus back to it.
  */
 import type { Preset, PresetId } from '@/domain/presets/preset-selection'
-import { presetDeleteLabel, presetsLines } from './your-data-copy'
+import { presetDeleteLabel, presetsLines } from '../../workspace/your-data-copy'
 
 // @spec-link [[req_your_data]]
 defineProps<{

@@ -9,7 +9,7 @@
  */
 import { computed, ref } from 'vue'
 
-import type { KeptSessionRow } from '@/components/workspace/use-kept-sessions'
+import type { KeptSessionRow } from '@/workspace/session/use-kept-sessions'
 import { sessionRowText } from './session-row-text'
 
 const props = defineProps<{

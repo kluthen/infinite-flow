@@ -30,7 +30,7 @@ import {
   seventhChordsOptions,
   tensionOptions,
   tonalCenterOptions,
-} from '@/components/controls/control-options'
+} from '@/shared/control-options'
 import { FIGURE_LEVEL_FIELDS } from '@/components/controls/figure-level-options'
 import type { SegmentedControlOption } from '@/components/controls/segmented-control-option'
 import {

@@ -25,16 +25,16 @@ import {
   type ReviewConfirmationSheetComponent,
 } from '@/components/review/load-review-panel'
 import SessionList from '@/components/review/SessionList.vue'
-import { browserReviewExportPorts, type ReviewExportPorts } from './review-export'
-import { useReviewAreaFocus, type ReviewAreaLevels } from './review-area-focus'
-import { injectReviewJamPorts } from './review-jam-ports'
-import { injectSaveSettings } from './save-settings-injection'
+import { browserReviewExportPorts, type ReviewExportPorts } from '../../workspace/review-export'
+import { useReviewAreaFocus, type ReviewAreaLevels } from '../../workspace/review-area-focus'
+import { injectReviewJamPorts } from '../../workspace/review-jam-ports'
+import { injectSaveSettings } from '../../workspace/save-settings-injection'
 import { useReviewArea } from './use-review-area'
 import { useReviewDoodleTools } from './use-review-doodle-tools'
 import { useReviewJamCode } from './use-review-jam-code'
 import { useSessionList } from './use-session-list'
 import type { ReviewHost } from './use-review-host'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 // The Review and its engraving code load as their own chunk (see load-review-panel.ts).
 const ReviewPanel = defineAsyncComponent(loadReviewPanel)

@@ -16,7 +16,7 @@ import {
   playedNotesPitchScale,
   type PlayedNotesPitchScale,
 } from '@/components/review/played-notes-lane-geometry'
-import type { ReviewStaffReservation } from '@/components/review/review-types'
+import type { ReviewStaffReservation } from '@/shared/review-types'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import { NotationError } from '@/notation/notation-error'
 import type { StaffViewport } from '@/domain/notation/staff-layout'

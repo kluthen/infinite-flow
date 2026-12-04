@@ -16,7 +16,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 
 import SegmentedControl from '@/components/controls/SegmentedControl.vue'
-import { instrumentProfileOptions } from '@/components/controls/control-options'
+import { instrumentProfileOptions } from '@/shared/control-options'
 import { isInstrumentClef } from '@/domain/profile/instrument-clef'
 import {
   findBuiltInInstrumentProfile,
@@ -25,7 +25,7 @@ import {
 import type { MyInstrumentSessions } from '@/composables/use-generation-session'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import NoteStepper from './NoteStepper.vue'
-import { noteName } from './my-instrument-copy'
+import { noteName } from '../../workspace/my-instrument-copy'
 import {
   DELETE_FAILED_LINE,
   deleteConfirmationText,
@@ -33,14 +33,14 @@ import {
   eraseWarningText,
   keepSessionHint,
   reloadToChangeText,
-} from './my-instrument-sessions-copy'
+} from '../../workspace/my-instrument-sessions-copy'
 import { useMyInstrumentForm, type MyInstrumentFormStart } from './use-my-instrument'
 import {
   useMyInstrumentConfirmations,
   type MyInstrumentSheetFocus,
 } from './use-my-instrument-confirmations'
 import type { MyInstrumentBatchOutcome } from './use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from './workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 
 const props = defineProps<{
   /** Creating from the selected built-in, or editing the saved my instrument. */

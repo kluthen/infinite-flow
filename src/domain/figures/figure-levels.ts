@@ -6,6 +6,7 @@
 
 import type { MusicalProfile } from '../controls/generation-controls'
 import { deepFreeze } from '../events/deep-freeze'
+import { describeNonObject, isObjectRecord, unknownKeyOf } from '../validation/record-shape'
 
 /**
  * The seven figures' internal ids, in the fixed order every value, key and record listing
@@ -128,18 +129,6 @@ export class FigureLevelsError extends Error {
   }
 }
 
-/** Whether a value is a plain, non-null, non-array object. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-/** What a value that is not a plain object is, for a refusal's message. */
-function describeNonObject(value: unknown): string {
-  if (value === null) return 'null'
-  if (Array.isArray(value)) return 'an array'
-  return typeof value
-}
-
 /**
  * Read an untrusted figure-levels value: a plain object holding exactly the seven figure
  * ids, each a known level. A non-object, a missing figure, an unknown or extra key, or an unknown
@@ -148,15 +137,14 @@ function describeNonObject(value: unknown): string {
  */
 // @spec-link [[module_figure_levels]]
 export function parseFigureLevels(value: unknown): FigureLevels {
-  if (!isPlainObject(value)) {
+  if (!isObjectRecord(value)) {
     throw new FigureLevelsError(
       `Figure levels must be a plain object, got ${describeNonObject(value)}.`,
     )
   }
-  for (const key of Object.keys(value)) {
-    if (!(FIGURE_IDS as readonly string[]).includes(key)) {
-      throw new FigureLevelsError(`Figure levels name an unknown figure "${key}".`)
-    }
+  const unknownKey = unknownKeyOf(value, FIGURE_IDS)
+  if (unknownKey !== undefined) {
+    throw new FigureLevelsError(`Figure levels name an unknown figure "${unknownKey}".`)
   }
   const parsed: Partial<Record<FigureId, FigureLevel>> = {}
   for (const figure of FIGURE_IDS) {

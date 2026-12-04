@@ -10,7 +10,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { DesignTokenSource } from '@/audio/audio-mix'
 import type { AudioTransport } from '@/audio/audio-transport'
 import MixVolumePanel from './MixVolumePanel.vue'
-import type { MixVolumeOpener, MixVolumePopover } from './mix-volume-popover'
+import type { MixVolumeOpener, MixVolumePopover } from '../../workspace/mix-volume-popover'
 
 const props = defineProps<{
   popover: MixVolumePopover

@@ -7,7 +7,7 @@
 import { shallowRef } from 'vue'
 
 import { usePlayerPresets } from '@/components/workspace/use-player-presets'
-import type { SessionControllerPhase } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionControllerPhase } from '@/shared/workspace-session-controller-types'
 import { OFF_CHORD_FAMILIES } from '@/domain/chords/chord-families'
 import {
   makeGenerationControls,

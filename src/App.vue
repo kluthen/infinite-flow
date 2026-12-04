@@ -18,19 +18,16 @@
  */
 import { computed, inject, onUnmounted, provide, shallowRef, watch } from 'vue'
 
-import { applyThemePreference } from './components/workspace/apply-theme-preference'
+import { applyThemePreference } from './workspace/apply-theme-preference'
 import {
   WORKSPACE_SESSION_FACTORY,
   createWorkspaceSession,
-} from './components/workspace/create-workspace-session'
-import {
-  pregenerationPolicyFromSearch,
-  prewarmPolicyFromSearch,
-} from './components/workspace/prewarm-policy'
-import { SAVE_SETTINGS } from './components/workspace/save-settings-injection'
+} from './workspace/session/create-workspace-session'
+import { pregenerationPolicyFromSearch, prewarmPolicyFromSearch } from './workspace/prewarm-policy'
+import { SAVE_SETTINGS } from './workspace/save-settings-injection'
 import WorkspaceShell from './components/workspace/WorkspaceShell.vue'
-import type { SessionController } from './components/workspace/workspace-session-controller-types'
-import type { HeldModeNoteRoute } from './components/workspace/workspace-session-midi'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
+import type { HeldModeNoteRoute } from './workspace/session/workspace-session-midi'
 import type { WrittenRangeInClef } from './notation/notation-layout-policy'
 import type { SavedDataLoad } from './storage-bootstrap'
 

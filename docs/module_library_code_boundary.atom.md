@@ -8,7 +8,8 @@ parents:
   - [[req_rolling_practice_session]]
   - [[req_session_export]]
   - [[user_story_controlled_phrase_generation]]
-dependents: []
+dependents:
+  - [[module_record_validation_kit]]
 type: MODULE
 version: 0.1
 human_name: The Library's Code Boundary

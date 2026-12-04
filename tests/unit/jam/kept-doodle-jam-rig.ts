@@ -6,10 +6,10 @@
  * rungs from fixed providers under the rig's settings (real generation), drawn in the built-in
  * clef, and Jam's prepared phrases for it, planned as Jam's own queue plans them.
  */
-import { keptDoodleSessionStart } from '@/components/workspace/jam-pregeneration'
-import type { StartedOnKeptDoodle } from '@/components/workspace/session-jam-part'
-import type { KeptDoodlePhraseResult } from '@/components/workspace/use-kept-doodle-phrase'
-import type { StartOnKeptDoodle } from '@/components/workspace/workspace-session-controller-types'
+import { keptDoodleSessionStart } from '@/workspace/jam-host/jam-pregeneration'
+import type { StartedOnKeptDoodle } from '@/workspace/session/session-jam-part'
+import type { KeptDoodlePhraseResult } from '@/workspace/jam-host/use-kept-doodle-phrase'
+import type { StartOnKeptDoodle } from '@/shared/workspace-session-controller-types'
 import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import { notationInputFromOutcome } from '@/domain/notation/notation-input'
 import { transformToWrittenPhrase } from '@/domain/notation/written-phrase'

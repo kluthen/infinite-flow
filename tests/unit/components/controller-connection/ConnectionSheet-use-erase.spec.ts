@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { ConnectionSheetSessionsProps } from '@/components/controller-connection/connection-sheet-contract'
 import type { MyInstrumentBatchOutcome } from '@/components/workspace/use-my-instrument-sheet'
-import type { MyInstrumentSessionCount } from '@/components/workspace/workspace-session-controller-types'
+import type { MyInstrumentSessionCount } from '@/shared/workspace-session-controller-types'
 import { checkWrittenNote } from '@/domain/controller-check/transposition-check'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'

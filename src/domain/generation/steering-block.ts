@@ -11,6 +11,7 @@
 
 import { deepFreeze } from '../events/deep-freeze'
 import { PHRASE_TICKS, TICKS_PER_BAR } from '../time/ticks'
+import { isObjectRecord, missingKeyOf, unknownKeyOf } from '../validation/record-shape'
 import { PHRASE_MEASURE_COUNT } from './generation-request-envelope'
 
 /**
@@ -193,15 +194,15 @@ function exactRecord(
   keys: readonly string[],
   field: string,
 ): Record<string, unknown> {
-  if (typeof input !== 'object' || input === null || Array.isArray(input))
+  if (!isObjectRecord(input))
     throw new SteeringBlockError(`${field} must be a plain object, got ${JSON.stringify(input)}.`)
-  const record = input as Record<string, unknown>
-  for (const key of Object.keys(record))
-    if (!keys.includes(key)) throw new SteeringBlockError(`${field} has unknown field "${key}".`)
-  for (const key of keys)
-    if (!Object.hasOwn(record, key))
-      throw new SteeringBlockError(`${field} is missing field "${key}".`)
-  return record
+  const unknownKey = unknownKeyOf(input, keys)
+  if (unknownKey !== undefined)
+    throw new SteeringBlockError(`${field} has unknown field "${unknownKey}".`)
+  const missingKey = missingKeyOf(input, keys)
+  if (missingKey !== undefined)
+    throw new SteeringBlockError(`${field} is missing field "${missingKey}".`)
+  return input
 }
 
 /** Parse one untrusted measure of starts, each holding exactly a tick and a kind. */

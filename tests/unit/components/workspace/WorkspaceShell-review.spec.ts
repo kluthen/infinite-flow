@@ -13,7 +13,7 @@ import WorkspaceShell from '@/components/workspace/WorkspaceShell.vue'
 import {
   createDamagedSessionReports,
   type DamagedSessionReports,
-} from '@/components/workspace/workspace-kept-sessions-seam'
+} from '@/workspace/session/workspace-kept-sessions-seam'
 import type { GenerationSession } from '@/composables/use-generation-session'
 import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import { transportRig } from '../../audio/transport-rig'

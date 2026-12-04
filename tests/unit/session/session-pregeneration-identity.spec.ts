@@ -14,7 +14,7 @@ import { OFF_CHORD_FAMILIES, type ChordFamilies } from '@/domain/chords/chord-fa
 import {
   mutationFlagFor,
   startWorkspaceSessionRunner,
-} from '@/components/workspace/workspace-session-runner'
+} from '@/workspace/session/workspace-session-runner'
 import {
   BUILT_IN_PRESETS,
   builtInPreset,

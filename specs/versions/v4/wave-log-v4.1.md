@@ -397,3 +397,101 @@ last.
   no agent over 300k. Rulings: D635 (owner). Gates: JD, NB done; SEC done for 1 and 11; DEP open
   (the owner's deploy; notes in chunk 11's entry). Open: the STABLE database atom confirmation;
   ISS-022; branch `v4.1-c8b-vexflow-5.11` kept (local). Next: wave 4 (chunks 12a–c, 13, 14).
+
+## Wave 4
+
+- 2026-12-04: **wave 4 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w4`, branch
+  `v4.1-w4` from main 762d0826 (wave 3 merged). Chunks 12 (12a, 12b, 12c), 13 (13a, 13b), 14.
+  Waves table: wave 3 merged (its row's state, missed at the merge, set here); gate M0 done (M5,
+  M6, M7 taken by chunks 5, 6, 11). Preflight dispatched.
+- 2026-12-04: **wave 4 preflight** (`documentalist`, df0a16a4): 12 PROCEED WITH NOTES, 13 PROCEED
+  WITH NOTES (`rule_presets_load_tolerantly`, STABLE BUSINESS: the per-field fallback must hold),
+  14 PROCEED. Captures DRAFT `module_application_layer` (12) and `module_record_validation_kit`
+  (13), open points to the chunk owners. Plan corrections to `spec-writer`: plan v7 8e9be728
+  (chunk 12's counts, the 6 Jam value-import files as a capture point, two atoms, Revisions over
+  53 atoms' paths; chunk 13's 15 atoms and 9 guard files; chunk 14's Revisions:
+  `module_lexicon_single_source` and `req_lexicon_page` gain the no-ID/no-path writing rule,
+  grounded in the owner's D627 and D630). Nothing for the owner. Chunk 12 dispatched.
+- 2026-12-04: **chunk 12 merged** (1e01f917; 86c279ec capture, fbfcdcb1 12a, bfd97fe6 12b,
+  92bbc3b5 12c). Capture `module_application_layer` 0.2 settled: the application layer is
+  `src/workspace/` (`session/`, `pregeneration/`, `jam-host/`; the seam, loaders, browser seams
+  and helpers at its root; Jam's pregeneration in `jam-host/`); the neutral module is
+  `src/shared/` (controller types, review-types, control-options with their values; no value
+  import from components, workspace or jam); the direction rule counts type-only imports, one
+  exception: Jam's `.vue` views may import shared `src/components/` pieces, never
+  `components/workspace`; Jam may import the application layer, which reaches Jam only through
+  the loader or type-only; `KeptDoodleStaff.vue` moved to `src/jam/`; loaders and seams count as
+  application code; 27 bound `use-*` composables stay; Jam's first-load check covers all of
+  `src/workspace/jam-host/`. Done when: a fixture importing components from storage fails (value
+  and type-only), the tree passes (119 files); **27 `.ts` files left of 127**; **M1 337,926 B**
+  (−7 B); M3 70; corpus guard and unit 10,837 pass; e2e lanes 1,814 passed, 6 skipped, 0 failed.
+  Also: verify-boundaries' import helpers split into `scripts/import-specifiers.mjs` (600-line
+  health limit); vitest jsdom folders gain `tests/unit/workspace/**`. For the sync: paths in 53
+  ARCHITECTURE atoms, `module_jam_host_seam` and `module_jam_code_boundary` (list and check),
+  moved links; `module_jam_settings` still calls `use-jam-settings` "entry code" (older drift);
+  `docs/storage.md:957` keeps an old path (chunk 13 touches that file). Figures: 5 agents, 178
+  tool calls, 13.9M tokens in / 113k out, max context 124k, $8.44 at API prices.
+  Chunk 13 dispatched.
+- 2026-12-04: **chunk 13 merged** (8beec5a8; 682a775e capture, ae3cbb5a 13a, dfec2526 13b).
+  Capture `module_record_validation_kit` 0.2 settled: the kit is
+  `src/domain/validation/record-shape.ts`, importing nothing (every caller may use it);
+  predicates isObjectRecord, isPlainRecord, isDenseArray, unknownKeyOf, missingKeyOf,
+  hasExactKeys, describeNonObject; throwing mode `recordChecks(fail)` (kept-record-shape's
+  checkers and wording); fallback mode `fieldsOrEmpty` with a reader per field; no error class
+  of its own (each parser keeps its class and exact messages; `KeptRecordError` stays in
+  kept-record-shape.ts, which exports the same names). Further guards migrated: record-envelope,
+  phrase-replay-key-decode, figure-levels, generation-request, chord-families,
+  key-and-mode-restriction, preset-selection; carry-in and quantized-doodle wait (their
+  missing-key tests differ: moving them would change results on some inputs); `requireObject`
+  in rhythm-lock and steering-block (accepts arrays) stays. Done when: no private plain-object
+  guard in the migrated parsers (grep; remaining hits are array checks); record specs unchanged
+  (only new: the kit's 22 tests); src/ without the kit **net −159 lines** (target −150 to −250;
+  the kit adds ~200); corpus guard 458 tests; storage, outdated-tab and review-export e2e
+  178/178; unit 10,859. **M1 338,937 B (+1,011 B**, the shared kit; budget 409,600; accepted).
+  Risk: MIDI/MusicXML `assertExactKeys` now uses `hasExactKeys`, differing only for a value with
+  a non-enumerable own key (no app, JSON or structured-clone value has one). For the sync: the
+  capture names its spec at `src/…`; it is `tests/unit/domain/validation/record-shape.spec.ts`;
+  file references in `module_kept_session_codec` and the record atoms; `docs/storage.md` now
+  describes the kit (old path at :957 fixed). Figures: 4 agents, 94 tool calls, 6.6M tokens in /
+  61k out, max context 117k, $4.73 at API prices. Chunk 14 dispatched.
+- 2026-12-04: **chunk 14 merged** (ea7a0c6e; 13c15a87 test, 88df1176 IDs by `documentalist`,
+  01702a4b paths by `ux-writer`). `tests/unit/lexicon/shown-text.spec.ts` checks the shown text
+  (word, other names, popup, definition, app meaning): before the rewrite it failed on **47**
+  entries with an ID and **96** with a source path (the M0 counts), after it passes; 15 pattern
+  cases (must catch / must leave alone: D7, 3/4, "S/he", "Done."). 137 entries rewritten, only
+  `in_infinite_flow`, meaning kept (mostly a bracketed citation dropped); lexicon e2e 43/43; unit
+  10,876; lexicon words file 309,188 B of 458,752 B. Left for the sync: the lexicon header's
+  "App-specific meanings cite the repository document or code that defines them" (now false);
+  `control-figure-level`'s "The spec's working names for the four are…" (internal, no ID or
+  path). Possibly stale app facts, left unchanged (not music-theory errors): chord-extension,
+  extended-chord, diatonic and control-collection describe triad-only chords or v3.3 as not built
+  → an issue. Figures: see the wave entry. Every wave 4 chunk merged; gate next.
+- 2026-12-04: **wave 4 gate passed** at 03a27d07 (armenelos, 11:01–11:52; heavier load from other
+  work: 1-min 9.3 at the start, up to 18.8). Three runs, every step rc 0; **0 failed**; flaky 4 /
+  1 / 1, all passed on retry, each a failed chunk fetch from the preview server
+  (`ERR_NETWORK_CHANGED`, machine-side): e2e `my-instrument-sheet:288`, `your-data:209`,
+  `viewports:40` (tablet), `optional-scope-absence:109`; pregeneration `rolling-display-fit:214`,
+  `review-played-notes:304`; none traces to chunks 12–14. Whole run 1,083 / 979 / 909 s; unit
+  10,876 (714 files), 277 / 255 / 230 s; harness builds 2; no harness open past its bound. **M1
+  338,937 B**; M2 409,791 / 162,480 gz; **M3 70 files**, 1,818,526 B raw; **M5** 75.3 MiB end,
+  146.0 MiB highest; **M6** 30,385 / 15,498 B (unchanged after chunk 12's moves). Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w4gate/figures.md (volatile).
+- 2026-12-04: **wave 4 sync** (`documentalist`; ef311f51 atoms, 6eec78fa lexicon, a911bf76 issue):
+  53 atoms (15 STABLE, path or interface wording only): `module_application_layer` 0.3 and
+  `module_record_validation_kit` 0.3 DRAFT→REVIEW; 45 ARCHITECTURE atoms' paths;
+  `module_jam_host_seam` 0.2, `module_jam_code_boundary` 0.6, `module_jam_settings` 0.5 ("the
+  Jam host's code"), `module_kept_session_codec` 0.12 (binds the kit's `recordChecks`);
+  `module_lexicon_single_source` 0.4 and `req_lexicon_page` 0.2 gain the writing rule (D627,
+  D630); lexicon header and `control-figure-level` fixed; **ISS-023** (Low): possibly stale app
+  facts in chord-extension, extended-chord, diatonic, control-collection. No drift; 29 new tags
+  in place; `atd check` 53/53. Owner item still open: STABLE `module_on_device_database`'s
+  expectation wording (wave 3). No dependency changed in the wave. `doc-ids compare`: 0
+  collisions.
+- 2026-12-04: **wave 4 merged into main** (owner's standing word; not pushed). Wave figures: 17
+  agents, 474 tool calls, 43.0M tokens in / 296k out, max context **315k** (the driver's own
+  session, carrying all four waves: over 300k, so the release gate starts its agents fresh and the
+  owner is offered a fresh session after it), $23.17 at API prices; by chunk 12 $8.54, 13 $4.73,
+  14 $1.93, outside chunks $7.97. Every v4.1 chunk merged (8b parked, D635). Next: the release
+  gate (plan "Release gate"): release notes with master spec §6 rows and an M1–M8 table, quality
+  on an idle machine, release sync, `package.json` 4.1.0; the tag only on the owner's go (v4.0.0
+  is not tagged yet: order to settle with the owner); DEP on the owner's go; then archive.

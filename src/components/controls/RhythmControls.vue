@@ -37,7 +37,7 @@ import {
   rhythmicVarietyOptions,
   silenceDensityOptions,
   syncopationOptions,
-} from './control-options'
+} from '@/shared/control-options'
 
 const props = defineProps<{
   controls: GenerationControls

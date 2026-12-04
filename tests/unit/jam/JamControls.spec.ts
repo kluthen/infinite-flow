@@ -13,7 +13,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import { SEVENTH_CHORDS_NOTE, seventhChordsOptions } from '@/components/controls/control-options'
+import { SEVENTH_CHORDS_NOTE, seventhChordsOptions } from '@/shared/control-options'
 import { jamFirstValues, type JamSettings } from '@/jam/jam-settings'
 import type { JamControlsProps } from '@/jam/jam-view-types'
 import JamControls from '@/jam/JamControls.vue'

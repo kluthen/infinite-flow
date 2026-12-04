@@ -6,7 +6,7 @@ import { shallowRef } from 'vue'
 import { describe, expect, it } from 'vitest'
 
 import { useScoreOverlays } from '@/components/workspace/use-score-overlays'
-import type { SessionController } from '@/components/workspace/workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { ExpectedNoteIdentity } from '@/domain/acknowledgement/expected-note'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'
 import type { MeasureIndex } from '@/domain/events/measure'

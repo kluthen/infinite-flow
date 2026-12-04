@@ -1,8 +1,13 @@
 /**
  * The shape checks the kept-phrase validators share: the refusal they throw, and the readers of a
  * stored plain object with exact keys, an array, a bounded whole number, a non-empty string and a
- * member of a closed set. Each refuses with a KeptRecordError naming the field; none defaults.
+ * member of a closed set. Each refuses with a KeptRecordError naming the field; none defaults. The
+ * readers are the record validation kit's throwing mode, bound to that refusal.
  */
+
+import { recordChecks } from '@/domain/validation/record-shape'
+
+export type { Catalog } from '@/domain/validation/record-shape'
 
 /** The refusal of a stored kept-phrase value that no domain parser refused first. */
 // @spec-link [[module_kept_session_codec]]
@@ -15,112 +20,21 @@ export class KeptRecordError extends Error {
   }
 }
 
-/** Whether a value is a plain object, as a stored record or object value is. */
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
-  const prototype: unknown = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
 /**
- * A stored plain object holding exactly the given fields, the optional ones present or
- * not, and no other; anything else is refused.
+ * The kit's readers, each refusing with a KeptRecordError: a stored plain object with exactly the
+ * given fields (the optional ones present or not), a non-empty or any array with no hole, a whole
+ * number within an inclusive range, one of given numbers, a non-empty string, a member of a closed
+ * set, a finite number of at least a bound or above zero, and a boolean.
  */
-export function exactRecord(
-  value: unknown,
-  keys: readonly string[],
-  context: string,
-  optional: readonly string[] = [],
-): Record<string, unknown> {
-  if (!isPlainRecord(value)) throw new KeptRecordError(`${context} must be a plain object.`)
-  for (const key of Object.keys(value)) {
-    if (!keys.includes(key) && !optional.includes(key))
-      throw new KeptRecordError(`${context} has unknown field "${key}".`)
-  }
-  for (const key of keys) {
-    if (!Object.hasOwn(value, key)) throw new KeptRecordError(`${context} is missing "${key}".`)
-  }
-  return value
-}
-
-/**
- * Whether every index of an array holds an entry. A stored array with a hole is refused:
- * the array methods the readers map it with skip a hole, so it would be read as a shorter list.
- */
-function isDense(value: readonly unknown[]): boolean {
-  for (let index = 0; index < value.length; index++) if (!Object.hasOwn(value, index)) return false
-  return true
-}
-
-/** A stored array with at least one entry and no hole. */
-export function nonEmptyArray(value: unknown, context: string): readonly unknown[] {
-  if (!Array.isArray(value) || value.length === 0)
-    throw new KeptRecordError(`${context} must be a non-empty array.`)
-  if (!isDense(value)) throw new KeptRecordError(`${context} must have no hole.`)
-  return value
-}
-
-/** A stored array, empty or not, with no hole. */
-export function anyArray(value: unknown, context: string): readonly unknown[] {
-  if (!Array.isArray(value)) throw new KeptRecordError(`${context} must be an array.`)
-  if (!isDense(value)) throw new KeptRecordError(`${context} must have no hole.`)
-  return value
-}
-
-/** A stored whole number within an inclusive range. */
-export function integerIn(value: unknown, min: number, max: number, context: string): number {
-  if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max)
-    throw new KeptRecordError(`${context} must be a whole number from ${min} to ${max}.`)
-  return value
-}
-
-/** A stored value that is exactly one of the given numbers. */
-export function oneOfNumbers<T extends number>(
-  value: unknown,
-  allowed: readonly T[],
-  context: string,
-): T {
-  if (!allowed.includes(value as T))
-    throw new KeptRecordError(`${context} must be one of ${JSON.stringify(allowed)}.`)
-  return value as T
-}
-
-/** A stored string holding more than blanks. */
-export function nonEmptyString(value: unknown, context: string): string {
-  if (typeof value !== 'string' || value.trim().length === 0)
-    throw new KeptRecordError(`${context} must be a non-empty string.`)
-  return value
-}
-
-/**
- * A closed set of names, written as a record over the type's union so the compiler proves it
- * names every member and no other.
- */
-export type Catalog<T extends string> = Readonly<Record<T, true>>
-
-/** A stored value that names a member of a closed set. */
-export function member<T extends string>(catalog: Catalog<T>, value: unknown, context: string): T {
-  if (typeof value !== 'string' || !Object.hasOwn(catalog, value))
-    throw new KeptRecordError(`${context} has an unknown value ${JSON.stringify(value)}.`)
-  return value as T
-}
-
-/** A stored finite number no lower than `min`. */
-export function finiteAtLeast(value: unknown, min: number, context: string): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < min)
-    throw new KeptRecordError(`${context} must be a finite number of at least ${min}.`)
-  return value
-}
-
-/** A stored finite number above zero, such as a tempo or a length. */
-export function positiveFinite(value: unknown, context: string): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0)
-    throw new KeptRecordError(`${context} must be a finite number above 0.`)
-  return value
-}
-
-/** A stored boolean, never a truthy or falsy stand-in. */
-export function booleanValue(value: unknown, context: string): boolean {
-  if (typeof value !== 'boolean') throw new KeptRecordError(`${context} must be a boolean.`)
-  return value
-}
+export const {
+  exactRecord,
+  nonEmptyArray,
+  anyArray,
+  integerIn,
+  oneOfNumbers,
+  nonEmptyString,
+  member,
+  finiteAtLeast,
+  positiveFinite,
+  booleanValue,
+} = recordChecks((message) => new KeptRecordError(message))

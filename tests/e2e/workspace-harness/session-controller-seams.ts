@@ -21,7 +21,7 @@ import type {
   SessionControllerPhase,
   SessionControllerState,
   SessionReview,
-} from '../../../src/components/workspace/workspace-session-controller-types'
+} from '../../../src/shared/workspace-session-controller-types'
 import type { ExpectedNoteIdentity } from '../../../src/domain/acknowledgement/expected-note'
 import type { ReviewedPhrase, SessionHistory } from '../../../src/session/session-history'
 import { slotKey, waitingMaterial } from '../../../src/session/rolling-display'

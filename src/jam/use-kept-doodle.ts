@@ -11,7 +11,7 @@
  */
 import { shallowRef, type Ref } from 'vue'
 
-import type { ReviewedJamPart } from '@/components/workspace/session-jam-part'
+import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import { deriveRegisterWindowCandidates } from '@/domain/profile/register-window-derivation'

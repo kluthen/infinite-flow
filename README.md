@@ -96,6 +96,19 @@ never the other way round. `npm run verify:boundaries` checks it the same way, b
 path. Session is not part of the library set: a library file still imports no session file. The
 line sets no rule on the files that import session.
 
+`src/workspace/` is the application layer, the code that wires a practice session and Jam's host
+to the interface: the session controller and its sides, the pregeneration, Jam's host, the seams
+and the memoized loaders of the on-demand parts. `src/shared/` is the neutral module the
+interface, the application layer, storage and Jam share: the session controller's types, the
+review's types and the control options. One import direction holds: no file under
+`src/storage/`, `src/jam/`, `src/audio/`, `src/midi/` or `src/notation/` imports from
+`src/components/`, statically, by re-export, dynamically or for types only. The one exception is a
+Jam view, a `.vue` file under `src/jam/`, which may import the shared interface pieces under
+`src/components/` outside `src/components/workspace/`. `src/shared/` imports nothing under
+`src/components/`, `src/workspace/` or `src/jam/` by value; type-only imports, erased from the
+build, may name their types. `npm run verify:boundaries` checks both rules by resolving every path,
+`.vue` scripts included.
+
 - `src/domain/**` — pure, serializable, Vue/browser-free musical logic: events, time, random
   streams, instrument profiles, controls, harmony, rhythm, pitch planning and validation,
   generation-request/result orchestration, note acknowledgement (`src/domain/acknowledgement/`:
@@ -126,7 +139,7 @@ line sets no rule on the files that import session.
   readings and the doodle's rests in `doodle-rhythm-reading.ts`), the steering block
   (`steering-block-builder.ts`) and phrase 1's join from the doodle's last note, or none outside
   the range or every window (`doodle-join.ts`). Nothing outside `src/jam/` but its loader
-  (`src/components/workspace/load-jam-mode.ts`) imports a `src/jam/` module statically, type-only
+  (`src/workspace/load-jam-mode.ts`) imports a `src/jam/` module statically, type-only
   imports aside (enforced by ESLint), and no `src/jam/` module is in the first load
   (`npm run verify:boundaries`).
 - `src/lexicon/` — the lexicon module: the parser of `docs/music/lexicon.md` (`parse-lexicon.ts`,
@@ -150,7 +163,7 @@ line sets no rule on the files that import session.
   `lexicon-text.ts`, `lexicon-text-view.ts`), its words (`lexicon-page-copy.ts`) and the visit's
   state (`lexicon-page-state.ts`). It reads the lexicon only through `src/lexicon/`'s read
   interface. Its code entry `lexicon-page-module.ts` is imported only by its loader,
-  `src/components/workspace/load-lexicon-page.ts`, dynamically, with the words'
+  `src/workspace/load-lexicon-page.ts`, dynamically, with the words'
   `virtual:lexicon-words`; nothing else imports `src/components/lexicon/` statically (enforced by
   ESLint, as for `src/jam/`), and none of it is in the first load (`npm run verify:boundaries`).
   The workspace's side, in the first load, is the footer's `Lexicon`, the page's host
@@ -219,16 +232,20 @@ line sets no rule on the files that import session.
   player's choices with the settings saver's pure helpers (`generation-session-control-actions.ts`
   imports `chosenControlChanges` and `sameSelection` from `src/storage/settings-saver.ts`), and a
   few modules name storage types.
+- `src/workspace/` — the application layer: `src/workspace/session/` holds the root session
+  composition (`create-workspace-session.ts`, its types in `workspace-session-types.ts` and
+  `workspace-session-dependencies.ts`), the count-in display (`count-in-display.ts`, which reads
+  its beat times from `src/audio/`'s click plan) and the session controller
+  (`workspace-session-controller.ts`, loaded as its own chunk together with the sibling modules it
+  is split into, with `workspace-session-runner.ts`, its runner starter, with the player's
+  `Vary settings` and `Tension across phrases` choices); `src/workspace/pregeneration/` the Idle
+  pregeneration; `src/workspace/jam-host/` Jam's host, every module the Jam host seam counts as
+  Jam's outside `src/jam/`, which loads with Jam's code; `src/workspace/` itself the Jam host seam
+  (`use-jam-host-seam.ts`), the workspace mode (`use-workspace-mode.ts`), the review's Jam ports
+  (`review-jam-ports.ts`), the `matchMedia` width provider (`browser-viewport-width.ts`), the
+  session's browser adapters (`browser-*.ts`) and the loaders of the on-demand parts.
 - `src/components/**` — Vue presentation components, props-in/events-out; `src/components/workspace/`
-  holds the root session composition (`create-workspace-session.ts`, its types in
-  `workspace-session-types.ts` and `workspace-session-dependencies.ts`, with the `matchMedia` width
-  provider in `browser-viewport-width.ts` and the session's browser adapters in `browser-*.ts`),
-  the count-in display (`count-in-display.ts`, which reads its beat times from `src/audio/`'s
-  click plan),
-  the session controller (`workspace-session-controller.ts`, loaded as its own chunk together
-  with the sibling modules it is split into, with `workspace-session-runner.ts`, its runner starter, with the player's `Vary settings` and
-  `Tension across phrases` choices) and the
-  workspace component tree, the session action, cue row, audio mix and header `controller-status`
+  holds the workspace component tree, the session action, cue row, audio mix and header `controller-status`
   included (see [`docs/phrase-workspace.md`](docs/phrase-workspace.md));
   `src/components/controller-connection/` holds the connection sheet, loaded as its own chunk
   (`load-connection-sheet.ts` is its sole importer), with its pure reducer, its view data and the
@@ -376,7 +393,7 @@ UI (Vue components, props-in/events-out)
       <- controller connection (header controller-status, lazy connection sheet, transposition check)
     -> notation (lazy VexFlow engraver, loaded on demand)
   -> Web Worker (generation-worker/, typed correlated protocol; created and wired by
-     components/workspace/create-workspace-session.ts, reached through the injected generate seam)
+     workspace/session/create-workspace-session.ts, reached through the injected generate seam)
     -> domain orchestration: harmony -> rhythm -> pitch -> validation
 ```
 
@@ -719,8 +736,11 @@ detection, scoring, and the rolling continuation flow remain outside this releas
 
 ## Open Issues
 
-| Name                                                                                                                   | Date       | Status | Severity | Oneliner                                                                         |
-| ---------------------------------------------------------------------------------------------------------------------- | ---------- | ------ | -------- | -------------------------------------------------------------------------------- |
-| [The timeline parser accepts a hole in its measures](issues/Ref_20261019_timeline_parser_accepts_holes.md)             | 2026-10-19 | Open   | Low      | `parseConcertEventTimeline`, the boundary parser for an untrusted timeline, a... |
-| [A rising up-stemmed beam can run through a chord symbol](issues/Ref_20261005_chord_symbol_through_rising_beam.md)     | 2026-10-05 | Open   | Medium   | In a beam group stemmed up whose beam rises above the staff's text line, the ... |
-| [`npm run atd:check` checks nothing on a committed tree](issues/ISS-020_20261114_atd_check_empty_on_committed_tree.md) | 2026-11-14 | Open   | Medium   | The quality gate's ATD link-coverage check passes without checking anything w... |
+| Name | Date | Status | Severity | Oneliner |
+|---|---|---|---|---|
+| [The timeline parser accepts a hole in its measures](issues/Ref_20261019_timeline_parser_accepts_holes.md) | 2026-10-19 | Open | Low | `parseConcertEventTimeline`, the boundary parser for an untrusted timeline, a... |
+| [A rising up-stemmed beam can run through a chord symbol](issues/Ref_20261005_chord_symbol_through_rising_beam.md) | 2026-10-05 | Open | Medium | In a beam group stemmed up whose beam rises above the staff's text line, the ... |
+| [Four lexicon entries may describe the app's chords as before v3.3](issues/ISS-023_20261204_lexicon_stale_chord_app_facts.md) | 2026-12-04 | Open | Low | Four entries' app meanings (`in_infinite_flow`) may state facts the app no lo... |
+| [the my-instrument range sweep fails at once on its own out-of-bound ranges](issues/ISS-022_20261203_my_instrument_sweep_fails_at_once.md) | 2026-12-03 | Open | Medium | `npm run sweep:my-instrument` fails in about a second, before it generates a ... |
+| [`npm run atd:check` checks nothing on a committed tree](issues/ISS-020_20261114_atd_check_empty_on_committed_tree.md) | 2026-11-14 | Open | Medium | The quality gate's ATD link-coverage check passes without checking anything w... |
+

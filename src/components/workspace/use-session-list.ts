@@ -9,9 +9,9 @@
  */
 import { computed, type ComputedRef } from 'vue'
 
-import type { KeptSessionRow } from './use-kept-sessions'
+import type { KeptSessionRow } from '../../workspace/session/use-kept-sessions'
 import type { SessionToolConfirmation } from './use-review-session-tools'
-import type { SessionController, SessionOpening } from './workspace-session-controller-types'
+import type { SessionController, SessionOpening } from '@/shared/workspace-session-controller-types'
 
 /** What the list side reads and opens: the controller and the area's confirmation. */
 export interface SessionListDependencies {

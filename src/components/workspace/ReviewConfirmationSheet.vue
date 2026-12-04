@@ -8,7 +8,7 @@
 import { computed } from 'vue'
 
 import ConfirmationSheet from './ConfirmationSheet.vue'
-import { reviewConfirmationCopy } from './review-confirmation-copy'
+import { reviewConfirmationCopy } from '../../workspace/review-confirmation-copy'
 import type { ReviewConfirmation } from './use-review-played-notes'
 
 // @spec-link [[rule_kept_played_notes_deletable]]

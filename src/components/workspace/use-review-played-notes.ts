@@ -11,7 +11,7 @@
 import { computed, shallowRef, watch, type ComputedRef, type ShallowRef } from 'vue'
 
 import type { SaveSettings } from '@/storage/settings-saver'
-import { jamKeepsPlayedNotes } from './use-kept-sessions'
+import { jamKeepsPlayedNotes } from '../../workspace/session/use-kept-sessions'
 import {
   runSessionToolConfirmation,
   type SessionToolConfirmation,
@@ -20,7 +20,7 @@ import type {
   PlayedNotesDeletion,
   SessionController,
   SessionReview,
-} from './workspace-session-controller-types'
+} from '@/shared/workspace-session-controller-types'
 
 /**
  * The confirmation open over the Review: deleting the played notes already kept (`Keep my played

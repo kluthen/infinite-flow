@@ -6,7 +6,7 @@ import { computed, type ComputedRef } from 'vue'
 
 import { noteIdentityKey } from '@/notation/note-identity'
 import { NO_SCORE_OVERLAYS, type ScoreOverlays } from '@/notation/score-overlay-state'
-import type { SessionController } from './workspace-session-controller-types'
+import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 /**
  * What PhraseScore marks on the score: the start marker over the starting note while one

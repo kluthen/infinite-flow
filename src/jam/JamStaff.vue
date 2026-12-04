@@ -35,7 +35,7 @@ import {
   loadEmptySystemEngraver,
   type EmptySystemEngraver,
 } from './empty-system-engraving'
-import { JAM_NOTICE_ID } from '@/components/workspace/jam-cue-ids'
+import { JAM_NOTICE_ID } from '@/workspace/jam-cue-ids'
 import type { JamStaffProps, JamStaffState, JamViewLeaving, JamViewNotice } from './jam-view-types'
 
 // @spec-link [[rule_jam_idle_shows_no_phrase]]

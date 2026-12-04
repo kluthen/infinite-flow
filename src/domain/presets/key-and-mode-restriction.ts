@@ -12,6 +12,7 @@ import {
   type PitchClass,
 } from '../controls/generation-controls'
 import { deepFreeze } from '../events/deep-freeze'
+import { isObjectRecord } from '../validation/record-shape'
 
 /** One half of a restriction: any value, or an ordered list whose first entry is the main sound. */
 // @spec-link [[module_preset_model]]
@@ -43,11 +44,6 @@ export class KeyAndModeRestrictionError extends Error {
 /** The restriction allowing every written key with every mode. */
 // @spec-link [[rule_key_and_mode_restriction]]
 export const ANY_KEY_AND_MODE: KeyAndModeRestriction = deepFreeze({ keys: 'any', modes: 'any' })
-
-/** Whether a value is a plain, non-null, non-array object. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
 
 /**
  * Read one half: "any", or a non-empty list of known values with no duplicate, kept in
@@ -93,7 +89,7 @@ function parseHalf<T extends string>(
 // @spec-link [[rule_key_and_mode_restriction]]
 export function makeKeyAndModeRestriction(input: KeyAndModeRestriction): KeyAndModeRestriction {
   const value: unknown = input
-  if (!isPlainObject(value)) {
+  if (!isObjectRecord(value)) {
     throw new KeyAndModeRestrictionError('A key and mode restriction must be a plain object.')
   }
   return deepFreeze({
