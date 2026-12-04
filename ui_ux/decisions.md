@@ -240,3 +240,11 @@ After the owner's approval (gate A0, build plan v4), on wave branch `v4.0-w1`.
   (`--session-cue-row-block-size-wide`, `--staff-frame-padding-block`),
   `screens/phrase-workspace/handoff.md` (Responsive Behavior: Cue row height, Staff frame
   padding), `screens/phrase-workspace/intent.md` (The Audio Mix).
+
+## v4.1 wave 3: the music-font token, 2026-12-04
+
+- **D513 (2026-12-04): `--font-music` names 'Infinite Flow Music', the family the notation
+  engine now registers for its renamed Bravura subset; the token is kept.** The design still
+  sets UI text in the music font (`check-note`, and `chord-symbol` when the engine cannot
+  engrave chord symbols), so removing it would orphan two classes and two handoff citations;
+  'Bravura' is no longer registered. Now in: `src/styles/theme.css` (`--font-music`).
