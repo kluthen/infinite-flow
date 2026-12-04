@@ -340,3 +340,23 @@ last.
   in JamModeModule — beyond the Revisions list, interface wording), plus the plan's three
   others. Figures: 4 agents, 170 tool calls, 20.1M tokens in / 127k out, max context 193k, $9.60
   at API prices. Leftover merged chunk branches c5, c6, c9 deleted. Chunk 11 dispatched.
+- 2026-12-04: **chunk 11 merged** (e3508659; 1154f542, a9844b03 `.tech`). Build-time `.gz`
+  (level 9) and `.br` (level 11) beside each compressible asset (Node zlib; files under 512 B
+  and woff2 skipped); multi-stage image on the SEC pins (nginx 1.30.8 builder and unprivileged
+  runtime by digest; ngx_brotli 1.0.0, pkg-oss 75d67b27, tag 25f86f0b; only
+  `ngx_http_brotli_static_module.so`, `load_module` in a new `docker/nginx-main.conf`; `ldd`: musl
+  only). Post-change `security-advisor` CLEAR; `.tech` updated (ngx_brotli has no CPE, not
+  watched). **M7** (local container, curl, Chrome's Accept-Encoding; M0 = the current image on
+  the wave tip before the change, spec D633): index.html 497 B both; entry JS 106,591 gz → 92,042
+  br; CSS 10,459 gz → 9,220 br; engraver 96,039 gz → 78,636 br; woff2 fonts 131,604 B both.
+  Start-up files **−13.4%** (117,547 → 101,759 B); with the engraver −15.5%; with the four woff2
+  fonts (incompressible; the music fonts became separate files in chunk 8a) −9.6%. Ruled by the
+  driver: the Done when's "first load" is the start-up files, the scope of the review's −14%
+  estimate; met. `Accept-Encoding: gzip` gets gzip, `br` gets br (JS, CSS, sw.js, workbox);
+  `/`, index.html and sw.js stay `no-cache`, `/assets/` immutable, 404 kept, security headers
+  kept; read-only compose run healthy; offline: the service worker precaches 70 entries (no
+  `.br`/`.gz` listed) and an offline reload renders. No file under `deploy/` changed. Image 62.1
+  → 63.1 MB. Unit 10,822. **For gate DEP (owner):** a normal `scripts/vps.sh update`; the VPS
+  build needs GitHub access (pkg-oss clone, ngx_brotli download) and takes longer; with digests
+  pinned, `--pull` no longer brings nginx/OpenSSL fixes — each needs both digests bumped (cve-watch
+  will flag them). Figures: see the wave entry. Every wave 3 chunk merged; gate next.

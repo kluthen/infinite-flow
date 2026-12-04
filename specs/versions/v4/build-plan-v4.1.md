@@ -555,7 +555,10 @@ and captures it before code.
 
 ### Chunk 11 — Precompressed assets
 
-Status: in progress (w3)
+Status: merged (w3, e3508659)
+Record: 1154f542, a9844b03 (`.tech`), merged e3508659. Build-time `.br`/`.gz`; nginx 1.30.8 with
+`ngx_http_brotli_static_module` (pinned digests). M7 start-up files −13.4% (br); with the
+engraver −15.5%; with the incompressible woff2 fonts −9.6%. Caddy untouched.
 Wave: 3
 Depends on: wave 2, SEC
 Architecture capture: none
