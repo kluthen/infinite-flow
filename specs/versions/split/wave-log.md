@@ -58,3 +58,17 @@ Driver's execution record for [the split plan](split-plan.md).
     in `.npmrc`; npm warns "install scripts blocked" for `prepare` though `dist/` is built
     (`npm install-scripts approve infinite-flow-lib` silences it).
   - Figures: 1 agent (plus security-advisor), 73 tool calls, ~16 min.
+- Chunk 4 (spec-writer): game `split-w1` 91eeddd (only branch, no `main` yet): `specs/README.md`,
+  `open-questions.md` O1–O8 (O1 = app O313 personas; O2 = O48; O3–O5 = O100–O102; O6–O7 =
+  O115–O116; O8 = O176), `decisions.md` D1–D6 (app D637, D551, D553, D590, D638, D554),
+  `backlog.md`, `inputs/` (survey, endgame, far vision, copied from app eab9b8d1). App: D639
+  (pointer entry), the eight questions removed, emptied headings kept with a pointer,
+  `specs/README.md` snapshot; 48319774 merged 09d1ce4c. Link lint green in both (game: the app's
+  remark with validate-links, proven to catch a planted break).
+  - For the owner: three roadmap candidates outside D638's list stayed here: presets carrying
+    gimmicks and stored rhythm patterns (D217), sequence writing with an up-front rhythm grammar
+    (D210), endings on the seventh (D540). Game or app?
+  - Stale text, no broken link: `specs/versions/v5-plus/README.md:56`,
+    `specs/versions/v3/README.md:932`, the roadmap's "Open: O100–O102" and "Open: O176" still call
+    the moved questions open. To fix with the owner's answer above.
+  - Figures: 1 agent.

@@ -311,7 +311,7 @@ D1–D5): build lib ES2023 + WebWorker for all of `src/generation-worker/`; root
 
 ### Chunk 4 — Game: its spec tree
 
-Status: planned
+Status: merged (w1, 09d1ce4c; game split-w1 91eeddd)
 Wave: 1
 Depends on: X
 Architecture capture: none
@@ -328,6 +328,10 @@ Architecture capture: none
 - Done when: every v5+ item and every carried question has one home in the game's tree; this
   register no longer lists them; link lint passes in both.
 - Verification: chunk checks.
+
+Record: game 91eeddd; app 48319774, merged 09d1ce4c (D639). Beyond the Files line:
+`specs/README.md` here (its snapshot); the game's `inputs/` also holds copies of the endgame and
+far vision. Three roadmap candidates (D217, D210, D540) left here pending the owner (wave log).
 
 ### Chunk 5 — Library: the invariants and the cross-repository corpus check
 
