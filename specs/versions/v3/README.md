@@ -78,8 +78,8 @@ Also every tester on an instrument v1 doesn't ship. See [personas](../../persona
   (D520; D264–D274, 2026-10-12; v1.2 refreshed against v3.2 as built, D511–D519): one Seventh
   chords level, Off by default, and Jam mode's own; its contract wording changes confirmed by the
   owner (gate C1, D526). Built and released as version 3.3.0 on 2026-11-18 (D544). What follows
-  the tag is in [v3.3.x notes](#v33x-notes-after-the-tag). O176 (style packs and the level) stays
-  open for later.
+  the tag is in [v3.3.x notes](#v33x-notes-after-the-tag). O176 (style packs and the level)
+  moved to the game's spec tree (D639).
 - **v3.3 build plan:** [build-plan-v3.3.md](build-plan-v3.3.md), v25, complete; chunk 22 is the
   release gate's record, and its follow-ups after the tag are live (D541). Planning answers
   D276–D288, D511–D518 (archived; [archive/v3/](../../archive/v3/README.md#v33-release-archived-2026-11-22)).
@@ -345,8 +345,8 @@ O127–O134), consolidated in [master spec Part B](master-spec.md#b5-embellishme
     placed in v3.2, deferred beyond it (D238).
   - The settings-mutation flag could shift weights a little during a session.
 - **Later, not v3:** writing whole sequences with a rhythm grammar set up front, with specific
-  requirements such as doubling beat 1 of every third measure; the owner expects it in v4, v5 or
-  v6 ([roadmap](../../roadmap.md#candidates-not-committed)).
+  requirements such as doubling beat 1 of every third measure; the owner expected it in v4, v5 or
+  v6. It went to the game's backlog (D640).
 
 ### Presets
 
@@ -929,7 +929,8 @@ means "too fast or too hard to read", not "I don't like it".
   show what it leans toward, and never reshape a jam because of mistakes. The permanent constraint
   of no wrong-note signal, grading or scoring
   ([v2 master spec §2](../v2/master-spec.md#2-scope)) applies.
-- **Open:** O115, O116 ([register](../../open-questions.md#v3-jam-o112)).
+- O115 and O116 moved to the game's spec tree with v5+ (D639;
+  [register](../../open-questions.md#v3-jam-o112)).
 
 ## Moved to v4: rhythm ratios and the rhythm editor
 

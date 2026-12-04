@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.164
+Status: draft v2.165
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -498,3 +498,13 @@ archive notice lists.
   O100–O102, O115, O116, O176 and O313, renumbered there with their old IDs noted. They close here
   by this pointer. This app's personas, far vision, endgame and v5+ folder keep their wording as
   this app's record. Now in: [split plan](versions/split/split-plan.md#the-games-start).
+- **D640 (2026-12-04, the owner, answering split wave 1's report; parts are the driver's reading,
+  marked): the library holds music generation and its configuration; where three candidates go.**
+  The owner: "presets are for the app, but musical identity will carry similar informations in
+  the game. Mostly what i expect in the lib is everything related to music generation and its
+  configuration." Presets with gimmicks and stored rhythm patterns (D217) stay this app's
+  candidate; the game's backlog notes its musical identity carries similar information. Sequence
+  writing (D210) and endings on the seventh (D540, D539 standing) go to the game's backlog, built
+  in the library when the game takes them (driver's reading). The library's full root entry
+  stands for v1.0.0 with its six duplicate-name picks (driver's reading); gate V is unchanged.
+  Now in: [roadmap candidates](roadmap.md#candidates-not-committed).

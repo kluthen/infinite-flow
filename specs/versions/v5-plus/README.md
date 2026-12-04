@@ -53,7 +53,8 @@ same day. Recorded as they stood in [v4](../v4/README.md#moved-to-v5-d553):
   - The rhythm lock recorded with them stays in v3.2, with Jam
     ([v3](../v3/README.md#rhythm-lock-and-mutation)). Their full record is in
     [v3](../v3/README.md#moved-to-v4-rhythm-ratios-and-the-rhythm-editor).
-  - Open: O100, O101, O102 ([register](../../open-questions.md#v3-rhythm-candidates-o100)).
+  - O100, O101 and O102 moved to the game's spec tree (D639;
+    [register](../../open-questions.md#v3-rhythm-candidates-o100)).
 - **Wider rhythm mutation options** _(owner, 2026-10-08, D232; v5 since D553)_. v3.2's rhythm
   lock is "a good first iteration on mutations": a short list of small, one-phrase rhythm
   changes. This widens it, for example to changes that stay (a rhythm that evolves), the

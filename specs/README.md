@@ -1,6 +1,6 @@
 # Infinite Flow Specification Index
 
-Status: draft v0.110
+Status: draft v0.111
 
 ## Status Snapshot
 
@@ -28,8 +28,8 @@ Status: draft v0.110
   19.0.0. Master spec [Part D](versions/v3/master-spec.md#part-d--v33), richer chords (one
   Seventh chords level, Off by default, diatonic sevenths only; Jam mode has its own), is with
   Parts A, B and C the contract for the running code. The owner skipped L1, so v3.3 ships the
-  triad reading for endings and the join (D540); endings on the seventh are a
-  [roadmap candidate](roadmap.md#candidates-not-committed). The milestone's working record is in
+  triad reading for endings and the join (D540); endings on the seventh went to the game's
+  backlog (D640). The milestone's working record is in
   [archive/v3/](archive/v3/README.md#v33-release-archived-2026-11-22) (D544). Still to come after
   the tag, as [v3.3.x follow-ups](versions/v3/README.md#v33x-notes-after-the-tag): L2 (v3.3 H2,
   not yet written in `HARDWARE-CHECKLIST.md`, and any share tuning as a 3.3.x patch), U1b, H3–H6,
