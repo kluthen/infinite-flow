@@ -7,7 +7,9 @@
  * with every supported rhythm setting and the seed matrix's first two seeds, every other control
  * at its default. It prints one table (range case, generations, failures, share, failures by
  * failure code) and the total wall time. It records a measurement and gates nothing: the only
- * assertion is that every planned generation ran.
+ * assertion is that every planned generation ran. Each range's profile is built with
+ * `makeMyInstrumentProfile`, which carries no clef and so skips the clef's written-range bound:
+ * the cases outside it can no longer be saved, and stay as generator evidence at the MIDI extremes.
  */
 
 import { OFF_CHORD_FAMILIES } from '@/domain/chords/chord-families'
@@ -18,7 +20,7 @@ import { createGenerationIntent } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { generatePhrase } from '@/domain/generation/orchestration/generation-orchestrator'
 import type { GenerationFailureCode } from '@/domain/generation/orchestration/orchestration-types'
-import { makeMyInstrument, type WrittenRange } from '@/domain/profile/my-instrument'
+import { makeMyInstrumentProfile, type WrittenRange } from '@/domain/profile/my-instrument'
 import { makeSeed } from '@/domain/random/seed'
 import { NEUTRAL_FIGURE_LEVELS } from '@/domain/figures/figure-levels'
 import { SEEDS } from '../unit/domain/generation/carry-in/carry-in-matrix'
@@ -60,10 +62,9 @@ function generateOnce(
   seed: number,
   index: number,
 ): ReturnType<typeof generatePhrase> {
-  const instrument = makeMyInstrument({
+  const profile = makeMyInstrumentProfile({
     template: 'c-keyboard',
     name: `M3 ${rangeCase.label}`,
-    clef: 'treble',
     writtenRange: rangeCase.writtenRange,
     transposition: { octaves: 0, semitones: 0, direction: 'same' },
   })
@@ -81,7 +82,7 @@ function generateOnce(
     },
     figureLevels: NEUTRAL_FIGURE_LEVELS,
     chordFamilies: OFF_CHORD_FAMILIES,
-    instrumentProfile: instrument.profile,
+    instrumentProfile: profile,
   })
   return generatePhrase(intent)
 }
