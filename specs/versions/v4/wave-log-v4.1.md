@@ -466,3 +466,32 @@ last.
   path). Possibly stale app facts, left unchanged (not music-theory errors): chord-extension,
   extended-chord, diatonic and control-collection describe triad-only chords or v3.3 as not built
   → an issue. Figures: see the wave entry. Every wave 4 chunk merged; gate next.
+- 2026-12-04: **wave 4 gate passed** at 03a27d07 (armenelos, 11:01–11:52; heavier load from other
+  work: 1-min 9.3 at the start, up to 18.8). Three runs, every step rc 0; **0 failed**; flaky 4 /
+  1 / 1, all passed on retry, each a failed chunk fetch from the preview server
+  (`ERR_NETWORK_CHANGED`, machine-side): e2e `my-instrument-sheet:288`, `your-data:209`,
+  `viewports:40` (tablet), `optional-scope-absence:109`; pregeneration `rolling-display-fit:214`,
+  `review-played-notes:304`; none traces to chunks 12–14. Whole run 1,083 / 979 / 909 s; unit
+  10,876 (714 files), 277 / 255 / 230 s; harness builds 2; no harness open past its bound. **M1
+  338,937 B**; M2 409,791 / 162,480 gz; **M3 70 files**, 1,818,526 B raw; **M5** 75.3 MiB end,
+  146.0 MiB highest; **M6** 30,385 / 15,498 B (unchanged after chunk 12's moves). Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w4gate/figures.md (volatile).
+- 2026-12-04: **wave 4 sync** (`documentalist`; ef311f51 atoms, 6eec78fa lexicon, a911bf76 issue):
+  53 atoms (15 STABLE, path or interface wording only): `module_application_layer` 0.3 and
+  `module_record_validation_kit` 0.3 DRAFT→REVIEW; 45 ARCHITECTURE atoms' paths;
+  `module_jam_host_seam` 0.2, `module_jam_code_boundary` 0.6, `module_jam_settings` 0.5 ("the
+  Jam host's code"), `module_kept_session_codec` 0.12 (binds the kit's `recordChecks`);
+  `module_lexicon_single_source` 0.4 and `req_lexicon_page` 0.2 gain the writing rule (D627,
+  D630); lexicon header and `control-figure-level` fixed; **ISS-023** (Low): possibly stale app
+  facts in chord-extension, extended-chord, diatonic, control-collection. No drift; 29 new tags
+  in place; `atd check` 53/53. Owner item still open: STABLE `module_on_device_database`'s
+  expectation wording (wave 3). No dependency changed in the wave. `doc-ids compare`: 0
+  collisions.
+- 2026-12-04: **wave 4 merged into main** (owner's standing word; not pushed). Wave figures: 17
+  agents, 474 tool calls, 43.0M tokens in / 296k out, max context **315k** (the driver's own
+  session, carrying all four waves: over 300k, so the release gate starts its agents fresh and the
+  owner is offered a fresh session after it), $23.17 at API prices; by chunk 12 $8.54, 13 $4.73,
+  14 $1.93, outside chunks $7.97. Every v4.1 chunk merged (8b parked, D635). Next: the release
+  gate (plan "Release gate"): release notes with master spec §6 rows and an M1–M8 table, quality
+  on an idle machine, release sync, `package.json` 4.1.0; the tag only on the owner's go (v4.0.0
+  is not tagged yet: order to settle with the owner); DEP on the owner's go; then archive.
