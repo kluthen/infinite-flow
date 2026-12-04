@@ -72,3 +72,6 @@ Driver's execution record for [the split plan](split-plan.md).
     `specs/versions/v3/README.md:932`, the roadmap's "Open: O100–O102" and "Open: O176" still call
     the moved questions open. To fix with the owner's answer above.
   - Figures: 1 agent.
+- Wave gate, library: `npm run quality` green on `split-w1` eda60a88 (199 files, 4163 tests,
+  90.7 s; build; boundaries). security-advisor post-change: CLEAR, no finding; `.tech` current.
+  The daily sweep reads the library's main checkout, which gets `.tech` only at the merge.
