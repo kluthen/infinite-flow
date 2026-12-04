@@ -26,7 +26,8 @@ candidate 2026-11-17, D540; v3.3 released as 3.3.0 2026-11-18, D541, D544; v3.4'
 and bounds ruled 2026-11-22, D545–D548; the three-way split and the v4.0 horizon noted
 2026-11-22, D551, D552; v4.0's scope ruled, its other items moved to v5 and microphone input
 ruled out 2026-11-22, D553, D554; the lexicon API moved into v3.4 2026-11-22, D555; a lexicon
-backend noted as a direction 2026-11-22, D561; v3.4 released as 3.4.0 2026-11-24, D578, D579)
+backend noted as a direction 2026-11-22, D561; v3.4 released as 3.4.0 2026-11-24, D578, D579;
+this app paused after v4.x, v5 and later moved to the game, three repositories, 2026-12-04, D637)
 
 This is an ordered timeline with no dates. Each version's scope lives in its folder under
 [versions/](versions/README.md). The principles every version follows are in the
@@ -38,15 +39,13 @@ The old stages 2 ("Minimal MIDI Integration") and 3 ("MIDI-Seeded Continuation")
 MIDI-seeded continuation moves to v3. The previous roadmap, which `docs/release/` cites by section,
 is archived verbatim as [2026-09-25-roadmap-pre-vision.md](archive/2026-09-25-personas-and-vision/roadmap-pre-vision.md).
 
-> **Note (2026-11-22, D551–D555): the owner's direction for this app's horizon.** The endgame's
-> game is a separate app, and the owner favours a three-way split: a library (the generation
-> core), this app and the game (D551). He expects v4.0, with "basic accompaniments", to be this
-> app's last update most probably, perhaps in a repository of its own (D552). v4.0 is Tone.js and
-> accompaniment with roles; v4's other items moved to v5 (D553); microphone input is out in any
-> version (D554); the lexicon API is v3.4's (D555). v5+ will probably move to the game's app, to
-> be reviewed later (D553, a direction): where each item after v4 goes, and the split's form, is
-> [O314](open-questions.md#after-v34-the-split-and-this-apps-horizon-o313); the v5+ section and
-> the candidates below stand as written until it is answered.
+> **Note (2026-12-04, D637): this app's horizon.** The endgame's game is a separate app, split
+> three ways: a library (the generation core), this app and the game (D551), in three
+> repositories (D637). This app's development pauses after v4.x "for some time"; v5 and every
+> later version go to the game, in its own repository (D637). v4.0 is accompaniment with roles
+> (D553); microphone input is out in any version (D554); the lexicon API is v3.4's (D555). The
+> split is enacted by the [split plan](versions/split/split-plan.md). The v5+ section and the
+> candidates below are recorded as they stood; they are the game's backlog, specced there.
 
 ## Timeline
 
@@ -156,7 +155,7 @@ record is archived at [archive/v2/](archive/v2/README.md).
 - **Headline scope** (v4.0, D553): side instruments that highlight, contrast with and respond to
   the player's line, sounded through a software sound library (Tone.js, settled by a spike). The
   whole-file seed, the rhythm ratios and editor and the wider rhythm mutations moved to v5
-  (D553). Most probably this app's last update (D552, a direction).
+  (D553). This app's last version line: its development pauses after v4.x (D637).
 - **Depends on:** v2's backing and audio timing.
 - **Folder:** [versions/v4](versions/v4/README.md).
 
@@ -247,8 +246,7 @@ record is archived at [archive/v2/](archive/v2/README.md).
   selection as a seed (not a DAW); a staff-only session view, hiding everything but the staff and
   Stop while a session runs (v5, D133); and, moved from v4 (D553), the whole-file seed, the
   rhythm ratios and editor, and the wider rhythm mutations. Microphone input is out in any
-  version (D554). Will probably move to the game's app, to be reviewed later (D553, a direction;
-  O314).
+  version (D554). Goes to the game, built in its own repository, not here (D637).
 - **Depends on:** v3's persistence and its continuation from outside material.
 - **Folder:** [versions/v5-plus](versions/v5-plus/README.md).
 
@@ -286,8 +284,8 @@ record is archived at [archive/v2/](archive/v2/README.md).
   Caveat: supporting Safari does not bring MIDI controllers to the iPad. iPad browsers run on
   WebKit, which has no Web MIDI, so Safari support would give an iPad player the app without a
   controller. A controller becomes usable on an iPad only if Apple ships Web MIDI in WebKit; the
-  microphone input once planned for v5+ is out in any version (D554). With v4.0 most probably
-  this app's last update (D552), where the widening goes is part of O314.
+  microphone input once planned for v5+ is out in any version (D554). With this app paused after
+  v4.x (D637), the widening is carried to the game as a candidate, for its own browser scope.
 
 ## Candidates (not committed)
 

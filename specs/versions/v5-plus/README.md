@@ -4,10 +4,9 @@ Status: direction (2026-09-25). These are far placements: "maybe v5 material", a
 "v5 or 8". A cross-device review candidate was added 2026-09-28 (D128), placed no earlier than
 v6. A staff-only session view was placed in v5 2026-09-28 (D133). On 2026-11-22 v4's items other
 than Tone.js and accompaniment with roles moved here (D553), microphone input was ruled out in any
-version (D554), and the lexicon API moved to v3.4 (D555). The owner expects v5+ to move to the
-game's app most probably: "Note that v5+ will probably be moved to the game app instead of here,
-we will have to review this later" (D553, a direction, not ruled;
-[O314](../../open-questions.md#after-v34-the-split-and-this-apps-horizon-o313)).
+version (D554), and the lexicon API moved to v3.4 (D555). On 2026-12-04 v5 and every later
+version went to the game (D637): this folder is the record the game's spec tree is seeded from
+([split plan](../split/split-plan.md)), not a plan for this app.
 
 ## Settled direction
 

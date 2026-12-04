@@ -1,6 +1,6 @@
 # Open Questions
 
-Status: draft v0.104
+Status: draft v0.105 (O314 closed by D637, 2026-12-04)
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -43,12 +43,12 @@ notes) in
 [archive/v3/open-questions-history-v3.4.md](archive/v3/open-questions-history-v3.4.md); each
 archive's README says where each answer now lives.
 
-Open on 2026-12-01: O48 and O49 (later and governance), O100–O102 (v5 rhythm ratios and editor),
+Open on 2026-12-04: O48 and O49 (later and governance), O100–O102 (v5 rhythm ratios and editor),
 O115 and O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later),
 O183 (the warm worker lost when pre-generation is cancelled), O190 (a newer version's database
-whose read-only reopening fails), O313, O314 and O316 (the three-way split,
-this app's horizon and a lexicon backend,
-D551–D553, D561), and O267,
+whose read-only reopening fails), O313 and O316 (the game's personas and vision, and a lexicon
+backend, D551, D561; O314, this app's horizon, closed with D637), O326–O331 (the repository
+split's rulings, D637), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
 D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and
@@ -217,7 +217,9 @@ name so its links hold.
 
 Opened 2026-11-22 by `spec-writer` with the owner's three-way split (D551), his v4.0 horizon for
 this app (D552, D553) and a lexicon backend some day (D561). None blocks v3.4's lexicon page or
-the structural review's analysis.
+the structural review's analysis. O314, this app's horizon and the split's form, closed on
+2026-12-04 with D637 (this app pauses after v4.x, v5 and later go to the game, three
+repositories).
 
 - **O313 - The personas and vision once the game is a separate app** _(D551;
   [personas](personas.md), [far vision](vision/far-vision.md), [endgame](vision/endgame.md))_:
@@ -226,36 +228,9 @@ the structural review's analysis.
   Out of date once the split is built: P1's "a player in the game-player sense" (an attitude for
   now, game mechanics in the far future) and finding F3; the far vision's "'Game player' is an
   attitude first" and its endgame horizon; the endgame document's framing of the game as this app
-  dressed as a game. Proposed: revise them when the game is first specced (or when O314 (a) is
-  settled, whichever comes first), not now; the structural review needs none of it
+  dressed as a game. Proposed: revise them when the game is first specced, in the game's own spec
+  tree (D637; [split plan](versions/split/split-plan.md), chunk 8), not now; the structural review needs none of it
   ([structural review, Q4](versions/v3/structural-review.md#q4-should-the-app-split-into-several-libraries-or-packages)).
-- **O314 - What the v4.0 horizon leaves to settle** _(D552; [roadmap](roadmap.md),
-  [versions](versions/README.md))_: the owner: "the last update for this app will most probably be
-  v4.0 with basic accompaniments (if i remember well). We may need to create new repo to enforce
-  this." A direction, not a ruling. (b), what v4 keeps, is answered: v4.0 is Tone.js and
-  accompaniment with roles, and its other items move to v5 (D553); microphone input is out of
-  scope in any version (D554); the lexicon API is v3.4's (D555). Still open:
-  (a) **This app's scope after v4.0:** the owner: "Note that v5+ will probably be moved to the
-  game app instead of here, we will have to review this later" (a direction, D553). What becomes
-  of each item placed after v4: v5's library and snippet seeds, the staff-only session view, and
-  the items moved from v4 (rhythm ratios and the rhythm editor with O100–O102, wider rhythm
-  mutations, the whole-file seed); cross-device review (no earlier than v6); style packs; v3.x's
-  learning from positive signals; the Firefox and Safari widening: to the game, to the library,
-  stay here, or drop? Noted for the game (D590): instrument and sound selection, locked in v4.0,
-  which the owner expects to be a highly important game feature. (c) **The split's form:** the owner leans to separate repositories (a
-  library repository, this app's, the game's) rather than one repository with enforced
-  boundaries; the structural review's Q4 weighs both, with what separate repositories alone cost
-  (ATD across repositories, versioning and publishing the library, CI, the VPS deploy, agents
-  working across repositories). The driver's D573 (2026-11-23, under D556) gives (c) its form from
-  the review's Q4: folders with enforced boundaries in one package now; at game start, a new
-  repository holding the library and the game as npm workspaces, with its own ATD record
-  ([report §5](versions/v3/structural-review-report.md#5-q4-the-split)). That form is cheap only
-  if this app stops at v4.0, so it does not decide (a). **Risk carried to (a):** if this app must
-  keep receiving library changes, it consumes the library as a versioned package (`tsc` output,
-  semver tags), and the ATD record needs a re-cut: 79–122 two-sided atoms split, 62–84 parents
-  re-rooted, a MAJOR CONTRACT bump, and new IDs for the split halves, in tension with D557
-  (review evidence D §3.3). Escalate it when (a) is ruled, not before. Proposed: (a) when the
-  owner reviews v5+ ("we will have to review this later"), at the latest before v4's master spec.
 - **O316 - The lexicon backend: when, in which repository, and the browser-only rule** _(D561;
   [lexicon page §9](versions/v3/lexicon-page.md#9-step-two-the-lexicon-api-d555))_: the owner:
   "we will need to have a backend at some point anyway"; "currently, the backend is only for
@@ -268,6 +243,23 @@ the structural review's analysis.
   first network request; whether the app keeps working offline with its built-in copy; the
   privacy notice's wording (no user data, but a request the VPS sees). No rule changes before
   then.
+
+## The repository split (O326+)
+
+Opened 2026-12-04 by `spec-writer` with the [split plan](versions/split/split-plan.md#gates)
+(D637); to rule before its wave 1 (2026-12-05). Each has a recommended default in the plan's gates
+table; "defaults" rules all six.
+
+- **O326 - Repository and package names** _(gate N)_: keep `infinite-flow-lib` and
+  `infinite-flow-game`, package `infinite-flow-lib`?
+- **O327 - The library's history** _(gate H)_: kept with `git filter-repo` from `v4.1.0`, app tags
+  dropped, or a fresh one-commit copy?
+- **O328 - How the game consumes the library** _(gate C)_: a git-tag dependency over SSH, GitHub
+  Packages, or a local link?
+- **O329 - What beyond the enforced library set moves** _(gate V)_: `src/notation/` (VexFlow) and
+  `src/session/` into the library, or neither?
+- **O330 - What of the lexicon and the music reference the game may use** _(gate X)_.
+- **O331 - The private repositories' licences** _(gate L)_.
 
 ## v4.0 accompaniment with roles (O317+)
 

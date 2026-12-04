@@ -39,9 +39,8 @@ The v3.4 structural review asked whether this list is still right and which item
   (D551), and v4.0 is most probably this app's last update (D552), holding Tone.js and
   accompaniment with roles only (D553). So:
   - the endgame rows are **the game's**, built on the library, and wait for game start;
-  - the whole-file seed and library snippets are **v5's**, and wait on
-    [O314](../open-questions.md#after-v34-the-split-and-this-apps-horizon-o313) (a), which may move
-    them to the game; their analysis stays here, unrevised, until then;
+  - the whole-file seed and library snippets are **v5's**, and v5 is the game's since D637; their
+    analysis stays here, unrevised, as input to the game's spec tree;
   - for this app, one capability is left: **v4.0's accompaniment with roles**, on K, B, A and D.
 - **One foundation was missing: the library line** (O below). It is built and enforced since v3.4.
 - **The one urgent item is K, the multi-voice representation**, for v4.0. The player plays the lead
@@ -50,8 +49,8 @@ The v3.4 structural review asked whether this list is still right and which item
 
 ## 1. Dependency map
 
-Placement since 2026-11-24: **built** (with the version), **v4.0**, **v5** (D553; may move to the
-game, O314 (a)), **game** (D551; was "endgame"), **out**, or **dropped**.
+Placement since 2026-11-24: **built** (with the version), **v4.0**, **v5** (D553; the game's since
+D637), **game** (D551; was "endgame"), **out**, or **dropped**.
 
 | Capability                                                                                                 | Placement           | Depends on foundations                                | State on 2026-11-24                                                                                 |
 | ---------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -72,7 +71,7 @@ game, O314 (a)), **game** (D551; was "endgame"), **out**, or **dropped**.
 | Earlier-session review                                                                                     | Built, v3.0         | E, F, N                                               | Built: kept sessions                                                                                |
 | Accompaniment with roles (D70)                                                                             | **v4.0** (D553)     | K, B, A, D                                            | B, A (minimal) and D built; K is the gap (§2 K)                                                     |
 | Whole-file seed import (D65)                                                                               | v5 (D553)           | G (import), A, M                                      | No: 4/4-only meter, sixteenth-grid-only time policy                                                 |
-| Library, snippet as seed (D65, D68)                                                                        | v5+ (O314 (a))      | G, F, A, E                                            | No                                                                                                  |
+| Library, snippet as seed (D65, D68)                                                                        | v5+ (game, D637)    | G, F, A, E                                            | No                                                                                                  |
 | Microphone input (D55; out of scope in any version, D554)                                                  | Out                 | C generalized to an input-source port, H (input kind) | No                                                                                                  |
 | Character presets: scale restriction, banned pitches, ornament preferences, gimmicks, register personality | Game (D551)         | I, J, M, A, O                                         | Partly: presets of generation settings (v3.1), capability flags                                     |
 | Multiple system voices                                                                                     | Game (D551)         | K, B, O                                               | v4.0's K is the first step, in this app                                                             |
@@ -280,7 +279,7 @@ notes and a schema version.
 
 **Status (2026-11-24).** Export is built (v2; the played-notes file since D129). v4.0 widens it:
 each system voice needs a place in the exports (§2 K). Import is v5's (the whole-file seed, D553)
-and waits on O314 (a); O48 stays open with it.
+and goes to the game with v5 (D637); O48 stays open with it.
 
 **What it is.**
 
@@ -606,7 +605,7 @@ re-placed below.
 - **Game, not before game start:** I beyond capability flags (characters), J (ornament symbols),
   K beyond v4.0 (voices that trade turns), M's short phrases, L's display-effect half, A's
   exchange form. All of them sit on the library line (O).
-- **v5, waiting on O314 (a):** G's import half, A's full form for a file, M's other meters and
+- **v5, the game's since D637:** G's import half, A's full form for a file, M's other meters and
   tuplets (O48).
 - **Out:** the input kind on templates (D554).
 
