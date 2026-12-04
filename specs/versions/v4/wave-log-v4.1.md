@@ -360,3 +360,40 @@ last.
   build needs GitHub access (pkg-oss clone, ngx_brotli download) and takes longer; with digests
   pinned, `--pull` no longer brings nginx/OpenSSL fixes — each needs both digests bumped (cve-watch
   will flag them). Figures: see the wave entry. Every wave 3 chunk merged; gate next.
+- 2026-12-04: **wave 3 gate passed** at d0872b9f (armenelos, 08:47–09:25; 1-min load 1.48 at the
+  start, then ~12 from the tests). Three runs, every step rc 0; **M8: 0 failed, 0 flaky**, no
+  `ERR_NETWORK_CHANGED`, no harness open past its bound; unit 10,822 (711 files), 177 / 183 / 185
+  s; harness builds 2; lanes 481 / 486 / 472 s; whole run **739 / 752 / 738 s**; e2e 824 + 1
+  skipped, pregeneration 778 + 1, a11y 90, notation 122 + 4 (calibration) in every run; watched
+  specs clean (notation first time; Jam in the pregeneration lane 106; storage and outdated-tab
+  336). **M1 337,933 B** (M0 401,018: −63,085 B; wave 3's −40,000 B target met). **M2 409,791 /
+  162,480 gz / 144,676 br** (engraver 343,679 + academico 22,704 + notation-music 43,408; M0
+  392,902 gz: −230 kB, the plan's −200 to −225 kB met). **M3 70 files, 1,824,716 / 655,517 gz /
+  581,564 br** (M0 887,265 gz: −232 kB); `dist` holds 65 `.br` and 65 `.gz` copies, none in the
+  precache. M7 by chunk 11 (start-up −13.4%). Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w3gate/figures.md (volatile).
+- 2026-12-04: **wave 3 sync**: `documentalist` cd15c262: captures `module_notation_font_loading`
+  0.2 (VexFlow 5.0 only, per D635), `module_database_upgrade_step_loading` 0.2 and
+  `module_jam_host_seam` DRAFT→REVIEW; chunk 9's Revisions (`module_kept_session_codec` 0.11
+  STABLE, `module_on_device_database` 0.9 STABLE, `module_kept_session_upgrade_step` 0.5 STABLE,
+  `module_kept_session_jam_upgrade_step` 0.5, `module_presets_and_kept_sessions_upgrade_step` 0.3;
+  `module_settings_upgrade_step` unchanged; no CONTRACT bump); chunk 10's wording
+  (`module_saved_data_loader` 0.11 STABLE, `module_workspace_mode` 0.5, `module_kept_doodle` 0.3,
+  `module_jam_session_end` 0.5, `module_jam_idle_notes` 0.7, `module_jam_code_boundary` 0.5); no
+  drift; `atd check` 14/14. **Owner's word** (2026-12-04, "yes, update the stable atom for the
+  rename"): `module_generation_worker_cancellation` 0.3 STABLE names `GenerationReplyOutcome`
+  (c7a92a13). **Owner to confirm:** STABLE `module_on_device_database`'s EXPECTATION no longer says
+  a fresh install goes "through steps 1 to 5 in order" (same result; chunk 9's approved
+  Revisions). `ux-writer` 62e92342 (ux D513): `--font-music` now `'Infinite Flow Music', 'Noto
+  Music', serif`; a check (driver-dispatched) found both fonts registered in `document.fonts`
+  (VexFlow's `Font.load` adds them), `.check-note` is VexFlow SVG naming its own font (U+E050,
+  U+E0A2 in the list), `.chord-symbol` is dead CSS (only the v1 mockup uses it); check-note
+  screenshots main vs wave byte-identical; notation 122, check-note specs 24 passed. Security:
+  chunk 11's post-change check covers the only dependency change merged (8b parked). `doc-ids
+  compare`: 0 collisions.
+- 2026-12-04: **wave 3 merged into main** (owner's standing word; not pushed). Wave figures: 28
+  agents, 847 tool calls, 85.9M tokens in / 530k out, max context 266k (the driver), $42.55 at
+  API prices; by chunk 8 $14.12 (two owners), 9 $4.54, 10 $9.60, 11 $3.01, outside chunks $11.28;
+  no agent over 300k. Rulings: D635 (owner). Gates: JD, NB done; SEC done for 1 and 11; DEP open
+  (the owner's deploy; notes in chunk 11's entry). Open: the STABLE database atom confirmation;
+  ISS-022; branch `v4.1-c8b-vexflow-5.11` kept (local). Next: wave 4 (chunks 12a–c, 13, 14).
