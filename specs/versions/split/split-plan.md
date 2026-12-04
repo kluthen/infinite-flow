@@ -335,10 +335,11 @@ far vision. Three roadmap candidates (D217, D210, D540) left here pending the ow
 
 ### Chunk 5 — Library: the invariants and the cross-repository corpus check
 
-Status: planned
+Status: merged (w2, library split-w2 52af6e1f)
 Wave: 2
 Depends on: 3
 Architecture capture: none
+Record: 2fd40c9a, merged 52af6e1f (library); no deviation.
 
 - Goal: the library proves it replays every seed and key exactly as this app does.
 - Scope: invariant 3 (fixture-hash comparison script against this app at `v4.1.0`, part of

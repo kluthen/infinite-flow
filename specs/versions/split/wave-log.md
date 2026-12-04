@@ -102,3 +102,13 @@ Driver's execution record for [the split plan](split-plan.md).
   weekend; no app chunk). Chunk 6's capture (library VISION and CONTRACT) is chunk 6's own work;
   chunk 7's (the game's worker over `infinite-flow-lib/worker`) is fixed by the plan.
 - Order: 5, 6, 7 (κ = 1).
+- Chunk 5 merged into the library's `split-w2` 52af6e1f (2fd40c9a): `check:corpus-parity` (last
+  step of `quality`) compares 43 fixture and golden files by blob id with the app at `v4.1.0`:
+  all identical; skips with a notice when the app checkout or tag is absent, fails if the tag
+  moved off a84238f9; the four corpora must be among those compared. `tests/unit/invariants.spec.ts`
+  pins the four domain constants, the three tie templates (through the keys they produce) and
+  `ifk1.`–`ifk5.`; failure shown by temporary edits. Corpora, cold-generation, MIDI and MusicXML
+  goldens pass (14 files, 430 tests). Library quality green, 200 files, 4168 tests, 114 s.
+  - Note for later: the exact match means any legitimate edit to those 43 files (a MAJOR library
+    change) must also change the parity check; to settle when the library first changes a
+    phrase.
