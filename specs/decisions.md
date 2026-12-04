@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.159
+Status: draft v2.160
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -521,3 +521,10 @@ archive notice lists.
   branch `v4.1-c8b-vexflow-5.11`. Now in:
   [build plan v4.1 chunk 8](versions/v4/build-plan-v4.1.md#chunk-8--notation-fonts-as-files),
   [gates](versions/v4/build-plan-v4.1.md#gates), [v4.1 master spec](versions/v4/master-spec-v4.1.md#2-behaviour-kept).
+- **D636 (2026-12-04, the owner, asked by the driver): "tag both".** `v4.1.0` is tagged on `main`
+  at a84238f9 and `v4.0.0` on branch `release-v4.0` at 5a674cb4 (`package.json` 4.0.0 there, no
+  other change), both pushed. `v4.0.0` marks v4.0 as it stood: its wave 5 (chunk 11b), gates HT,
+  L1, M5 and P5 and its release gate (final release notes, release sync) were not run; they stay
+  open on `release-v4.0`, as a later v4.0.x or folded into later work, to settle with the owner.
+  v4.0's plan there is not updated yet. Now in:
+  [build plan v4.1 gates](versions/v4/build-plan-v4.1.md#gates), DEP still open.

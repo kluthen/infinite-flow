@@ -521,3 +521,8 @@ last.
   v4.1: v4.0's release-sync promotions (47 `release-v4.0` atoms still DRAFT or REVIEW) wait for
   v4.0's own release. Merged into main (owner's standing word); push, tag (order with v4.0.0),
   deploy (DEP) and archive wait for the owner.
+- 2026-12-04: **tags** on the owner's "tag both" (spec D636): `v4.1.0` on `main` at a84238f9;
+  `v4.0.0` on branch `release-v4.0` at 5a674cb4 (`package.json` 4.0.0 there, no other change),
+  marking v4.0 as it stood, its wave 5 (chunk 11b), gates HT, L1, M5, P5 and release gate not
+  run; both pushed with `main` and `release-v4.0`. Open: DEP (the owner's deploy); v4.0's open
+  work stays on `release-v4.0`. Archive next.

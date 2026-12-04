@@ -1,6 +1,8 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v7 (2026-12-04): wave 4's preflight (df0a16a4) names chunks 12 and 13's capture
+Status: released, v8 (2026-12-04): tagged `v4.1.0` on `main` at a84238f9, on the owner's "tag
+both", `v4.0.0` tagged on branch `release-v4.0` at 5a674cb4 (spec D636); gate DEP, the owner's
+deploy, is the one gate still open. v7 (2026-12-04): wave 4's preflight (df0a16a4) names chunks 12 and 13's capture
 atoms and their open points, corrects chunk 12's counts, completes chunks 12–14's atoms, chunk 13's
 files and chunks 12 and 14's revisions (chunk 14's from spec D627, D630). v6 (2026-12-04): chunk 8 is 8a only, VexFlow staying at 5.0; 8b parked, gate NB
 done, SEC's 8b part not needed (spec D635). v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
@@ -54,6 +56,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | done (2026-12-04, drift; preflight 178d711d) |
 | PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
+| TAG | `v4.1.0` tagged, ordered with `v4.0.0` | the owner | DEP | done (2026-12-04: `v4.1.0` on `main` a84238f9, `v4.0.0` on `release-v4.0` 5a674cb4, both pushed; spec D636) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
 
 ## Waves
@@ -708,3 +711,7 @@ evidence, and a figures table M1 to M8 against M0; `npm run quality` on an idle 
 `npm run lint:links`; the release sync; `package.json` at 4.1.0; the tag only on the owner's go.
 Gate PB is cleared by then. Deploying is gate DEP, on the owner's go. After the tag, `spec-writer`
 archives v4.1's working records.
+
+**State (2026-12-04):** release notes, `npm run quality`, `lint:links`, the release sync and
+`package.json` 4.1.0 done (wave log, Release); tagged `v4.1.0` on `main` a84238f9 (spec D636);
+DEP open.
