@@ -663,7 +663,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** four to the floor
 - **popup:** A drum pattern with the bass drum on every beat of a 4/4 bar: the steady thump of disco and house music.
 - **definition:** Four on the floor is a drum pattern in which the bass drum (kick) plays on all four beats of a 4/4 bar, usually with a hi-hat on the offbeats between them and a snare or hand-clap on beats 2 and 4. It became widespread with disco in the 1970s and is the basis of house and techno. The even pulse makes the beat very easy to follow.
-- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, needed by the house and techno entries.
+- **in_infinite_flow:** Not built; style atlas research: the house and techno entries need it. The Drums switch (since v4.0) plays one fixed groove instead, with the kick drum on beats 1 and 3 only.
 - **related:** `beat`, `backbeat`, `offbeat`, `groove`
 - **sources:** S355, S353, docs/music/styles/popular-electronic-game.md
 
@@ -763,7 +763,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** one-drop rhythm
 - **popup:** A reggae drum pattern that leaves beat 1 empty and lands the bass drum and snare together on beat 3.
 - **definition:** The one drop is the classic reggae drum pattern. The drummer leaves the first beat of the bar empty and plays the bass drum together with a rim-shot or snare on beat 3, with the hi-hat keeping steady eighths or a light shuffle. The empty downbeat and heavy third beat give reggae its laid-back, half-time feel. Variants called rockers and steppers add the bass drum on other beats.
-- **in_infinite_flow:** Not built; style atlas research: it would be a drum pattern for v4's planned drums, together with the offbeat skank.
+- **in_infinite_flow:** Not built; style atlas research: it would go with the offbeat skank. The Drums switch (since v4.0) plays one fixed groove instead, with the kick drum on beats 1 and 3 and the snare drum on 2 and 4.
 - **related:** `backbeat`, `downbeat`, `groove`, `skank`
 - **sources:** S351, S350, docs/music/styles/popular-electronic-game.md
 
@@ -1453,7 +1453,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** altered dominant, altered extension, alt chord
 - **popup:** A jazz chord, usually a dominant seventh, with its fifth or ninth pushed up or down a half step for extra bite, as in G7♭9.
 - **definition:** An altered chord changes one or more of a chord's notes by a half step away from where the scale puts them. Most often it is a dominant seventh whose fifth or ninth is raised or lowered: G7♭9, G7♯9, G7♯5, G7♯11. The altered notes come from outside the key, so they add tension and colour just before the chord resolves. "G7alt" asks the player to alter freely. Altered dominants are a staple of bebop and later jazz.
-- **in_infinite_flow:** Not used. Every chord is built from the selected collection, and v3.3's chord research proposes keeping it that way; altered dominants were deferred in v1.
+- **in_infinite_flow:** Not used. Every chord, triad or seventh chord, is built from the selected collection, so no chord ever carries an altered note.
 - **related:** `dominant-seventh-chord`, `chord-extension`, `extended-chord`, `chromatic`, `chord-symbol`
 - **sources:** S417, S428, S103
 
@@ -1473,7 +1473,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** avoid tone, unavailable tension
 - **popup:** A scale note that clashes when held against a chord, usually because it sits a half step above one of the chord's notes, like F over C major.
 - **definition:** In jazz teaching, an avoid note is a note of a chord's scale that sounds harsh when sustained against that chord. The usual test: a note a half step above a chord note clashes (it forms a minor ninth), while a note a whole step above fits. Over a C major chord, F is the classic avoid note, a half step above E. The note is not forbidden: played briefly in passing, it is fine. Writers disagree on some cases, such as the sixth over a Dorian minor chord.
-- **in_infinite_flow:** Not used today, because the app's chords are triads. The v3.3 research marks the avoid notes of each diatonic seventh chord.
+- **in_infinite_flow:** Not used: the app never marks avoid notes and does not steer its melodies around them, even when the Seventh chords level is above Off.
 - **related:** `chord-extension`, `chord-scale`, `non-chord-tone`, `half-step`, `interval`
 - **sources:** S442, S445, S439
 
@@ -1493,7 +1493,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** Three or more different notes sounding together, like C, E and G played at once.
 - **definition:** A chord is a group of different pitches heard together as one unit of harmony, usually at least three. Most chords in Western music are built by stacking thirds: C-E-G is a C major chord. A chord can also be heard when its notes are spread out one after another, as an arpeggio. The series of chords in a piece is its chord progression.
-- **in_infinite_flow:** The app uses only triads built from the chosen collection, always in root position: no seventh chords and no inversions. Chords appear as chord symbols, not written out as notes.
+- **in_infinite_flow:** The app's chords are built from the chosen collection, always in root position, with no inversions: triads, or seventh chords when the Seventh chords level is above Off (it is Off at first). Chords appear as chord symbols, not written out as notes.
 - **related:** `triad`, `seventh-chord`, `chord-symbol`, `chord-progression`, `arpeggio`, `harmony`
 - **sources:** S14, S15
 
@@ -1503,7 +1503,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extension, tension, upper extension, available tension
 - **popup:** An extra note stacked above a chord's seventh, such as the 9th, 11th or 13th, that adds colour.
 - **definition:** A chord extension is a note added above the seventh when thirds keep being stacked: the ninth, the eleventh and the thirteenth. Over C7 (C–E–G–B♭) the ninth is D, the eleventh F and the thirteenth A, each named by its distance above the root. Extensions are major or perfect unless the symbol says otherwise (C7♭9), and a symbol with an extension implies the notes below it. Jazz players also call them tensions, and sort them into available ones and avoid notes.
-- **in_infinite_flow:** Not used: the app's chords are triads, and v3.3 (planned, not built) starts with seventh chords. The notes that would be extensions are today ordinary scale notes outside the chord.
+- **in_infinite_flow:** Not used: the app never builds a chord past its seventh. When the Seventh chords level is above Off a chord may add its seventh, but a ninth, eleventh or thirteenth is never a chord tone; those notes stay ordinary scale notes outside the chord.
 - **related:** `extended-chord`, `seventh-chord`, `avoid-note`, `chord-symbol`, `altered-chord`
 - **sources:** S417, S425, S437
 
@@ -1583,7 +1583,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** in the key
 - **popup:** Using only the notes of the current key or scale, with no outside notes.
 - **definition:** Diatonic means belonging to the current key or scale. A diatonic scale has seven notes, five whole steps and two half steps, with the two half steps spaced as far apart as possible; the major scale, the natural minor scale and the seven modes are all diatonic. A diatonic chord uses only notes of the key: in C major these are C, Dm, Em, F, G, Am and Bdim.
-- **in_infinite_flow:** All the app's chords are diatonic triads of the chosen collection. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset.
+- **in_infinite_flow:** All the app's chords are diatonic to the chosen collection: its triads, and its seventh chords when the Seventh chords level is above Off. No chord is borrowed from outside it. A melody is entirely diatonic while both chromatic figures are Off, as in Neutral; that is only a preset's levels, since a player may turn chromatic figures on from any preset.
 - **related:** `chromatic`, `scale`, `mode`, `triad`, `key`
 - **sources:** S14
 
@@ -1593,7 +1593,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** dim7, fully diminished seventh chord, °7
 - **popup:** A tense four-note chord made of three stacked minor thirds, such as B, D, F, A-flat (Bdim7).
 - **definition:** A diminished seventh chord stacks three minor thirds: B–D–F–A♭ is Bdim7, also written B°7. All its notes are the same distance apart, so it sounds equally tense from any of them. It is the seventh chord on the leading tone of harmonic minor, and composers borrow it into major keys. It is not found in the major scale or in its modes, where the chord on the seventh degree is half-diminished instead.
-- **in_infinite_flow:** Never occurs: none of the app's seven collections contains it. The app's diminished chords are triads ("Bdim").
+- **in_infinite_flow:** Never occurs: none of the app's collections contains it. The app's diminished chord is a triad ("Bdim"), which becomes a half-diminished seventh chord ("Bm7♭5") when the Seventh chords level writes it as a seventh chord.
 - **related:** `half-diminished-seventh-chord`, `seventh-chord`, `harmonic-minor`, `chord-quality`
 - **sources:** S432, S416
 
@@ -1633,7 +1633,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** extended harmony, ninth chord, eleventh chord, thirteenth chord
 - **popup:** A chord built past the seventh: a ninth, eleventh or thirteenth chord, typical of jazz.
 - **definition:** An extended chord keeps stacking thirds beyond the seventh, giving ninth, eleventh and thirteenth chords. C9 is C–E–G–B♭–D. A thirteenth chord contains all seven notes of a scale, so players leave some out, usually the fifth and often the eleventh. Before the 20th century these chords were mostly dominant chords whose top notes acted as clashes that resolved; in jazz they are everyday colours.
-- **in_infinite_flow:** Not used. v3.3 (planned, not built) may allow seventh chords first; extended chords would come later, behind their own flag.
+- **in_infinite_flow:** Not used: the app's chords are triads, or seventh chords when the Seventh chords level is above Off, and never go past the seventh. No ninth, eleventh or thirteenth chord is ever written.
 - **related:** `chord-extension`, `seventh-chord`, `chord`, `altered-chord`
 - **sources:** S437, S417, S425
 
@@ -1913,7 +1913,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** The basic three-note chord: a note plus the notes a third and a fifth above it, like C, E, G.
 - **definition:** A triad is a three-note chord made by stacking two thirds: a root, a third above it, and a fifth above the root. C-E-G is the C major triad. Triads come in four qualities: major, minor, diminished and augmented. Building a triad on each note of a major scale gives its seven diatonic triads; in C major, C, Dm, Em, F, G, Am and Bdim.
-- **in_infinite_flow:** Triads are the app's only chords. Each is built from every other note of the chosen collection, starting on its root, so its quality always comes from the collection.
+- **in_infinite_flow:** Triads are the app's chords while the Seventh chords level is Off, as it is at first; above Off, some chords become seventh chords, each built on its triad. Each triad is built from every other note of the chosen collection, starting on its root, so its quality always comes from the collection.
 - **related:** `chord`, `root`, `chord-quality`, `seventh-chord`, `diatonic`
 - **sources:** S14, S15
 
@@ -1943,7 +1943,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** blues progression, 12-bar blues
 - **popup:** The standard chord pattern of the blues: twelve measures built from three chords, I, IV and V.
 - **definition:** The twelve-bar blues is a chord pattern that repeats every twelve measures. In its basic form it stays on I for four measures, moves to IV for two, back to I for two, then V, IV and I. The chords are usually seventh chords. Its melody often follows an AAB shape: a line, the same line again, then an answer.
-- **in_infinite_flow:** Not possible. Every phrase is four measures, chords are triads, and degree 5 only appears at the end of a phrase.
+- **in_infinite_flow:** Not possible. Every phrase is four measures; every chord stays inside the chosen collection, so the blues' three dominant seventh chords never all appear; and degree 5 only appears at the end of a phrase.
 - **related:** `chord-progression`, `seventh-chord`, `blue-note`, `call-and-response`, `blues-scale`
 - **sources:** S101, docs/music/harmony-planner-policy.md
 
@@ -2025,7 +2025,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** bebop dominant scale
 - **popup:** A jazz scale with one extra in-between note added, so that chord notes fall on the beats when you play even eighth notes.
 - **definition:** A bebop scale is a seven-note scale with one extra chromatic note, making eight. With eight notes, a line of eighth notes that starts on a chord note on the beat keeps landing chord notes on the beats. The best-known form, for dominant seventh chords, is Mixolydian plus the major seventh: over G7, G, F-sharp, F, E, D, C, B, A, with F-sharp as the added note.
-- **in_infinite_flow:** Not used as a scale. The Jazz preset can produce its passing note by chance, as a chromatic approach. The app's chords are triads, while bebop lines usually target seventh chords.
+- **in_infinite_flow:** Not used as a scale. The Jazz preset can produce its passing note by chance, as a chromatic approach. Bebop lines usually target seventh chords, which the app writes only when the Seventh chords level is above Off; it is Off in every built-in preset, Bebop and Jazz included.
 - **related:** `scale`, `mixolydian`, `chromatic`, `passing-tone`, `eighth-note`
 - **sources:** S9
 
@@ -2357,7 +2357,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** none
 - **popup:** A hip-hop drum style with a hard kick ("boom") and a sharp snare ("bap") on beats 2 and 4, over a sampled loop.
 - **definition:** Boom bap is a style of hip-hop production named after its drum sound: a heavy kick drum ("boom") and a cracking snare on beats 2 and 4 ("bap"). Producers built beats from short loops sampled from vinyl records, with the drum machine's swing nudging off-beats late. It defined East Coast hip-hop of the late 1980s and 1990s.
-- **in_infinite_flow:** Not built; style atlas research: without drums and samples a melodic line gives only a hint of it; the style lives in v4's planned drums.
+- **in_infinite_flow:** Not built; style atlas research: without samples a melodic line gives only a hint of it. The Drums switch (since v4.0) plays one fixed, straight groove, not a boom-bap beat.
 - **related:** `backbeat`, `groove`, `swing`
 - **sources:** S352, docs/music/styles/popular-electronic-game.md
 
@@ -2561,7 +2561,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** arranging, chart
 - **popup:** A version of a piece prepared for particular players: who plays what, and what is added or changed.
 - **definition:** An arrangement takes an existing tune and prepares it for a group of players. The arranger may change the chords, add an introduction or an ending, and decide which instrument plays the melody, which ones accompany it, and how. Orchestration is the narrower part of that job: choosing the instrument for each note. Jazz bands also play head arrangements, worked out by ear in rehearsal rather than written down.
-- **in_infinite_flow:** The generator already writes a melody with its chords for each phrase, like a lead sheet. v4's accompaniment would arrange that phrase for a few side instruments (planned, not built).
+- **in_infinite_flow:** The generator writes a melody with its chords for each phrase, like a lead sheet. The backing and, since v4.0, four switchable parts (Thirds, Counter-melody, Fills and Drums) arrange it around the phrase as written, never the notes you play.
 - **related:** `accompaniment`, `lead-sheet`, `accompaniment-role`, `head`, `texture`
 - **sources:** S120, S121, S122
 
@@ -2661,7 +2661,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** layer, novelty layer
 - **popup:** A way to describe a pop arrangement by the job each part does: beat, bass, chords filling the middle, and melody.
 - **definition:** In pop music, parts are often described by their job rather than their instrument. The usual layers are the beat (drums and percussion keeping time), the bass (the lowest part, close to the chord roots), the harmonic filler (keyboards or guitars filling the middle with chords) and the melody (the voice or lead instrument on top). An optional novelty layer answers or interrupts the melody in its gaps, with a sound that stands out.
-- **in_infinite_flow:** Not built. The layers are a useful map for v4's roles; today's backing covers the bass and a simple harmonic filler.
+- **in_infinite_flow:** The app does not name layers, but its parts map onto them: the backing covers the bass and a simple harmonic filler, and the phrase you read is the melody. Since v4.0 the Drums switch adds the beat, and the Fills switch does a novelty layer's job, answering the phrase in its gaps.
 - **related:** `accompaniment`, `texture`, `accompaniment-role`, `groove`, `pad`
 - **sources:** S127, S128
 
@@ -2671,7 +2671,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** guide tones, guide-tone line
 - **popup:** The third and seventh of a chord: the two notes that say most about what kind of chord it is.
 - **definition:** A chord's guide tones are its third and its seventh. The third tells major from minor, and the seventh tells which kind of seventh chord it is, so these two notes outline the harmony with very little. Joining each chord's guide tone to the nearest guide tone of the next chord makes a guide-tone line: a slow, smooth line that moves mostly by step. Jazz players use it to comp, to write background lines and to practise improvising.
-- **in_infinite_flow:** Not built. The app's chords are triads, so each chord's third is known but its seventh would have to be worked out from the scale.
+- **in_infinite_flow:** The Counter-melody switch plays guide tones since v4.0: one note per chord, the third or the seventh of a seventh chord. A triad has no seventh, so for a triad it takes the third or the fifth.
 - **related:** `seventh-chord`, `triad`, `chord-tone`, `comping`, `voice-leading`
 - **sources:** S131, S153
 
@@ -2791,7 +2791,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** counterpoint (the craft of writing it), contrapuntal texture
 - **popup:** Several independent melodies sounding at once, each with its own rhythm, that together make harmony.
 - **definition:** Polyphony is a texture of several independent melodic lines played at the same time. Each line has its own shape and rhythm, yet together they make good harmony. A fugue is polyphonic, and so is a jazz front line when trumpet and saxophone improvise separate lines together. Counterpoint is the craft of writing such lines so that each stays easy to follow and they sound well together.
-- **in_infinite_flow:** Not built. A counter-melody against the player's line would turn a session's texture toward polyphony.
+- **in_infinite_flow:** The Counter-melody switch (off by default, since v4.0) adds a slower line of its own beside the phrase, which turns a session's texture toward polyphony.
 - **related:** `texture`, `counter-melody`, `homophony`, `voice-leading`, `types-of-motion`
 - **sources:** S124, S126
 
@@ -2831,7 +2831,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** musical texture
 - **popup:** How the parts playing at the same moment fit together: how many there are, and whether they move together or apart.
 - **definition:** Texture describes how the parts sounding at the same time relate to each other: how many there are, how busy they are, and whether they move together or independently. The four classic types are monophony (one line), heterophony (one tune in several varied versions), homophony (parts moving together, most often melody and accompaniment) and polyphony (independent lines). Most pieces change texture as they go, thinning out or thickening.
-- **in_infinite_flow:** With the backing on, a session is melody and accompaniment. v4's planned roles would each change the texture: a doubling thickens the melody, a counter-melody adds polyphony, a fill answers in the gaps.
+- **in_infinite_flow:** With the backing on, a session is melody and accompaniment. Since v4.0 four switches, all off by default, each change the texture: Thirds thickens the melody, Counter-melody adds polyphony, Fills answer in the gaps, and Drums add a groove underneath.
 - **related:** `monophony`, `heterophony`, `homophony`, `polyphony`, `accompaniment`, `functional-layer`
 - **sources:** S124
 
@@ -3015,7 +3015,7 @@ Ids are unique across the whole file, and every `related` id is an entry in this
 - **aliases:** scale, mode
 - **popup:** The scale or mode that the phrase's notes and chords come from, such as Major, Minor or Dorian.
 - **definition:** Collection picks the set of seven notes the phrase is built from. Most musicians would simply say "scale" or "mode". Theorists do use "collection" for the group of pitches a piece draws on, but as a control label it is the app's choice. Together with Written key it makes the key: Written key names the home note, and Collection the step pattern built on it.
-- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are triads of the collection. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction: choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
+- **in_infinite_flow:** Nine options, all seven-note scales on the Written key note; default Ionian. **Major** and **Minor** (natural minor) work as tonal keys, with chords in a tonic, predominant, degree-5 order. **Ionian**, **Dorian**, **Phrygian**, **Lydian**, **Mixolydian**, **Aeolian** and **Locrian** work as modes, around each mode's color degree. So Major and Ionian share their notes but not their chord plans, and likewise Minor and Aeolian. The key signature follows the collection. All chords are built from the collection: triads, or seventh chords when the Seventh chords level is above Off. Melodies stay inside it unless one of the two chromatic figures (the chromatic approach and the chromatic enclosure) is on, letting in brief chromatic notes: both are Off in Neutral and on in Jazz. A preset may carry a key and mode restriction: choosing a restricted preset can change the Collection to one it allows (Pop song and Bebop move Ionian to Major, for example), and while it is in force the control highlights the allowed options, every option staying selectable; choosing one outside it makes the selection Custom. In v3.2, Jam mode keeps a value of its own, which the key and mode suggestion's "Jam in {answer}" can set, at your request.
 - **related:** `scale`, `mode`, `major`, `minor`, `ionian`, `aeolian`, `characteristic-note`, `control-written-key`, `control-harmonic-motion`, `key-and-mode-restriction`
 - **sources:** ui_ux/screens/phrase-workspace/handoff.md, docs/music/harmony-planner-policy.md, specs/archive/v3/presets.md
 
