@@ -283,7 +283,7 @@ v3.2 corpus case helpers that reach outside the set (wave log).
 
 ### Chunk 3 — Library: tooling, build and quality
 
-Status: planned
+Status: merged (w1, library split-w1 eda60a88)
 Wave: 1
 Depends on: 2, C, L
 Architecture capture: the package's public surface: `exports` (root, `./worker`), `dist/` output.
@@ -303,6 +303,11 @@ Architecture capture: the package's public surface: `exports` (root, `./worker`)
   E §6) in the wave log.
 - Split rule: 3a package, build, tests, quality; 3b `CLAUDE.md`, `.tech`, `verify-boundaries`,
   licences.
+
+Record: 3a 3d03887c, 3b 20857eb4, merged eda60a88 (library). Differs from the plan (wave log,
+D1–D5): build lib ES2023 + WebWorker for all of `src/generation-worker/`; root barrel
+`src/index.ts`; 18 `@/domain` imports in `src/export/` made relative; a post-`tsc` step adds
+`.js` extensions in `dist/`; extra config and script files.
 
 ### Chunk 4 — Game: its spec tree
 
