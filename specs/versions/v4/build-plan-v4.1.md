@@ -475,7 +475,10 @@ its open points and captures it before code.
 
 ### Chunk 9 — Upgrade steps on demand
 
-Status: in progress (w3)
+Status: merged (w3, 15622351)
+Record: 4b1f8a90 (capture), 008d7d1c, merged 15622351. Steps imported only for data versions
+1–4 (abort, import, retry); fresh install builds the stores directly. M1 354,251 B (−46,767 B
+against M0); M3 70 files (+10 lazy chunks, all precached); records and data version unchanged.
 Wave: 3
 Depends on: wave 2
 Architecture capture: DRAFT atom `module_database_upgrade_step_loading`: the database's
@@ -511,7 +514,7 @@ settles its open points and captures it before code.
 
 ### Chunk 10 — Jam's host wiring out of the first load
 
-Status: planned
+Status: in progress (w3)
 Wave: 3
 Depends on: wave 2, JD (Revisions only)
 Architecture capture: DRAFT atom `module_jam_host_seam`: the Jam host's seam: what the shell keeps

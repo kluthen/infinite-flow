@@ -294,3 +294,25 @@ last.
   ux-writer; lint:health warns on `vexflow-engraver.ts` (420 effective lines) → post-v4.1 list.
   Figures: 10 agents, 311 tool calls, 28.9M tokens in / 181k out, max context 216k, $13.83 at API
   prices. Chunk 9 dispatched.
+- 2026-12-04: **chunk 9 merged** (15622351; 4b1f8a90 capture, 008d7d1c). Capture
+  `module_database_upgrade_step_loading` settled: the versioned open reads the stored version
+  itself (no extra open); a fresh install creates the 8 stores and `meta` directly with no step
+  loaded (a test matches it with steps 1–5 from empty); for data versions 1–4 the upgrade is
+  aborted with the database untouched, `loadProductionMigrations()` imports
+  `migrations/production-migrations.ts` and the open retries (also covering another tab upgrading
+  or deleting meanwhile); `DATABASE_DATA_VERSION = 5` is a constant, a loaded list that disagrees
+  throws `MigrationListError` (a defect: the open rejects rather than going `unavailable`); a
+  failed import leaves the port `unavailable`, database untouched. No data version or record
+  changes. **M1 400,663 → 354,251 B (−46,767 B against M0)**: the steps, kept-session readers,
+  `quantized-doodle` and six shared domain chunks (`timeline`, `timeline-parser`, `carry-in`,
+  `deep-equal`, `session-row-text`, `session-accompaniment`) left the start-up file;
+  `verify:boundaries` now checks the steps. Versions 2–5 and a current database give the same
+  records through the default path; storage and outdated-tab e2e 188/188 ×3; read time with 500
+  sessions 24.3 ms (0 presets) / 28.8 ms (60) against `docs/storage.md`'s 23–37 ms (Ryzen 5 PRO
+  8640HS, load ~14, 2026-12-04); unit 10,804. **M3 60 → 70 files** (+10 lazy chunks, all
+  precached): no Done when gates the count; accepted by the driver (spec §2 "every asset stays
+  precached" holds; D634's count is a reference, not a cap). Risk: the abort-then-retry path runs
+  in real browsers only through the e2e carry-over specs (Chromium). For the sync: the database
+  atom ("through steps 1 to 5"; `PRODUCTION_MIGRATIONS`'s new home), the codec's "loads at
+  start-up", the two STABLE step atoms, the capture's status. Figures: 3 agents, 87 tool calls,
+  7.7M tokens in / 59k out, max context 131k, $4.54 at API prices. Chunk 10 dispatched.
