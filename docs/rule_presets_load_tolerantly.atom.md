@@ -6,6 +6,7 @@ layer: BUSINESS
 version: 0.3
 dependents:
   - [[entity_player_preset_record]]
+  - [[module_record_validation_kit]]
 priority: 1
 human_name: Presets Load Tolerantly
 tags: [v3, release-v3.1, player-controls, presets, storage]

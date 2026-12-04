@@ -8,6 +8,7 @@ layer: BUSINESS
 dependents:
   - [[module_database_upgrade_step_loading]]
   - [[module_on_device_database]]
+  - [[module_record_validation_kit]]
   - [[req_kept_sessions]]
   - [[req_my_instrument]]
   - [[req_your_data]]
