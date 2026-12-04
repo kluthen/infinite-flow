@@ -195,7 +195,7 @@ a v4.x fix it needs, ported by hand and recorded by decision.
 | X | What of the lexicon and `docs/music/` the game may use (O330). Ruled: anything, read from this public repository at a tag and copied into the game when a feature needs it; not in the library (D574) | owner | chunk 4 | done 2026-12-04 (D638) |
 | L | The private repositories' licences (O331). Ruled: the library MIT (its code is MIT already), the game no licence (all rights reserved) while private | owner | chunks 3, 7 | done 2026-12-04 (D638) |
 | K | SSH access: `git ls-remote` on both private repositories from the owner's machine | driver, owner | wave 1 | done 2026-12-04: the driver's `git ls-remote` on both succeeded; both still empty |
-| P | The owner's go to push each repository (this app's chunk 1, the library, the game) | owner | each wave's merge | open |
+| P | The owner's go to push each repository (this app's chunk 1, the library, the game) | owner | each wave's merge | done 2026-12-04: "do merge and push, you may proceed up until the split is complete" (covers wave 2 and the split gate) |
 
 Gates N to L were ruled in one message with the plan's approval (D638); the unversioned
 candidates' placement with v5+ in the game was confirmed with them.
@@ -204,7 +204,7 @@ candidates' placement with v5+ in the game was confirmed with them.
 
 | Wave | Chunks | Waits for | Status |
 | --- | --- | --- | --- |
-| 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | gated 2026-12-04; awaiting the owner's merge |
+| 1 (Saturday) | 1, 2, 3, 4 | A, N, H, V, X, L, K | merged 2026-12-04 in all three repositories; lib `v1.0.0-rc.1` |
 | 2 (Sunday) | 5, 6, 7 | wave 1's gate, lib `v1.0.0-rc.1`, C | planned |
 
 ```

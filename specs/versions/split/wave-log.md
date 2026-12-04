@@ -82,3 +82,11 @@ Driver's execution record for [the split plan](split-plan.md).
   (push each repository), the merge of `split-w1` in all three, D2 (library root barrel), and the
   three roadmap candidates (D217, D210, D540). Then the driver tags the library `v1.0.0-rc.1`
   (wave 2 waits on it).
+- Owner, 2026-12-04: "do merge and push, you may proceed up until the split is complete.
+  presets are for the app, but musical identity will carry similar informations in the game.
+  Mostly what i expect in the lib is everything related to music generation and its
+  configuration." Recorded by spec-writer: app D640 (91b9a21e; D217 stays here; D210, D540 to the
+  game's backlog, code in the library; the full root entry stands for v1.0.0; stale "open" lines
+  fixed), game D7 (eaed143). Gate P done for every remaining push.
+- Merged: library `main` dd6c0c81, tagged `v1.0.0-rc.1`, pushed with `seed-app-v4.1.0`
+  (repository PRIVATE). App and game merged and pushed below.
