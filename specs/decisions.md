@@ -513,3 +513,11 @@ archive notice lists.
   B in 1 chunk; no config restores the split. "Same file list" and "±1 KB" were proxies for "drops
   nothing, adds no start-up weight". Now in:
   [build plan v4.1 chunk 1](versions/v4/build-plan-v4.1.md#chunk-1--the-safe-dependency-batch), [M3](versions/v4/build-plan-v4.1.md#m3--the-precache).
+- **D635 (2026-12-04, the owner, asked by the driver): "Merge 8a, park 8b": VexFlow stays at 5.0
+  in v4.1; its 5.11 upgrade is parked until it brings something the app uses.** Revises spec D629
+  (O323 yes). 8a meets chunk 8's Done when (M2 162,468 B gz, −230 kB against M0; no baseline
+  moved); 8b saves only −145 kB gz, and 5.11's chord kerning needs the font named "Bravura", which
+  the OFL Reserved Font Name forbids for our subset. 8b's commits (4af60deb, 3eaddbf4) stay on kept
+  branch `v4.1-c8b-vexflow-5.11`. Now in:
+  [build plan v4.1 chunk 8](versions/v4/build-plan-v4.1.md#chunk-8--notation-fonts-as-files),
+  [gates](versions/v4/build-plan-v4.1.md#gates), [v4.1 master spec](versions/v4/master-spec-v4.1.md#2-behaviour-kept).

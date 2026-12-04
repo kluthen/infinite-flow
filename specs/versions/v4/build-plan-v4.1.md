@@ -1,6 +1,7 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
+Status: approved, v6 (2026-12-04): chunk 8 is 8a only, VexFlow staying at 5.0; 8b parked, gate NB
+done, SEC's 8b part not needed (spec D635). v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
 chunks 8–10's capture atoms, completes chunks 9 and 10's atoms and chunk 10's files, and moves
 `quantized-doodle`'s exit from the first load to chunk 9. v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
 weight, not file counts; new M1 and M3 baselines after chunk 1 (spec D634). v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
@@ -32,6 +33,8 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 - **The dependency ranges are already pinned** (gate DP, 75f5a114, merged 2c1b6131); chunk 1
   upgrades from those ranges on purpose.
 - **TypeScript 7 is not in v4.1** (spec D621): later, once vue-tsc and typescript-eslint support it.
+- **VexFlow stays at 5.0** (spec D635): its 5.11 upgrade is parked until it brings something the
+  app uses, on kept branch `v4.1-c8b-vexflow-5.11`.
 - **`doc-get` picks this plan by default** once it is on `main` (it takes the highest release).
   For v4.0's wave 5, the driver reads v4.0's plan with `--plan specs/versions/v4/build-plan.md`.
 
@@ -43,9 +46,9 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact) | the driver, branch `deps-pin-ranges` | chunk 1 | done (2026-12-03, 75f5a114, merged 2c1b6131; spec D631) |
 | AP | The owner approves the master spec and this plan | the owner | wave 1 | done (2026-12-03, spec D628) |
 | M0 | The baseline figures at b24f2316, the `release-v4.0` branch point (spec D633), in the wave log: M1–M4 and M8 by the driver at wave 1's start; M5, M6 and M7 by chunks 5, 6 and 11 on their base before any change, logged as M0 rows | the driver; chunks 5, 6, 11 | wave 1 (M1–M4, M8); each chunk's Done when | open |
-| SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 8b's VexFlow, chunk 11's nginx image | `security-advisor` | chunks 1, 8b, 11 | open |
-| O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
-| NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
+| SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 11's nginx image; chunk 8b's VexFlow not needed (8b parked, spec D635) | `security-advisor` | chunks 1, 11 | open |
+| O323 | VexFlow 5.11 with the font change | the owner | nothing (8b parked) | done (2026-12-03, yes; spec D629); revised by spec D635: 8b parked |
+| NB | The notation baselines' diffs reviewed: chunk 8 moves none | the driver | chunk 8's merge | done (2026-12-04, no baseline moved; spec D635) |
 | JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | done (2026-12-04, drift; preflight 178d711d) |
 | PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
@@ -57,7 +60,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | --- | --- | --- | --- |
 | 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
 | 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | merged (2026-12-04) |
-| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | in progress |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (11); JD at the preflight; M7 taken by chunk 11 | in progress |
 | 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
 
 The [release gate](#release-gate) follows wave 4. κ = 1, strictly
@@ -99,7 +102,6 @@ flowchart LR
   SEC --> K1
   K5 --> PB
   W2 --> W3
-  SEC --> K8
   SEC --> K11
   JD --> K10
   W3 --> W4
@@ -136,7 +138,7 @@ branches `v4.1-w<n>` in `/home/bastien/work/infinite_flow-v4.1-w<n>`, chunk bran
 - **Spec text the chunks move:** chunk 5 makes `spec-writer` reword
   [generative-process.md](../../generative-process.md) §8 ("The memo never evicts") at wave 2's
   sync (spec D622); chunk 5 rewords `docs/phrase-workspace.md` ("never evicts an entry") itself.
-- **Dependency changes** (chunks 1, 8b, 11) follow skill `dependency-gating-protocol`: gate SEC
+- **Dependency changes** (chunks 1, 11) follow skill `dependency-gating-protocol`: gate SEC
   before the change, `security-advisor` again after it, `.tech` updated for the nginx image.
 - **Area documents:** `docs/testing.md` (chunks 2, 3, 4), `docs/generation-latency.md` (chunks 5,
   6), `docs/storage.md` (chunks 9, 13), `README.md` (chunks 3, 8, 11, 12: quality table, fonts,
@@ -196,8 +198,7 @@ lists as passed on retry, and harness opens that hit their bound. Wave 1's gate,
 ### Hand checks
 
 - **HN** (chunk 8, the driver): the densest phrase and the notation sheet's symbols at the
-  reference laptop's size, compared with v4.0 side by side; no empty box. 8b's images go to the
-  owner (gate NB).
+  reference laptop's size, compared with v4.0 side by side; no empty box.
 
 ## Chunks
 
@@ -215,7 +216,7 @@ Architecture capture: none
 - **Scope:** vite 8.4, `@vitejs/plugin-vue` 6.1.1, vue-tsc 3.3.14, vue 3.5.47, vitest and
   `@vitest/coverage-v8` 5.1, vite-plugin-pwa 2.0 (check `sw.js` once), prettier 3.10 with a
   `format` pass, and the patch group (review §3.2). Out: `@vue/test-utils` 2.6, jsdom 31,
-  Playwright 1.65, VexFlow (chunk 8b), TypeScript 7, Vue 3.6.
+  Playwright 1.65, VexFlow 5.11 (parked, spec D635), TypeScript 7, Vue 3.6.
 - **Files:** `package.json`, `package-lock.json`, `.tech`; any file prettier reformats; a config
   line a deprecation forces (`css.devSourcemap`).
 - **Spec sections:** [§3.2](master-spec-v4.1.md#32-toolchain-and-configuration); items 1, 2.
@@ -440,7 +441,7 @@ Architecture capture: none
 
 Status: in progress (w3)
 Wave: 3
-Depends on: wave 2, SEC (8b), NB
+Depends on: wave 2, NB
 Architecture capture: DRAFT atom `module_notation_font_loading`: how the engraver loads its fonts:
 `vexflow/core`, the woff2 assets through `FontFace`, the music font's subset and how it is
 produced, and what "the fonts are loaded" means for the layout preflight. The chunk owner settles
@@ -448,25 +449,25 @@ its open points and captures it before code.
 
 - **Goal:** the music font travels as a small woff2 subset instead of base64 inside the engraver
   (review §1.1).
-- **Scope:** import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
+- **Scope:** on VexFlow 5.0, import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
   list generated from the engraver's use, with the OFL licence checked), Academico as woff2 (the
   grounding found no bold weight set in the notation code: drop the bold face if unused); fonts
-  hashed and precached; the engraving still waits for them. 8b (spec D629): VexFlow 5.11 and the
-  notation baselines redone, each moved baseline shown to the owner as images. Out: the text fonts.
+  hashed and precached; the engraving still waits for them. Out: the text fonts; VexFlow 5.11 and
+  its re-baseline (8b), parked, spec D635, on kept branch `v4.1-c8b-vexflow-5.11` (4af60deb,
+  3eaddbf4).
 - **Files:** `src/notation/vexflow-engraver.ts`, the font assets and the subset script under
   `scripts/`, `vite.config.ts` (precache patterns, only if woff2 is not covered), the notation
-  unit tests, `tests/e2e/notation/` baselines (8b), `tests/e2e/release/offline-and-fonts.spec.ts`,
-  `package.json`/`package-lock.json` (8b), `README.md`.
+  unit tests, `tests/e2e/release/offline-and-fonts.spec.ts`, `README.md`.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 2, 4, 5.
 - **Atoms:** `module_notation_layout_preflight`, `module_session_display_fit`,
   `module_idle_fit_round`, `module_session_staff_engraving_outcomes`.
 - **Revisions:** the four atoms wherever they name the embedded fonts or `vexflow/bravura`; the
   800 KiB engraver budget's wording if an atom states the chunk's content.
 - **Done when:** M2 shows −200 kB gz or more against M0 (392 kB gz); M3's precache shrinks by the
-  same order; `verify:boundaries` passes with the 800 KiB budget; 8a moves no notation baseline;
+  same order; `verify:boundaries` passes with the 800 KiB budget; no notation baseline moves;
   hand check HN finds no empty box; the offline journey passes.
 - **Verification:** chunk checks; `npm run test:notation`; HN; M2.
-- **Split rule:** 8a the fonts and the subset on VexFlow 5.0; 8b VexFlow 5.11 and the re-baseline.
+- **Split rule:** 8a only (the fonts and the subset on VexFlow 5.0); 8b parked (spec D635).
 
 ### Chunk 9 — Upgrade steps on demand
 

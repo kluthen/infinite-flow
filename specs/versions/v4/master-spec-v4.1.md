@@ -2,7 +2,8 @@
 
 Status: v1.0 approved (2026-12-03, spec D628; rulings spec D621–D627, D629, D630, D632): written
 from the [post-v4.0 review](../../../docs/review/post-v4.0-review.md) and the owner's rulings on
-it, approved with the [build plan](build-plan-v4.1.md). Nothing open.
+it, approved with the [build plan](build-plan-v4.1.md). Nothing open. Amended 2026-12-04 by spec
+D635: VexFlow stays at 5.0, its 5.11 upgrade parked (revises spec D629).
 
 v4.1 is the refactoring session the owner announced on 2026-12-03 ("once current milestone is
 concluded, we will have a major review, refactoring session"). It starts beside v4.0's last wave,
@@ -28,8 +29,7 @@ Every item keeps what the player hears, sees and keeps, unless a decision below 
    (`tests/fixtures/replay-keys/`), the cold-generation goldens and the v3.2 backing and file
    corpus stay byte-identical. A cost that only a different phrase could remove stays (§5).
 2. **Notation.** The staff draws as in v4.0. Loading the fonts differently changes no glyph;
-   VexFlow's own upgrade to 5.11 (spec D629) may move baselines; each moved one goes to the owner
-   as images.
+   VexFlow stays at 5.0 (spec D635), so no baseline moves.
 3. **Offline.** Every asset is still precached and `runtimeCaching` stays empty; only the
    precache's size and the moment it starts change.
 4. **Stored data.** No data version changes; v4.0 settings, presets and kept sessions load
@@ -116,8 +116,8 @@ Each item names its review section, its expected gain and how the gain is measur
 
 ## 4. Decisions
 
-The owner's rulings of 2026-12-03 (spec D621–D627, D629, D630, D632) are stated above where they
-apply. None is open.
+The owner's rulings of 2026-12-03 (spec D621–D627, D629, D630, D632) and 2026-12-04 (spec D635,
+revising D629) are stated above where they apply. None is open.
 
 ## 5. Not in v4.1
 
@@ -125,6 +125,7 @@ apply. None is open.
   TypeScript 7.1) and typescript-eslint support it. It brings faster type checks only, nothing
   for the app at runtime.
 - **Vue 3.6:** wait for a stable release.
+- **VexFlow 5.11** (spec D635): parked until it brings something the app uses.
 - **Changes that alter what a seed gives:** a cheaper rhythm tie key (review §2.3), variant B.
 - **Later candidates from the review,** for the owner to add as inserted chunks if wanted:
   pre-warming the next Vary step (§2.4, after the memo cap); lazy per-body data upgrades, for the
@@ -142,8 +143,8 @@ apply. None is open.
    release notes, and each gain §3 states is met or its shortfall explained.
 3. The start-up figure stays under 409,600 B and is at least 40,000 B below the baseline (the
    review estimates 45 to 65 kB for §3.4's two moves).
-4. The notation suite passes on baselines this release did not move, or on baselines moved under
-   VexFlow 5.11's upgrade (spec D629) and shown to the owner; no symbol draws as an empty box.
+4. The notation suite passes on baselines this release did not move; no symbol draws as an empty
+   box.
 5. The offline journey passes with every asset precached and `runtimeCaching` empty.
 6. With every setting visited, the worker's heap stays within the memo's cap plus the setting in
    use.
