@@ -454,3 +454,15 @@ last.
   file references in `module_kept_session_codec` and the record atoms; `docs/storage.md` now
   describes the kit (old path at :957 fixed). Figures: 4 agents, 94 tool calls, 6.6M tokens in /
   61k out, max context 117k, $4.73 at API prices. Chunk 14 dispatched.
+- 2026-12-04: **chunk 14 merged** (ea7a0c6e; 13c15a87 test, 88df1176 IDs by `documentalist`,
+  01702a4b paths by `ux-writer`). `tests/unit/lexicon/shown-text.spec.ts` checks the shown text
+  (word, other names, popup, definition, app meaning): before the rewrite it failed on **47**
+  entries with an ID and **96** with a source path (the M0 counts), after it passes; 15 pattern
+  cases (must catch / must leave alone: D7, 3/4, "S/he", "Done."). 137 entries rewritten, only
+  `in_infinite_flow`, meaning kept (mostly a bracketed citation dropped); lexicon e2e 43/43; unit
+  10,876; lexicon words file 309,188 B of 458,752 B. Left for the sync: the lexicon header's
+  "App-specific meanings cite the repository document or code that defines them" (now false);
+  `control-figure-level`'s "The spec's working names for the four are…" (internal, no ID or
+  path). Possibly stale app facts, left unchanged (not music-theory errors): chord-extension,
+  extended-chord, diatonic and control-collection describe triad-only chords or v3.3 as not built
+  → an issue. Figures: see the wave entry. Every wave 4 chunk merged; gate next.

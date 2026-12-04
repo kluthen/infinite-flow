@@ -672,7 +672,10 @@ captures before code.
 
 ### Chunk 14 — Lexicon text without internal references
 
-Status: in progress (w4)
+Status: merged (w4, ea7a0c6e)
+Record: 13c15a87 (test), 88df1176 (IDs, documentalist), 01702a4b (paths, ux-writer), merged
+ea7a0c6e. 137 entries' `in_infinite_flow` rewritten, meaning kept; `shown-text.spec.ts` failed
+on 47 + 96 entries before, passes after.
 Wave: 4
 Depends on: wave 3
 Architecture capture: none
