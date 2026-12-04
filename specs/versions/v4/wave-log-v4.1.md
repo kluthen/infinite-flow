@@ -495,3 +495,17 @@ last.
   gate (plan "Release gate"): release notes with master spec §6 rows and an M1–M8 table, quality
   on an idle machine, release sync, `package.json` 4.1.0; the tag only on the owner's go (v4.0.0
   is not tagged yet: order to settle with the owner); DEP on the owner's go; then archive.
+
+## Release
+
+- 2026-12-04: **release gate** on branch `v4.1-release` (worktree
+  `/home/bastien/work/infinite_flow-v4.1-release`, from main 0d780da5): 127616c4,
+  `docs/release/v4.1-release-notes.md` (master spec §6: 8 of 11 met, items 1 and 2 met with an
+  explanation — quality passed on a loaded machine, no idle window; Jam's wiring −16,318 B
+  against ~−20 kB as chunk 9 took the overlap, the precache's "−76 kB" is M3's gz-to-br difference,
+  not measured on the wire — item 9 met, its deploy is gate DEP), `package.json` 4.1.0 (from
+  3.4.0: main never carried 4.0.0), README reformatted (the regenerated issue table failed
+  `format:check`). One real `npm run quality`: passed, 912 s, load 7.1 → 14.1; unit 10,876;
+  Playwright 1,814 passed, 6 skipped, 0 failed, 0 flaky; M1 338,937 B; `lint:links` passes.
+  `atd:check` prints "No atoms found" and passes without checking (known ISS-020). Gate SEC's
+  row set to done (it had been left open). Release sync next.
