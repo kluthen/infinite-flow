@@ -62,6 +62,7 @@ import {
   type PresetHeldControls,
   type PresetId,
 } from '@/domain/presets/preset-selection'
+import { fieldsOrEmpty, isPlainRecord } from '@/domain/validation/record-shape'
 
 import type { StoredEntry } from '../database'
 import { readEnvelope, type RecordVersions } from '../record-envelope'
@@ -165,13 +166,6 @@ const HELD_CONTROL_CATALOGS: {
   arpeggioChaos: { values: ARPEGGIO_CHAOS_VALUES, name: 'Arpeggio chaos' },
 })
 
-/** Whether a value is a plain object, as a stored record or object field is. */
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
-  const prototype: unknown = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
 /**
  * One stored control's value when its catalog holds it, else that control's first-load
  * value. A value that is not a string is in no catalog, and falls back before the validator,
@@ -196,7 +190,7 @@ function heldControl(stored: unknown, key: PresetHeldControlKey): string {
  * or every one when the field is not an object, takes its first-load value.
  */
 function readHeldControls(stored: unknown): PresetHeldControls {
-  const controls: Record<string, unknown> = isPlainRecord(stored) ? stored : {}
+  const controls = fieldsOrEmpty(stored)
   return Object.fromEntries(
     PRESET_HELD_CONTROL_KEYS.map((key) => [key, heldControl(controls[key], key)]),
   ) as unknown as PresetHeldControls
@@ -219,7 +213,7 @@ export function missingLevel(figure: FigureId, recordDataVersion: number): Figur
  * field is not an object) reads as `missingLevel` says. Other keys are ignored.
  */
 function readLevels(stored: unknown, recordDataVersion: number): FigureLevels {
-  const levels: Record<string, unknown> = isPlainRecord(stored) ? stored : {}
+  const levels = fieldsOrEmpty(stored)
   return Object.fromEntries(
     FIGURE_IDS.map((figure) => {
       if (!Object.hasOwn(levels, figure)) return [figure, missingLevel(figure, recordDataVersion)]
@@ -237,7 +231,7 @@ function readLevels(stored: unknown, recordDataVersion: number): FigureLevels {
 // @spec-link [[entity_player_preset_record]]
 // @spec-link [[rule_presets_load_tolerantly]]
 function readChordFamilies(stored: unknown): ChordFamilies {
-  const families: Record<string, unknown> = isPlainRecord(stored) ? stored : {}
+  const families = fieldsOrEmpty(stored)
   return Object.fromEntries(
     CHORD_FAMILY_IDS.map((family) => {
       const known = Object.hasOwn(families, family)

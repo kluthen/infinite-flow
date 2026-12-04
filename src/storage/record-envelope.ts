@@ -10,6 +10,8 @@
  * with a data version above the database's, is a defect of the caller and throws.
  */
 
+import { isPlainRecord } from '@/domain/validation/record-shape'
+
 /**
  * The two fields every stored record carries, whatever it holds: the data version of its shape
  * and the version of the app that wrote it.
@@ -29,19 +31,12 @@ export interface RecordVersions {
 // @spec-link [[rule_outdated_tab_reads_what_it_can]]
 export type EnvelopeReading = 'current' | 'newer' | 'unreadable'
 
-/** Whether a value is a plain object, as a stored record is. */
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
-  const prototype: unknown = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
-}
-
 /**
  * The record's versions when both are valid: an integer data version of at least 1 and
  * a non-empty app version; null otherwise.
  */
 function validVersions(value: unknown): RecordVersions | null {
-  if (!isPlainObject(value)) return null
+  if (!isPlainRecord(value)) return null
   const { dataVersion, appVersion } = value
   if (typeof dataVersion !== 'number' || !Number.isInteger(dataVersion) || dataVersion < 1) {
     return null

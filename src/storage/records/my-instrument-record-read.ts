@@ -21,6 +21,7 @@ import {
   type MyInstrumentInputKind,
 } from '@/domain/profile/my-instrument'
 import type { MyInstrumentTransposition } from '@/domain/profile/transposition-interval'
+import { isObjectRecord } from '@/domain/validation/record-shape'
 
 import { readEnvelope } from '../record-envelope'
 import { MY_INSTRUMENT_DATA_VERSION } from './my-instrument-record'
@@ -28,14 +29,9 @@ import { MY_INSTRUMENT_DATA_VERSION } from './my-instrument-record'
 /** The one input kind a record may hold today. */
 const MIDI_CONTROLLER: MyInstrumentInputKind = 'midi-controller'
 
-/** Whether a value is a non-null, non-array object, whose fields can be read. */
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
 /** A written range's two ends, when the value holds two numbers; null otherwise. */
 function writtenRangeOf(value: unknown): MyInstrumentInput['writtenRange'] | null {
-  if (!isObject(value)) return null
+  if (!isObjectRecord(value)) return null
   const { minMidi, maxMidi } = value
   if (typeof minMidi !== 'number' || typeof maxMidi !== 'number') return null
   return { minMidi, maxMidi }
@@ -46,7 +42,7 @@ function writtenRangeOf(value: unknown): MyInstrumentInput['writtenRange'] | nul
  * otherwise. Whether they make a valid transposition is building my instrument's to check.
  */
 function transpositionOf(value: unknown): MyInstrumentTransposition | null {
-  if (!isObject(value)) return null
+  if (!isObjectRecord(value)) return null
   const { octaves, semitones, direction } = value
   if (typeof octaves !== 'number' || typeof semitones !== 'number') return null
   if (typeof direction !== 'string') return null
