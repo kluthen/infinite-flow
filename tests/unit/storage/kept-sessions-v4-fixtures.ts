@@ -11,7 +11,7 @@
 
 import { isOffChordFamilies, type ChordFamilies } from '@/domain/chords/chord-families'
 import type { Preset } from '@/domain/presets/preset-selection'
-import { PRODUCTION_MIGRATIONS } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import type { RecordVersions } from '@/storage/record-envelope'
 import type { KeptSessionRecords, StoredKeptSession } from '@/storage/records/kept-session-record'
 import { encodePresetRecord } from '@/storage/records/preset-record'

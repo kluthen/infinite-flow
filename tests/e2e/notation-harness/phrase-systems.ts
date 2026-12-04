@@ -8,8 +8,9 @@
  * ids, measure-slot indices and each slot's drawn notehead x positions, plus the reported measure
  * anchors and the fixture's event count per measure. `chordSymbolGeometry` draws a fixture whole
  * the same way and reports where each drawn chord symbol lies against its measure's closing
- * barline. Hosts are scratch elements laid out on the page, so the engraver's bounds check can
- * measure them, and removed once read.
+ * barline. `emptySystemMarkup` draws Jam's empty system with a fixture's key signature, in a given
+ * clef and written range, and returns its SVG markup. Hosts are scratch elements laid out on the
+ * page, so the engraver's bounds check can measure them, and removed once read.
  */
 import type { WrittenPhrase } from '@/domain/notation/written-phrase-types'
 import type { MeasureAnchors } from '@/notation/engraving-anchors'
@@ -230,6 +231,20 @@ export function notationSystemsHook(
           hostChildCount: host.childElementCount,
           sentinelKept: sentinel.parentElement === host,
         }
+      } finally {
+        host.remove()
+      }
+    },
+    async emptySystemMarkup(fixtureName, clef, writtenRange, containerWidthPx, viewport) {
+      const engraver = await readyEngraver()
+      const host = scratchHost()
+      const staff = {
+        rangeInClef: { writtenRange, clef },
+        signature: resolveFixture(fixtureName).key.signature,
+      }
+      try {
+        const drawn = engraver.engraveEmptySystem(host, staff, containerWidthPx, viewport)
+        return drawn.kind === 'engraved' ? drawn.svg.outerHTML : null
       } finally {
         host.remove()
       }

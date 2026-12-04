@@ -1,7 +1,8 @@
 /**
- * Lazy-loading boundary for the VexFlow engraving adapter (./vexflow-engraver.ts). VexFlow plus its
- * embedded Bravura/Academico faces are the bulk of the production bundle, so nothing may import
- * './vexflow-engraver' statically outside this file -- everyone else reaches it through
+ * Lazy-loading boundary for the VexFlow engraving adapter (./vexflow-engraver.ts). VexFlow is the
+ * bulk of the production bundle (its notation fonts are separate files it fetches on first
+ * engraving, see `ensureNotationFonts()`), so nothing may import './vexflow-engraver' statically
+ * outside this file -- everyone else reaches it through
  * `loadVexflowEngraver()`, which dynamically `import()`s it and memoizes the resulting module
  * promise so concurrent and later callers share one fetch instead of re-requesting the chunk. A
  * rejected import is a transient condition (a lazy chunk failing to fetch, most plausibly), never a

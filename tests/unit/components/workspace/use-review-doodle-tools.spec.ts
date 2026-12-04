@@ -28,6 +28,8 @@ describe("a Jam session's review: Keep {key} {mode}", () => {
       useAnswer: () => {},
       jamAgain: () => Promise.resolve(),
       declined,
+      loaded: () => jamMode,
+      load: () => Promise.resolve(jamMode),
     }
     const tools = useReviewDoodleTools({
       jamCode: shallowRef<ReviewJamCode>({ state: 'loaded', module: jamMode }),

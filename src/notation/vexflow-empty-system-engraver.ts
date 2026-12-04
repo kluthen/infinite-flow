@@ -12,7 +12,7 @@
  * engraver chunk; with that file, ./vexflow-mapping.ts, ./vexflow-two-system-engraver.ts and
  * ./vexflow-check-note-engraver.ts, one of the only five files allowed to import 'vexflow'.
  */
-import { Barline, Stave } from 'vexflow/bravura'
+import { Barline, Stave } from 'vexflow/core'
 
 import { NotationError } from './notation-error'
 import {

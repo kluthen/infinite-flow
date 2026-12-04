@@ -6,6 +6,7 @@ parents:
 type: REQUIREMENT
 layer: BUSINESS
 dependents:
+  - [[module_database_upgrade_step_loading]]
   - [[module_on_device_database]]
   - [[req_kept_sessions]]
   - [[req_my_instrument]]

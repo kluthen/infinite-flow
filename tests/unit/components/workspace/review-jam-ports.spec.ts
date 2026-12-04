@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { workspaceReviewJamPorts } from '@/components/workspace/review-jam-ports'
+import { workspaceReviewJamPorts } from '@/components/workspace/workspace-review-jam-ports'
 import type { ReviewedJamPart } from '@/components/workspace/session-jam-part'
 import type { WorkspaceMode } from '@/components/workspace/use-workspace-mode'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'

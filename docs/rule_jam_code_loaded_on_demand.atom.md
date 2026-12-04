@@ -7,6 +7,7 @@ parents:
   - [[req_jam]]
 dependents:
   - [[module_jam_code_boundary]]
+  - [[module_jam_host_seam]]
 version: 0.1
 human_name: Session Mode Never Pays for Jam
 type: RULE

@@ -649,6 +649,74 @@ export function firstLoadArrangerViolations(graph) {
 }
 
 /**
+ * The production migration steps' modules, as the module graph names them: the list the
+ * database imports on demand and the four steps it holds.
+ */
+const upgradeStepModules = [
+  'src/storage/migrations/production-migrations.ts',
+  'src/storage/migrations/kept-sessions-v2.ts',
+  'src/storage/migrations/settings-v3.ts',
+  'src/storage/migrations/kept-sessions-v4.ts',
+  'src/storage/migrations/presets-and-kept-sessions-v5.ts',
+]
+
+/**
+ * Every module of the production migration steps the first load holds (see firstLoadChunks), with
+ * the chunk that holds it: the database imports them only when an upgrade is due, so the list is
+ * empty in a sound build.
+ *
+ * @param {ModuleGraph} graph
+ * @returns {{ chunk: string, module: string }[]}
+ */
+// @spec-link [[module_database_upgrade_step_loading]]
+export function firstLoadUpgradeStepViolations(graph) {
+  return firstLoadChunks(graph).flatMap((chunk) =>
+    chunk.modules
+      .filter((module) => upgradeStepModules.includes(module))
+      .map((module) => ({ chunk: chunk.fileName, module })),
+  )
+}
+
+/**
+ * The modules of Jam's host outside src/jam/, as the module graph names them: Jam's by what they
+ * serve (module_jam_host_seam), they load with Jam's code, out of the first load.
+ */
+const jamHostModules = [
+  'src/components/workspace/use-jam-host.ts',
+  'src/components/workspace/use-jam-settings.ts',
+  'src/components/workspace/use-jam-idle-cue.ts',
+  'src/components/workspace/use-fresh-jam.ts',
+  'src/components/workspace/use-jam-bar.ts',
+  'src/components/workspace/use-jam-pregeneration.ts',
+  'src/components/workspace/jam-pregeneration.ts',
+  'src/components/workspace/use-kept-doodle-host.ts',
+  'src/components/workspace/use-kept-doodle-jam.ts',
+  'src/components/workspace/use-kept-doodle-phrase.ts',
+  'src/components/workspace/use-jam-view-props.ts',
+  'src/components/workspace/use-tap-tempo-host.ts',
+  'src/components/workspace/jam-session-cue.ts',
+  'src/components/workspace/workspace-review-jam-ports.ts',
+  'src/components/workspace/KeptDoodleStaff.vue',
+]
+
+/**
+ * Every module of Jam's host outside src/jam/ the first load holds (see firstLoadChunks), with the
+ * chunk that holds it: the shell's Jam host seam reaches them only once Jam's code has loaded, so
+ * the list is empty in a sound build.
+ *
+ * @param {ModuleGraph} graph
+ * @returns {{ chunk: string, module: string }[]}
+ */
+// @spec-link [[module_jam_host_seam]]
+export function firstLoadJamHostViolations(graph) {
+  return firstLoadChunks(graph).flatMap((chunk) =>
+    chunk.modules
+      .filter((module) => jamHostModules.includes(module))
+      .map((module) => ({ chunk: chunk.fileName, module })),
+  )
+}
+
+/**
  * The lexicon's words' file in the build, by file name, for the check's report of its size; an
  * empty list when the build has none.
  *
@@ -662,9 +730,10 @@ export function lexiconWordsFileNames(graph) {
 /**
  * Per-chunk minified-size budgets (bytes), matched by file-name prefix, for every JS chunk but the
  * page's entry chunk, which the first-load budget covers. The lazy VexFlow engraver chunk
- * (src/notation/vexflow-engraver-loader.ts) embeds the Bravura/Academico fonts and is
- * intentionally large -- see its budget and the matching comment on vite.config.ts's
- * `chunkSizeWarningLimit`, which silences Vite's own generic size warning in favor of this
+ * (src/notation/vexflow-engraver-loader.ts) holds VexFlow's core build and is intentionally
+ * large (its notation fonts are separate woff2 files) -- see its budget and the matching comment
+ * on vite.config.ts's `chunkSizeWarningLimit`, which silences Vite's own generic size warning in
+ * favor of this
  * targeted check. The lexicon's words' file holds every shown entry's text (v3.4, spec D549: room
  * for the lexicon to grow by half). Every other JS chunk is expected to stay small; an unmatched
  * chunk falls back to the tightest budget so unexpected new chunks are still guarded.
@@ -890,6 +959,18 @@ async function verifyBoundaries() {
       `dist/${chunk} (the arranger's first-load boundary: ${module} is in the first load)`,
     )
   }
+  // The upgrade steps' boundary: the database imports them only when an upgrade is due.
+  for (const { chunk, module } of firstLoadUpgradeStepViolations(moduleGraph)) {
+    violations.push(
+      `dist/${chunk} (the upgrade steps' first-load boundary: ${module} is in the first load)`,
+    )
+  }
+  // Jam's host's boundary: the shell's Jam host seam reaches it only once Jam's code has loaded.
+  for (const { chunk, module } of firstLoadJamHostViolations(moduleGraph)) {
+    violations.push(
+      `dist/${chunk} (Jam's host's first-load boundary: ${module} is in the first load)`,
+    )
+  }
 
   const lexiconWordsFiles = lexiconWordsFileNames(moduleGraph)
   if (lexiconWordsFiles.length !== 1) {
@@ -927,6 +1008,12 @@ async function verifyBoundaries() {
   )
   console.log(
     `The arranger's first-load boundary passed: ${arrangerModule} is not in the first load.`,
+  )
+  console.log(
+    `The upgrade steps' first-load boundary passed: no module of src/storage/migrations/production-migrations.ts or its four steps in the first load.`,
+  )
+  console.log(
+    `Jam's host's first-load boundary passed: none of the ${jamHostModules.length} modules of Jam's host outside src/jam/ in the first load.`,
   )
 }
 

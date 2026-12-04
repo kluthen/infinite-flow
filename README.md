@@ -493,9 +493,17 @@ UI (Vue components, props-in/events-out)
   for the selected display convention (Concert / B-flat / E-flat), then engraved by a lazily loaded
   VexFlow adapter (`src/notation/vexflow-engraver-loader.ts` is the sole static importer of the
   engraver module) — the engraving chunk is fetched on first use and precached for offline reuse.
-  The engraver tags every note's own parts with its note identity (`note-identity.ts`), and
-  `score-overlays.ts` draws the session's marks onto the engraved SVG by those identities, without
-  re-engraving. During a session the staff engraves one system part of a phrase at a time
+  The engraver imports VexFlow's core build, which embeds no font, and loads the notation fonts as
+  separate, precached woff2 files from `src/notation/fonts/` on the first engraving: the music font
+  is a glyph subset of Bravura holding only the SMuFL code points listed in
+  `scripts/notation-font-glyphs.json`, and the text font is Academico as VexFlow ships it. Both are
+  under the SIL Open Font License 1.1 (texts beside the files); as "Bravura" is a Reserved Font
+  Name, the subset is renamed "Infinite Flow Music". `npm run fonts:notation`
+  (`scripts/subset-notation-font.mjs`, Node built-ins only) regenerates the files from the installed
+  VexFlow package after the list or VexFlow changes; the notation suite fails on any character drawn
+  in the music font that the list lacks. The engraver tags every note's own parts with its note
+  identity (`note-identity.ts`), and `score-overlays.ts` draws the session's marks onto the
+  engraved SVG by those identities, without re-engraving. During a session the staff engraves one system part of a phrase at a time
   (`engravePhraseSystem`), from the whole phrase's plan, so a split phrase's halves keep one
   scale and aligned measures.
 - **Note acknowledgement.** `src/domain/acknowledgement/` decides, as pure logic, which expected
@@ -557,6 +565,18 @@ A multi-stage [`Dockerfile`](Dockerfile) packages the production build behind a 
 filesystem, all Linux capabilities dropped, `no-new-privileges`). The build stage runs the real
 `npm ci && npm run build` (strict typecheck, then `vite build`) inside the image; only the resulting
 `dist/` ships in the runtime image.
+
+**Precompressed assets.** `npm run build` ends with
+[`scripts/precompress-assets.mjs`](scripts/precompress-assets.mjs), which writes a brotli `.br`
+(quality 11) and a gzip `.gz` (level 9) copy beside each text file of `dist/` (JS, CSS, HTML, SVG,
+JSON, licence texts) with Node's own zlib. Already-compressed files (the woff2 fonts) and files under
+512 bytes get none, and the service worker's precache never lists the copies. nginx serves the
+copies as they are (`brotli_static on`, then `gzip_static on`, in
+[`docker/nginx.conf`](docker/nginx.conf)) and keeps on-the-fly gzip as the fallback. The brotli
+static module is built in its own image stage from nginx's `pkg-oss` for the runtime's exact nginx
+version and loaded by [`docker/nginx-main.conf`](docker/nginx-main.conf), the base image's main
+`nginx.conf` plus one `load_module` line. Both nginx images are pinned by digest: bump them
+together, and recheck `docker/nginx-main.conf` against the new base image's `nginx.conf`.
 
 ```sh
 docker compose up --build

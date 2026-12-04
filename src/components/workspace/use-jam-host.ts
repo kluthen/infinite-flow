@@ -1,100 +1,62 @@
 /**
- * The workspace shell's Jam host (./WorkspaceShell.vue): the workspace's mode
- * (./use-workspace-mode.ts), Jam's code loaded through `loadJamMode` on the first press of Jam, and
- * everything the shell wires over it, made in the shell's setup in this order: Jam's own settings
+ * The workspace shell's Jam host (./WorkspaceShell.vue), Jam's code: everything the shell wires
+ * over the workspace's mode (./use-workspace-mode.ts), which the shell's Jam host seam
+ * (./use-jam-host-seam.ts) holds, made by that seam once, inside the shell's effect scope, the
+ * first time Jam's code loads (Jam's code entry, src/jam/jam-mode.ts, hands this factory), in this
+ * order: Jam's own settings
  * (./use-jam-settings.ts), what Jam's staff shows, the kept doodle (./use-kept-doodle-host.ts), its
  * phrase 1 (./use-kept-doodle-phrase.ts) and Jam's own pre-generation queue
  * (./use-jam-pregeneration.ts), a fresh Jam (./use-fresh-jam.ts), the Jam `Start Jam` starts
  * (./use-kept-doodle-jam.ts), Jam's tap tempo (./use-tap-tempo-host.ts), what Jam's view and
  * controls are given (./use-jam-view-props.ts), Jam mode's Idle cue (./use-jam-idle-cue.ts) and
  * the Jam ports with the kept doodle's bar (./use-jam-bar.ts); with the handlers of Jam's
- * controls, the header's `Retry notation` in Jam mode and Jam's load-failure notice. It returns
- * what the shell's template binds and what its other parts read.
+ * controls and the header's `Retry notation` in Jam mode. It returns what the seam gives the
+ * shell's template and its other parts, and the Jam ports the seam forwards to.
  */
 import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue'
 
-import type { PostPrewarm } from '@/composables/generation-session-prewarm'
-import type { GenerationSession } from '@/composables/use-generation-session'
-import type { WorkspaceSessionResult } from '@/composables/workspace-session-result'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import type { JamSettingsChange } from '@/jam/jam-settings'
 import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
-import type { AudioTransport } from '@/audio/audio-transport'
+import type { SaveSettings } from '@/storage/settings-saver'
 import { selectedInstrumentProfile } from '@/domain/generation/generation-intent'
-import { injectSaveSettings } from './save-settings-injection'
 import { loadJamMode } from './load-jam-mode'
-import {
-  useWorkspaceMode,
-  type WorkspaceModeDependencies,
-  type WorkspaceModeState,
-} from './use-workspace-mode'
+import type { WorkspaceModeState } from './use-workspace-mode'
+import type { JamHostSeamDependencies } from './use-jam-host-seam'
 import { useJamIdleCue, type JamIdleCue } from './use-jam-idle-cue'
 import { useJamSettings } from './use-jam-settings'
 import { useFreshJam, type WorkspaceFreshJam } from './use-fresh-jam'
 import { useKeptDoodleHost, type WorkspaceKeptDoodle } from './use-kept-doodle-host'
 import { useTapTempoHost, type WorkspaceTapTempo } from './use-tap-tempo-host'
-import {
-  useJamViewProps,
-  type JamViewPropsSeams,
-  type WorkspaceJamViewProps,
-} from './use-jam-view-props'
-import {
-  useKeptDoodlePhrase,
-  type KeptDoodleGeneration,
-  type WorkspaceKeptDoodlePhrase,
-} from './use-kept-doodle-phrase'
+import { useJamViewProps, type WorkspaceJamViewProps } from './use-jam-view-props'
+import { useKeptDoodlePhrase, type WorkspaceKeptDoodlePhrase } from './use-kept-doodle-phrase'
 import { useJamPregeneration } from './use-jam-pregeneration'
-import type { JamPregenerationLoader } from './jam-pregeneration'
 import { useKeptDoodleJam, type WorkspaceKeptDoodleJam } from './use-kept-doodle-jam'
-import { useJamPortsAndBar, type JamBarView, type JamPortsAndBarSeams } from './use-jam-bar'
+import { useJamPortsAndBar, type JamBarView } from './use-jam-bar'
+import type { WorkspaceReviewJamPorts } from './workspace-review-jam-ports'
 import type { FreshJamStartFacts } from './session-action-policy'
-import type { SessionController } from './workspace-session-controller-types'
 
-/** What the Jam host reaches of the shell, every reading current when called. */
-export interface JamHostDependencies
-  extends
-    Pick<WorkspaceModeDependencies, 'sessionActive' | 'reviewShowing' | 'onHeldChange'>,
-    Pick<JamPortsAndBarSeams, 'closeReview' | 'header'> {
-  /** Session mode's Idle state: its controls, my instrument, its operation and figure levels. */
-  readonly idle: () => GenerationSession<WorkspaceSessionResult>['state']
-  /** The session controller; null while its lazy chunk loads. */
-  readonly controller: () => SessionController | null
-  /** The loaded controller; a session action reaching here before it loads is a defect. */
-  readonly requireController: () => SessionController
-  readonly audio: AudioTransport
-  /** The generation worker's prewarm port, for Jam's Idle prewarm; null when off. */
-  readonly prewarm: () => PostPrewarm | null
-  /** Jam's settings records as the load handed them, undecoded. */
-  readonly jamSettingsRecords: () => readonly unknown[]
-  /** What Jam's phrase 1 from the kept doodle is generated with; null in a test. */
-  readonly keptDoodleGeneration: KeptDoodleGeneration | null
-  /** How Jam's own pre-generation queue is loaded; null in a test. */
-  readonly jamPregeneration: JamPregenerationLoader | null
-  /** The musical controls are read-only as a session holds them. */
-  readonly controlsReadonly: () => boolean
-  /** The shared instrument: the selected profile, and my instrument when one is saved. */
-  readonly instrumentChoice: JamViewPropsSeams['instrument']
-  /** The workspace's one shared system-position size. */
-  readonly systemPositionUnits: () => number
-  /** A sheet is open (the lexicon page counts as one). */
-  readonly anySheetOpen: () => boolean
-  /** `controller-status` shows a connected controller. */
-  readonly controllerConnected: () => boolean
-  /** Focus on the notice row's Jam `Try again`. */
-  readonly focusJamTryAgain: () => void
-  /** Focus on the workspace's fallback. */
-  readonly focusFallback: () => void
-  /** The mounted score panel, which engraves Jam's staff again; null once unmounted. */
-  readonly scorePanel: () => { retryJamNotation: () => void } | null
-  /** Session mode's instrument selection, which Jam's controls change too. */
-  readonly selectInstrumentProfile: (id: InstrumentProfileId) => void
-}
-
-/** What the shell's template binds of its Jam host, and what its other parts read. */
-export interface JamHost {
+/**
+ * What the Jam host reaches: the shell's readings (as the seam is given them, but the mode's own
+ * moves, which the seam keeps), and what the seam holds: the workspace's mode, the controls'
+ * read-only, and the visit's saver, taken at the shell's setup.
+ */
+export interface JamHostDependencies extends Omit<
+  JamHostSeamDependencies,
+  'onHeldChange' | 'focusJamTryAgain' | 'focusFallback'
+> {
+  /** The workspace's mode, which the seam holds. */
   readonly workspaceMode: WorkspaceModeState
   /** The controls are read-only: a session, Jam opening, the Loading of Jam's phrase 1. */
-  readonly settingsReadonly: ComputedRef<boolean>
+  readonly settingsReadonly: () => boolean
+  /** The visit's saver of the player's changes, for Jam's own settings. */
+  readonly saveSettings: SaveSettings
+}
+
+/** What the seam gives the shell of its Jam host, and the Jam ports it forwards to. */
+export interface JamHost {
+  /** The Loading of Jam's phrase 1 from the kept doodle runs. */
+  readonly jamPhraseRunning: ComputedRef<boolean>
   /** What Jam's staff shows while Jam mode shows; null otherwise. Jam's view sets it. */
   readonly jamStaffState: Ref<JamStaffState | null>
   readonly keptDoodle: WorkspaceKeptDoodle
@@ -109,40 +71,16 @@ export interface JamHost {
   readonly jamIdleCue: JamIdleCue
   /** The kept doodle's bar; null while Jam's code is not loaded or no doodle is kept. */
   readonly jamBar: ComputedRef<JamBarView | null>
+  /** The workspace's Jam ports a Jam session's Review reaches through the seam. */
+  readonly ports: WorkspaceReviewJamPorts
   readonly handleJamSettingChange: (change: JamSettingsChange) => void
   readonly handleJamInstrumentChange: (id: InstrumentProfileId) => void
   readonly handleRetryJamNotation: () => void
-  readonly handleDismissJamFailure: () => void
 }
 
-/** The workspace's Jam over the shell, as its setup makes it. */
+/** The workspace's Jam over the shell, as the seam makes it once Jam's code has loaded. */
 export function useJamHost(deps: JamHostDependencies): JamHost {
-  /**
-   * A failed opening of Jam mode sends focus to its notice's `Try again`, unless a sheet is
-   * open as the wait ends: focus then stays in the sheet, the notice showing all the same.
-   */
-  // @spec-link [[module_workspace_mode]]
-  function focusJamTryAgainOutsideSheets(): void {
-    if (!deps.anySheetOpen()) deps.focusJamTryAgain()
-  }
-
-  // The workspace's mode: session mode at every load, Jam's code loaded on the first press of Jam.
-  // @spec-link [[module_workspace_mode]]
-  const workspaceMode = useWorkspaceMode({
-    operationRunning: () => deps.idle().operation !== 'idle' || jamPhraseRunning.value,
-    sessionActive: deps.sessionActive,
-    reviewShowing: deps.reviewShowing,
-    load: loadJamMode,
-    onHeldChange: deps.onHeldChange,
-    onLoadFailed: () => void nextTick(focusJamTryAgainOutsideSheets),
-  })
-  /**
-   * The controls are read-only: during a session, as the session holds them, while Jam opens, and
-   * during the Loading of Jam's phrase 1.
-   */
-  const settingsReadonly = computed(
-    () => deps.controlsReadonly() || workspaceMode.opening.value || jamPhraseRunning.value,
-  )
+  const { workspaceMode } = deps
 
   // Jam's own settings, made the first time Jam mode shows in the visit.
   // @spec-link [[module_workspace_mode]]
@@ -152,7 +90,7 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
     records: deps.jamSettingsRecords,
     sessionControls: () => deps.idle().controls,
     instrumentProfileId: () => deps.idle().controls.instrumentProfileId,
-    saveSettings: injectSaveSettings(),
+    saveSettings: deps.saveSettings,
   })
 
   /**
@@ -232,7 +170,7 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
   const jamTapTempo = useTapTempoHost({
     jamModule: () => workspaceMode.jamModule.value,
     jamShowing: () => workspaceMode.jamView.value !== null,
-    readonly: () => settingsReadonly.value,
+    readonly: deps.settingsReadonly,
     controllerConnected: () => jamStartFacts().controllerConnected,
     audio: deps.audio,
     tempo: () => jamSettings.view.value?.settings.tempo ?? null,
@@ -256,7 +194,7 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
     prewarm: deps.prewarm,
     noticeShown: () => freshJam.noticeShown.value,
     tapTempo: () => jamTapTempo.view.value,
-    readonly: () => settingsReadonly.value,
+    readonly: deps.settingsReadonly,
     operationRunning: () => deps.idle().operation !== 'idle',
     freshReadings: () => freshJam.readings.value,
     keptReadings: () => keptDoodle.kept.value?.readings ?? null,
@@ -295,7 +233,7 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
   // decline, which reaches the kept doodle from its session), and the kept doodle's bar over the
   // same.
   // @spec-link [[module_workspace_mode]]
-  const jamBar = useJamPortsAndBar({
+  const { ports, bar: jamBar } = useJamPortsAndBar({
     jamSettings,
     instrument: () =>
       selectedInstrumentProfile(deps.idle().controls.instrumentProfileId, deps.idle().myInstrument),
@@ -333,16 +271,8 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
     scorePanel.retryJamNotation()
   }
 
-  /** Jam's load-failure notice's `Dismiss`: the notice goes, focus to the fallback. */
-  // @spec-link [[module_workspace_mode]]
-  function handleDismissJamFailure(): void {
-    workspaceMode.dismissFailure()
-    deps.focusFallback()
-  }
-
   return {
-    workspaceMode,
-    settingsReadonly,
+    jamPhraseRunning,
     jamStaffState,
     keptDoodle,
     keptPhrase,
@@ -355,9 +285,9 @@ export function useJamHost(deps: JamHostDependencies): JamHost {
     jamControlsProps,
     jamIdleCue,
     jamBar,
+    ports,
     handleJamSettingChange,
     handleJamInstrumentChange,
     handleRetryJamNotation,
-    handleDismissJamFailure,
   }
 }

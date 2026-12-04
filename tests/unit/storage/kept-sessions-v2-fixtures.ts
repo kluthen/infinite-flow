@@ -8,7 +8,7 @@
  * held; and a database at data version 3, as a v3.1 tab opens it, seeded through its port.
  */
 
-import { PRODUCTION_MIGRATIONS } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import type { KeptSessionRecords, StoredKeptSession } from '@/storage/records/kept-session-record'
 import { openStoragePort, type StorageChange, type StoragePort } from '@/storage/storage-port'
 import { SAMPLE_RHYTHM_LOCK, SAMPLE_STEERING } from '../domain/generation/request-inputs-fixture'

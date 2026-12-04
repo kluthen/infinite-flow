@@ -10,9 +10,10 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import SessionCueRow from '@/components/workspace/SessionCueRow.vue'
-import type { JamSessionCue } from '@/components/workspace/jam-session-cue'
+import { jamCuePartOf, type JamSessionCue } from '@/components/workspace/jam-session-cue'
 import { createMixVolumePopover } from '@/components/workspace/mix-volume-popover'
-import { JAM_NEEDS_CONTROLLER_ID, type JamCue } from '@/components/workspace/use-jam-idle-cue'
+import { JAM_NEEDS_CONTROLLER_ID } from '@/components/workspace/jam-cue-ids'
+import type { JamCue } from '@/components/workspace/use-jam-idle-cue'
 import JamCapture from '@/jam/JamCapture.vue'
 import JamWriting from '@/jam/JamWriting.vue'
 import type { JamPhase } from '@/jam/jam-phase'
@@ -109,7 +110,7 @@ function mountJamRow(phase: JamPhase, fake = createFakeSessionController({ phase
       controller: fake.controller,
       audio: transportRig().transport,
       mixPopover: createMixVolumePopover('mix-volume-popover'),
-      jamSession: { parts: PARTS, phase },
+      jamSession: { parts: PARTS, phase, part: jamCuePartOf(phase) },
     },
     global: { provide: provideSaveSettings() },
     attachTo: document.body,

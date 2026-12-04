@@ -2,7 +2,9 @@
   /* Typography: editorial UI with a dedicated SMuFL font reserved for engraved notation. */
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-ui: 'Source Sans 3 Variable', 'Trebuchet MS', sans-serif;
-  --font-music: 'Bravura', 'Noto Music', serif;
+  /* v4.0 changed: the family the notation engine registers for its renamed Bravura subset
+     (src/notation/fonts/OFL-Bravura.txt); "Bravura" itself is no longer registered. */
+  --font-music: 'Infinite Flow Music', 'Noto Music', serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;

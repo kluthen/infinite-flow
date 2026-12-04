@@ -247,3 +247,153 @@ last.
   chunk 1 $1.52, 5 $3.68, 6 $7.05, 7 $2.09, outside chunks $7.18; no agent over 300k. Rulings:
   D634. Open: the STABLE atom OK above; ISS-022; gates SEC (8b, 11), NB, JD, M7 (chunk 11), DEP.
   Next: wave 3 (chunks 8a/8b, 9, 10, 11) from main after this merge.
+
+## Wave 3
+
+- 2026-12-04: **wave 3 started**: worktree `/home/bastien/work/infinite_flow-v4.1-w3`, branch
+  `v4.1-w3` from main 628fb4f0 (wave 2 merged). Chunks 8 (8a, 8b), 9, 10 (10a, 10b), 11.
+  **SEC before 8b and 11** (`security-advisor`, read-only): both PROCEED WITH PINS. 8b: `vexflow`
+  5.11.0 exact (MIT; exports `./core`, `./bravura`), new transitive `structured-clone-es` 1.0.0
+  (ISC); `@vexflow-fonts/bravura` 1.0.2 and `@vexflow-fonts/academico` 1.0.1 (OFL-1.1, no deps);
+  0 known vulnerabilities. 11: multi-stage build per nginx's docker-nginx modules recipe
+  (`ENABLED_MODULES=brotli`, pkg-oss 1.30.8-1); builder `nginx:1.30.8-alpine@sha256:8eb04fe3…`,
+  runtime `nginx/nginx-unprivileged:1.30.8-alpine@sha256:00dd7b9d…` (same nginx version in both);
+  load only `ngx_http_brotli_static_module.so` (no libbrotli link, so CVE-2026-111497
+  unreachable); nginx 1.30.7 today has CVE-2026-132779 (needs `ssl_early_data`, unused), fixed by
+  the bump; ngx_brotli has no CPE (not watched automatically). **Preflight** (`documentalist`,
+  178d711d): 8 PROCEED WITH NOTES (no atom names the embedded fonts; expect no revision); 9
+  PROCEED WITH NOTES (Revisions touch STABLE codec and database atoms, interface wording only, no
+  CONTRACT bump); 10 PROCEED; 11 PROCEED. **Gate JD: drift** (the host modules are Jam's; the
+  shell and ScorePanel import them statically; the boundary check scans only `src/jam/`): chunk
+  10's Revisions none. Captures DRAFT `module_notation_font_loading`,
+  `module_database_upgrade_step_loading`, `module_jam_host_seam`, open points to the chunk owners.
+  Plan corrections to `spec-writer`: plan v5 6d26f9b9 (JD done; chunks 9 and 10 Atoms and Files;
+  `quantized-doodle` leaves with chunk 9; capture lines). Chunk 8 dispatched (merge gate NB).
+- 2026-12-04: **chunk 8 merged as 8a** (ae234588; b0b25b87 capture, 4b929625 capture amendment,
+  e2b2f3ee 8a). The first owner handed back mid-8a (WIP a2bf78ac, its executor still running); a
+  fresh owner resumed, with the old executor's report relayed. Capture
+  `module_notation_font_loading` settled: glyph list `scripts/notation-font-glyphs.json` as whole
+  SMuFL ranges (incl. ED60–ED6F, the chord-symbol accidentals the trace test found); subset tool
+  `scripts/subset-notation-font.mjs`, Node built-ins only (no new dependency), output committed,
+  `npm run fonts:notation`; OFL Reserved Font Name, so the subset is named "Infinite Flow Music";
+  Academico unmodified, bold dropped; fonts via `?url`, `Font.load`, `setFonts`, fetched on the
+  first `ensureNotationFonts()`, memoised, a failure clears the memo; existing precache patterns
+  cover woff2. **8a figures:** 296 of 3,693 glyphs; music font 43,408 B (embedded Bravura was
+  247,200 B), Academico 22,704 B; **M2 409,796 raw / 162,468 gz / 144,627 br (−230 kB gz)**; M3
+  60 files, 649,623 B gz; M1 400,663 B unchanged; engraver under 800 KiB; no notation baseline
+  moved; offline journey ×3; unit 10,780; notation 122 (one earlier uncaptured failure, all runs
+  since green: watch at the gate). **8b** (4af60deb, 3eaddbf4 `.tech`; security post-check clear):
+  VexFlow 5.11.0 gave M2 248,251 gz (−145 kB only: 5.11 is ~570 kB larger in source and
+  `vexflow/core` pulls it all), moved no baseline (chord symbols pinned at 12 pt against 5.11's
+  14 pt), and its chord kerning needs the font named "Bravura". **Owner's ruling (asked): merge
+  8a, park 8b** — spec **D635** (6c627a38, plan v6, revises D629); branch `v4.1-c8b-vexflow-5.11`
+  kept. **HN** (driver, inspected): five v4.0 | 8b side-by-sides at 1280×900 (dense phrase,
+  seventh chord symbols, 6 sharps, 5 flats, generated bass), pixel-identical, no empty box; gate
+  **NB done** (no baseline moved). For the sync: `--font-music: 'Bravura'` in
+  `src/styles/theme.css` (ux-writer's) names a font no longer registered (no element uses it) →
+  ux-writer; lint:health warns on `vexflow-engraver.ts` (420 effective lines) → post-v4.1 list.
+  Figures: 10 agents, 311 tool calls, 28.9M tokens in / 181k out, max context 216k, $13.83 at API
+  prices. Chunk 9 dispatched.
+- 2026-12-04: **chunk 9 merged** (15622351; 4b1f8a90 capture, 008d7d1c). Capture
+  `module_database_upgrade_step_loading` settled: the versioned open reads the stored version
+  itself (no extra open); a fresh install creates the 8 stores and `meta` directly with no step
+  loaded (a test matches it with steps 1–5 from empty); for data versions 1–4 the upgrade is
+  aborted with the database untouched, `loadProductionMigrations()` imports
+  `migrations/production-migrations.ts` and the open retries (also covering another tab upgrading
+  or deleting meanwhile); `DATABASE_DATA_VERSION = 5` is a constant, a loaded list that disagrees
+  throws `MigrationListError` (a defect: the open rejects rather than going `unavailable`); a
+  failed import leaves the port `unavailable`, database untouched. No data version or record
+  changes. **M1 400,663 → 354,251 B (−46,767 B against M0)**: the steps, kept-session readers,
+  `quantized-doodle` and six shared domain chunks (`timeline`, `timeline-parser`, `carry-in`,
+  `deep-equal`, `session-row-text`, `session-accompaniment`) left the start-up file;
+  `verify:boundaries` now checks the steps. Versions 2–5 and a current database give the same
+  records through the default path; storage and outdated-tab e2e 188/188 ×3; read time with 500
+  sessions 24.3 ms (0 presets) / 28.8 ms (60) against `docs/storage.md`'s 23–37 ms (Ryzen 5 PRO
+  8640HS, load ~14, 2026-12-04); unit 10,804. **M3 60 → 70 files** (+10 lazy chunks, all
+  precached): no Done when gates the count; accepted by the driver (spec §2 "every asset stays
+  precached" holds; D634's count is a reference, not a cap). Risk: the abort-then-retry path runs
+  in real browsers only through the e2e carry-over specs (Chromium). For the sync: the database
+  atom ("through steps 1 to 5"; `PRODUCTION_MIGRATIONS`'s new home), the codec's "loads at
+  start-up", the two STABLE step atoms, the capture's status. Figures: 3 agents, 87 tool calls,
+  7.7M tokens in / 59k out, max context 131k, $4.54 at API prices. Chunk 10 dispatched.
+- 2026-12-04: **chunk 10 merged** (555db48d; 42a69a7a capture, da14eaa0 10a, 5c7c6d88 10b).
+  Capture `module_jam_host_seam` settled: `src/jam/jam-mode.ts` re-exports `useJamHost` and
+  `KeptDoodleStaff`; a first-load `use-jam-host-seam.ts` keeps the mode switch, its loading
+  state, the failure notice and the controls' read-only, makes the host once in the shell's
+  effect scope, and the shell reads it through computeds with before-the-load values; the kept
+  doodle's staff comes from the loaded entry (`<component :is>`), nothing shows before the load
+  (no doodle can be kept before it); `REVIEW_JAM_PORTS` gains `loaded` and `load` over the one
+  memoised `loadJamMode` (whichever loads first makes the host); ruled Jam's: the six named
+  modules plus use-jam-bar, use-jam-pregeneration, jam-pregeneration, use-kept-doodle-host,
+  use-kept-doodle-jam, use-jam-view-props, use-tap-tempo-host, jam-session-cue and the ports'
+  factory (now `workspace-review-jam-ports.ts`); shared: the loader, use-workspace-mode, the seam,
+  review-jam-ports, new `jam-cue-ids.ts`; check `firstLoadJamHostViolations` in
+  `verify-boundaries.mjs` (15 modules, from the module graph). **M1 354,251 → 337,933 B
+  (−16,318 B**: 10a −14,764, 10b −1,554), under the Done when's 18 kB because chunk 9 had already
+  taken the overlap (its six shared chunks); every listed module is out of the start-up files;
+  accepted by the driver as the brief said (chunks 9 and 10 together −63,085 B against M0's
+  401,018 B; wave 3 expected at least −40,000 B). First Jam entry waits 65–79 ms (5 runs, local
+  preview, load 9–11). Jam e2e 18 specs ×3 with no retries 375/375; accessibility ×3 228/228;
+  unit 10,817. Risk: e2e on the default harness only (the gate runs the pregeneration lane). For
+  the sync: `module_jam_settings`, `module_saved_data_loader` (STABLE; names the ports factory),
+  `module_workspace_mode`, and `module_jam_code_boundary` (list `useJamHost`, `KeptDoodleStaff`
+  in JamModeModule — beyond the Revisions list, interface wording), plus the plan's three
+  others. Figures: 4 agents, 170 tool calls, 20.1M tokens in / 127k out, max context 193k, $9.60
+  at API prices. Leftover merged chunk branches c5, c6, c9 deleted. Chunk 11 dispatched.
+- 2026-12-04: **chunk 11 merged** (e3508659; 1154f542, a9844b03 `.tech`). Build-time `.gz`
+  (level 9) and `.br` (level 11) beside each compressible asset (Node zlib; files under 512 B
+  and woff2 skipped); multi-stage image on the SEC pins (nginx 1.30.8 builder and unprivileged
+  runtime by digest; ngx_brotli 1.0.0, pkg-oss 75d67b27, tag 25f86f0b; only
+  `ngx_http_brotli_static_module.so`, `load_module` in a new `docker/nginx-main.conf`; `ldd`: musl
+  only). Post-change `security-advisor` CLEAR; `.tech` updated (ngx_brotli has no CPE, not
+  watched). **M7** (local container, curl, Chrome's Accept-Encoding; M0 = the current image on
+  the wave tip before the change, spec D633): index.html 497 B both; entry JS 106,591 gz → 92,042
+  br; CSS 10,459 gz → 9,220 br; engraver 96,039 gz → 78,636 br; woff2 fonts 131,604 B both.
+  Start-up files **−13.4%** (117,547 → 101,759 B); with the engraver −15.5%; with the four woff2
+  fonts (incompressible; the music fonts became separate files in chunk 8a) −9.6%. Ruled by the
+  driver: the Done when's "first load" is the start-up files, the scope of the review's −14%
+  estimate; met. `Accept-Encoding: gzip` gets gzip, `br` gets br (JS, CSS, sw.js, workbox);
+  `/`, index.html and sw.js stay `no-cache`, `/assets/` immutable, 404 kept, security headers
+  kept; read-only compose run healthy; offline: the service worker precaches 70 entries (no
+  `.br`/`.gz` listed) and an offline reload renders. No file under `deploy/` changed. Image 62.1
+  → 63.1 MB. Unit 10,822. **For gate DEP (owner):** a normal `scripts/vps.sh update`; the VPS
+  build needs GitHub access (pkg-oss clone, ngx_brotli download) and takes longer; with digests
+  pinned, `--pull` no longer brings nginx/OpenSSL fixes — each needs both digests bumped (cve-watch
+  will flag them). Figures: see the wave entry. Every wave 3 chunk merged; gate next.
+- 2026-12-04: **wave 3 gate passed** at d0872b9f (armenelos, 08:47–09:25; 1-min load 1.48 at the
+  start, then ~12 from the tests). Three runs, every step rc 0; **M8: 0 failed, 0 flaky**, no
+  `ERR_NETWORK_CHANGED`, no harness open past its bound; unit 10,822 (711 files), 177 / 183 / 185
+  s; harness builds 2; lanes 481 / 486 / 472 s; whole run **739 / 752 / 738 s**; e2e 824 + 1
+  skipped, pregeneration 778 + 1, a11y 90, notation 122 + 4 (calibration) in every run; watched
+  specs clean (notation first time; Jam in the pregeneration lane 106; storage and outdated-tab
+  336). **M1 337,933 B** (M0 401,018: −63,085 B; wave 3's −40,000 B target met). **M2 409,791 /
+  162,480 gz / 144,676 br** (engraver 343,679 + academico 22,704 + notation-music 43,408; M0
+  392,902 gz: −230 kB, the plan's −200 to −225 kB met). **M3 70 files, 1,824,716 / 655,517 gz /
+  581,564 br** (M0 887,265 gz: −232 kB); `dist` holds 65 `.br` and 65 `.gz` copies, none in the
+  precache. M7 by chunk 11 (start-up −13.4%). Figures:
+  /tmp/claude-1001/s/188198475201/scratchpad/w3gate/figures.md (volatile).
+- 2026-12-04: **wave 3 sync**: `documentalist` cd15c262: captures `module_notation_font_loading`
+  0.2 (VexFlow 5.0 only, per D635), `module_database_upgrade_step_loading` 0.2 and
+  `module_jam_host_seam` DRAFT→REVIEW; chunk 9's Revisions (`module_kept_session_codec` 0.11
+  STABLE, `module_on_device_database` 0.9 STABLE, `module_kept_session_upgrade_step` 0.5 STABLE,
+  `module_kept_session_jam_upgrade_step` 0.5, `module_presets_and_kept_sessions_upgrade_step` 0.3;
+  `module_settings_upgrade_step` unchanged; no CONTRACT bump); chunk 10's wording
+  (`module_saved_data_loader` 0.11 STABLE, `module_workspace_mode` 0.5, `module_kept_doodle` 0.3,
+  `module_jam_session_end` 0.5, `module_jam_idle_notes` 0.7, `module_jam_code_boundary` 0.5); no
+  drift; `atd check` 14/14. **Owner's word** (2026-12-04, "yes, update the stable atom for the
+  rename"): `module_generation_worker_cancellation` 0.3 STABLE names `GenerationReplyOutcome`
+  (c7a92a13). **Owner to confirm:** STABLE `module_on_device_database`'s EXPECTATION no longer says
+  a fresh install goes "through steps 1 to 5 in order" (same result; chunk 9's approved
+  Revisions). `ux-writer` 62e92342 (ux D513): `--font-music` now `'Infinite Flow Music', 'Noto
+  Music', serif`; a check (driver-dispatched) found both fonts registered in `document.fonts`
+  (VexFlow's `Font.load` adds them), `.check-note` is VexFlow SVG naming its own font (U+E050,
+  U+E0A2 in the list), `.chord-symbol` is dead CSS (only the v1 mockup uses it); check-note
+  screenshots main vs wave byte-identical; notation 122, check-note specs 24 passed. Security:
+  chunk 11's post-change check covers the only dependency change merged (8b parked). `doc-ids
+  compare`: 0 collisions.
+- 2026-12-04: **wave 3 merged into main** (owner's standing word; not pushed). Wave figures: 28
+  agents, 847 tool calls, 85.9M tokens in / 530k out, max context 266k (the driver), $42.55 at
+  API prices; by chunk 8 $14.12 (two owners), 9 $4.54, 10 $9.60, 11 $3.01, outside chunks $11.28;
+  no agent over 300k. Rulings: D635 (owner). Gates: JD, NB done; SEC done for 1 and 11; DEP open
+  (the owner's deploy; notes in chunk 11's entry). Open: the STABLE database atom confirmation;
+  ISS-022; branch `v4.1-c8b-vexflow-5.11` kept (local). Next: wave 4 (chunks 12a–c, 13, 14).

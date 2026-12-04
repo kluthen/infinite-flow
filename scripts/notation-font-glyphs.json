@@ -1,0 +1,18 @@
+{
+  "description": "SMuFL code points the notation music font subset keeps (scripts/subset-notation-font.mjs): the glyph families the engraver's VexFlow elements draw, each family's whole SMuFL range for headroom, plus any code point the notation suite's glyph trace finds drawn. Regenerate the font with `npm run fonts:notation` after editing.",
+  "groups": [
+    { "name": "staff lines and barlines", "ranges": ["E030-E04F"] },
+    { "name": "clefs", "ranges": ["E050-E07F"] },
+    { "name": "time signatures", "ranges": ["E080-E09F"] },
+    { "name": "noteheads", "ranges": ["E0A0-E0FF"] },
+    { "name": "augmentation dot", "ranges": ["E1E7"] },
+    { "name": "flags", "ranges": ["E240-E25F"] },
+    { "name": "standard accidentals", "ranges": ["E260-E26F"] },
+    { "name": "rests", "ranges": ["E4E0-E4FF"] },
+    { "name": "chord symbols", "ranges": ["E870-E89F"] },
+    {
+      "name": "chord-symbol accidentals (found by the notation glyph trace)",
+      "ranges": ["ED60-ED6F"]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ import {
   StaveTie,
   Stem,
   type StaveNoteStruct,
-} from 'vexflow/bravura'
+} from 'vexflow/core'
 
 import type {
   Alter,

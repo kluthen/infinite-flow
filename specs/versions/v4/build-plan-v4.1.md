@@ -1,6 +1,9 @@
 # Infinite Flow v4.1 — Build Plan
 
-Status: approved, v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
+Status: approved, v6 (2026-12-04): chunk 8 is 8a only, VexFlow staying at 5.0; 8b parked, gate NB
+done, SEC's 8b part not needed (spec D635). v5 (2026-12-04): wave 3's preflight (178d711d) clears gate JD as drift, names
+chunks 8–10's capture atoms, completes chunks 9 and 10's atoms and chunk 10's files, and moves
+`quantized-doodle`'s exit from the first load to chunk 9. v4 (2026-12-03): chunk 1's Done when met on precache coverage and start-up
 weight, not file counts; new M1 and M3 baselines after chunk 1 (spec D634). v3 (2026-12-03): wave 2's preflight (518e9e69) completes chunk 6's atoms, files
 and revisions, names chunks 5 and 6's architecture-capture atoms and tightens chunk 5's revisions.
 v2 (2026-12-03): approved by the owner (spec D628); O323 and O324 ruled yes
@@ -30,6 +33,8 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 - **The dependency ranges are already pinned** (gate DP, 75f5a114, merged 2c1b6131); chunk 1
   upgrades from those ranges on purpose.
 - **TypeScript 7 is not in v4.1** (spec D621): later, once vue-tsc and typescript-eslint support it.
+- **VexFlow stays at 5.0** (spec D635): its 5.11 upgrade is parked until it brings something the
+  app uses, on kept branch `v4.1-c8b-vexflow-5.11`.
 - **`doc-get` picks this plan by default** once it is on `main` (it takes the highest release).
   For v4.0's wave 5, the driver reads v4.0's plan with `--plan specs/versions/v4/build-plan.md`.
 
@@ -41,10 +46,10 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | DP | Dependency ranges pinned (caret ranges, `typescript` `~6.0.3`, `vexflow` exact) | the driver, branch `deps-pin-ranges` | chunk 1 | done (2026-12-03, 75f5a114, merged 2c1b6131; spec D631) |
 | AP | The owner approves the master spec and this plan | the owner | wave 1 | done (2026-12-03, spec D628) |
 | M0 | The baseline figures at b24f2316, the `release-v4.0` branch point (spec D633), in the wave log: M1–M4 and M8 by the driver at wave 1's start; M5, M6 and M7 by chunks 5, 6 and 11 on their base before any change, logged as M0 rows | the driver; chunks 5, 6, 11 | wave 1 (M1–M4, M8); each chunk's Done when | open |
-| SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 8b's VexFlow, chunk 11's nginx image | `security-advisor` | chunks 1, 8b, 11 | open |
-| O323 | VexFlow 5.11 with the font change | the owner | chunk 8b | done (2026-12-03, yes; spec D629) |
-| NB | The notation baselines' diffs reviewed: 8a moves none; 8b's moves go to the owner as images | the driver; the owner for 8b | chunk 8's merge | open |
-| JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | open |
+| SEC | `security-advisor` dependency check, before and after: chunk 1's batch, chunk 11's nginx image; chunk 8b's VexFlow not needed (8b parked, spec D635) | `security-advisor` | chunks 1, 11 | open |
+| O323 | VexFlow 5.11 with the font change | the owner | nothing (8b parked) | done (2026-12-03, yes; spec D629); revised by spec D635: 8b parked |
+| NB | The notation baselines' diffs reviewed: chunk 8 moves none | the driver | chunk 8's merge | done (2026-12-04, no baseline moved; spec D635) |
+| JD | `documentalist` rules at wave 3's preflight whether today's first load breaks `rule_jam_code_loaded_on_demand` (spec D623) | `documentalist` | chunk 10's Revisions line (the chunk runs regardless) | done (2026-12-04, drift; preflight 178d711d) |
 | PB | Branch `perf-investigation` deleted, chunk 5 having confirmed variant B is not adopted (spec D624) | the driver | nothing | done (2026-12-03, branch at 11e94120 deleted, local only) |
 | O324 | The lexicon's source-file paths | the owner | chunk 14's paths half | done (2026-12-03, yes; spec D630) |
 | DEP | The VPS runs the precompressed image (runbook on the VPS; Caddy untouched) | the owner's go | nothing (after the tag) | open |
@@ -55,7 +60,7 @@ chunk changes an interface. Code facts: the review, checked again on 3e3ca67f fo
 | --- | --- | --- | --- |
 | 1 | 2 The harness opens or fails fast · 3 Playwright lanes and one build per harness · 4 One config per tool | M0 (M1–M4, M8); P1 (wave 1's preflight) | merged (2026-12-03) |
 | 2 | 1 The safe dependency batch · 5 The rhythm memo bounded · 6 The worker's reply trimmed · 7 The boot order | Wave 1 merged; SEC (1); M5, M6 taken by chunks 5, 6 | merged (2026-12-04) |
-| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (8b, 11); JD at the preflight; M7 taken by chunk 11 | planned |
+| 3 | 8 Notation fonts as files · 9 Upgrade steps on demand · 10 Jam's host wiring out of the first load · 11 Precompressed assets | Wave 2 merged; SEC (11); JD at the preflight; M7 taken by chunk 11 | in progress |
 | 4 | 12 The application layer · 13 One validation kit · 14 Lexicon text without internal references | Wave 3 merged | planned |
 
 The [release gate](#release-gate) follows wave 4. κ = 1, strictly
@@ -97,7 +102,6 @@ flowchart LR
   SEC --> K1
   K5 --> PB
   W2 --> W3
-  SEC --> K8
   SEC --> K11
   JD --> K10
   W3 --> W4
@@ -134,7 +138,7 @@ branches `v4.1-w<n>` in `/home/bastien/work/infinite_flow-v4.1-w<n>`, chunk bran
 - **Spec text the chunks move:** chunk 5 makes `spec-writer` reword
   [generative-process.md](../../generative-process.md) §8 ("The memo never evicts") at wave 2's
   sync (spec D622); chunk 5 rewords `docs/phrase-workspace.md` ("never evicts an entry") itself.
-- **Dependency changes** (chunks 1, 8b, 11) follow skill `dependency-gating-protocol`: gate SEC
+- **Dependency changes** (chunks 1, 11) follow skill `dependency-gating-protocol`: gate SEC
   before the change, `security-advisor` again after it, `.tech` updated for the nginx image.
 - **Area documents:** `docs/testing.md` (chunks 2, 3, 4), `docs/generation-latency.md` (chunks 5,
   6), `docs/storage.md` (chunks 9, 13), `README.md` (chunks 3, 8, 11, 12: quality table, fonts,
@@ -194,8 +198,7 @@ lists as passed on retry, and harness opens that hit their bound. Wave 1's gate,
 ### Hand checks
 
 - **HN** (chunk 8, the driver): the densest phrase and the notation sheet's symbols at the
-  reference laptop's size, compared with v4.0 side by side; no empty box. 8b's images go to the
-  owner (gate NB).
+  reference laptop's size, compared with v4.0 side by side; no empty box.
 
 ## Chunks
 
@@ -213,7 +216,7 @@ Architecture capture: none
 - **Scope:** vite 8.4, `@vitejs/plugin-vue` 6.1.1, vue-tsc 3.3.14, vue 3.5.47, vitest and
   `@vitest/coverage-v8` 5.1, vite-plugin-pwa 2.0 (check `sw.js` once), prettier 3.10 with a
   `format` pass, and the patch group (review §3.2). Out: `@vue/test-utils` 2.6, jsdom 31,
-  Playwright 1.65, VexFlow (chunk 8b), TypeScript 7, Vue 3.6.
+  Playwright 1.65, VexFlow 5.11 (parked, spec D635), TypeScript 7, Vue 3.6.
 - **Files:** `package.json`, `package-lock.json`, `.tech`; any file prettier reformats; a config
   line a deprecation forces (`css.devSourcemap`).
 - **Spec sections:** [§3.2](master-spec-v4.1.md#32-toolchain-and-configuration); items 1, 2.
@@ -436,57 +439,74 @@ Architecture capture: none
 
 ### Chunk 8 — Notation fonts as files
 
-Status: planned
+Status: merged (w3, ae234588)
+Record: b0b25b87, 4b929625 (capture), e2b2f3ee (8a), merged ae234588. Subset "Infinite Flow
+Music" (296 glyphs, 43,408 B) and Academico (22,704 B) as woff2 through `vexflow/core`; M2
+409,796 / 162,468 gz / 144,627 br (−230 kB gz); M3 60 files; no baseline moved; HN identical.
+8b parked on branch `v4.1-c8b-vexflow-5.11` (spec D635).
 Wave: 3
-Depends on: wave 2, SEC (8b), NB
-Architecture capture: how the engraver loads its fonts: `vexflow/core`, the woff2 assets through
-`FontFace`, the music font's subset and how it is produced, and what "the fonts are loaded" means
-for the layout preflight.
+Depends on: wave 2, NB
+Architecture capture: DRAFT atom `module_notation_font_loading`: how the engraver loads its fonts:
+`vexflow/core`, the woff2 assets through `FontFace`, the music font's subset and how it is
+produced, and what "the fonts are loaded" means for the layout preflight. The chunk owner settles
+its open points and captures it before code.
 
 - **Goal:** the music font travels as a small woff2 subset instead of base64 inside the engraver
   (review §1.1).
-- **Scope:** import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
+- **Scope:** on VexFlow 5.0, import `vexflow/core`; Bravura subset to the glyphs the app draws (the subset's glyph
   list generated from the engraver's use, with the OFL licence checked), Academico as woff2 (the
   grounding found no bold weight set in the notation code: drop the bold face if unused); fonts
-  hashed and precached; the engraving still waits for them. 8b (spec D629): VexFlow 5.11 and the
-  notation baselines redone, each moved baseline shown to the owner as images. Out: the text fonts.
+  hashed and precached; the engraving still waits for them. Out: the text fonts; VexFlow 5.11 and
+  its re-baseline (8b), parked, spec D635, on kept branch `v4.1-c8b-vexflow-5.11` (4af60deb,
+  3eaddbf4).
 - **Files:** `src/notation/vexflow-engraver.ts`, the font assets and the subset script under
   `scripts/`, `vite.config.ts` (precache patterns, only if woff2 is not covered), the notation
-  unit tests, `tests/e2e/notation/` baselines (8b), `tests/e2e/release/offline-and-fonts.spec.ts`,
-  `package.json`/`package-lock.json` (8b), `README.md`.
+  unit tests, `tests/e2e/release/offline-and-fonts.spec.ts`, `README.md`.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 2, 4, 5.
 - **Atoms:** `module_notation_layout_preflight`, `module_session_display_fit`,
   `module_idle_fit_round`, `module_session_staff_engraving_outcomes`.
 - **Revisions:** the four atoms wherever they name the embedded fonts or `vexflow/bravura`; the
   800 KiB engraver budget's wording if an atom states the chunk's content.
 - **Done when:** M2 shows −200 kB gz or more against M0 (392 kB gz); M3's precache shrinks by the
-  same order; `verify:boundaries` passes with the 800 KiB budget; 8a moves no notation baseline;
+  same order; `verify:boundaries` passes with the 800 KiB budget; no notation baseline moves;
   hand check HN finds no empty box; the offline journey passes.
 - **Verification:** chunk checks; `npm run test:notation`; HN; M2.
-- **Split rule:** 8a the fonts and the subset on VexFlow 5.0; 8b VexFlow 5.11 and the re-baseline.
+- **Split rule:** 8a only (the fonts and the subset on VexFlow 5.0); 8b parked (spec D635).
 
 ### Chunk 9 — Upgrade steps on demand
 
-Status: planned
+Status: merged (w3, 15622351)
+Record: 4b1f8a90 (capture), 008d7d1c, merged 15622351. Steps imported only for data versions
+1–4 (abort, import, retry); fresh install builds the stores directly. M1 354,251 B (−46,767 B
+against M0); M3 70 files (+10 lazy chunks, all precached); records and data version unchanged.
 Wave: 3
 Depends on: wave 2
-Architecture capture: the database's upgrade-step loading: the stored version read first, the
-steps imported only below the current version, and how that holds against `versionchange` and
-the outdated-tab rules.
+Architecture capture: DRAFT atom `module_database_upgrade_step_loading`: the database's
+upgrade-step loading: the stored version read first, the steps imported only below the current
+version, and how that holds against `versionchange` and the outdated-tab rules. The chunk owner
+settles its open points and captures it before code.
 
 - **Goal:** the kept-session readers leave the first load (review §1.2).
 - **Scope:** `database.ts` reads the stored version and `import()`s the four steps only when an
   upgrade is due; a fresh install and a current database never load them. Out: any data version,
-  lazy per-body upgrades (master spec §5).
+  lazy per-body upgrades (master spec §5). `quantized-doodle` reaches the first load through the
+  v5 step's body reader, so it leaves the first load with this chunk, not chunk 10.
 - **Files:** `src/storage/database.ts`, `src/storage/migrations/kept-sessions-v2.ts`,
   `kept-sessions-v4.ts`, `presets-and-kept-sessions-v5.ts`, `settings-v3.ts` (only if their export
   shape changes), the storage unit tests, `docs/storage.md`.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load), [§2](master-spec-v4.1.md#2-behaviour-kept); items 3, 10.
 - **Atoms:** `module_kept_session_codec`, `module_on_device_database`, `entity_kept_session_record`,
-  `rule_outdated_tab_reads_what_it_can`, `rule_outdated_tab_stops_saving`.
+  `rule_outdated_tab_reads_what_it_can`, `rule_outdated_tab_stops_saving`, the four upgrade-step
+  atoms `module_kept_session_upgrade_step` (STABLE), `module_settings_upgrade_step` (STABLE),
+  `module_kept_session_jam_upgrade_step`, `module_presets_and_kept_sessions_upgrade_step` (the
+  STABLE two name `PRODUCTION_MIGRATIONS`).
 - **Revisions:** `module_kept_session_codec` ("loads at start-up" becomes: loads when an upgrade is
-  due or a kept session is read); `module_on_device_database` if it names the steps' loading.
-- **Done when:** M1 drops by 25 kB or more against M0, the readers absent from the start-up files;
+  due or a kept session is read); `module_on_device_database` if it names the steps' loading; the
+  four upgrade-step atoms where they name `PRODUCTION_MIGRATIONS` or the step list. The STABLE
+  atoms in CONTRACT (codec, database) change interface wording only: no CONTRACT bump (the
+  preflight's view).
+- **Done when:** M1 drops by 25 kB or more against M0, the readers and `quantized-doodle` absent
+  from the start-up files (this gain overlaps chunk 10's);
   unit tests open a v2, v3, v4 and v5 database and a current one and find the same records as
   before; the outdated-tab specs pass; startup read time with 500 sessions recorded against
   `docs/storage.md`'s 23–37 ms.
@@ -494,35 +514,51 @@ the outdated-tab rules.
 
 ### Chunk 10 — Jam's host wiring out of the first load
 
-Status: planned
+Status: merged (w3, 555db48d)
+Record: 42a69a7a (capture), da14eaa0 (10a), 5c7c6d88 (10b), merged 555db48d. Jam's host behind
+`loadJamMode` through a first-load seam (`use-jam-host-seam.ts`); 15 modules checked absent by
+`verify-boundaries`. M1 337,933 B (−16,318 B; chunk 9 took the overlap; with chunk 9, −63,085 B).
 Wave: 3
 Depends on: wave 2, JD (Revisions only)
-Architecture capture: the Jam host's seam: what the shell keeps (the mode switch) and what moves
-behind `loadJamMode`.
+Architecture capture: DRAFT atom `module_jam_host_seam`: the Jam host's seam: what the shell keeps
+(the mode switch) and what moves behind `loadJamMode`. The chunk owner settles its open points
+and captures it before code.
 
 - **Goal:** the first load holds the mode switch and nothing else of Jam's (review §1.3, spec
   D623).
 - **Scope:** the host and doodle wiring (`use-jam-host`, `use-kept-doodle-phrase`,
   `use-jam-idle-cue`, `use-fresh-jam`, `KeptDoodleStaff`, `use-jam-settings`, and the smaller
-  modules the review names) loaded behind `loadJamMode`; `quantized-doodle` out of the start-up
-  files. Out: moving the files to the application layer (chunk 12); the boundary check's extension
-  (chunk 12c).
+  modules the review names) loaded behind `loadJamMode`. Out: `quantized-doodle`, which leaves the
+  first load with chunk 9 (the v5 upgrade step's body reader brings it); moving the files to the
+  application layer (chunk 12); the boundary check's extension (chunk 12c).
 - **Files:** `src/components/workspace/load-jam-mode.ts`, `use-jam-host.ts`,
   `use-kept-doodle-phrase.ts`, `use-jam-idle-cue.ts`, `use-fresh-jam.ts`, `use-jam-settings.ts`,
-  `KeptDoodleStaff.vue`, `WorkspaceShell.vue`, `src/components/review/ReviewArea.vue` (its
-  `loadJamMode` use), their unit tests.
+  `KeptDoodleStaff.vue`, `WorkspaceShell.vue`, `ScorePanel.vue`, `use-workspace-mode.ts`,
+  `use-review-jam-code.ts`, `src/components/workspace/ReviewArea.vue` (its `loadJamMode` use), the
+  smaller modules the capture rules Jam's (candidates: `use-jam-bar.ts`, `review-jam-ports.ts`,
+  `use-jam-pregeneration.ts`, `jam-pregeneration.ts`, `use-kept-doodle-host.ts`,
+  `use-kept-doodle-jam.ts`, `use-jam-view-props.ts`, `jam-session-cue.ts`, the tap-in host), their
+  unit tests.
 - **Spec sections:** [§3.4](master-spec-v4.1.md#34-first-load); items 3, 10.
-- **Atoms:** `rule_jam_code_loaded_on_demand`, `module_jam_code_boundary`.
-- **Revisions:** per gate JD: none if the wiring was drift (the chunk restores the atoms' truth),
-  else the two atoms' "nothing else of Jam's" made explicit about host wiring.
-- **Done when:** M1 drops by 18 kB or more against wave 2's figure; no module of the list is in the
+- **Atoms:** `rule_jam_code_loaded_on_demand`, `module_jam_code_boundary`,
+  `module_saved_data_loader` (STABLE, in CONTRACT, names `useJamSettings`), `module_workspace_mode`,
+  `module_jam_settings`.
+- **Revisions:** none: gate JD found drift, and the chunk restores the atoms' truth. Wording at the
+  sync: `module_saved_data_loader`, `module_workspace_mode`, `module_jam_settings`, and
+  `module_kept_doodle`, `module_jam_session_end`, `module_jam_idle_notes` where they name
+  `use-jam-host` or `use-fresh-jam`.
+- **Done when:** M1 drops by 18 kB or more against wave 2's figure, `quantized-doodle` excluded
+  (chunk 9's gain; the two overlap); no module of the list is in the
   start-up files (build manifest); the Jam end-to-end specs pass.
 - **Verification:** chunk checks; the Jam end-to-end specs; M1.
 - **Split rule:** 10a the host composables; 10b the kept doodle's staff and phrase.
 
 ### Chunk 11 — Precompressed assets
 
-Status: planned
+Status: merged (w3, e3508659)
+Record: 1154f542, a9844b03 (`.tech`), merged e3508659. Build-time `.br`/`.gz`; nginx 1.30.8 with
+`ngx_http_brotli_static_module` (pinned digests). M7 start-up files −13.4% (br); with the
+engraver −15.5%; with the incompressible woff2 fonts −9.6%. Caddy untouched.
 Wave: 3
 Depends on: wave 2, SEC
 Architecture capture: none

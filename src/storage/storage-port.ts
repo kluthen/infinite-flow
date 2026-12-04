@@ -14,13 +14,15 @@
 import {
   changeStores,
   DATA_STORES,
+  DATABASE_DATA_VERSION,
   DATABASE_NAME,
   deleteDatabase,
+  loadProductionMigrations,
+  MigrationListError,
   migrationsDataVersion,
   MigrationStepError,
   openDatabase,
   openForReading,
-  PRODUCTION_MIGRATIONS,
   readAllValues,
   readKeyedValues,
   readKeys,
@@ -72,7 +74,7 @@ export interface StoragePortOptions {
   readonly storageManager?: StorageManagerLike | undefined
   /** The version of the running app, written into `meta` when it upgrades the database. */
   readonly appVersion: string
-  /** The migration steps; the production list by default. */
+  /** The migration steps, run as given; by default the production ones, loaded when due. */
   readonly migrations?: readonly MigrationStep[]
   /** The database's name; `infinite-flow` by default. */
   readonly databaseName?: string
@@ -175,15 +177,20 @@ function assertChange(change: StorageChange, dataVersion: number): void {
 
 /**
  * Open the port. Never rejects for a storage failure: a database that cannot be opened
- * gives an `unavailable` port, one a newer app wrote an `outdated` one. Rejects only for a defect:
- * an empty app version, migration steps with a gap, or a step that throws.
+ * gives an `unavailable` port, as does a failed load of the production steps, and one a newer app
+ * wrote an `outdated` one. Rejects only for a defect: an empty app version, migration steps with a
+ * gap or, loaded, not reaching the code's data version, or a step that throws.
  */
 // @spec-link [[module_on_device_database]]
 // @spec-link [[rule_outdated_tab_stops_saving]]
 // @spec-link [[rule_delete_everything]]
+// @spec-link [[module_database_upgrade_step_loading]]
 export async function openStoragePort(options: StoragePortOptions): Promise<StoragePort> {
-  const migrations = options.migrations ?? PRODUCTION_MIGRATIONS
-  const dataVersion = migrationsDataVersion(migrations)
+  const migrations = options.migrations ?? { load: loadProductionMigrations }
+  const dataVersion =
+    options.migrations === undefined
+      ? DATABASE_DATA_VERSION
+      : migrationsDataVersion(options.migrations)
   if (options.appVersion === '') throw new Error('storage port: the app version must not be empty')
   const { factory, storageManager } = options
   const name = options.databaseName ?? DATABASE_NAME
@@ -220,7 +227,7 @@ export async function openStoragePort(options: StoragePortOptions): Promise<Stor
       state = opened.outdated ? 'outdated' : 'ready'
     }
   } catch (error) {
-    if (error instanceof MigrationStepError) throw error
+    if (error instanceof MigrationStepError || error instanceof MigrationListError) throw error
     state = 'unavailable'
   }
 

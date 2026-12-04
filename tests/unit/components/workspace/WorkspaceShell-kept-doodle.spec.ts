@@ -22,6 +22,7 @@ import type { KeptDoodleGeneration } from '@/components/workspace/use-kept-doodl
 import type { GenerationIntent } from '@/domain/generation/generation-intent'
 import { makeRequestId } from '@/domain/generation/generation-request'
 import { makeSeed } from '@/domain/random/seed'
+import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
 import JamBar from '@/jam/JamBar.vue'
 import JamControls from '@/jam/JamControls.vue'
 import { freshJamSettings } from '@/jam/fresh-jam-settings'
@@ -35,6 +36,7 @@ import { climbKeptDoodleLadder } from '@/jam/kept-doodle-phrase-one'
 import { createJamIdleNotes } from '@/jam/jam-idle-notes'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
 import { createTapTempo } from '@/jam/use-tap-tempo'
+import { useJamHost } from '@/components/workspace/use-jam-host'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 import { createTestWorkspace } from './test-workspace'
 import { createControllerRig, KEYS_A } from '../../midi/midi-controller-rig'
@@ -70,13 +72,15 @@ const JamWorkspaceStub = {
 
 /**
  * Jam's code entry: a stand-in view, and Jam's real settings, controls, kept doodle, climb, Idle
- * note routing and tap tempo.
+ * note routing and tap tempo, the kept doodle's staff, and the workspace's real Jam host.
  */
 const FAKE_JAM_MODULE = vi.hoisted(() => ({}) as Record<string, unknown>)
 Object.assign(FAKE_JAM_MODULE, {
+  useJamHost,
   JamWorkspace: JamWorkspaceStub,
   JamControls,
   JamBar,
+  KeptDoodleStaff,
   createJamSettings,
   decodeJamSettings,
   jamFigureLevels,

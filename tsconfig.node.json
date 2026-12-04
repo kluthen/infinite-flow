@@ -32,7 +32,9 @@
     "src/lexicon/*.ts",
     "tests/unit/boundaries/**/*.ts",
     "tests/unit/code-health/**/*.ts",
-    "tests/unit/scripts/build-commit.spec.ts"
+    "tests/unit/scripts/build-commit.spec.ts",
+    "tests/unit/scripts/precompress-assets.spec.ts",
+    "tests/unit/notation/notation-music-font.spec.ts"
   ],
   "exclude": ["src/lexicon/*.d.ts"]
 }

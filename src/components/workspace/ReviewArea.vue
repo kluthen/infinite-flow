@@ -27,7 +27,6 @@ import {
 import SessionList from '@/components/review/SessionList.vue'
 import { browserReviewExportPorts, type ReviewExportPorts } from './review-export'
 import { useReviewAreaFocus, type ReviewAreaLevels } from './review-area-focus'
-import { loadedJamMode, loadJamMode } from './load-jam-mode'
 import { injectReviewJamPorts } from './review-jam-ports'
 import { injectSaveSettings } from './save-settings-injection'
 import { useReviewArea } from './use-review-area'
@@ -62,14 +61,16 @@ const emit = defineEmits<{
 const host = props.host
 /** The page's own export ports: the lazy export code, downloading through this page's document. */
 const pageExportPorts = browserReviewExportPorts(document)
-/** Jam's code for a Jam session's Review, asked for as each one opens. */
+/** The workspace's Jam ports, read only by a Jam session's Review. */
+const jamPorts = injectReviewJamPorts()
+/** Jam's code for a Jam session's Review, asked for as each one opens, through the workspace. */
 const jamCode = useReviewJamCode({
   jamSession: () => {
     const shown = host.shownReview.value
     return shown?.jam === undefined ? null : shown.history
   },
-  loaded: loadedJamMode,
-  load: loadJamMode,
+  loaded: () => jamPorts().loaded(),
+  load: () => jamPorts().load(),
 })
 
 const review = useReviewArea({
@@ -103,7 +104,7 @@ const doodleTools = useReviewDoodleTools({
   jam: () => host.shownReview.value?.jam ?? null,
   sessionKey: () => review.sessionKey.value,
   controller: () => props.controller,
-  ports: injectReviewJamPorts(),
+  ports: jamPorts,
   focusJamAgain: () => jamAgainEl.value?.focus(),
   focusTitle: () => focus.title(),
 })

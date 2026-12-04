@@ -3,6 +3,7 @@ id: rule_outdated_tab_reads_what_it_can
 status: STABLE
 dependents:
   - [[entity_my_instrument_record]]
+  - [[module_database_upgrade_step_loading]]
   - [[module_kept_session_codec]]
   - [[module_kept_session_reach]]
   - [[module_on_device_database]]

@@ -18,11 +18,8 @@ import { BUILT_IN_PRESETS, builtInPreset } from '@/domain/presets/built-in-prese
 import { makePreset } from '@/domain/presets/preset-selection'
 import { buildGeneratedNotesFile, type GeneratedNotesRequest } from '@/export/generated-notes-file'
 import { buildPlayedNotesFile } from '@/export/played-notes-file'
-import {
-  DATABASE_DATA_VERSION,
-  PRODUCTION_MIGRATIONS,
-  type MigrationStep,
-} from '@/storage/database'
+import { DATABASE_DATA_VERSION, type MigrationStep } from '@/storage/database'
+import { PRODUCTION_MIGRATIONS } from '@/storage/migrations/production-migrations'
 import { encodeControllerRecord } from '@/storage/records/controller-record'
 import { parseKeptSessionBodyV2 } from '@/storage/records/kept-session-body'
 import {

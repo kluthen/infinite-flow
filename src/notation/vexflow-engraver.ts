@@ -16,18 +16,22 @@
  */
 import {
   ChordSymbol,
+  Font,
   Formatter,
   Modifier,
   Stave,
   StaveNote,
+  VexFlow,
   Voice,
   type Beam,
-} from 'vexflow/bravura'
+} from 'vexflow/core'
 
 import type { ExpectedNoteIdentity } from '../domain/acknowledgement/expected-note'
 import type { WrittenMeasure, WrittenPhrase } from '../domain/notation/written-phrase-types'
 import type { InstrumentClef } from '../domain/profile/instrument-clef'
 import { systemMeasureAnchors, type MeasureAnchors } from './engraving-anchors'
+import academicoUrl from './fonts/academico.woff2?url'
+import musicFontUrl from './fonts/notation-music.woff2?url'
 import { NotationError } from './notation-error'
 import { resolveGlyphIdentities } from './note-identity'
 import { tagSystemNoteParts, type TaggedNoteGlyph } from './note-part-tags'
@@ -136,16 +140,42 @@ const LAYOUT_PARTS: Readonly<Record<StaffLayout, readonly SystemPart[]>> = {
 }
 
 /**
- * Wait for the Bravura (music glyphs) and Academico (text) faces bundled by 'vexflow/bravura' to
- * finish loading, so every subsequent width measurement and glyph draw uses the real font metrics
- * rather than a fallback system font.
+ * The family the music-font file (./fonts/notation-music.woff2, a renamed glyph subset of Bravura,
+ * see ./fonts/OFL-Bravura.txt) is registered under, and the family of the notation's text font.
  */
-// @spec-link [[module_notation_layout_preflight]]
-export async function ensureNotationFonts(): Promise<void> {
-  await Promise.all([document.fonts.load('30px Bravura'), document.fonts.load('30px Academico')])
+const MUSIC_FONT_FAMILY = 'Infinite Flow Music'
+const TEXT_FONT_FAMILY = 'Academico'
+
+/** The shared wait for the notation fonts: null until the first call, and again after a failure. */
+let notationFontsLoad: Promise<void> | null = null
+
+/** Turn any thrown value into a readable message, since a caught value need not be an Error. */
+function fontErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+/**
+ * Fetch and register both notation font files with the browser, point VexFlow at their families,
+ * then require the browser's font set to be ready and to report each family available.
+ */
+async function loadNotationFonts(): Promise<void> {
+  try {
+    await Promise.all([
+      Font.load(MUSIC_FONT_FAMILY, musicFontUrl, { display: 'block' }),
+      Font.load(TEXT_FONT_FAMILY, academicoUrl, { display: 'swap' }),
+    ])
+  } catch (cause) {
+    throw new NotationError(
+      'notation_font_unavailable',
+      `The notation fonts failed to load: ${fontErrorMessage(cause)}`,
+      {},
+      cause,
+    )
+  }
+  VexFlow.setFonts(MUSIC_FONT_FAMILY, TEXT_FONT_FAMILY)
   await document.fonts.ready
-  for (const family of ['Bravura', 'Academico'] as const) {
-    if (!document.fonts.check(`30px ${family}`)) {
+  for (const family of [MUSIC_FONT_FAMILY, TEXT_FONT_FAMILY]) {
+    if (!document.fonts.check(`30px "${family}"`)) {
       throw new NotationError(
         'notation_font_unavailable',
         `The ${family} notation font is not available.`,
@@ -153,6 +183,23 @@ export async function ensureNotationFonts(): Promise<void> {
       )
     }
   }
+}
+
+/**
+ * Wait until the notation fonts are loaded, so every subsequent width measurement and glyph draw
+ * uses the real font metrics rather than a fallback system font. The first call fetches the two
+ * font files; later calls share that wait. A failure clears it, so a retry fetches again.
+ */
+// @spec-link [[module_notation_layout_preflight]]
+// @spec-link [[module_notation_font_loading]]
+export function ensureNotationFonts(): Promise<void> {
+  if (notationFontsLoad === null) {
+    notationFontsLoad = loadNotationFonts().catch((error: unknown) => {
+      notationFontsLoad = null
+      throw error
+    })
+  }
+  return notationFontsLoad
 }
 
 /** Build one measure's StaveNote glyphs, with accidentals, dots and chord symbols attached. */

@@ -51,7 +51,8 @@ any relative path into a `storage` directory.
 | `storage-port.ts`                   | `openStoragePort(options)`, the `StoragePort` interface, `StorageChange` (one change of a batch), `StorageError` and its kinds, and `browserStorage()`, which gives the browser's own IndexedDB factory and storage manager. |
 | `save-policy.ts`                    | `createSavePolicy(port)`, the `SavePolicy` interface, the saving states, the save outcomes and the failure kinds.                                                                                                            |
 | `save-policy-requests.ts`           | The policy's requests beyond saving: persistent storage, the space used, whether the data is persistent, and Delete everything.                                                                                              |
-| `database.ts`                       | The database name, the stores, the migration steps and their runner, and the raw IndexedDB transactions, over a small hand-written promise wrapper (no `idb` or other library).                                              |
+| `database.ts`                       | The database name, the stores, step 1, the migration runner and the on-demand load of the production steps, and the raw IndexedDB transactions, over a small hand-written promise wrapper (no `idb` or other library).       |
+| `migrations/production-migrations.ts` | `PRODUCTION_MIGRATIONS`, the production steps 1 to 5; imported only when an upgrade is due.                                                                                                                                |
 | `record-envelope.ts`                | `RecordVersions`, the two version fields every record carries, the envelope reader `readEnvelope` and the write check `assertWritableVersions`.                                                                              |
 | `app-version.ts`                    | `APP_VERSION`, the running app's package version.                                                                                                                                                                            |
 | `records/settings-record.ts`        | The settings codec, which reads its records through the envelope.                                                                                                                                                            |
@@ -198,6 +199,8 @@ Releasing twice counts once. The steps that rewrite records share one guarded cu
 
 - **Step 1**, from an empty database, creates data version 1's seven stores (`meta` and every
   data store but `presets`). `PRODUCTION_MIGRATIONS` held it alone in v3.0.
+  `CREATE_STORES` stays in `database.ts`; the list lives in
+  `src/storage/migrations/production-migrations.ts`.
 - **Step 2** (v3.1, `src/storage/migrations/kept-sessions-v2.ts`) carries the kept sessions over
   to their data version 2 shapes (see
   [The upgrade to data version 2](#the-upgrade-to-data-version-2)).
@@ -220,15 +223,26 @@ Releasing twice counts once. The steps that rewrite records share one guarded cu
   defect, never reported as a storage failure. No later step runs.
 - **An empty app version** also makes the open reject.
 
-The production list is the default. A caller may pass its own list through the port's
-`migrations` option; the unit tests use that to add a synthetic step 1 → 2, so no test-only branch
-exists.
+The production list is the default, loaded only when an upgrade is due (v4.1): without a
+`migrations` option, the port opens at `DATABASE_DATA_VERSION` with no step. A fresh install gets
+the eight stores and `meta` directly, the same as steps 1 to 5 from empty; a current database
+opens as is; a newer one opens for reading, outdated. A database at data version 1 to 4 has that
+upgrade aborted untouched, then `loadProductionMigrations()` imports the list and the open is
+retried with it, running the steps as above. The import never happens inside an upgrade
+transaction. A failed import leaves the port `unavailable` for the visit; a loaded list that does
+not reach `DATABASE_DATA_VERSION` makes the open reject with a `MigrationListError`, a defect. The
+steps stay out of the first load, which `npm run verify:boundaries` checks, and the kept-session
+readers they use leave it with them.
+
+A caller may pass its own list through the port's `migrations` option, run as given on every
+open; the unit tests use that to add a synthetic step 1 → 2, so no test-only branch exists.
 
 To change the stored data later, add a step; never edit a released one, since databases in the
 field have already run it:
 
 1. A new store, or a new record shape for an existing store, is a new step with the next
-   `toVersion`, appended to `PRODUCTION_MIGRATIONS`. `DATABASE_DATA_VERSION` follows from the list.
+   `toVersion`, appended to `PRODUCTION_MIGRATIONS`. `DATABASE_DATA_VERSION`, a constant, is raised
+   to match, and the fresh install's stores in `database.ts` follow any new store.
 2. The step creates the new store, or rewrites the records of each store whose shape changes,
    giving them the new data version. It leaves every other store alone.
 3. The codec of each changed store raises its own shape version to the new number.
@@ -1761,6 +1775,8 @@ kept-session codec's need no database (see
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `record-envelope.spec.ts`               | The three readings and the write check.                                                                                                                                                                |
 | `database.spec.ts`                      | Opening at data version 0 and 1, the seven stores, `meta`, a synthetic step 1 → 2, untouched stores, and the open-time defects.                                                                        |
+| `upgrade-step-loading.spec.ts` | The production steps loaded only when due: none for a fresh install (the same stores and `meta` as steps 1 to 5), a current or a newer database; once for data versions 1 to 4; a failed or wrong load; another tab's upgrade or delete during the load; the port at data versions 2 to 5 giving the eager open's records. |
+| `upgrade-step-loading-port.spec.ts` | The port when the due steps fail to load (unavailable, the database untouched, Delete everything still runs) or do not reach the code's data version. |
 | `storage-port.spec.ts`                  | Writes and reads, the write check, quota and other failures, the storage manager, Delete everything, and an unavailable port.                                                                          |
 | `storage-port-outdated.spec.ts`         | The four outdated triggers, listeners told once, reads that go on, and another tab's Delete everything.                                                                                                |
 | `storage-port-batch.spec.ts`            | Batches across stores, list order, one transaction, all or none on a failure, the refusals, and defective batches.                                                                                     |

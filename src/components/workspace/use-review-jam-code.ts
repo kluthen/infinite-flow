@@ -1,7 +1,7 @@
 /**
  * Jam's code as a Jam session's Review needs it (master spec C10.9; ux D339): the doodle section
  * and the suggestion come with Jam's code, loaded on demand through its one loader
- * (./load-jam-mode.ts). Already loaded (the review of the Jam just played, or a visit where Jam
+ * (./load-jam-mode.ts), reached through the workspace's Jam ports. Already loaded (the review of the Jam just played, or a visit where Jam
  * mode opened or a Jam session's Review loaded it), it is there at once; otherwise the Review opens
  * with it loading, and it shows once loaded. A failed load stays failed for that Review, the rest of
  * it working; the next opening of a Jam session's Review tries again. A Review of a session that
@@ -22,9 +22,9 @@ export interface ReviewJamCodeSeams {
    * the same Review.
    */
   readonly jamSession: () => object | null
-  /** Jam's code if it has loaded in this visit (production: `loadedJamMode`). */
+  /** Jam's code if it has loaded in this visit (production: the workspace's Jam ports' `loaded`). */
   readonly loaded: () => JamModeModule | null
-  /** Load Jam's code (production: `loadJamMode`, memoized, retried after a failure). */
+  /** Load Jam's code (production: the Jam ports' `load`, memoized, retried after a failure). */
   readonly load: () => Promise<JamModeModule>
 }
 
