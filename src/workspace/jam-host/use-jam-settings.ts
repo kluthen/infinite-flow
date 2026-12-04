@@ -25,8 +25,8 @@ import type {
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 import type { SaveSettings } from '@/storage/settings-saver'
 
-import type { JamModeModule } from './load-jam-mode'
-import type { JamSettingsCode } from './review-jam-ports'
+import type { JamModeModule } from '../load-jam-mode'
+import type { JamSettingsCode } from '../review-jam-ports'
 
 /** What Jam's settings are read from in the workspace. */
 // @spec-link [[module_jam_settings]]

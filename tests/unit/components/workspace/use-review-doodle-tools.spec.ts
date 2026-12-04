@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { shallowRef } from 'vue'
 
 import type { ReviewJamCode } from '@/shared/review-types'
-import type { ReviewJamPorts } from '@/components/workspace/review-jam-ports'
+import type { ReviewJamPorts } from '@/workspace/review-jam-ports'
 import { useReviewDoodleTools } from '@/components/workspace/use-review-doodle-tools'
 import * as jamMode from '@/jam/jam-mode'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'

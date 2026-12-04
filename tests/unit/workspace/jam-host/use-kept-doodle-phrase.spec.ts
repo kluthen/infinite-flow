@@ -32,19 +32,19 @@ import {
 import { climbKeptDoodleLadder } from '@/jam/kept-doodle-phrase-one'
 import { useKeptDoodle } from '@/jam/use-kept-doodle'
 import { staleSettingsOf } from '@/session/stale-phrase-one'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { workspaceReviewJamPorts } from '@/components/workspace/workspace-review-jam-ports'
-import { useJamSettings } from '@/components/workspace/use-jam-settings'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { workspaceReviewJamPorts } from '@/workspace/jam-host/workspace-review-jam-ports'
+import { useJamSettings } from '@/workspace/jam-host/use-jam-settings'
 import {
   useKeptDoodlePhrase,
   type WorkspaceKeptDoodlePhrase,
-} from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/use-kept-doodle-phrase'
 import type { StaffLayoutInputs } from '@/notation/staff-fit-types'
 
 import { createDeferred } from '../../composables/fit-session-harness'
 import { failureOutcome, realOutcomeFor } from '../../session/session-harness'
 import { lowHorn } from '../../session/my-instrument-session'
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import { reviewedJamPart } from '../../components/workspace/reviewed-jam-part-fixture'
 import { resetFakeEngraver } from '../../notation/fake-vexflow-engraver-loader'
 
 vi.mock(

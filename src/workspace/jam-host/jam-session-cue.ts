@@ -5,7 +5,7 @@
  * cue row imports this module only as types, reading the part the cue carries.
  */
 import type { JamPhase } from '@/jam/jam-phase'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 
 /**
  * What the cue row is given while a fresh Jam runs: Jam's cue row parts (`jam-capture`,

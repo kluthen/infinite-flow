@@ -21,8 +21,8 @@ import {
   ROOM_NOTICE_TOO_MANY_NOTES_JAM,
   ROOM_NOTICE_WIDE,
 } from '@/components/notation/room-notice-copy'
-import { idleStaffFrameClass } from '../../workspace/idle-staff-frame'
-import type { KeptDoodlePhraseView } from './use-kept-doodle-phrase'
+import { idleStaffFrameClass } from '../workspace/idle-staff-frame'
+import type { KeptDoodlePhraseView } from '../workspace/jam-host/use-kept-doodle-phrase'
 
 // @spec-link [[rule_held_doodle_phrase_one_at_idle]]
 const props = defineProps<{

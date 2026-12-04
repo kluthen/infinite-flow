@@ -8,8 +8,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, shallowRef, type EffectScope } from 'vue'
 
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { useTapTempoHost, type WorkspaceTapTempo } from '@/components/workspace/use-tap-tempo-host'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { useTapTempoHost, type WorkspaceTapTempo } from '@/workspace/jam-host/use-tap-tempo-host'
 import * as jamMode from '@/jam/jam-mode'
 
 /** The host over its seams, each changeable. */

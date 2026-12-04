@@ -22,13 +22,13 @@ import type { JamIdleNotes, JamInstrument, JamNoteMeaning } from '@/jam/jam-idle
 import type { Collection, PitchClass } from '@/domain/controls/generation-controls'
 import type { PlayedNoteEvent } from '@/midi/played-note-tracker'
 import type { AudioTime } from '@/session/session-types'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 import {
   freshJamCanStart,
   keptDoodleJamCanStart,
   keptPhraseOneShown,
   type FreshJamStartFacts,
-} from '../../workspace/session/session-action-policy'
+} from '../session/session-action-policy'
 import type { KeptDoodlePhraseResult } from './use-kept-doodle-phrase'
 
 /**

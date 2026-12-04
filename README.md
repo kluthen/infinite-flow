@@ -139,7 +139,7 @@ build, may name their types. `npm run verify:boundaries` checks both rules by re
   readings and the doodle's rests in `doodle-rhythm-reading.ts`), the steering block
   (`steering-block-builder.ts`) and phrase 1's join from the doodle's last note, or none outside
   the range or every window (`doodle-join.ts`). Nothing outside `src/jam/` but its loader
-  (`src/components/workspace/load-jam-mode.ts`) imports a `src/jam/` module statically, type-only
+  (`src/workspace/load-jam-mode.ts`) imports a `src/jam/` module statically, type-only
   imports aside (enforced by ESLint), and no `src/jam/` module is in the first load
   (`npm run verify:boundaries`).
 - `src/lexicon/` — the lexicon module: the parser of `docs/music/lexicon.md` (`parse-lexicon.ts`,
@@ -239,9 +239,11 @@ build, may name their types. `npm run verify:boundaries` checks both rules by re
   (`workspace-session-controller.ts`, loaded as its own chunk together with the sibling modules it
   is split into, with `workspace-session-runner.ts`, its runner starter, with the player's
   `Vary settings` and `Tension across phrases` choices); `src/workspace/pregeneration/` the Idle
-  pregeneration; `src/workspace/` itself the `matchMedia` width provider
-  (`browser-viewport-width.ts`), the session's browser adapters (`browser-*.ts`) and the loaders of
-  the on-demand parts.
+  pregeneration; `src/workspace/jam-host/` Jam's host, every module the Jam host seam counts as
+  Jam's outside `src/jam/`, which loads with Jam's code; `src/workspace/` itself the Jam host seam
+  (`use-jam-host-seam.ts`), the workspace mode (`use-workspace-mode.ts`), the review's Jam ports
+  (`review-jam-ports.ts`), the `matchMedia` width provider (`browser-viewport-width.ts`), the
+  session's browser adapters (`browser-*.ts`) and the loaders of the on-demand parts.
 - `src/components/**` — Vue presentation components, props-in/events-out; `src/components/workspace/`
   holds the workspace component tree, the session action, cue row, audio mix and header `controller-status`
   included (see [`docs/phrase-workspace.md`](docs/phrase-workspace.md));
@@ -391,7 +393,7 @@ UI (Vue components, props-in/events-out)
       <- controller connection (header controller-status, lazy connection sheet, transposition check)
     -> notation (lazy VexFlow engraver, loaded on demand)
   -> Web Worker (generation-worker/, typed correlated protocol; created and wired by
-     components/workspace/create-workspace-session.ts, reached through the injected generate seam)
+     workspace/session/create-workspace-session.ts, reached through the injected generate seam)
     -> domain orchestration: harmony -> rhythm -> pitch -> validation
 ```
 

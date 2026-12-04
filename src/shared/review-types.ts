@@ -1,5 +1,5 @@
 import type { ExportScope } from '@/export/export-file'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
 import type { VexflowEngraverModule } from '@/notation/vexflow-engraver-loader'
 
 /** The file format of the generated-notes export: a MusicXML score or a MIDI file. */

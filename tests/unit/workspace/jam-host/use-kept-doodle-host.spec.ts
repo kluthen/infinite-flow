@@ -12,14 +12,14 @@ import { effectScope, shallowRef, type EffectScope } from 'vue'
 import { BB_TENOR_PROFILE, C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import * as jamMode from '@/jam/jam-mode'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
 import {
   useKeptDoodleHost,
   type WorkspaceKeptDoodle,
-} from '@/components/workspace/use-kept-doodle-host'
+} from '@/workspace/jam-host/use-kept-doodle-host'
 import type { PlayerSessionDeletion } from '@/shared/workspace-session-controller-types'
 
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import { reviewedJamPart } from '../../components/workspace/reviewed-jam-part-fixture'
 
 /** The host over its seams, each changeable. */
 interface Host {

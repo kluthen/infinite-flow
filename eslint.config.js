@@ -121,7 +121,7 @@ const jamImportPattern = {
   group: ['@/jam', '@/jam/**', '**/jam', '**/jam/**'],
   allowTypeImports: true,
   message:
-    "Only src/jam/ and its loader (src/components/workspace/load-jam-mode.ts) may import src/jam/: Jam's code stays out of the first load.",
+    "Only src/jam/ and its loader (src/workspace/load-jam-mode.ts) may import src/jam/: Jam's code stays out of the first load.",
 }
 
 /**
@@ -284,7 +284,7 @@ export default [
     files: ['src/**/*.{js,mjs,ts,vue}'],
     ignores: [
       'src/jam/**',
-      'src/components/workspace/load-jam-mode.ts',
+      'src/workspace/load-jam-mode.ts',
       'src/components/lexicon/**',
       'src/workspace/load-lexicon-page.ts',
     ],
@@ -296,7 +296,7 @@ export default [
     },
   },
   {
-    files: ['src/jam/**/*.{js,mjs,ts,vue}', 'src/components/workspace/load-jam-mode.ts'],
+    files: ['src/jam/**/*.{js,mjs,ts,vue}', 'src/workspace/load-jam-mode.ts'],
     rules: {
       '@typescript-eslint/no-restricted-imports': [
         'error',

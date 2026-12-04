@@ -16,7 +16,7 @@ import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
 import type { MyInstrument } from '@/domain/profile/my-instrument'
 import type { DoodleReadings } from '@/jam/doodle-controls'
 import type { JamControlsProps, JamTapTempoView, JamWorkspaceProps } from '@/jam/jam-view-types'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 import type { JamSettingsView } from './use-jam-settings'
 
 /** What Jam's view and controls are made from, every reading current when called. */

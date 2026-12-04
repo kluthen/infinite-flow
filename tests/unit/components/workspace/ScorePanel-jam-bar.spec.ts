@@ -11,7 +11,7 @@ import { defineComponent, h } from 'vue'
 
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
-import type { JamBarView } from '@/components/workspace/use-jam-bar'
+import type { JamBarView } from '@/workspace/jam-host/use-jam-bar'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'
 import { transportRig } from '../../audio/transport-rig'
 import { createFakeSessionController, type FakeSessionController } from './fake-session-controller'

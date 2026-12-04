@@ -17,7 +17,7 @@ import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 
-import type { ReviewJamPorts } from './review-jam-ports'
+import type { ReviewJamPorts } from '../../workspace/review-jam-ports'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type { SessionController } from '@/shared/workspace-session-controller-types'
 

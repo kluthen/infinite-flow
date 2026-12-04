@@ -1,5 +1,5 @@
 /**
- * Jam's code entry: the one module Jam's loader (src/components/workspace/load-jam-mode.ts)
+ * Jam's code entry: the one module Jam's loader (src/workspace/load-jam-mode.ts)
  * imports, so all of Jam's code reaches the rest of the app through it and loads on demand, out of
  * the first load. It gathers what the workspace takes from Jam: Jam's workspace view, and Jam's
  * Idle note routing (the starting note the cue row names, and what a played note means), tap tempo
@@ -12,7 +12,7 @@
  * (`module_kept_doodle`), which the workspace keeps and lets go, with the climb of phrase 1's
  * attempts the workspace writes from it at Idle and its bar (`jam-bar`); and the doodle section a
  * Jam's export files open with (`exportDoodleSection`); and the factory of the workspace shell's
- * Jam host (`useJamHost`, src/components/workspace/use-jam-host.ts), which the shell's Jam host
+ * Jam host (`useJamHost`, src/workspace/jam-host/use-jam-host.ts), which the shell's Jam host
  * seam calls once Jam's code has loaded (`module_jam_host_seam`), and Jam's staff for the kept
  * doodle's phrase 1 (`KeptDoodleStaff`), which the score panel shows from the seam.
  */
@@ -36,5 +36,5 @@ export { freshJamSettings } from './fresh-jam-settings'
 export { useKeptDoodle } from './use-kept-doodle'
 export { climbKeptDoodleLadder } from './kept-doodle-phrase-one'
 export { exportDoodleSection, exportPlayedDoodleSection } from './export/doodle-section'
-export { useJamHost } from '@/components/workspace/use-jam-host'
-export { default as KeptDoodleStaff } from '@/components/workspace/KeptDoodleStaff.vue'
+export { useJamHost } from '@/workspace/jam-host/use-jam-host'
+export { default as KeptDoodleStaff } from './KeptDoodleStaff.vue'

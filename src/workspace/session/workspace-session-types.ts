@@ -25,8 +25,8 @@ import type { PresetStore } from '../../components/workspace/use-preset-sheet'
 import type { WorkspaceSessionRunnerStarter } from './workspace-session-dependencies'
 import type { SessionController } from '@/shared/workspace-session-controller-types'
 import type { HeldModeNoteRoute } from './workspace-session-midi'
-import type { KeptDoodleGeneration } from '../../components/workspace/use-kept-doodle-phrase'
-import type { JamPregenerationLoader } from '../../components/workspace/jam-pregeneration'
+import type { KeptDoodleGeneration } from '../jam-host/use-kept-doodle-phrase'
+import type { JamPregenerationLoader } from '../jam-host/jam-pregeneration'
 
 export interface WorkspaceSession {
   readonly session: GenerationSession<WorkspaceSessionResult>

@@ -30,10 +30,10 @@ import { computed } from 'vue'
 import type { AudioTransport } from '@/audio/audio-transport'
 import MixVolumeButton from './MixVolumeButton.vue'
 import { reviewLinkShown, sessionsLinkShown } from '../../workspace/cue-row-links'
-import type { JamSessionCue } from './jam-session-cue'
+import type { JamSessionCue } from '../../workspace/jam-host/jam-session-cue'
 import type { MixVolumePopover } from '../../workspace/mix-volume-popover'
 import { JAM_NEEDS_CONTROLLER_ID } from '@/workspace/jam-cue-ids'
-import type { JamCue } from './use-jam-idle-cue'
+import type { JamCue } from '../../workspace/jam-host/use-jam-idle-cue'
 import type { SessionController } from '@/shared/workspace-session-controller-types'
 
 const props = withDefaults(

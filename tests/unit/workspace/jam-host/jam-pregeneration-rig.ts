@@ -14,8 +14,8 @@ import { createIdleLayoutGate } from '@/workspace/idle-layout-gate'
 import {
   createJamPregeneration,
   type JamPregenerationFacts,
-} from '@/components/workspace/jam-pregeneration'
-import type { KeptDoodlePhraseResult } from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/jam-pregeneration'
+import type { KeptDoodlePhraseResult } from '@/workspace/jam-host/use-kept-doodle-phrase'
 import type { WorkspacePregeneration } from '@/workspace/pregeneration/workspace-pregeneration'
 import {
   createPregenerationSlot,
@@ -36,8 +36,12 @@ import {
 } from '../../session/session-harness'
 import { FAKE_DESKTOP_WINDOW } from '../../session/fake-session-browser'
 import { KEPT_DOODLE } from '../../storage/kept-session-v32-fixtures'
-import { createFakePlanner, type FakePlanner } from './fake-frames'
-import { createGatedGenerate, WIDE_INPUTS, type GenerateCall } from './pregeneration-rig'
+import { createFakePlanner, type FakePlanner } from '../../components/workspace/fake-frames'
+import {
+  createGatedGenerate,
+  WIDE_INPUTS,
+  type GenerateCall,
+} from '../../components/workspace/pregeneration-rig'
 
 /** The session seed Jam's phrase 1 was published with. */
 export const JAM_SESSION_SEED = makeSeed(0x0d00_d1e0)

@@ -8,11 +8,8 @@
 import { effectScope, shallowRef } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import {
-  useWorkspaceMode,
-  type WorkspaceModeState,
-} from '@/components/workspace/use-workspace-mode'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { useWorkspaceMode, type WorkspaceModeState } from '@/workspace/use-workspace-mode'
 
 /** A stand-in for Jam's code entry: only the view the workspace takes from it. */
 const FAKE_JAM_MODULE = { JamWorkspace: { name: 'JamWorkspaceStub' } } as unknown as JamModeModule

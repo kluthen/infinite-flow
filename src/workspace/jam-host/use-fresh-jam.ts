@@ -24,7 +24,7 @@ import type { FreshJamSettingsSource } from '@/jam/fresh-jam-settings'
 import type { JamPhase } from '@/jam/jam-phase'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import { jamCuePartOf, type JamSessionCue } from './jam-session-cue'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type {
   SessionController,

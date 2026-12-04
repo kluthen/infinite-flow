@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { keptDoodleSessionStart } from '@/components/workspace/jam-pregeneration'
+import { keptDoodleSessionStart } from '@/workspace/jam-host/jam-pregeneration'
 import { NotationError } from '@/notation/notation-error'
 import { createPregenerationPlan, revalidatedReadyPhrases } from '@/session/session-pregeneration'
 import { SETTINGS_MUTATION_OFF } from '@/session/settings-mutation'
@@ -34,7 +34,7 @@ import {
   inFlight,
   pregenerationRig,
   takenNumbers,
-} from './pregeneration-rig'
+} from '../../components/workspace/pregeneration-rig'
 
 /** Jam's phrase 1 the rig shows; it must be there. */
 function shownPhrase(rig: JamPregenerationRig) {

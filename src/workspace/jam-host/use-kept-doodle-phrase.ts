@@ -47,7 +47,7 @@ import type { FreshJamSettingsSource } from '@/jam/fresh-jam-settings'
 import type { JamPhraseOneSettings } from '@/jam/jam-phrase-one-attempts'
 import type { KeptDoodleAttempt } from '@/jam/kept-doodle-phrase-one'
 import type { JamKeptDoodle } from '@/jam/use-kept-doodle'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 
 /**
  * What the workspace generates Jam's phrase 1 at Idle with: the Idle flow's generation seam (the

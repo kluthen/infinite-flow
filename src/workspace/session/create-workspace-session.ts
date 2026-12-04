@@ -244,7 +244,7 @@ export function composeWorkspaceSession(deps: WorkspaceSessionDependencies): Wor
     jamPregeneration: async (seams) => {
       const [{ createJamPregeneration }, { loadSessionStaffFitPlanner }, browser] =
         await Promise.all([
-          import('../../components/workspace/jam-pregeneration'),
+          import('../jam-host/jam-pregeneration'),
           import('./session-staff-fixed-parts'),
           deps.browser,
         ])

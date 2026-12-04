@@ -30,7 +30,7 @@ describe('loadJamMode', () => {
   // @test-link [[module_jam_code_boundary]]
   // @test-link [[rule_jam_code_loaded_on_demand]]
   it('imports Jam code once for every caller, sharing one promise', async () => {
-    const { loadJamMode } = await import('@/components/workspace/load-jam-mode')
+    const { loadJamMode } = await import('@/workspace/load-jam-mode')
 
     const first = loadJamMode()
     const second = loadJamMode()
@@ -45,7 +45,7 @@ describe('loadJamMode', () => {
   // @test-link [[rule_jam_code_loaded_on_demand]]
   it('clears the memo on a failed import, so the next call imports again', async () => {
     importState.shouldFail = true
-    const { loadJamMode } = await import('@/components/workspace/load-jam-mode')
+    const { loadJamMode } = await import('@/workspace/load-jam-mode')
 
     const failed = loadJamMode()
     // Vitest wraps the mock factory's throw in its own error, so only the rejection is checked.
@@ -64,7 +64,7 @@ describe('loadJamMode', () => {
 describe('loadedJamMode', () => {
   // @test-link [[rule_jam_code_loaded_on_demand]]
   it('holds nothing before a load, and the module once a load has succeeded', async () => {
-    const { loadJamMode, loadedJamMode } = await import('@/components/workspace/load-jam-mode')
+    const { loadJamMode, loadedJamMode } = await import('@/workspace/load-jam-mode')
 
     expect(loadedJamMode()).toBeNull()
     const loading = loadJamMode()
@@ -78,7 +78,7 @@ describe('loadedJamMode', () => {
   // @test-link [[rule_jam_code_loaded_on_demand]]
   it('still holds nothing after a failed load, and the module once a retry succeeds', async () => {
     importState.shouldFail = true
-    const { loadJamMode, loadedJamMode } = await import('@/components/workspace/load-jam-mode')
+    const { loadJamMode, loadedJamMode } = await import('@/workspace/load-jam-mode')
 
     await expect(loadJamMode()).rejects.toThrow()
     expect(loadedJamMode()).toBeNull()
@@ -93,7 +93,7 @@ describe('loadedJamMode', () => {
 describe('failedModuleUrl', () => {
   // @test-link [[module_jam_code_boundary]]
   it("reads the failed module's URL from Chromium's failure, without its query", async () => {
-    const { failedModuleUrl } = await import('@/components/workspace/load-jam-mode')
+    const { failedModuleUrl } = await import('@/workspace/load-jam-mode')
     const url = 'http://127.0.0.1:4173/assets/jam-mode-BzoVMxZG.js'
 
     expect(
@@ -106,7 +106,7 @@ describe('failedModuleUrl', () => {
 
   // @test-link [[module_jam_code_boundary]]
   it('names no URL for a failure that names none', async () => {
-    const { failedModuleUrl } = await import('@/components/workspace/load-jam-mode')
+    const { failedModuleUrl } = await import('@/workspace/load-jam-mode')
 
     expect(failedModuleUrl(new Error('chunk failed to fetch'))).toBeNull()
     expect(failedModuleUrl('offline')).toBeNull()

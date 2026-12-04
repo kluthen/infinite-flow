@@ -382,13 +382,6 @@ const lowerLayerDirectories = ['storage/', 'jam/', 'audio/', 'midi/', 'notation/
 const componentsDirectory = 'components/'
 const workspaceComponentsDirectory = 'components/workspace/'
 
-/**
- * The files the import-direction rule lets import from `components/` for now. Transitional:
- * `jam/jam-mode.ts` re-exports useJamHost and KeptDoodleStaff.vue from components/workspace/
- * until they move out of it; chunk 12c moves them and removes this exception.
- */
-const transitionalDirectionExceptions = ['jam/jam-mode.ts']
-
 /** The neutral module the interface, the application layer, storage and Jam share. */
 const sharedDirectory = 'shared/'
 
@@ -444,7 +437,7 @@ function directionBoundaryOf(relativePath, specifier) {
   if (resolved === null || resolved.escapesRoot) return undefined
   const { target } = resolved
   if (!isUnder(target, [componentsDirectory])) return undefined
-  if (transitionalDirectionExceptions.includes(relativePath)) return undefined
+
   const isJamView = relativePath.startsWith('jam/') && extname(relativePath) === '.vue'
   if (isJamView && !isUnder(target, [workspaceComponentsDirectory])) return undefined
   return isJamView
@@ -700,40 +693,26 @@ export function firstLoadUpgradeStepViolations(graph) {
 }
 
 /**
- * The modules of Jam's host outside src/jam/, as the module graph names them: Jam's by what they
- * serve (module_jam_host_seam), they load with Jam's code, out of the first load.
+ * Where Jam's host outside src/jam/ lives, as the module graph names source modules: Jam's by what
+ * its modules serve (module_jam_host_seam), they load with Jam's code, out of the first load.
  */
-const jamHostModules = [
-  'src/components/workspace/use-jam-host.ts',
-  'src/components/workspace/use-jam-settings.ts',
-  'src/components/workspace/use-jam-idle-cue.ts',
-  'src/components/workspace/use-fresh-jam.ts',
-  'src/components/workspace/use-jam-bar.ts',
-  'src/components/workspace/use-jam-pregeneration.ts',
-  'src/components/workspace/jam-pregeneration.ts',
-  'src/components/workspace/use-kept-doodle-host.ts',
-  'src/components/workspace/use-kept-doodle-jam.ts',
-  'src/components/workspace/use-kept-doodle-phrase.ts',
-  'src/components/workspace/use-jam-view-props.ts',
-  'src/components/workspace/use-tap-tempo-host.ts',
-  'src/components/workspace/jam-session-cue.ts',
-  'src/components/workspace/workspace-review-jam-ports.ts',
-  'src/components/workspace/KeptDoodleStaff.vue',
-]
+const jamHostSourceDirectory = 'src/workspace/jam-host/'
 
 /**
- * Every module of Jam's host outside src/jam/ the first load holds (see firstLoadChunks), with the
+ * Every module under src/workspace/jam-host/ the first load holds (see firstLoadChunks), with the
  * chunk that holds it: the shell's Jam host seam reaches them only once Jam's code has loaded, so
- * the list is empty in a sound build.
+ * the list is empty in a sound build. The kept doodle's staff lives in src/jam/, which
+ * firstLoadJamViolations covers.
  *
  * @param {ModuleGraph} graph
  * @returns {{ chunk: string, module: string }[]}
  */
 // @spec-link [[module_jam_host_seam]]
+// @spec-link [[module_application_layer]]
 export function firstLoadJamHostViolations(graph) {
   return firstLoadChunks(graph).flatMap((chunk) =>
     chunk.modules
-      .filter((module) => jamHostModules.includes(module))
+      .filter((module) => module.startsWith(jamHostSourceDirectory))
       .map((module) => ({ chunk: chunk.fileName, module })),
   )
 }
@@ -1053,7 +1032,7 @@ async function verifyBoundaries() {
     `The upgrade steps' first-load boundary passed: no module of src/storage/migrations/production-migrations.ts or its four steps in the first load.`,
   )
   console.log(
-    `Jam's host's first-load boundary passed: none of the ${jamHostModules.length} modules of Jam's host outside src/jam/ in the first load.`,
+    `Jam's host's first-load boundary passed: no ${jamHostSourceDirectory} module in the first load.`,
   )
 }
 

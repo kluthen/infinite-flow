@@ -19,7 +19,7 @@ import { effectScope, type EffectScope } from 'vue'
 import {
   useKeptDoodleHost,
   type WorkspaceKeptDoodle,
-} from '@/components/workspace/use-kept-doodle-host'
+} from '@/workspace/jam-host/use-kept-doodle-host'
 import { createGenerationSession } from '@/composables/use-generation-session'
 import { makeGenerationControls } from '@/domain/controls/generation-controls'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'

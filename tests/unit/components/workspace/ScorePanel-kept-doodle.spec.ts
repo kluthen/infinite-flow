@@ -12,14 +12,14 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, shallowReactive } from 'vue'
 
-import KeptDoodleStaff from '@/components/workspace/KeptDoodleStaff.vue'
+import KeptDoodleStaff from '@/jam/KeptDoodleStaff.vue'
 import ScorePanel from '@/components/workspace/ScorePanel.vue'
 import { createMixVolumePopover } from '@/workspace/mix-volume-popover'
 import type { IdlePhraseState } from '@/composables/generation-session-types'
 import type {
   KeptDoodlePhraseResult,
   KeptDoodlePhraseView,
-} from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/use-kept-doodle-phrase'
 import { GenerationFailedError } from '@/composables/workspace-session-result'
 import { NotationError } from '@/notation/notation-error'
 import type { ExpectedNoteIdentity } from '@/domain/acknowledgement/expected-note'

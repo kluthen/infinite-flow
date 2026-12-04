@@ -9,12 +9,12 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { workspaceReviewJamPorts } from '@/components/workspace/workspace-review-jam-ports'
+import { workspaceReviewJamPorts } from '@/workspace/jam-host/workspace-review-jam-ports'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
-import type { WorkspaceMode } from '@/components/workspace/use-workspace-mode'
+import type { WorkspaceMode } from '@/workspace/use-workspace-mode'
 import { C_KEYBOARD_PROFILE } from '@/domain/profile/instrument-profiles'
 
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import { reviewedJamPart } from '../components/workspace/reviewed-jam-part-fixture'
 
 /** The ports over a logged workspace, in `mode`, the kept doodle from `keptFrom` (or none). */
 function ports(mode: WorkspaceMode, keptFrom: string | null = null) {

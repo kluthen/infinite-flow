@@ -8,7 +8,7 @@
  * never fetches a failed import's address again.
  */
 import type { LexiconReader } from '@/lexicon'
-import { failedModuleUrl } from '../components/workspace/load-jam-mode'
+import { failedModuleUrl } from './load-jam-mode'
 
 /** What the page's code entry exports: the page, its visit's state, the read interface. */
 export type LexiconPageModule = typeof import('@/components/lexicon/lexicon-page-module')

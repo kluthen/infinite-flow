@@ -10,13 +10,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
 import type { FreshJamStartFacts } from '@/workspace/session/session-action-policy'
 import {
   useJamIdleCue,
   type JamCueSettings,
   type JamKeptPhraseCue,
-} from '@/components/workspace/use-jam-idle-cue'
+} from '@/workspace/jam-host/use-jam-idle-cue'
 import { notationInputFromOutcome } from '@/domain/notation/notation-input'
 import { transformToWrittenPhrase } from '@/domain/notation/written-phrase'
 import { makeConcertPitch } from '@/domain/events/concert-pitch'

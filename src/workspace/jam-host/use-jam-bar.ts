@@ -20,8 +20,8 @@ import type { QuantizedDoodle } from '@/domain/doodle/quantized-doodle'
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 import type { JamKeyAndMode } from '@/jam/key-suggestion/key-suggestion'
 
-import type { JamModeModule } from './load-jam-mode'
-import type { ReviewJamPorts } from './review-jam-ports'
+import type { JamModeModule } from '../load-jam-mode'
+import type { ReviewJamPorts } from '../review-jam-ports'
 import {
   workspaceReviewJamPorts,
   type WorkspaceReviewJamDependencies,

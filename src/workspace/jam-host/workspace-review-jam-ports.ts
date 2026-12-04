@@ -6,10 +6,10 @@
  */
 import type { InstrumentProfile } from '@/domain/profile/instrument-profile'
 
-import type { ReviewedJamSession, ReviewJamPorts } from './review-jam-ports'
+import type { ReviewedJamSession, ReviewJamPorts } from '../review-jam-ports'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
 import type { WorkspaceJamSettings } from './use-jam-settings'
-import type { WorkspaceMode } from './use-workspace-mode'
+import type { WorkspaceMode } from '../use-workspace-mode'
 
 /**
  * The workspace's Jam ports as the Jam host makes them: all but Jam's code itself, which the

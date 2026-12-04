@@ -14,7 +14,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import WorkspaceHeader from '@/components/workspace/WorkspaceHeader.vue'
-import type { WorkspaceModeView } from '@/components/workspace/use-workspace-mode'
+import type { WorkspaceModeView } from '@/workspace/use-workspace-mode'
 import type { JamStaffState } from '@/jam/jam-view-types'
 import { createFakeSessionController } from './fake-session-controller'
 import { fakeGenerationSession, readyState } from './fake-generation-session'

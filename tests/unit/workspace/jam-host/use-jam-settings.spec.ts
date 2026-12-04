@@ -12,8 +12,8 @@ import { nextTick, shallowRef } from 'vue'
 
 import type { GenerationControls } from '@/domain/controls/generation-controls'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { useJamSettings } from '@/components/workspace/use-jam-settings'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { useJamSettings } from '@/workspace/jam-host/use-jam-settings'
 import * as jamMode from '@/jam/jam-mode'
 import type { SettingChanges } from '@/storage/settings-saver'
 

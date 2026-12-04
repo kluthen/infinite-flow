@@ -11,14 +11,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { AudioTransport } from '@/audio/audio-transport'
 import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { REVIEW_JAM_PORTS } from '@/components/workspace/review-jam-ports'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { REVIEW_JAM_PORTS } from '@/workspace/review-jam-ports'
 import {
   useJamHost,
   type JamHost,
   type JamHostDependencies,
-} from '@/components/workspace/use-jam-host'
-import { useWorkspaceMode } from '@/components/workspace/use-workspace-mode'
+} from '@/workspace/jam-host/use-jam-host'
+import { useWorkspaceMode } from '@/workspace/use-workspace-mode'
 
 /** Session mode's Idle state, only what the host reads of it. */
 const IDLE = {

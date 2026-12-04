@@ -13,7 +13,7 @@ import type { AudioTransport } from '@/audio/audio-transport'
 import type { JamTapTempoView } from '@/jam/jam-view-types'
 import type { TapTempo } from '@/jam/use-tap-tempo'
 import type { AudioTime } from '@/session/session-types'
-import type { JamModeModule } from './load-jam-mode'
+import type { JamModeModule } from '../load-jam-mode'
 
 /** What the workspace's tap tempo reads and sets, every reading current when called. */
 // @spec-link [[rule_jam_tap_in_listening]]

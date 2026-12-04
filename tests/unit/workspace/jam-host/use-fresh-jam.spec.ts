@@ -18,8 +18,8 @@ import type { JamStaffState } from '@/jam/jam-view-types'
 import type { KeptDoodleState } from '@/jam/use-kept-doodle'
 import type { AudioTime } from '@/session/session-types'
 import type { ReviewedJamPart } from '@/workspace/session/session-jam-part'
-import { useFreshJam, type WorkspaceFreshJam } from '@/components/workspace/use-fresh-jam'
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import { useFreshJam, type WorkspaceFreshJam } from '@/workspace/jam-host/use-fresh-jam'
+import { reviewedJamPart } from '../../components/workspace/reviewed-jam-part-fixture'
 import {
   alwaysFail,
   alwaysSucceed,
@@ -27,8 +27,8 @@ import {
   playTo,
   type ControllerRig,
   type GenerateScript,
-} from './session-controller-rig'
-import { connectKeys, lift, press } from './session-controller-midi'
+} from '../../components/workspace/session-controller-rig'
+import { connectKeys, lift, press } from '../../components/workspace/session-controller-midi'
 
 const TEMPO = 180
 const MEASURE = (4 * 60) / TEMPO

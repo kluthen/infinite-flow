@@ -15,11 +15,11 @@ import { createIdleLayoutGate } from '@/workspace/idle-layout-gate'
 import {
   createJamPregeneration,
   type JamPregenerationLoader,
-} from '@/components/workspace/jam-pregeneration'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { useJamPregeneration } from '@/components/workspace/use-jam-pregeneration'
-import { useJamSettings } from '@/components/workspace/use-jam-settings'
-import { useKeptDoodlePhrase } from '@/components/workspace/use-kept-doodle-phrase'
+} from '@/workspace/jam-host/jam-pregeneration'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { useJamPregeneration } from '@/workspace/jam-host/use-jam-pregeneration'
+import { useJamSettings } from '@/workspace/jam-host/use-jam-settings'
+import { useKeptDoodlePhrase } from '@/workspace/jam-host/use-kept-doodle-phrase'
 import { createPregenerationSlot } from '@/composables/generation-session-pregeneration'
 import { DEFAULT_GENERATION_CONTROLS } from '@/domain/controls/profile-selection'
 import { makeRequestId } from '@/domain/generation/generation-request'
@@ -42,10 +42,14 @@ import { resetFakeEngraver } from '../../notation/fake-vexflow-engraver-loader'
 import { FAKE_DESKTOP_WINDOW } from '../../session/fake-session-browser'
 import { lowHorn } from '../../session/my-instrument-session'
 import { queuedProviders, realOutcomeFor } from '../../session/session-harness'
-import { createFakePlanner } from './fake-frames'
+import { createFakePlanner } from '../../components/workspace/fake-frames'
 import { JAM_SHOWING } from './jam-pregeneration-rig'
-import { createGatedGenerate, inFlight, WIDE_INPUTS } from './pregeneration-rig'
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import {
+  createGatedGenerate,
+  inFlight,
+  WIDE_INPUTS,
+} from '../../components/workspace/pregeneration-rig'
+import { reviewedJamPart } from '../../components/workspace/reviewed-jam-part-fixture'
 
 vi.mock(
   '@/notation/vexflow-engraver-loader',

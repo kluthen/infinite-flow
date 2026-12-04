@@ -15,17 +15,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { AudioTransport } from '@/audio/audio-transport'
 import type { InstrumentProfileId } from '@/domain/profile/instrument-profiles'
-import type { JamModeModule } from '@/components/workspace/load-jam-mode'
-import { injectReviewJamPorts, type ReviewJamPorts } from '@/components/workspace/review-jam-ports'
+import type { JamModeModule } from '@/workspace/load-jam-mode'
+import { injectReviewJamPorts, type ReviewJamPorts } from '@/workspace/review-jam-ports'
 import { SAVE_SETTINGS } from '@/workspace/save-settings-injection'
-import type { JamHost, JamHostDependencies } from '@/components/workspace/use-jam-host'
+import type { JamHost, JamHostDependencies } from '@/workspace/jam-host/use-jam-host'
 import {
   useJamHostSeam,
   type JamHostSeam,
   type JamHostSeamDependencies,
-} from '@/components/workspace/use-jam-host-seam'
+} from '@/workspace/use-jam-host-seam'
 import type { JamStaffState } from '@/jam/jam-view-types'
-import { reviewedJamPart } from './reviewed-jam-part-fixture'
+import { reviewedJamPart } from '../components/workspace/reviewed-jam-part-fixture'
 
 /** The one load of Jam's code asked for (memoized, as the real loader is), settled by the test. */
 const loader = vi.hoisted(() => ({
@@ -35,7 +35,7 @@ const loader = vi.hoisted(() => ({
   reject: null as ((cause: unknown) => void) | null,
 }))
 
-vi.mock('@/components/workspace/load-jam-mode', () => ({
+vi.mock('@/workspace/load-jam-mode', () => ({
   loadJamMode: () => {
     loader.calls += 1
     loader.promise ??= new Promise((resolve, reject) => {

@@ -42,40 +42,42 @@ describe("verify-boundaries Jam's host's first-load boundary over the build's mo
     const graph = graphWith(
       [
         'src/components/workspace/WorkspaceShell.vue',
-        'src/components/workspace/use-jam-host-seam.ts',
-        'src/components/workspace/review-jam-ports.ts',
+        'src/workspace/use-jam-host-seam.ts',
+        'src/workspace/review-jam-ports.ts',
         'src/workspace/jam-cue-ids.ts',
       ],
       [
         'src/jam/jam-mode.ts',
-        'src/components/workspace/use-jam-host.ts',
-        'src/components/workspace/use-kept-doodle-phrase.ts',
-        'src/components/workspace/jam-pregeneration.ts',
-        'src/components/workspace/workspace-review-jam-ports.ts',
-        'src/components/workspace/jam-session-cue.ts',
+        'src/workspace/jam-host/use-jam-host.ts',
+        'src/workspace/jam-host/use-kept-doodle-phrase.ts',
+        'src/workspace/jam-host/jam-pregeneration.ts',
+        'src/workspace/jam-host/workspace-review-jam-ports.ts',
+        'src/workspace/jam-host/jam-session-cue.ts',
       ],
     )
     expect(firstLoadJamHostViolations(graph)).toEqual([])
   })
 
   // @test-link [[module_jam_host_seam]]
-  test('a module of the host in a chunk the entry imports statically is a violation', () => {
+  // @test-link [[module_application_layer]]
+  test('any module under src/workspace/jam-host/ in a chunk the entry imports statically is a violation', () => {
     const graph = graphWith(
       [
         'src/components/workspace/WorkspaceShell.vue',
-        'src/components/workspace/use-jam-idle-cue.ts',
-        'src/components/workspace/workspace-review-jam-ports.ts',
-        'src/components/workspace/KeptDoodleStaff.vue',
+        'src/workspace/use-jam-host-seam.ts',
+        'src/workspace/jam-host/use-jam-bar.ts',
+        'src/workspace/jam-host/workspace-review-jam-ports.ts',
+        'src/workspace/jam-host/jam-host-new-part.ts',
       ],
-      ['src/jam/jam-mode.ts', 'src/components/workspace/use-jam-host.ts'],
+      ['src/jam/jam-mode.ts', 'src/workspace/jam-host/use-jam-host.ts'],
     )
     expect(firstLoadJamHostViolations(graph)).toEqual([
-      { chunk: 'assets/shared-b2.js', module: 'src/components/workspace/use-jam-idle-cue.ts' },
+      { chunk: 'assets/shared-b2.js', module: 'src/workspace/jam-host/use-jam-bar.ts' },
       {
         chunk: 'assets/shared-b2.js',
-        module: 'src/components/workspace/workspace-review-jam-ports.ts',
+        module: 'src/workspace/jam-host/workspace-review-jam-ports.ts',
       },
-      { chunk: 'assets/shared-b2.js', module: 'src/components/workspace/KeptDoodleStaff.vue' },
+      { chunk: 'assets/shared-b2.js', module: 'src/workspace/jam-host/jam-host-new-part.ts' },
     ])
   })
 })

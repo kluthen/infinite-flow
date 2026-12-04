@@ -112,9 +112,9 @@ import { useMyInstrumentSheet } from './use-my-instrument-sheet'
 import { usePresetSheet, type PresetStore } from './use-preset-sheet'
 import { useYourData } from './use-your-data'
 import { useLexiconPage } from './use-lexicon-page'
-import { useJamHostSeam } from './use-jam-host-seam'
-import type { KeptDoodleGeneration } from './use-kept-doodle-phrase'
-import type { JamPregenerationLoader } from './jam-pregeneration'
+import { useJamHostSeam } from '../../workspace/use-jam-host-seam'
+import type { KeptDoodleGeneration } from '../../workspace/jam-host/use-kept-doodle-phrase'
+import type { JamPregenerationLoader } from '../../workspace/jam-host/jam-pregeneration'
 import type { HeldModeNoteRoute } from '../../workspace/session/workspace-session-midi'
 
 // The stale-phrase prompt, in its own chunk: only a stale phrase 1 at a start needs it.
