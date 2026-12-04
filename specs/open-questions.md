@@ -1,6 +1,7 @@
 # Open Questions
 
-Status: draft v0.106 (O326–O331 closed by D638, 2026-12-04)
+Status: draft v0.107 (O48, O100–O102, O115, O116, O176 and O313 moved to the game by D639,
+2026-12-04)
 
 Only questions that are truly open appear here. IDs are stable. Each question's full text lives in
 exactly one place: here, or in the document named. When a question is resolved it leaves this
@@ -43,12 +44,11 @@ notes) in
 [archive/v3/open-questions-history-v3.4.md](archive/v3/open-questions-history-v3.4.md); each
 archive's README says where each answer now lives.
 
-Open on 2026-12-04: O48 and O49 (later and governance), O100–O102 (v5 rhythm ratios and editor),
-O115 and O116 (v3.x learning), O176 (style packs and the chord level), O180 (octave signs, later),
+Open on 2026-12-04: O49 (governance), O180 (octave signs, later),
 O183 (the warm worker lost when pre-generation is cancelled), O190 (a newer version's database
-whose read-only reopening fails), O313 and O316 (the game's personas and vision, and a lexicon
-backend, D551, D561; O314, this app's horizon, closed with D637; O326–O331, the repository
-split's rulings, closed with D638), and O267,
+whose read-only reopening fails), O316 (a lexicon backend, D561; O314, this app's horizon, closed
+with D637; O326–O331, the repository split's rulings, closed with D638; O48, O100–O102, O115,
+O116, O176 and O313 moved to the game's spec tree with v5+, D639), and O267,
 O269 and O271 (v3.2's build,
 answered by the checks that follow the `3.2.0` tag, D521). v3.3 and v3.4 are released (D544,
 D579) and none of their questions is open; O323 and O324, v4.1's (D621), closed with D629 and
@@ -64,75 +64,39 @@ Registered from the v2 highlights proposal and
 [prerequisites §5](versions/prerequisites.md#5-questions-registered-in-open-questions) on
 2026-09-25.
 
-- **O48 - Import normalization** _(v4 file seed)_: for non-4/4 meters, tuplets, pickups and polyphony: reject, normalize, or lift the policy?
+O48 (import normalization for the whole-file seed) moved to the game's spec tree with v5+ (D639).
+
 - **O49 - ATD atom lifecycle** _(v2 onward)_: amend the first-release atoms in place, or scope them to v1 and add v2 atoms beside them?
 
 ## v3 rhythm candidates (O100+)
 
 Since D211, the rhythm ratios and the rhythm editor, with the Custom note density, left v3 for v4,
-and since D553 they are v5: O100, O101 and O102 are v5 questions. The rhythm lock is v3.2,
+and since D553 they are v5, which is the game's since D637: O100, O101 and O102 moved to the
+game's spec tree with them (D639), and no question is open here. The rhythm lock is v3.2,
 designed with Jam; O103 was closed by D232. The section keeps its name so its links hold.
 
 Opened 2026-10-03 by `spec-writer` while recording the owner's v3 candidates in the rhythm
 category (D175): rhythm ratios, the rhythm editor and the rhythm lock, all reached through a new
-note-density value, Custom. They are candidates, not committed scope, so none of these blocks
-anything planned. Lexicon terms: [note density](../docs/music/lexicon.md#note-density),
-[rhythmic variety](../docs/music/lexicon.md#rhythmic-variety),
-[syncopation](../docs/music/lexicon.md#syncopation-1),
-[silence density](../docs/music/lexicon.md#silence-density),
-[unsupported rhythm combination](../docs/music/lexicon.md#unsupported-rhythm-combination).
-
-- **O100 - Custom and the other rhythm settings** _(D175; v4 since D211, v5 since D553)_: under Custom, do
-  rhythmic variety, syncopation and silence density still apply on top of the custom rhythm,
-  apply only to the ratios, or step aside? Which combinations does the rhythm grammar block under
-  Custom, since the blocked list is keyed today by a note-density value? And does the narrow-window
-  rule (no `Sixteenth` below the tablet-landscape width, D146) cap the sixteenth-note ratio there?
-- **O101 - What the rhythm ratios hold, and what a mutation does to them** _(D175, D176; v4
-  since D211, v5 since D553)_: which note values get a ratio (whole, half, quarter, eighth and sixteenth notes;
-  dotted values; rests, or are rests silence density's job), and how finely a ratio is set? What
-  is one step of a mutation on the ratios, by analogy with "one grade" (D103)? And can a mutation
-  move note density out of Custom, back to a fixed value (D175 only forbids moving into it)?
-- **O102 - The rhythm editor's source and limits** _(D175; v4 since D211, v5 since D553)_: "one of the bars" of
-  which phrase, the one on screen at Idle or one in the last session's review? Is a rhythm one
-  bar long, reused for all four bars, or four bars long? Must a rhythm entered by hand or copied
-  pass the rhythm grammar's feasibility rules (every measure keeps a note sounding on beat 1 or
-  3, no fully silent measure, no rest longer than half a measure), and if it does not, is it
-  refused, adjusted, or allowed as the player's own choice?
+note-density value, Custom.
 
 ## v3 Jam (O112+)
 
 Opened 2026-10-07 while recording the owner's Jam insight (D209; recorded in
 [v3](versions/v3/README.md#jam-growing-the-players-doodle)). The core is v3 scope; the questions
 below are about it and its three candidates, so none of them blocks anything planned. Proposals
-are strawmen, not decisions. Only the v3.x learning questions remain; the Jam ones were settled
-by D234.
-
-- **O115 - Which signals count as approval** _(D209; v3.x, likely to move or go, D211)_: which positive signals are
-  read (a fitting departure as defined by the chord-fit check — dropped by D211, so this signal would
-  need that definition back — a repeated fragment, a return to
-  the doodle, a favorite), over what span, and what each one changes in generation. Proposed:
-  positive signals only, favorites weighted most, each change small and reversible.
-- **O116 - Taste, difficulty and visibility** _(D209, D101; v3.x, likely to move or go, D211)_: how misses, late
-  notes and silence adjust difficulty without ever counting against taste; whether this is where
-  the performance-linked tempo deferred by D101 lands; how the player turns learning on, sees what
-  it leans toward, and resets it; whether what it learned is kept across sessions (local
-  persistence, opt-in like played notes). Proposed: off by default, one visible switch, a reset,
-  and nothing kept across sessions without the player's opt-in.
+are strawmen, not decisions. The Jam ones were settled by D234; the v3.x learning questions,
+O115 and O116, moved to the game's spec tree with learning, an unversioned candidate carried
+with v5+ (D638, D639). No question is open here. The section keeps its name so its links hold.
 
 ## v3.3 richer chords (O165+)
 
 Opened 2026-10-12 while recording the owner's request for richer chords as v3.3 (D261; recorded
 in [v3](versions/v3/README.md#v33--richer-chords-optional)). v3.3 is released (D544); the notes on
 the questions this section closed (O165–O175 and O310) are in the
-[v3.3 archive](archive/v3/open-questions-history-v3.3.md). O176 is still open and isn't v3.3's to
-answer; O230, also opened here, closed with D577, its note in the
-[v3.4 archive](archive/v3/open-questions-history-v3.4.md).
-
-- **O176 - Style packs and the chord level: which wins** _(D273, from O175; with style packs, no
-  version)_: when a later style pack sets the `seventh-chords` capability as data and the player's
-  Seventh chords level says otherwise, which applies, and how the player sees it? Not needed
-  before style packs (D259, merged from branch `v4-accompaniment-research` on 2026-10-19).
-  Proposed: decided with style packs.
+[v3.3 archive](archive/v3/open-questions-history-v3.3.md). O176, which was not v3.3's to answer,
+moved to the game's spec tree with style packs (D638, D639); O230, also opened here, closed with
+D577, its note in the [v3.4 archive](archive/v3/open-questions-history-v3.4.md). No question is
+open here. The section keeps its name so its links hold.
 
 ## v3.0 wave 2 (O180+)
 
@@ -219,18 +183,7 @@ Opened 2026-11-22 by `spec-writer` with the owner's three-way split (D551), his 
 this app (D552, D553) and a lexicon backend some day (D561). None blocks v3.4's lexicon page or
 the structural review's analysis. O314, this app's horizon and the split's form, closed on
 2026-12-04 with D637 (this app pauses after v4.x, v5 and later go to the game, three
-repositories).
-
-- **O313 - The personas and vision once the game is a separate app** _(D551;
-  [personas](personas.md), [far vision](vision/far-vision.md), [endgame](vision/endgame.md))_:
-  the owner: "The game and this app don't quite share the same personas." This app stays
-  neutral or student-oriented with P1–P3; the game will have personas of its own, not written.
-  Out of date once the split is built: P1's "a player in the game-player sense" (an attitude for
-  now, game mechanics in the far future) and finding F3; the far vision's "'Game player' is an
-  attitude first" and its endgame horizon; the endgame document's framing of the game as this app
-  dressed as a game. Proposed: revise them when the game is first specced, in the game's own spec
-  tree (D637; [split plan](versions/split/split-plan.md), chunk 8), not now; the structural review needs none of it
-  ([structural review, Q4](versions/v3/structural-review.md#q4-should-the-app-split-into-several-libraries-or-packages)).
+repositories). O313, the game's personas and vision, moved to the game's spec tree (D639).
 - **O316 - The lexicon backend: when, in which repository, and the browser-only rule** _(D561;
   [lexicon page §9](versions/v3/lexicon-page.md#9-step-two-the-lexicon-api-d555))_: the owner:
   "we will need to have a backend at some point anyway"; "currently, the backend is only for

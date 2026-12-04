@@ -1,6 +1,6 @@
 # Decisions
 
-Status: draft v2.163
+Status: draft v2.164
 
 Append-only record of settled decisions. Earlier logs are archived verbatim:
 
@@ -491,3 +491,10 @@ archive notice lists.
   `export/musicxml` move; the lexicon stays here and the game may read it; the library MIT) and
   confirms the unversioned candidates (style packs, v3.x learning, the Firefox and Safari
   widening) go to the game with v5+. Now in: [split plan gates](versions/split/split-plan.md#gates).
+- **D639 (2026-12-04, split plan chunk 4, under D637 and D638): the v5+ items and their questions
+  move to the game's spec tree.** The private repository `infinite-flow-game` starts a spec tree
+  of its own; its backlog holds every v5+ item and the unversioned candidates carried with them
+  (style packs, v3.x learning, the Firefox and Safari widening), and its register holds O48,
+  O100–O102, O115, O116, O176 and O313, renumbered there with their old IDs noted. They close here
+  by this pointer. This app's personas, far vision, endgame and v5+ folder keep their wording as
+  this app's record. Now in: [split plan](versions/split/split-plan.md#the-games-start).
