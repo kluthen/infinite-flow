@@ -239,10 +239,11 @@ plan, which serves as its capture. Wave 2 has three independent chunks.
 
 ### Chunk 1 — This app: the pause and the frozen copy
 
-Status: planned
+Status: merged (w1, 2ec71edc)
 Wave: 1
 Depends on: A
 Architecture capture: none
+Record: d8599840, merged 2ec71edc; no deviation.
 
 - Goal: this repository says it is paused and that its library code is a frozen copy.
 - Scope: a `CLAUDE.md` section "After the split" (the rule: library changes go to the library
