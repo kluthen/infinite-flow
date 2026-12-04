@@ -429,5 +429,6 @@ last.
   health limit); vitest jsdom folders gain `tests/unit/workspace/**`. For the sync: paths in 53
   ARCHITECTURE atoms, `module_jam_host_seam` and `module_jam_code_boundary` (list and check),
   moved links; `module_jam_settings` still calls `use-jam-settings` "entry code" (older drift);
-  `docs/storage.md:957` keeps an old path (chunk 13 touches that file). Figures: see below.
+  `docs/storage.md:957` keeps an old path (chunk 13 touches that file). Figures: 5 agents, 178
+  tool calls, 13.9M tokens in / 113k out, max context 124k, $8.44 at API prices.
   Chunk 13 dispatched.
